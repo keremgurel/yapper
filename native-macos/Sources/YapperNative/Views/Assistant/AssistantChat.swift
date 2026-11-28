@@ -12,8 +12,8 @@ struct AssistantChat: View {
     let onEscape: () -> Void
     /// Under the preview the box is shorter, since the bar has less height.
     var composerHeight: CGFloat = 96
-    /// What the empty conversation suggests. Simple mode asks for what
-    /// creators talking to camera do, not for overlays.
+    /// What the empty conversation suggests, when it differs from the
+    /// editor's default.
     var emptyState: AssistantEmptyContent? = nil
 
     /// Held out here rather than inside the box so an example can be pressed

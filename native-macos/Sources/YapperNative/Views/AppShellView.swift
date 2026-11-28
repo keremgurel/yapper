@@ -73,7 +73,7 @@ struct AppShellView: View {
     var body: some View {
         ZStack {
             studioShell
-            // The same bird in Simple and Pro and on every page: ⌘K anywhere.
+            // The same bird on every page: ⌘K anywhere.
             if isSignedIn {
                 FloatingAssistant(session: session, conversation: chirpyThreads.current ?? session.conversation)
                     // In the editor the bottom of the window is the transport
@@ -460,7 +460,6 @@ private struct StudioTopBar: View {
             Spacer()
 
             if destination == .editor {
-                EditorModePicker()
                 Button {
                     ImportPanels.saveExport(for: session)
                 } label: {
@@ -491,8 +490,7 @@ private struct StudioTopBar: View {
         .padding(.horizontal, 10)
         .frame(height: 46)
         // What the editor is doing, in the middle of the bar, where it never
-        // pushes a button aside. The same in Simple and Pro, so switching
-        // modes moves nothing.
+        // pushes a button aside.
         .overlay {
             if destination == .editor {
                 EditorStatusLine(session: session)
