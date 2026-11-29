@@ -12,12 +12,13 @@ enum StudioGlyphKind: Hashable {
     case media, quickEdit, transcript, video, audio, text, overlays, captions, filters
     // Timeline actions
     case snap, split, trimStart, trimEnd, delete, autoTrim, zoomOut, zoomIn
+    case undo, redo, restart, settings, guides
     // Track rail
     case eye, eyeOff, speakerMuted, speakerLow, speakerMid, speakerHigh, more
     // Pane chrome
     case close, splitPane
     // Editor bars
-    case projects, chevronRight, chevronDown, layoutStandard, layoutTallPreview
+    case projects, chevronRight, chevronDown, layoutStandard, layoutTallPreview, layoutTallPanels, panelsCollapse
     case note, plus, minus, export, play, pause, fullScreen, exitFullScreen, aspect
     // Marks
     case check, stop

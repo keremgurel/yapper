@@ -32,6 +32,8 @@ struct TimelinePanel: View {
     var body: some View {
         VStack(spacing: 0) {
             TimelineToolbar(session: session, viewport: viewport, layout: layoutSnapshot)
+                // Its hover labels hang over the ruler, so it draws above it.
+                .zIndex(30)
 
             GeometryReader { proxy in
                 let layout = timelineLayout(panelWidth: proxy.size.width)

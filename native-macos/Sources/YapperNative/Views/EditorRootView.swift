@@ -2,33 +2,45 @@ import AppKit
 import SwiftUI
 
 enum EditorLayoutMode: String, CaseIterable, Identifiable {
+    /// The timeline runs the full width of the window under the panels and
+    /// the preview.
     case standard
+    /// The panels run the full height on the left, the preview and the
+    /// timeline share the rest.
+    case tallPanels
+    /// The preview runs the full height on the right.
     case tallPreview
 
     var id: String { rawValue }
 
+    /// What the layout gives the most room to, which is how the picker names it.
     var title: String {
         switch self {
-        case .standard: "Standard layout"
-        case .tallPreview: "Tall preview"
+        case .standard: "Timeline"
+        case .tallPanels: "Panels"
+        case .tallPreview: "Preview"
         }
     }
 
     var glyph: StudioGlyphKind {
         switch self {
         case .standard: .layoutStandard
+        case .tallPanels: .layoutTallPanels
         case .tallPreview: .layoutTallPreview
         }
     }
 
-    /// What choosing it does, for the tooltip.
-    var purpose: String {
+    /// One line on what the layout does, under its name in the picker.
+    var detail: String {
         switch self {
-        case .standard: "Standard layout: the timeline runs the full width under the tools and the preview"
-        case .tallPreview: "Tall preview: the preview takes the full height, best for vertical video"
+        case .standard: "Spans the full window width"
+        case .tallPanels: "The open panel spans the full window height"
+        case .tallPreview: "The preview spans the full window height"
         }
     }
 
+    /// What choosing it does, for the tooltip.
+    var purpose: String { "\(title): \(detail.prefix(1).lowercased())\(detail.dropFirst())" }
 }
 
 struct EditorRootView: View {
@@ -40,40 +52,24 @@ struct EditorRootView: View {
         EditorLayoutMode(rawValue: layoutModeRaw) ?? .tallPreview
     }
 
+    @AppStorage(WorkbenchCollapse.storageKey) private var panelsCollapsed = false
+
     var body: some View {
         VStack(spacing: 0) {
             if !embedded {
                 EditorHeader(session: session)
                 Divider().overlay(Color.studioLine)
             }
-            if layoutMode == .tallPreview {
-                EditorHorizontalWorkspace(session: session, layoutMode: layoutMode) {
-                    NativeSplitPanes(
-                        isVertical: false,
-                        minimumFirst: 320,
-                        minimumSecond: 230,
-                        defaultFraction: 0.65,
-                        defaultsKey: "editorTallWorkbenchTimelineFraction"
-                    ) {
-                        WorkbenchPanel(session: session)
-                    } second: {
-                        TimelinePanel(session: session)
-                    }
+            if panelsCollapsed {
+                // Folded down to a rail of icons: the panels are one click
+                // away and the preview and timeline get the room.
+                HStack(spacing: 0) {
+                    WorkbenchRail()
+                    Rectangle().fill(Color.studioLine).frame(width: 1)
+                    collapsedWorkspace
                 }
             } else {
-                NativeSplitPanes(
-                    isVertical: false,
-                    minimumFirst: 390,
-                    minimumSecond: 230,
-                    defaultFraction: 0.65,
-                    defaultsKey: "editorStandardWorkspaceTimelineFraction"
-                ) {
-                    EditorHorizontalWorkspace(session: session, layoutMode: layoutMode) {
-                        WorkbenchPanel(session: session)
-                    }
-                } second: {
-                    TimelinePanel(session: session)
-                }
+                expandedWorkspace
             }
         }
         .background(Color.editorBackground)
@@ -107,6 +103,83 @@ struct EditorRootView: View {
             Button("OK", role: .cancel) { session.dismissError() }
         } message: {
             Text(session.errorMessage ?? "Unknown error")
+        }
+    }
+}
+
+extension EditorRootView {
+    @ViewBuilder
+    fileprivate var expandedWorkspace: some View {
+        switch layoutMode {
+        case .tallPreview:
+            EditorHorizontalWorkspace(session: session, layoutMode: layoutMode) {
+                NativeSplitPanes(
+                    isVertical: false,
+                    minimumFirst: 320,
+                    minimumSecond: 230,
+                    defaultFraction: 0.65,
+                    defaultsKey: "editorTallWorkbenchTimelineFraction"
+                ) {
+                    WorkbenchPanel(session: session)
+                } second: {
+                    TimelinePanel(session: session)
+                }
+            }
+        case .standard:
+            NativeSplitPanes(
+                isVertical: false,
+                minimumFirst: 390,
+                minimumSecond: 230,
+                defaultFraction: 0.65,
+                defaultsKey: "editorStandardWorkspaceTimelineFraction"
+            ) {
+                EditorHorizontalWorkspace(session: session, layoutMode: layoutMode) {
+                    WorkbenchPanel(session: session)
+                }
+            } second: {
+                TimelinePanel(session: session)
+            }
+        case .tallPanels:
+            NativeSplitPanes(
+                isVertical: true,
+                minimumFirst: 340,
+                minimumSecond: 420,
+                defaultFraction: 0.4,
+                defaultsKey: "editorTallPanelsFraction"
+            ) {
+                WorkbenchPanel(session: session)
+            } second: {
+                previewOverTimeline(defaultsKey: "editorTallPanelsPreviewFraction")
+            }
+        }
+    }
+
+    /// The same layouts with the panels folded away. Tall preview keeps its
+    /// full-height preview with the timeline beside it; the other two put
+    /// the preview over a timeline that runs the full width.
+    @ViewBuilder
+    fileprivate var collapsedWorkspace: some View {
+        switch layoutMode {
+        case .tallPreview:
+            EditorHorizontalWorkspace(session: session, layoutMode: layoutMode) {
+                TimelinePanel(session: session)
+            }
+        case .standard, .tallPanels:
+            previewOverTimeline(defaultsKey: "editorCollapsedPreviewFraction")
+        }
+    }
+
+    private func previewOverTimeline(defaultsKey: String) -> some View {
+        NativeSplitPanes(
+            isVertical: false,
+            minimumFirst: 300,
+            minimumSecond: 200,
+            defaultFraction: 0.62,
+            defaultsKey: defaultsKey
+        ) {
+            PlayerPanel(session: session, layoutMode: .standard)
+        } second: {
+            TimelinePanel(session: session)
         }
     }
 }

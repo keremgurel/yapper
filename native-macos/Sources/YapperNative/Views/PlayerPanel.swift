@@ -12,6 +12,7 @@ struct PlayerPanel: View {
     /// Where a pinch started, so its factor is applied once rather than
     /// compounding on every step of the gesture.
     @State private var zoomAtPinchStart: PreviewZoom?
+    @AppStorage(PreviewGuides.storageKey) private var showsGuides = false
 
     init(
         session: EditorSession,
@@ -86,6 +87,12 @@ struct PlayerPanel: View {
                         // has to take clicks. Only the card itself is hittable;
                         // the rest of the layer stays transparent to the player.
                         CaptionCanvasOverlay(session: session, cursor: session.playbackCursor)
+
+                        // Over everything, since it shows what the app will
+                        // cover, and it never takes a click.
+                        if showsGuides, !session.project.clips.isEmpty {
+                            PlatformGuideOverlay(aspectRatio: session.project.resolvedAspectRatio)
+                        }
                     }
                     .frame(width: stageSize.width, height: stageSize.height)
                     // What every drag on the canvas is measured against. It has
@@ -467,17 +474,21 @@ private struct TransportBar: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Button {
-                session.togglePlayback()
-            } label: {
-                StudioGlyph(session.isPlaying ? .pause : .play, size: 15)
-            }
-            .buttonStyle(StudioBarButtonStyle(isProminent: true))
-            .disabled(session.project.clips.isEmpty)
-            .help(session.isPlaying ? "Pause · Space" : "Play · Space")
-            .accessibilityLabel(session.isPlaying ? "Pause" : "Play")
+            // Playback lives in the timeline bar. Full screen has no timeline,
+            // so there it comes back here with a scrubber.
+            if showsSeekBar {
+                Button {
+                    session.togglePlayback()
+                } label: {
+                    StudioGlyph(session.isPlaying ? .pause : .play, size: 15)
+                }
+                .buttonStyle(StudioBarButtonStyle(isProminent: true))
+                .disabled(session.project.clips.isEmpty)
+                .help(session.isPlaying ? "Pause · Space" : "Play · Space")
+                .accessibilityLabel(session.isPlaying ? "Pause" : "Play")
 
-            PlaybackTimeReadout(clock: session.playbackClock, duration: session.duration)
+                PlaybackTimeReadout(clock: session.playbackClock, duration: session.duration)
+            }
 
             if showsSeekBar {
                 FullScreenSeekBar(
@@ -491,6 +502,7 @@ private struct TransportBar: View {
                 Spacer(minLength: 0)
             }
 
+            PreviewGuidesToggle()
             PreviewZoomControl(zoom: $zoom)
 
             Button {

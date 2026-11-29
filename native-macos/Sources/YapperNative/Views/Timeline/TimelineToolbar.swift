@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// The bar above the timeline: what it is, the edits that act at the playhead,
-/// and the zoom.
+/// The bar above the timeline: playback on the left, the edits that act at the
+/// playhead in the middle, zoom on the right.
 ///
-/// Three groups on one baseline, divided by hairlines. The action group shows
-/// names when they all fit and icons when they do not, never a mix.
+/// Icons only, so the edits stay in one place however narrow the window gets.
+/// Each one's name and key come up on hover.
 struct TimelineToolbar: View {
     @ObservedObject var session: EditorSession
     let viewport: TimelineViewportState
@@ -14,103 +14,41 @@ struct TimelineToolbar: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            title
-            divider
-            ViewThatFits(in: .horizontal) {
-                actions(showsTitles: true)
-                actions(showsTitles: false)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            TimelineTransport(session: session)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            actions
+                .fixedSize()
             TimelineZoomControl(viewport: viewport, layout: layout)
+                .frame(maxWidth: .infinity, alignment: .trailing)
         }
         .padding(.horizontal, 12)
         .frame(height: Self.height)
         .background(Color.panelBackground)
     }
 
-    private var title: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text("Timeline")
-                .font(.studioBodyStrong)
-            Text(clipCount)
-                .font(.studioCaption)
-                .foregroundStyle(Color.studioTextMuted)
-                .monospacedDigit()
-        }
-        .lineLimit(1)
-        .fixedSize()
-    }
-
-    private var clipCount: String {
-        let count = session.project.clips.count
-        return count == 1 ? "1 clip" : "\(count) clips"
-    }
-
     private var divider: some View {
-        Rectangle().fill(Color.studioLine).frame(width: 1, height: 16)
+        Rectangle().fill(Color.studioLine).frame(width: 1, height: 16).padding(.horizontal, 6)
     }
 
-    private func actions(showsTitles: Bool) -> some View {
+    private var actions: some View {
         HStack(spacing: 2) {
-            TimelineActionButton(
-                title: "Snap",
-                glyph: .snap,
-                shortcut: "hold Option to bypass",
-                help: "Snap to the playhead, edges, seconds, and audio transients",
-                showsTitle: showsTitles,
-                isOn: session.isTimelineSnappingEnabled
-            ) {
-                session.toggleTimelineSnapping()
-            }
-            .accessibilityValue(session.isTimelineSnappingEnabled ? "On" : "Off")
-            divider.padding(.horizontal, 6)
-            TimelineActionButton(
-                title: "Split",
-                glyph: .split,
-                shortcut: "S",
-                help: "Split the selected item at the playhead",
-                showsTitle: showsTitles
-            ) {
+            TimelineIconButton(title: "Split", glyph: .split, shortcut: "S") {
                 Task { await session.splitAtPlayhead() }
             }
             .disabled(session.project.clips.isEmpty)
-            TimelineActionButton(
-                title: "Trim start",
-                glyph: .trimStart,
-                shortcut: "[",
-                help: "Pull the selected item's left edge to the playhead",
-                showsTitle: showsTitles
-            ) {
+            TimelineIconButton(title: "Trim start", glyph: .trimStart, shortcut: "[") {
                 Task { await session.trimTimelineSelection(toPlayhead: .leading) }
             }
             .disabled(!session.hasPlayheadCommandTarget)
-            TimelineActionButton(
-                title: "Trim end",
-                glyph: .trimEnd,
-                shortcut: "]",
-                help: "Pull the selected item's right edge to the playhead",
-                showsTitle: showsTitles
-            ) {
+            TimelineIconButton(title: "Trim end", glyph: .trimEnd, shortcut: "]") {
                 Task { await session.trimTimelineSelection(toPlayhead: .trailing) }
             }
             .disabled(!session.hasPlayheadCommandTarget)
-            TimelineActionButton(
-                title: "Delete",
-                glyph: .delete,
-                shortcut: "⌫",
-                help: "Delete the selected timeline items",
-                showsTitle: showsTitles
-            ) {
+            TimelineIconButton(title: "Delete", glyph: .delete, shortcut: "⌫") {
                 Task { await session.deleteTimelineSelection() }
             }
             .disabled(!session.hasTimelineSelection)
-            TimelineActionButton(
-                title: "Auto-trim",
-                glyph: .autoTrim,
-                shortcut: "⇧⌘T",
-                help: "Remove silent gaps in the selected clips, or everywhere when nothing is selected",
-                showsTitle: showsTitles
-            ) {
+            TimelineIconButton(title: "Remove silent gaps", glyph: .autoTrim, shortcut: "⇧⌘T") {
                 Task {
                     await session.autoTrimSilences(
                         clipIDs: session.selectedClipIDs.isEmpty ? nil : session.selectedClipIDs
@@ -118,7 +56,44 @@ struct TimelineToolbar: View {
                 }
             }
             .disabled(session.project.clips.isEmpty || session.isBusy)
+
+            divider
+            TimelineSettingsButton(session: session)
+            divider
+
+            TimelineIconButton(title: "Undo", glyph: .undo, shortcut: "⌘Z") {
+                NSApp.keyWindow?.makeFirstResponder(nil)
+                Task { await session.undo() }
+            }
+            .disabled(!session.canUndo || session.isBusy)
+            TimelineIconButton(title: "Redo", glyph: .redo, shortcut: "⇧⌘Z") {
+                NSApp.keyWindow?.makeFirstResponder(nil)
+                Task { await session.redo() }
+            }
+            .disabled(!session.canRedo || session.isBusy)
         }
-        .fixedSize()
+    }
+}
+
+/// Play, play from the start, and where the playhead is.
+private struct TimelineTransport: View {
+    @ObservedObject var session: EditorSession
+
+    var body: some View {
+        HStack(spacing: 2) {
+            TimelineIconButton(
+                title: session.isPlaying ? "Pause" : "Play",
+                glyph: session.isPlaying ? .pause : .play,
+                shortcut: "Space"
+            ) {
+                session.togglePlayback()
+            }
+            TimelineIconButton(title: "Play from start", glyph: .restart) {
+                session.playFromStart()
+            }
+            PlaybackTimeReadout(clock: session.playbackClock, duration: session.duration)
+                .padding(.leading, 8)
+        }
+        .disabled(session.project.clips.isEmpty)
     }
 }

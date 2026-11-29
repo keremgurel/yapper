@@ -19,7 +19,9 @@ struct WorkbenchPanel: View {
     /// Set when the creator closes the second pane by hand. Without it, the
     /// pane would spring straight back the next time the panel is resized.
     @State private var secondaryPaneDismissed = false
-    @AppStorage("workbenchTabOrder") private var tabOrderRaw = ""
+    @AppStorage(WorkbenchCollapse.tabOrderKey) private var tabOrderRaw = ""
+    @AppStorage(WorkbenchCollapse.selectedTabKey) private var selectedTabRaw = WorkbenchTab.media.rawValue
+    @AppStorage(WorkbenchCollapse.storageKey) private var collapsed = false
 
     /// Below this the two panes cannot both hold their 300pt minimum, so the
     /// dock falls back to switching between them.
@@ -79,7 +81,11 @@ struct WorkbenchPanel: View {
             }
         }
         .coordinateSpace(name: "workbenchDock")
-        .onAppear(perform: restoreTabOrder)
+        .onAppear {
+            restoreTabOrder()
+            if let tab = WorkbenchTab(rawValue: selectedTabRaw) { selectedTab = tab }
+        }
+        .onChange(of: selectedTab) { _, tab in selectedTabRaw = tab.rawValue }
         .onChange(of: session.project.clips.isEmpty) { wasEmpty, isEmpty in
             // The moment there is something on the timeline, Quick Edit is what
             // the creator wants next. It opens beside whatever they were on
@@ -138,6 +144,25 @@ struct WorkbenchPanel: View {
         }
     }
 
+    /// Folds the panels down to a rail of icons.
+    private var collapseButton: some View {
+        Button {
+            withAnimation(.easeOut(duration: 0.18)) { collapsed = true }
+        } label: {
+            StudioGlyph(.panelsCollapse, size: 16)
+                .foregroundStyle(Color.studioTextMuted)
+                .frame(width: 28, height: 28)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.studioPlain)
+        .studioHoverTip("Hide panels", shortcut: "⌘\\")
+        .accessibilityLabel("Hide panels")
+        .padding(.leading, 8)
+        .frame(maxHeight: .infinity)
+        .background(Color.panelBackground)
+        .zIndex(5)
+    }
+
     private var workbenchTabStrip: some View {
         ScrollViewReader { scrollProxy in
             ScrollView(.horizontal, showsIndicators: false) {
@@ -186,6 +211,7 @@ struct WorkbenchPanel: View {
                 }
                 .padding(.horizontal, 8)
             }
+            .safeAreaInset(edge: .leading, spacing: 0) { collapseButton }
             .safeAreaInset(edge: .trailing, spacing: 0) { splitPaneToggle }
             .frame(height: WorkbenchTabLabel.height + 8)
             .background(Color.panelBackground)

@@ -55,6 +55,8 @@ struct YapperNativeApp: App {
     @NSApplicationDelegateAdaptor(YapperNativeAppDelegate.self) private var appDelegate
     @StateObject private var session: EditorSession
     @AppStorage("studioColorScheme") private var themeRaw = StudioTheme.dark.rawValue
+    @AppStorage(PreviewGuides.storageKey) private var showsGuides = false
+    @AppStorage(WorkbenchCollapse.storageKey) private var panelsCollapsed = false
 
     init() {
         OverlayScrollers.enforce()
@@ -119,6 +121,14 @@ struct YapperNativeApp: App {
                 .disabled(!session.canRedo || session.isBusy)
             }
             CommandGroup(after: .toolbar) {
+                Toggle("Show guides", isOn: $showsGuides)
+                    .keyboardShortcut("'", modifiers: [.command])
+                Button(panelsCollapsed ? "Show panels" : "Hide panels") {
+                    withAnimation(.easeOut(duration: 0.18)) { panelsCollapsed.toggle() }
+                }
+                .keyboardShortcut("\\", modifiers: [.command])
+                Divider()
+
                 Button("Audio library") {
                     session.pausePlayback()
                     UserDefaults.standard.set(StudioDestination.audio.rawValue, forKey: "studioDestination")
