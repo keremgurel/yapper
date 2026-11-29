@@ -31,12 +31,20 @@ struct TranscriptHeader: View {
     }
 
     private var copyMenu: some View {
-        Menu("Copy") {
+        Menu {
             Button("Everything that was said") { session.copyTranscript(keptOnly: false) }
             Button("Only the words kept in the edit") { session.copyTranscript(keptOnly: true) }
+        } label: {
+            HStack(spacing: 4) {
+                Text("Copy")
+                Image(systemName: "chevron.down").font(.system(size: 8, weight: .bold))
+            }
         }
-        .menuStyle(.borderlessButton)
-        .font(.studioLabelStrong)
+        // Drawn as one of the app's own buttons. The system's borderless menu
+        // came out a size larger than the button beside it.
+        .menuStyle(.button)
+        .buttonStyle(EditorGhostButtonStyle(size: .small))
+        .menuIndicator(.hidden)
         .fixedSize()
         .help("Copy the transcript as text")
     }

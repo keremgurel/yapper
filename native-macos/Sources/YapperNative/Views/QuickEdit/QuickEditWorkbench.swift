@@ -25,7 +25,7 @@ struct QuickEditWorkbench: View {
                     hook
                 }
             }
-            .padding(16)
+            .padding(InspectorMetrics.paneInset)
         }
         .inspectorPane(maxWidth: 620)
     }

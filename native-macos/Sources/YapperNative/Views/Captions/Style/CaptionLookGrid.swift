@@ -35,8 +35,18 @@ struct CaptionLookGrid: View {
                 }
             }
             .padding(.vertical, 3)
+            .padding(.trailing, 20)
         }
         .padding(.vertical, -3)
+        // The looks run off the right edge. Fading them out there says "more
+        // this way"; a tile sliced in half said the panel was broken.
+        .mask {
+            HStack(spacing: 0) {
+                Rectangle()
+                LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing)
+                    .frame(width: 28)
+            }
+        }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Caption looks")
     }

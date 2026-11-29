@@ -83,8 +83,10 @@ struct CaptionListView: View {
                         .foregroundStyle(.secondary)
                     Spacer(minLength: 8)
                     Button("Clear all") { Task { await session.clearAllCaptions() } }
-                        .buttonStyle(.link)
-                        .font(.studioCaption)
+                        .buttonStyle(EditorGhostButtonStyle(size: .mini))
+                        .foregroundStyle(Color.studioTextMuted)
+                        // Its words end on the list's edge, not its padding.
+                        .padding(.trailing, -StudioControlSize.mini.horizontalPadding)
                 }
             }
         }

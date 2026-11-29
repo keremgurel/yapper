@@ -17,7 +17,7 @@ struct QuickEditTile: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 10) {
+            HStack(spacing: 8) {
                 StudioGlyph(glyph, size: 16)
                     .frame(width: 30, height: 30)
                     .background(
@@ -28,6 +28,7 @@ struct QuickEditTile: View {
                     Text(title)
                         .font(.studioBodyStrong)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.88)
                     Text(state)
                         .font(.studioCaption)
                         .monospacedDigit()
@@ -36,7 +37,9 @@ struct QuickEditTile: View {
                 }
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, 12)
+            // Tight enough that "Transcribe again" fits two-up in the
+            // narrowest pane.
+            .padding(.horizontal, 10)
             .frame(maxWidth: .infinity, minHeight: 54, alignment: .leading)
             .background(
                 isHovering && !disabled ? Color.studioSelectedFill : Color.raisedBackground,

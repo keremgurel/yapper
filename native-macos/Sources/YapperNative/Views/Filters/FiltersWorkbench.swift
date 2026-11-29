@@ -63,7 +63,7 @@ struct FiltersWorkbench: View {
                     }
                 }
             }
-            .padding(16)
+            .padding(InspectorMetrics.paneInset)
             .frame(maxWidth: 520, alignment: .leading)
         }
         .inspectorPane(maxWidth: 520)

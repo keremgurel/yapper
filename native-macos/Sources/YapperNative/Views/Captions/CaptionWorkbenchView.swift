@@ -16,6 +16,8 @@ struct CaptionWorkbenchView: View {
         _captionSelection = ObservedObject(wrappedValue: session.captionSelection)
     }
 
+    @Environment(\.showsPaneTitle) private var showsPaneTitle
+
     private var isOn: Bool { session.captionsVisible }
 
     /// Wider than this, styling and the lines sit side by side.
@@ -29,20 +31,20 @@ struct CaptionWorkbenchView: View {
                 if session.hasCaptions, proxy.size.width >= Self.sideBySideWidth {
                     HStack(alignment: .top, spacing: 0) {
                         ScrollView {
-                            styling.padding(.horizontal, 14)
+                            styling.padding(.horizontal, InspectorMetrics.paneInset)
                         }
                         .frame(width: min(460, proxy.size.width * 0.46))
                         Rectangle().fill(Color.studioLine).frame(width: 1)
-                        linesScroll { lines.padding(.horizontal, 14) }
+                        linesScroll { lines.padding(.horizontal, InspectorMetrics.paneInset) }
                     }
                 } else {
                     linesScroll {
                         VStack(alignment: .leading, spacing: 0) {
                             if session.hasCaptions {
-                                styling.padding(.horizontal, 14)
+                                styling.padding(.horizontal, InspectorMetrics.paneInset)
                                 Divider()
                             }
-                            lines.padding(.horizontal, 14)
+                            lines.padding(.horizontal, InspectorMetrics.paneInset)
                         }
                     }
                 }
@@ -64,7 +66,7 @@ struct CaptionWorkbenchView: View {
                     CaptionListView(session: session) { session.seekToTimelineTime($0) }
                 }
             } else {
-                emptyState.padding(.vertical, 14)
+                emptyState.padding(.vertical, InspectorMetrics.paneInset)
             }
             Divider()
             InspectorFoldSection("Dictionary", id: "captions.dictionary", summary: "Names and words captions should spell right", openByDefault: false) {
@@ -111,19 +113,27 @@ struct CaptionWorkbenchView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 14)
+        .padding(.horizontal, InspectorMetrics.paneInset)
         .padding(.vertical, 8)
     }
 
+    /// The pane's name and how many captions there are. Under a pane header
+    /// that already says "Captions", only the count.
     private var status: some View {
-        HStack(spacing: 8) {
-            Text("Captions")
-                .font(.studioBodyStrong)
+        let count = CaptionListProjection.visibleCount(in: session.captions, textsByID: session.captionTexts)
+        return HStack(spacing: 8) {
+            if showsPaneTitle {
+                Text("Captions").font(.studioBodyStrong)
+            }
             if session.hasCaptions {
-                Text("\(CaptionListProjection.visibleCount(in: session.captions, textsByID: session.captionTexts))")
+                Text(showsPaneTitle ? "\(count)" : (count == 1 ? "1 caption" : "\(count) captions"))
                     .font(.studioCaption)
                     .foregroundStyle(Color.studioTextMuted)
                     .monospacedDigit()
+            } else if !showsPaneTitle {
+                Text("No captions yet")
+                    .font(.studioCaption)
+                    .foregroundStyle(Color.studioTextMuted)
             }
         }
         .lineLimit(1)

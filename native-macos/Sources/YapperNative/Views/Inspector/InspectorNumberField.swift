@@ -69,6 +69,7 @@ struct InspectorSlider: View {
     var decimals: Int = 0
     /// Fires continuously during a drag.
     let onChange: (Double) -> Void
+    @Environment(\.inspectorFillsWidth) private var fillsWidth
 
     var body: some View {
         HStack(spacing: 9) {
@@ -79,7 +80,9 @@ struct InspectorSlider: View {
             .accessibilityLabel(controlLabel)
             .controlSize(.small)
             .tint(Color.studioAccent)
-            .frame(minWidth: 90, maxWidth: 260)
+            // In a panel whose controls share a right edge the track runs to
+            // the number, so the number sits on that edge.
+            .frame(minWidth: 90, maxWidth: fillsWidth ? .infinity : 260)
 
             InspectorNumberField(
                 value: value,

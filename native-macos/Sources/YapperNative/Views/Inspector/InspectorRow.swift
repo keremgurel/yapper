@@ -26,6 +26,13 @@ enum InspectorMetrics {
     /// Every field, swatch and segmented track is this tall, so a row of
     /// mixed controls shares one top and one bottom edge.
     static let controlHeight: CGFloat = 26
+    /// Between one row and the next, in every panel.
+    static let rowSpacing: CGFloat = 8
+    /// From a pane's edge to its content, on every side, in every pane.
+    static let paneInset: CGFloat = 16
+    /// A top-level section's header. A section inside another is shorter.
+    static let sectionHeaderHeight: CGFloat = 36
+    static let nestedSectionHeaderHeight: CGFloat = 32
 }
 
 /// One labelled line of properties. Every label starts at the same x and every
@@ -60,8 +67,9 @@ struct InspectorRow<Content: View>: View {
         ViewThatFits(in: .horizontal) {
             HStack(alignment: alignment, spacing: 10) {
                 label.frame(width: InspectorMetrics.labelWidth, alignment: .leading)
-                controls
-                Spacer(minLength: 0)
+                // No spacer after the controls: it cost a column of spacing,
+                // so a row's controls stopped short of the pane's right edge.
+                controls.frame(maxWidth: .infinity, alignment: .leading)
             }
             VStack(alignment: .leading, spacing: 4) {
                 label
