@@ -54,6 +54,9 @@ final class EditorSession: ObservableObject {
     @Published var selectedTextLayerID: UUID?
     @Published var selectedAudioLayerID: UUID?
     @Published var selectedOverlayID: UUID?
+    /// The laid-out stretch picked on the timeline's layout lane. The Styles
+    /// tab shows its settings while the playhead is on it or on no other.
+    @Published var selectedLayoutSpanID: UUID?
     /// The speaker's own picture, picked up for framing. Its own flag rather
     /// than a clip selection: the timeline keeps a clip selected almost all the
     /// time, and the framing handles must only appear when they were asked for.

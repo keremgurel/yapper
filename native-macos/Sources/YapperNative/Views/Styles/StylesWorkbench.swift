@@ -78,8 +78,9 @@ struct StylesWorkbench: View {
         }
     }
 
+    /// The stretch on screen, or the one picked on the timeline's layout lane.
     private var spanOnScreen: LayoutSpan? {
-        session.project.layoutSpan(atTimeline: session.currentTime)
+        session.focusedLayoutSpan
     }
 
     /// "This split" only while one is on screen.

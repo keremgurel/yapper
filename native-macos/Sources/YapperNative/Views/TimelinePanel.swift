@@ -154,7 +154,10 @@ struct TimelinePanel: View {
         case .split:
             Task { await session.splitAtPlayhead() }
         case .delete:
-            Task { await session.deleteTimelineSelection() }
+            Task {
+                guard await !session.deleteSelectedLayoutSpan() else { return }
+                await session.deleteTimelineSelection()
+            }
         case .trimLeading:
             Task { await session.trimTimelineSelection(toPlayhead: .leading) }
         case .trimTrailing:
@@ -165,6 +168,7 @@ struct TimelinePanel: View {
             session.stepPlayhead(frames: 1)
         case .cancelDrag:
             session.cancelTimelineDrag()
+            session.selectedLayoutSpanID = nil
             // Escape closes whatever is open, nearest first: Chirpy, then
             // everything picked up on the canvas.
             if session.closeAssistant() { return }
@@ -373,6 +377,19 @@ struct TimelineContent: View, @MainActor Equatable {
                 projectDuration: session.duration
             )
             .zIndex(19)
+
+            if layout.hasLayout {
+                TimelineLayoutLane(
+                    session: session,
+                    project: session.project,
+                    selectedSpanID: session.selectedLayoutSpanID,
+                    timelineSelection: timelineSelection,
+                    contentWidth: contentWidth,
+                    projectDuration: session.duration,
+                    rowY: layout.layoutRowY
+                )
+                .zIndex(3)
+            }
 
             ForEach(visibleCaptionCues) { cue in
                 TimelineCaptionCell(

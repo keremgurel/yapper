@@ -13,6 +13,9 @@ struct TimelineRowLayout: Equatable, Sendable {
     /// How many overlay lanes are in use. Zero when there are no overlays.
     let overlayTrackCount: Int
     let hasCaptions: Bool
+    /// Whether any stretch has a layout from the style library, which gets a
+    /// thin lane of its own right above the speaker's row.
+    let hasLayout: Bool
     /// How many audio lanes are in use. Zero when there are no sounds. Sounds
     /// that overlap in time are stacked, the way overlays are: see AudioTracks.
     let audioTrackCount: Int
@@ -22,6 +25,7 @@ struct TimelineRowLayout: Equatable, Sendable {
     static let textRowHeight = 60.0
     static let overlayRowHeight = 60.0
     static let captionRowHeight = 46.0
+    static let layoutRowHeight = 30.0
     static let videoRowHeight = 88.0
     static let audioRowHeight = 58.0
     /// Breathing room between a row's top and the cell drawn in it.
@@ -31,11 +35,13 @@ struct TimelineRowLayout: Equatable, Sendable {
         hasText: Bool = false,
         overlayTrackCount: Int = 0,
         hasCaptions: Bool = false,
+        hasLayout: Bool = false,
         audioTrackCount: Int = 0
     ) {
         self.hasText = hasText
         self.overlayTrackCount = max(0, overlayTrackCount)
         self.hasCaptions = hasCaptions
+        self.hasLayout = hasLayout
         self.audioTrackCount = max(0, audioTrackCount)
     }
 
@@ -63,8 +69,16 @@ struct TimelineRowLayout: Equatable, Sendable {
 
     var captionRowY: Double { captionRowTop + 6 }
 
+    private var layoutRowTop: Double {
+        captionRowTop + (hasCaptions ? Self.captionRowHeight : 0)
+    }
+
+    /// The layout lane sits against the speaker's row because a layout is a
+    /// way of showing that footage, not a layer of its own.
+    var layoutRowY: Double { layoutRowTop + 4 }
+
     var clipRowY: Double {
-        captionRowTop + (hasCaptions ? Self.captionRowHeight : 0) + Self.cellInset
+        layoutRowTop + (hasLayout ? Self.layoutRowHeight : 0) + Self.cellInset
     }
 
     var audioStackTop: Double {

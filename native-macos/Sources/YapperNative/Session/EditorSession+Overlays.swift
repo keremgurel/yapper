@@ -45,6 +45,7 @@ extension EditorSession {
             // Stored, not visible: hiding the captions must not take away the row
             // carrying the eye that shows them again.
             hasCaptions: hasCaptions,
+            hasLayout: !project.resolvedLayoutSpans.isEmpty,
             audioTrackCount: AudioTracks.count(for: project.audioLayers ?? [])
         )
     }

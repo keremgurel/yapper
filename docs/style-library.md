@@ -215,6 +215,8 @@ When a stretch laid out by a template is under the playhead, the Styles tab show
 
 On the preview, the seam has a grip you can drag while paused, and a picture or clip dropped on the top slot fills it, from Finder or from a thumbnail in the Media tab.
 
+On the timeline, every laid-out stretch is a bar on a thin layout lane right above the speaker's row, named after its template. Clicking a bar picks it, brings the playhead onto it and opens the Styles tab on its settings; those settings stay up while the playhead sits on a full-frame moment, and give way to whichever stretch the playhead moves onto. Dragging an end changes when the stretch starts or stops and dragging the middle moves it. With a transcript the ends land on words (a start where a word begins, an end where one finishes), and Option drags freely, as it does for every other cell. Dragging over a neighbour cuts the neighbour back. Delete removes the picked bar when nothing else is selected and Escape lets go of it. Right-clicking a bar swaps its template, sets a backdrop preset, or gives the frame back. Every one of these runs `editor.styles.setTiming`, `apply`, `setBackground` or `remove`, so undo and Chirpy see the same edit a drag made. When another clip sits in the middle of a stretch the stretch shows as two bars, with the start handle on the first and the end handle on the last.
+
 The span stores the new settings itself (`background`, `topColor`, `topFrame` on `LayoutSpan`). Its background and top colour are drawn by `StudioVideoCompositor` behind the camera, from `LayoutSpanPaints`, so the player and the export match; `StyleSpanTailoringTests` checks the pixels in both. The top visual stays an ordinary overlay, cropped to its slot through `TopVisualFrame`.
 
 The connector at `/api/mcp` cannot reach any of this. It runs server actions, and editor actions run inside the Mac app on the open project. Letting Claude or ChatGPT edit an open project needs an MCP server in the Mac app over `AppActionRegistry`, which is not built.
@@ -246,7 +248,7 @@ So the project needs layouts as spans on the timeline, each with its own camera 
 
 ## Not built yet
 
-Spans already carry their own template, settings and background, and a video can hold several. What is missing is seeing them on the timeline: a lane of spans you can select, move and stretch by their edges, the way Edits shows adjustment layers. Today a span's ends move from the Styles tab, by words through Chirpy, or by applying a card to "This sentence".
+Spans can only be made from the Styles tab or Chirpy. Drawing a new one straight onto the empty layout lane, and dragging a bar onto another take, are not built.
 
 Not verified: the connector against a real Claude or ChatGPT client, and Clerk's OAuth sign-in for it. Turning it on needs dynamic client registration enabled in the Clerk dashboard, `YAPPER_MCP=1`, and migration `0043` applied. The `/api/styles` routes and Chirpy's planner have not been run against a live database or a live model either, and Chirpy has no eval cases for looks.
 
