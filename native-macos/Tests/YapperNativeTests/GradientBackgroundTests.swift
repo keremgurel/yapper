@@ -24,7 +24,8 @@ import UniformTypeIdentifiers
         for background in GradientCatalog.all {
             #expect(BackdropPreset.isHex(background.base))
             #expect(background.pools.allSatisfy { BackdropPreset.isHex($0.color) })
-            #expect(!background.pools.isEmpty)
+            // Only a plain colour has nothing laid into it.
+            #expect(background.pools.isEmpty == (background.mood == .plain))
         }
     }
 
@@ -59,6 +60,16 @@ import UniformTypeIdentifiers
                 #expect(luminance < 0.32, "\(background.id) is too bright behind captions")
             }
         }
+    }
+
+    @Test("A plain background is exactly its colour")
+    func plainIsFlat() throws {
+        let white = try #require(GradientCatalog.background(id: "plain-white"))
+        let shader = GradientBackgroundShader(white, aspect: 9.0 / 16.0)
+        for (u, v) in [(0.0, 0.0), (0.5, 0.5), (1.0, 1.0)] {
+            #expect(shader.color(u, v) == ShadeColor(unit: 1, 1, 1))
+        }
+        #expect(shader.grain == 0)
     }
 
     @Test("Every background draws at export size and at swatch size")

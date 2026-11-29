@@ -9,9 +9,10 @@ import Foundation
 struct GradientBackground: Identifiable, Hashable, Sendable {
     /// Where it sits in the library, and what a creator is choosing between:
     /// loud colour, quiet light surfaces, frosted glass with a band of
-    /// light across it, or dark ones that keep white captions readable.
+    /// light across it, dark ones that keep white captions readable, or one
+    /// flat colour.
     enum Mood: String, CaseIterable, Identifiable, Sendable {
-        case vivid, soft, frost, dark
+        case vivid, soft, frost, dark, plain
 
         var id: String { rawValue }
 
@@ -21,6 +22,7 @@ struct GradientBackground: Identifiable, Hashable, Sendable {
             case .soft: "Soft"
             case .frost: "Frost"
             case .dark: "Dark"
+            case .plain: "Plain"
             }
         }
     }

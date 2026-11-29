@@ -9,8 +9,9 @@ shown on its own, or a closing slide.
 
 ## Where it is in the app
 
-Media tab, Backgrounds shelf. The library is grouped into Vivid, Soft, Frost
-and Dark. Frost is muted colour with heavier grain and a band of light across
+Media tab, Backgrounds shelf. The library is grouped into Vivid, Soft, Frost,
+Dark and Plain. Plain is one flat colour: black, charcoal, navy, cream or
+white. Frost is muted colour with heavier grain and a band of light across
 it, like a pane of frosted glass. A click adds the background after the clip under the playhead, or first
 when the playhead is at the very start. It lasts 4 seconds; drag its edge on
 the timeline to change that.

@@ -5,7 +5,7 @@ import Foundation
 /// A small set to start, grouped by mood. Ids are permanent; names and
 /// numbers can be tuned.
 enum GradientCatalog {
-    static let all: [GradientBackground] = vivid + soft + frost + dark
+    static let all: [GradientBackground] = vivid + soft + frost + dark + plain
 
     static func background(id: String) -> GradientBackground? {
         all.first { $0.id == id }
@@ -124,5 +124,16 @@ enum GradientCatalog {
             Pool("#00C9A7", x: 0.20, y: 0.08, radius: 0.45, weight: 0.55), Pool("#845EC2", x: 0.86, y: 0.20, radius: 0.5, weight: 0.6),
             Pool("#0081CF", x: 0.84, y: 0.94, weight: 0.5), Pool("#04060F", x: 0.20, y: 0.70),
         ]),
+    ]
+
+    /// One flat colour, for a screenshot or a line of text that needs
+    /// nothing behind it. No pools, no bend, and only enough grain to stop
+    /// an 8-bit export banding.
+    private static let plain: [GradientBackground] = [
+        GradientBackground(id: "plain-black", name: "Black", mood: .plain, base: "#000000", pools: [], bend: 0, grain: 0),
+        GradientBackground(id: "plain-charcoal", name: "Charcoal", mood: .plain, base: "#16181C", pools: [], bend: 0, grain: 0.012),
+        GradientBackground(id: "plain-navy", name: "Navy", mood: .plain, base: "#0D1B3A", pools: [], bend: 0, grain: 0.012),
+        GradientBackground(id: "plain-cream", name: "Cream", mood: .plain, base: "#F4EFE6", pools: [], bend: 0, grain: 0.012),
+        GradientBackground(id: "plain-white", name: "White", mood: .plain, base: "#FFFFFF", pools: [], bend: 0, grain: 0),
     ]
 }

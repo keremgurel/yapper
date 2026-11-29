@@ -140,7 +140,12 @@
             "wine",
             "graphite",
             "deep-sea",
-            "northern"
+            "northern",
+            "plain-black",
+            "plain-charcoal",
+            "plain-navy",
+            "plain-cream",
+            "plain-white"
           ],
           "description": "A gradient from the background library, for kind gradient."
         }
