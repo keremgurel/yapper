@@ -23,6 +23,10 @@ actor BlankVideoFiller {
     }
 
     private var loaded: Clip?
+    /// The one attempt to make or open the file. An actor lets a second
+    /// caller in while the first is waiting on the writer, and two writers on
+    /// one file never finish, so everyone waits on this instead.
+    private var loading: Task<Clip?, Never>?
 
     private static var url: URL {
         let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
@@ -36,19 +40,33 @@ actor BlankVideoFiller {
     /// not be made, in which case a still falls back to an empty stretch.
     func track() async -> Clip? {
         if let loaded { return loaded }
+        if let loading { return await loading.value }
+        let attempt = Task<Clip?, Never> { await Self.openOrMake() }
+        loading = attempt
+        let clip = await attempt.value
+        loaded = clip
+        // A failure is not remembered, so the next still tries again.
+        loading = nil
+        return clip
+    }
+
+    private static func openOrMake() async -> Clip? {
         let url = Self.url
-        if let existing = await Self.load(url) {
-            loaded = existing
-            return existing
-        }
+        if let existing = await load(url) { return existing }
+        // Written beside its final name and moved into place whole, so a
+        // second copy of the app never opens half a file.
+        let scratch = url.deletingLastPathComponent().appending(path: "blank-filler-\(UUID().uuidString).mov")
+        defer { try? FileManager.default.removeItem(at: scratch) }
         do {
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try await Self.write(to: url)
+            try await write(to: scratch)
+            if !FileManager.default.fileExists(atPath: url.path) {
+                try FileManager.default.moveItem(at: scratch, to: url)
+            }
         } catch {
-            return nil
+            return await load(url)
         }
-        loaded = await Self.load(url)
-        return loaded
+        return await load(url)
     }
 
     private static func load(_ url: URL) async -> Clip? {
@@ -83,7 +101,14 @@ actor BlankVideoFiller {
 
         let frameRate: Int32 = 30
         for frame in 0 ..< Int(frameRate) {
-            while !input.isReadyForMoreMediaData { try await Task.sleep(for: .milliseconds(5)) }
+            // A writer that has failed is never ready again, so the wait
+            // gives up with it, and after two seconds whatever the reason.
+            var waited = 0
+            while !input.isReadyForMoreMediaData {
+                guard writer.status == .writing, waited < 400 else { throw writer.error ?? CocoaError(.fileWriteUnknown) }
+                try await Task.sleep(for: .milliseconds(5))
+                waited += 1
+            }
             var buffer: CVPixelBuffer?
             guard
                 let pool = adaptor.pixelBufferPool,
