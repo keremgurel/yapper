@@ -42,8 +42,17 @@ struct TimelineLayoutLane: View {
     private var bars: [LayoutLaneBar] {
         let all = LayoutLaneBar.bars(in: project)
         guard let draft else { return all }
-        return all.filter { $0.spanID != draft.spanID }
-            + [LayoutLaneBar(spanID: draft.spanID, range: draft.extent, isFirst: true, isLast: true)]
+        // The bar under the pointer keeps its identity and takes the whole
+        // draft; the rest of its span stand aside until the drop.
+        return all.compactMap { bar in
+            guard bar.spanID == draft.spanID else { return bar }
+            guard bar.id == draft.barID else { return nil }
+            var moved = bar
+            moved.range = draft.extent
+            moved.isFirst = true
+            moved.isLast = true
+            return moved
+        }
     }
 
     private func title(of spanID: UUID) -> String {
@@ -53,6 +62,8 @@ struct TimelineLayoutLane: View {
 
 /// A bar being dragged: which stretch, and where it would land.
 struct LayoutLaneDraft: Equatable {
+    /// The bar the drag started on, which carries the draft.
+    let barID: String
     let spanID: UUID
     var extent: ClosedRange<Double>
 }

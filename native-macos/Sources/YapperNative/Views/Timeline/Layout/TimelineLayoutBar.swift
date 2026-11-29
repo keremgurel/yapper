@@ -98,9 +98,9 @@ struct TimelineLayoutBar: View {
                 handle, from: origin, by: delta, duration: projectDuration, words: words,
                 snaps: session.isTimelineSnappingEnabled && !isTimelineSnapTemporarilyBypassed
             )
-            draft = LayoutLaneDraft(spanID: bar.spanID, extent: result.extent)
+            draft = LayoutLaneDraft(barID: bar.id, spanID: bar.spanID, extent: result.extent)
             session.setActiveTimelineSnap(result.snappedTime.map {
-                TimelineSnapMatch(time: $0, kind: .boundary, distancePixels: 0)
+                TimelineSnapMatch(time: $0, kind: .word, distancePixels: 0)
             })
         }
         .onEnded { _ in

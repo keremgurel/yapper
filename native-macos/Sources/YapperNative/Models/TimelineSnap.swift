@@ -11,13 +11,16 @@ enum TimelineSnapKind: String, Sendable {
     /// worth nothing at all if it means the whole track is one long magnet.
     case card
     case second
+    /// A word's start or end. Only layout bars snap to these: see
+    /// LayoutLaneDrag.
+    case word
 
     var priority: Int {
         switch self {
         case .playhead: 5
         case .boundary: 4
         case .audio: 3
-        case .card: 2
+        case .card, .word: 2
         case .second: 1
         }
     }
@@ -29,6 +32,7 @@ enum TimelineSnapKind: String, Sendable {
         case .audio: "Audio"
         case .card: "Caption"
         case .second: "Second"
+        case .word: "Word"
         }
     }
 }
@@ -80,7 +84,7 @@ enum TimelineSnapEngine {
             let targetThreshold: Double = switch anchor.kind {
             case .playhead, .boundary: thresholdPixels
             case .audio: min(7, thresholdPixels)
-            case .card: min(5, thresholdPixels)
+            case .card, .word: min(5, thresholdPixels)
             case .second: min(4, thresholdPixels)
             }
             guard distance <= targetThreshold else { return nil }

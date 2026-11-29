@@ -67,6 +67,11 @@ struct LayoutLaneTests {
         #expect(bars.map(\.isLast) == [false, true])
         #expect(abs(bars[0].range.lowerBound - 1) < 0.0001 && abs(bars[0].range.upperBound - 1.5) < 0.0001)
         #expect(abs(bars[1].range.lowerBound - 2.5) < 0.0001 && abs(bars[1].range.upperBound - 3) < 0.0001)
+
+        // Moving the span keeps each bar's identity, so a bar being dragged
+        // is never rebuilt under the pointer.
+        project.layoutSpans?[0].sourceStart = 0.5
+        #expect(LayoutLaneBar.bars(in: project).map(\.id) == bars.map(\.id))
     }
 
     @Test func theLaneSitsRightAboveTheSpeakersRow() {
