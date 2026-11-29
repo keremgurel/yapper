@@ -672,6 +672,35 @@ Total 3,250, mean KD 3.8. "youtube script" is counted but its page one is mostly
 
 **Community sources:** reddit.com/r/NewTubers/comments/18o6hlk/, reddit.com/r/NewTubers/comments/1whcg34/, reddit.com/r/NewTubers/comments/1s136v8/, reddit.com/r/NewTubers/comments/1hcn4v3/. No public replies posted.
 
+## November 29, 2026 update: talking-head structure pillar
+
+Research date: November 29, 2026, Pacific. GSC 28 days (Oct 31–Nov 27) and 90 days (Aug 30–Nov 27, 2026); DataForSEO Google Ads volumes, keyword difficulty and ranked keywords (US), plus live SERPs for "how to yap", "how to structure a talking head video", "yap video" and "talking head content" (about $0.15 in total).
+
+**Post:** [How to structure a talking-head video (yapping formats that work)](https://ypr.app/blog/how-to-structure-a-talking-head-video), published 2026-11-29. Week 1 of the [topical authority plan](./topical-authority-plan-2026-11.md).
+
+**Keywords covered:**
+
+| Keyword                               | Vol |  KD |
+| ------------------------------------- | --: | --: |
+| how to structure a talking-head video |   – |   – |
+| yap video                             |  90 |   0 |
+| how to yap                            |  70 |   0 |
+| talking head content                  |  70 |   0 |
+| video structure                       |  50 |   0 |
+| yapping video                         |  40 |   0 |
+| talking head reels                    |  40 |   0 |
+| talking head video script             |  10 |   – |
+| how to yap on camera                  |  10 |   – |
+| talking head video tips               |  10 |   – |
+
+Total 390, mean KD 0. The structure phrases themselves ("talking head video structure", "short form video structure", "hook story lesson", "how to structure a reel") return no volume, as the plan expected. "yapping" (18,100, KD 7) is slang and dictionary intent; not targeted. "talking head script" (10, KD 48) is not counted. "talking head video" (390, KD 0) stays with the Nov 8 post. The matching JSON rows are marked `covered`.
+
+**GSC:** 95 pages with impressions in 28 days. Creator pages: /blog/what-is-a-teleprompter 693 impressions (position 24.8, 1 click), /blog/how-to-memorize-a-script 458 (6.5, 0 clicks), /blog/tiktok-script 169 (8.6, 3 clicks), /blog/talking-head-video 167 (12.8), /features/ai-script-writer 162 (6.9, 3 clicks). No structure or yap query has impressions yet. Legacy speech-topic posts still carry most clicks (/blog/1-minute-speech-topics 76 clicks / 4,780 impressions).
+
+**SERP:** "how to structure a talking head video" returns production and editing pages (HMA, No Film School, Udemy, LinkedIn, fcpxtemplates) and no content-structure guide. "how to yap" is TikTok and YouTube shorts, Merriam-Webster, a Gen Z slang page and a paid mini-course. "yap video" is random video-chat apps.
+
+**Community sources:** reddit.com/r/smallbusiness/comments/1vhozm7/, reddit.com/r/NewTubers/comments/1vlujb3/, reddit.com/r/content_marketing/comments/1ooylsb/, reddit.com/r/socialmedia/comments/1o3c7d9/. No public replies posted.
+
 ## Related docs
 
 - [docs/seo/page-keyword-matrix-2026-10-01.md](../../docs/seo/page-keyword-matrix-2026-10-01.md)
