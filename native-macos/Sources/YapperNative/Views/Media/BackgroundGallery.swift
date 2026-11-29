@@ -89,7 +89,9 @@ private struct BackgroundTile: View {
                         }
                     }
                     .clipShape(shape)
-                    .overlay { shape.strokeBorder(Color.studioLine, lineWidth: 0.5) }
+                    // Strong enough to hold the edge of a white tile on a white
+                    // panel and a black one on a dark panel.
+                    .overlay { shape.strokeBorder(Color.studioLineStrong, lineWidth: 1) }
                     .overlay {
                         if isCurrent { shape.inset(by: -2.5).strokeBorder(Color.studioAccent, lineWidth: 1.5) }
                     }

@@ -43,7 +43,7 @@ import UniformTypeIdentifiers
                     let file = "\(tab.rawValue.lowercased().replacingOccurrences(of: " ", with: "-"))-\(name)-\(dark ? "dark" : "light").png"
                     try ViewSnapshot.write(
                         view,
-                        size: CGSize(width: width, height: 760),
+                        size: CGSize(width: width, height: Double(ProcessInfo.processInfo.environment["YAPPER_SNAPSHOT_HEIGHT"] ?? "") ?? 760),
                         dark: dark,
                         to: folder.appending(path: file)
                     )
