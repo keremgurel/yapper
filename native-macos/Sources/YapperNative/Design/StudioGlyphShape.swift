@@ -160,11 +160,6 @@ struct StudioGlyphShape: Shape {
             p.rounded(3, 3.6, 14, 12.8, 2.4)
             p.line(8.6, 3.6, 8.6, 16.4)
             p.line(8.6, 11.6, 17, 11.6)
-        case .panelsCollapse:
-            // A sidebar folding away to its edge.
-            p.rounded(3, 3.6, 14, 12.8, 2.4)
-            p.line(7.4, 3.6, 7.4, 16.4)
-            p.polyline([(12.6, 7.8), (10.4, 10), (12.6, 12.2)])
         case .note:
             p.circle(6.6, 14.2, 2.2)
             p.circle(14, 12.6, 2.2)

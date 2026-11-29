@@ -9,6 +9,7 @@ import SwiftUI
 /// at the top of a scrolling pane, which is the worst place in the editor to
 /// hang a list from.
 struct OverlayWorkbench: View {
+    @Environment(\.showsPaneTitle) private var showsPaneTitle
     @ObservedObject var session: EditorSession
 
     var body: some View {
@@ -34,8 +35,10 @@ struct OverlayWorkbench: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text("Overlays")
-                .font(.studioSectionTitle)
+            if showsPaneTitle {
+                Text("Overlays")
+                    .font(.studioSectionTitle)
+            }
             Text("Images and cutaways laid over the speaker. Drag one on the player to move it, pull a corner to resize.")
                 .font(.studioCaption)
                 .foregroundStyle(.secondary)

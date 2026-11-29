@@ -5,6 +5,7 @@ import SwiftUI
 /// Everything after that is done on the canvas or by asking Chirpy, so this
 /// pane holds no settings of its own.
 struct StylesWorkbench: View {
+    @Environment(\.showsPaneTitle) private var showsPaneTitle
     @ObservedObject var session: EditorSession
     @State private var scope: StyleScope = .wholeVideo
 
@@ -43,8 +44,10 @@ struct StylesWorkbench: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text("Styles")
-                .font(.system(size: 15, weight: .bold))
+            if showsPaneTitle {
+                Text("Styles")
+                    .font(.system(size: 15, weight: .bold))
+            }
             Text("Tap a look to use it. Or ask Chirpy, for example “split screen when I talk about pricing”.")
                 .font(.studioBody)
                 .foregroundStyle(.secondary)

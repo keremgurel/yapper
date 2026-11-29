@@ -52,7 +52,7 @@ struct EditorRootView: View {
         EditorLayoutMode(rawValue: layoutModeRaw) ?? .tallPreview
     }
 
-    @AppStorage(WorkbenchCollapse.storageKey) private var panelsCollapsed = false
+    @StateObject private var tabs = WorkbenchTabsState()
 
     var body: some View {
         VStack(spacing: 0) {
@@ -60,16 +60,16 @@ struct EditorRootView: View {
                 EditorHeader(session: session)
                 Divider().overlay(Color.studioLine)
             }
-            if panelsCollapsed {
-                // Folded down to a rail of icons: the panels are one click
-                // away and the preview and timeline get the room.
-                HStack(spacing: 0) {
-                    WorkbenchRail()
-                    Rectangle().fill(Color.studioLine).frame(width: 1)
+            // The tabs are always down the left edge. Closing the last open
+            // pane gives its room to the preview and the timeline.
+            HStack(spacing: 0) {
+                WorkbenchRail(session: session, tabs: tabs)
+                Rectangle().fill(Color.studioLine).frame(width: 1)
+                if tabs.isOpen {
+                    expandedWorkspace
+                } else {
                     collapsedWorkspace
                 }
-            } else {
-                expandedWorkspace
             }
         }
         .background(Color.editorBackground)
@@ -120,7 +120,7 @@ extension EditorRootView {
                     defaultFraction: 0.65,
                     defaultsKey: "editorTallWorkbenchTimelineFraction"
                 ) {
-                    WorkbenchPanel(session: session)
+                    WorkbenchPanel(session: session, tabs: tabs)
                 } second: {
                     TimelinePanel(session: session)
                 }
@@ -134,7 +134,7 @@ extension EditorRootView {
                 defaultsKey: "editorStandardWorkspaceTimelineFraction"
             ) {
                 EditorHorizontalWorkspace(session: session, layoutMode: layoutMode) {
-                    WorkbenchPanel(session: session)
+                    WorkbenchPanel(session: session, tabs: tabs)
                 }
             } second: {
                 TimelinePanel(session: session)
@@ -147,14 +147,14 @@ extension EditorRootView {
                 defaultFraction: 0.4,
                 defaultsKey: "editorTallPanelsFraction"
             ) {
-                WorkbenchPanel(session: session)
+                WorkbenchPanel(session: session, tabs: tabs)
             } second: {
                 previewOverTimeline(defaultsKey: "editorTallPanelsPreviewFraction")
             }
         }
     }
 
-    /// The same layouts with the panels folded away. Tall preview keeps its
+    /// The same layouts with every pane closed. Tall preview keeps its
     /// full-height preview with the timeline beside it; the other two put
     /// the preview over a timeline that runs the full width.
     @ViewBuilder

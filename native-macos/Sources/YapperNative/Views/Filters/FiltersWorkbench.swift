@@ -5,6 +5,7 @@ import SwiftUI
 /// Every swatch is the filter's own maths run over the same gradient, so what a
 /// tile shows is what the footage will do.
 struct FiltersWorkbench: View {
+    @Environment(\.showsPaneTitle) private var showsPaneTitle
     @ObservedObject var session: EditorSession
 
     private var filter: VisualFilter { session.project.resolvedVisualFilter }
@@ -18,8 +19,10 @@ struct FiltersWorkbench: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Video filters")
-                        .font(.studioSectionTitle)
+                    if showsPaneTitle {
+                        Text("Video filters")
+                            .font(.studioSectionTitle)
+                    }
                     Text("Applied to the preview and the final export")
                         .font(.studioCaption)
                         .foregroundStyle(.secondary)
