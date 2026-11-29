@@ -257,11 +257,28 @@ enum CompositionBuilder {
                 // handed to the compositor for that range. Its length is whatever
                 // the clip was given: there is no source to run out of.
                 let duration = CMTime(seconds: clip.duration, preferredTimescale: timeScale)
-                guard duration > .zero, let image = CIImage(contentsOf: media.url), !image.extent.isEmpty else {
+                // A library background is painted at the size being rendered,
+                // so it fills any aspect and never depends on its file.
+                let painted = media.backgroundID
+                    .flatMap(GradientCatalog.background(id:))
+                    .flatMap { GradientBackgroundRenderer.image($0, width: Int(renderSize.width), height: Int(renderSize.height)) }
+                    .map { CIImage(cgImage: $0) }
+                guard duration > .zero, let image = painted ?? CIImage(contentsOf: media.url), !image.extent.isEmpty else {
                     continue
                 }
                 let segmentRange = CMTimeRange(start: cursor, duration: duration)
-                compositionVideo.insertEmptyTimeRange(segmentRange)
+                // Real samples under the still, so the track lasts as long as
+                // the picture does. See `BlankVideoFiller`.
+                if let filler = await BlankVideoFiller.shared.track(),
+                   (try? compositionVideo.insertTimeRange(
+                       CMTimeRange(start: .zero, duration: filler.duration), of: filler.track, at: cursor
+                   )) != nil {
+                    compositionVideo.scaleTimeRange(
+                        CMTimeRange(start: cursor, duration: filler.duration), toDuration: duration
+                    )
+                } else {
+                    compositionVideo.insertEmptyTimeRange(segmentRange)
+                }
                 compositionAudio?.insertEmptyTimeRange(segmentRange)
                 segments.append(
                     MainSegment(

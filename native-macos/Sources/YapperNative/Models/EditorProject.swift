@@ -23,6 +23,10 @@ struct ProjectMedia: Codable, Equatable, Identifiable, Sendable {
     /// Present on a generated overlay: what it was made for, how it was
     /// described, the palette its tokens resolve against, and its versions.
     var generated: GeneratedOverlayRecord?
+    /// Present on a background from the library: its id in `GradientCatalog`.
+    /// The picture on disk is a copy for thumbnails; the frame is painted
+    /// from this at whatever size is being rendered.
+    var backgroundID: String?
 
     init(
         id: UUID = UUID(),
@@ -59,6 +63,8 @@ struct ProjectMedia: Codable, Equatable, Identifiable, Sendable {
     var isPicture: Bool { kind == .image }
     /// A generated overlay in the scene format.
     var isScene: Bool { kind == .scene }
+    /// A background from the library, rather than something imported.
+    var isBackground: Bool { backgroundID != nil }
 }
 
 struct TimelineClip: Codable, Equatable, Identifiable, Sendable {

@@ -1,6 +1,18 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+/// The two shelves of the Media tab.
+enum MediaShelf: String, CaseIterable {
+    case files, backgrounds
+
+    var title: String {
+        switch self {
+        case .files: "Your files"
+        case .backgrounds: "Backgrounds"
+        }
+    }
+}
+
 /// The media bin.
 ///
 /// Files arrive by drop or by the Import button, are picked the way rows are
@@ -16,6 +28,8 @@ struct MediaWorkbench: View {
     @State private var trims: [UUID: MediaTrimRange] = [:]
     /// Whether the list is narrowed to the files not on the timeline yet.
     @State private var showsOnlyUnplaced = false
+    /// Your own files, or the background library.
+    @AppStorage("mediaPaneShelf") private var shelf: MediaShelf = .files
 
     /// The one file picked, whose trim strip is open. Picking several is for
     /// acting on them together, so no strip shows then.
@@ -31,19 +45,33 @@ struct MediaWorkbench: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            header
-            // One file's actions are on its own row. The bar is for several.
-            if session.mediaSelection.count > 1 {
-                MediaSelectionBar(session: session)
+            InspectorSegmentedControl(
+                options: MediaShelf.allCases.map { .init(value: $0, label: $0.title) },
+                selection: shelf,
+                onSelect: { shelf = $0 }
+            )
+            .environment(\.inspectorFillsWidth, true)
+            switch shelf {
+            case .files:
+                header
+                // One file's actions are on its own row. The bar is for several.
+                if session.mediaSelection.count > 1 {
+                    MediaSelectionBar(session: session)
+                }
+                if session.project.media.isEmpty {
+                    MediaEmptyState(session: session)
+                } else {
+                    list
+                }
+                Spacer(minLength: 0)
+            case .backgrounds:
+                ScrollView {
+                    BackgroundGallery(session: session)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
-            if session.project.media.isEmpty {
-                MediaEmptyState(session: session)
-            } else {
-                list
-            }
-            Spacer(minLength: 0)
         }
-        .padding(16)
+        .padding(InspectorMetrics.paneInset)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .contentShape(Rectangle())
         // A click on the panel itself, rather than on a row, means "none of

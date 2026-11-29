@@ -1561,7 +1561,7 @@ final class EditorSession: ObservableObject {
         lastTranscriptionWasCanceled = false
         errorMessage = nil
         do {
-            let mediaIDs = Array(Set(project.clips.map(\.mediaID)))
+            let mediaIDs = project.spokenClipMediaIDs
             for (index, mediaID) in mediaIDs.enumerated() {
                 try Task.checkCancellation()
                 guard let media = project.media.first(where: { $0.id == mediaID }) else { continue }
@@ -1611,7 +1611,7 @@ final class EditorSession: ObservableObject {
     var hasTrackedTranscription: Bool { transcriptionTask != nil }
 
     func transcribeMissingProjectMediaWithinOperation() async throws {
-        for mediaID in Set(project.clips.map(\.mediaID)) {
+        for mediaID in project.spokenClipMediaIDs {
             guard
                 !(project.transcript ?? []).contains(where: { $0.mediaID == mediaID }),
                 let media = project.media.first(where: { $0.id == mediaID })
@@ -1669,7 +1669,7 @@ final class EditorSession: ObservableObject {
         // the omission into a confident-looking edit.
         var heard: [TranscriptWord]?
         do {
-            let mediaIDs = Array(Set(project.clips.map(\.mediaID)))
+            let mediaIDs = project.spokenClipMediaIDs
             for (index, mediaID) in mediaIDs.enumerated() {
                 try Task.checkCancellation()
                 guard let media = project.media.first(where: { $0.id == mediaID }) else { continue }
@@ -1849,7 +1849,7 @@ final class EditorSession: ObservableObject {
     /// first if the project has never been listened to. Called only inside the
     /// caption visibility action's prepared transaction.
     func regenerateCaptionCards() async throws -> String {
-        let mediaIDs = Array(Set(project.clips.map(\.mediaID)))
+        let mediaIDs = project.spokenClipMediaIDs
         for mediaID in mediaIDs {
             try Task.checkCancellation()
             guard !(project.transcript ?? []).contains(where: { $0.mediaID == mediaID }),

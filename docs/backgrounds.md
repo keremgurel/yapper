@@ -1,0 +1,69 @@
+# Backgrounds on the main track
+
+Status: shipped in the Mac editor on 2026-11-29. Web Studio does not have it.
+
+A background is a clip on the main track with no footage in it: a generated
+gradient that pictures, text and overlays sit on. It is for the parts of a
+video where the speaker is not on screen, such as an opening card, a chart
+shown on its own, or a closing slide.
+
+## Where it is in the app
+
+Media tab, Backgrounds shelf. The library is grouped into Vivid, Soft and
+Dark. A click adds the background after the clip under the playhead, or first
+when the playhead is at the very start. It lasts 4 seconds; drag its edge on
+the timeline to change that.
+
+Chirpy adds one through `editor.media.addBackground`, with the background's
+id, an optional placement (`start`, `afterCurrentClip`, `end`) and an optional
+length.
+
+## How it is built
+
+A background is described by numbers, not stored as a picture: a base colour,
+a few pools of colour with a position and a radius, how far the frame is bent
+before the pools are read, and a grain amount. `GradientCatalog` holds the
+list. `GradientBackgroundShader` gives the colour at a point and
+`GradientBackgroundRenderer` paints a frame, the same way the existing overlay
+backdrop presets are painted.
+
+On the timeline it is an ordinary still: a `ProjectMedia` of kind `.image`
+with `backgroundID` set, and a `TimelineClip` pointing at it. That reuses the
+still path in the preview, the export, trimming and Undo. The composition
+paints the frame from `backgroundID` at the size being rendered, so a
+background fills 9:16 and 16:9 alike and does not depend on its file. The PNG
+written beside the project is only what the media bin and the timeline show.
+
+Pictures and backgrounds are skipped by transcription, captions and 1-Click
+Edit (`EditorProject.spokenClipMediaIDs`).
+
+## Adding a background
+
+Add an entry to `GradientCatalog` with a new id. Ids are saved in projects and
+sent by Chirpy, so never change or reuse one. Add the id to the
+`backgroundID` enum in `protocol/actions/editor-project.json`, mention it in
+that action's description, and run `python3 scripts/app-actions/generate.py`.
+
+To look at the whole set:
+
+```bash
+cd native-macos && YAPPER_SNAPSHOT_DIR=/tmp/panels swift test --filter GradientBackgroundTests
+```
+
+Dark backgrounds are tested to stay dark 80% down the frame, where white
+captions sit.
+
+## A fix that came with it
+
+A still at the end of the main track used to be an empty stretch of the
+composition's video track, and a track only lasts as long as its last real
+sample. The player stopped before a trailing picture and the export cut it
+off. Stills now borrow their time from a second of black video
+(`BlankVideoFiller`), which the compositor paints over.
+
+## Not done yet
+
+- Choosing one of these as the background behind a single overlay, or behind a
+  layout. Both have their own background settings today.
+- Your own colours in a background.
+- Moving backgrounds.

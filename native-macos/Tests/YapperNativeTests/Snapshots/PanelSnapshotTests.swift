@@ -22,6 +22,13 @@ import Testing
 
     @Test func writeEveryPanel() async throws {
         guard let folder = Self.folder else { return }
+        // The Media tab opens on the shelf it was last on. `backgrounds`
+        // shows the library; the setting is put back afterwards.
+        let shelf = UserDefaults.standard.string(forKey: "mediaPaneShelf")
+        if let wanted = ProcessInfo.processInfo.environment["YAPPER_SNAPSHOT_SHELF"] {
+            UserDefaults.standard.set(wanted, forKey: "mediaPaneShelf")
+        }
+        defer { UserDefaults.standard.set(shelf, forKey: "mediaPaneShelf") }
         let session = await SnapshotProject.session()
         for tab in WorkbenchTab.allCases {
             if let only = Self.onlyTabs, !only.contains(tab.rawValue.lowercased()) { continue }

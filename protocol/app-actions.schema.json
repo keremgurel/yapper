@@ -367,6 +367,15 @@
       "runtime": "client"
     },
     {
+      "id": "editor.media.addBackground",
+      "symbol": "backgroundClipAdd",
+      "input": "BackgroundClipAddInput",
+      "description": "Put a generated gradient background on the main track as its own clip, with no footage in it, so pictures, text and overlays can sit on it. Vivid: sunset, peach, ultraviolet, lagoon, citrus, candy, ember, orchid. Soft and light: cloud, sand, mint, blush, lilac. Dark, best under white captions: midnight, forest, wine, graphite, deep-sea, northern. The clip can be trimmed longer or shorter afterwards.",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true,
+      "runtime": "client"
+    },
+    {
       "id": "editor.media.edit",
       "symbol": "mediaEdit",
       "input": "MediaEditInput",
@@ -2830,6 +2839,58 @@
           "description": "With append, the recording second the new clip ends at. Leave it out to run to the end of the file. Ignored for pictures."
         }
       }
+    },
+    "BackgroundClipAddInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backgroundID"
+      ],
+      "properties": {
+        "backgroundID": {
+          "type": "string",
+          "enum": [
+            "sunset",
+            "peach",
+            "ultraviolet",
+            "lagoon",
+            "citrus",
+            "candy",
+            "ember",
+            "orchid",
+            "cloud",
+            "sand",
+            "mint",
+            "blush",
+            "lilac",
+            "midnight",
+            "forest",
+            "wine",
+            "graphite",
+            "deep-sea",
+            "northern"
+          ],
+          "description": "Which background from the library."
+        },
+        "placement": {
+          "$ref": "#/$defs/BackgroundClipPlacement"
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 600,
+          "description": "Seconds the background stays on screen. Leave it out for 4 seconds."
+        }
+      }
+    },
+    "BackgroundClipPlacement": {
+      "type": "string",
+      "enum": [
+        "start",
+        "afterCurrentClip",
+        "end"
+      ],
+      "description": "Where on the main track the background goes: before everything, right after the clip under the playhead, or after everything. Leave it out for the end."
     },
     "PropertiesPasteInput": {
       "type": "object",

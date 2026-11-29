@@ -1,0 +1,101 @@
+import Foundation
+import Testing
+
+@testable import YapperNative
+
+/// A background from the library, as a clip of its own on the main track.
+@MainActor
+@Suite(.serialized)
+struct BackgroundClipTests {
+    /// An editor on the parity project that writes its pictures into the
+    /// test's own folder, never the app's.
+    private func session(_ h: ControlParityHarness) async throws -> EditorSession {
+        let session = EditorSession(store: ControlParityStore(), generatedAssetRoot: h.root)
+        await Task.yield()
+        session.updateProject { $0 = h.project }
+        try await session.rebuildComposition(preserveTime: false)
+        return session
+    }
+
+    @Test("The gallery's click and Chirpy's plan put the same background in the same place")
+    func galleryMatchesTheAction() async throws {
+        let h = try await ControlParityHarness.make()
+        let ui = try await session(h), chat = try await session(h)
+        defer { h.cleanUp(ui, chat) }
+        let sunset = try #require(GradientCatalog.background(id: "sunset"))
+        let before = ui.duration
+
+        // The playhead is at the very start, so the background opens the video.
+        await ui.addBackgroundClip(sunset)
+        try await chat.chirpy(BackgroundClipAddInput(backgroundID: "sunset", placement: .start, duration: nil))
+
+        #expect(ui.lastReceipt?.action == "editor.media.addBackground" && ui.lastReceipt?.status == .applied)
+        #expect(ui.project.clips.count == 3 && chat.project.clips.count == 3)
+        let clip = try #require(ui.project.clips.first)
+        let media = try #require(ui.project.media.first { $0.id == clip.mediaID })
+        #expect(media.backgroundID == "sunset")
+        #expect(media.isPicture && !media.hasAudio)
+        #expect(media.name == "Sunset background")
+        #expect(FileManager.default.fileExists(atPath: media.url.path))
+        #expect(abs(ui.duration - before - EditorSession.imageClipDefaultDuration) < 0.001)
+        #expect(chat.project.media.first { $0.id == chat.project.clips[0].mediaID }?.backgroundID == "sunset")
+        // The footage that was there is untouched and now comes after it.
+        #expect(Array(ui.project.clips.dropFirst()) == h.project.clips)
+
+        await ui.undo()
+        #expect(ui.project.clips == h.project.clips)
+    }
+
+    @Test("A second clip of the same background reuses its picture")
+    func sameBackgroundTwiceSharesMedia() async throws {
+        let h = try await ControlParityHarness.make()
+        let ui = try await session(h)
+        defer { h.cleanUp(ui) }
+        try await ui.chirpy(BackgroundClipAddInput(backgroundID: "midnight", placement: .end, duration: 2))
+        try await ui.chirpy(BackgroundClipAddInput(backgroundID: "midnight", placement: .end, duration: 6))
+        let backgrounds = ui.project.media.filter(\.isBackground)
+        #expect(backgrounds.count == 1)
+        #expect(ui.project.clips.suffix(2).map(\.duration) == [2, 6])
+        #expect(ui.project.clips.suffix(2).allSatisfy { $0.mediaID == backgrounds[0].id })
+    }
+
+    @Test("After the clip under the playhead means between the two clips")
+    func placementFollowsThePlayhead() async throws {
+        let h = try await ControlParityHarness.make()
+        // Two clips of two seconds each.
+        #expect(h.project.backgroundInsertionIndex(.start, playhead: 3) == 0)
+        #expect(h.project.backgroundInsertionIndex(.afterCurrentClip, playhead: 0.5) == 1)
+        #expect(h.project.backgroundInsertionIndex(.afterCurrentClip, playhead: 2.5) == 2)
+        #expect(h.project.backgroundInsertionIndex(.afterCurrentClip, playhead: 99) == 2)
+        #expect(h.project.backgroundInsertionIndex(.end, playhead: 0) == 2)
+        try? FileManager.default.removeItem(at: h.root)
+    }
+
+    @Test("Backgrounds and pictures are never sent to be transcribed")
+    func backgroundsAreNotTranscribed() async throws {
+        let h = try await ControlParityHarness.make()
+        let ui = try await session(h)
+        defer { h.cleanUp(ui) }
+        try await ui.chirpy(BackgroundClipAddInput(backgroundID: "cloud", placement: .afterCurrentClip, duration: nil))
+        #expect(ui.project.clips.count == 3)
+        #expect(ui.project.spokenClipMediaIDs == [h.video.id])
+    }
+
+    @Test("A background fills a frame of any shape")
+    func pictureMatchesTheVideoShape() {
+        #expect(BackgroundClipFile.size(aspect: 9.0 / 16.0) == (1080, 1920))
+        #expect(BackgroundClipFile.size(aspect: 16.0 / 9.0) == (1920, 1080))
+        #expect(BackgroundClipFile.size(aspect: 1) == (1080, 1080))
+        #expect(BackgroundClipFile.size(aspect: .nan) == (1080, 1920))
+    }
+
+    @Test("An unknown background is refused with a reason")
+    func unknownBackgroundIsRefused() async throws {
+        let h = try await ControlParityHarness.make()
+        let ui = try await session(h)
+        defer { h.cleanUp(ui) }
+        let result = try await ui.chirpy(BackgroundClipAddInput(backgroundID: "no-such", placement: nil, duration: nil))
+        #expect(result.status != .applied)
+        #expect(ui.project.clips == h.project.clips)
+    }
+}

@@ -11,7 +11,7 @@ struct MediaSelectionBar: View {
 
     private var placeableCount: Int {
         session.project.media.filter {
-            session.mediaSelection.contains($0.id) && !$0.isImage
+            session.mediaSelection.contains($0.id) && !$0.isScene
         }.count
     }
 
