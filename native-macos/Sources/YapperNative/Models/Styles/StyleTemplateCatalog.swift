@@ -45,6 +45,8 @@ struct StyleBoxPlan: Decodable, Equatable, Sendable {
     let y: Double
     let width: Double
     let height: Double
+
+    var box: OverlayBox { OverlayBox(x: x, y: y, width: width, height: height) }
 }
 
 enum StyleLayoutPlan: Decodable, Equatable, Sendable {

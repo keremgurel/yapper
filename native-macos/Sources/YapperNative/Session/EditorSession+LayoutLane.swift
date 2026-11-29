@@ -8,7 +8,7 @@ extension EditorSession {
     /// or, on a full-frame moment, the one last picked on the lane.
     var focusedLayoutSpan: LayoutSpan? {
         let onScreen = project.layoutSpan(atTimeline: currentTime)
-        guard let picked = selectedLayoutSpanID.flatMap(project.layoutSpan) else { return onScreen }
+        guard let picked = selectedLayoutSpanID.flatMap({ project.layoutSpan($0) }) else { return onScreen }
         return onScreen == nil || onScreen?.id == picked.id ? picked : onScreen
     }
 

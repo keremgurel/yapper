@@ -78,7 +78,7 @@ final class StudioCompositionInstruction: NSObject, AVVideoCompositionInstructio
         let fade: LayerFade?
         /// The part of the frame this layer may draw in, in pixels from the
         /// top left, once it is placed. Set on the speaker's footage when a
-        /// layout gives the camera only part of the frame. See `CameraRegion`.
+        /// layout gives the take a box of its own. See `LayoutBox`.
         let clip: CGRect?
         /// Rounds `clip`'s corners, in pixels: a speaker card.
         let clipRadius: CGFloat

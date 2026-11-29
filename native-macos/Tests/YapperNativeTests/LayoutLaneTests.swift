@@ -58,8 +58,7 @@ struct LayoutLaneTests {
             TimelineClip(mediaID: take, sourceStart: 2.5, sourceEnd: 4),
         ])
         project.layoutSpans = [LayoutSpan(
-            templateID: "half-and-half", mediaID: take, sourceStart: 1, sourceEnd: 3,
-            region: CameraRegion(x: 0, y: 0.5, width: 1, height: 0.5), cameraZoom: 1, cameraFocusY: 0.5
+            templateID: "half-and-half", mediaID: take, sourceStart: 1, sourceEnd: 3, take: .fullFrame
         )]
         let bars = LayoutLaneBar.bars(in: project)
         #expect(bars.count == 2)

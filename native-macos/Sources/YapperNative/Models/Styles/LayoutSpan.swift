@@ -1,79 +1,59 @@
 import Foundation
 
-/// A stretch of the video laid out by a style library template: the camera in
-/// part of the frame, a visual in the rest, while certain words are spoken.
+/// A stretch of the video with its own layout: where the take sits, the
+/// pictures, clips and colours around it, and what fills the rest.
+///
+/// Any arrangement is one of these. A split is the take in the bottom half
+/// with a picture box above; a face cam is a small round take box over a
+/// screen recording behind it; "bigger and centred at the start" is a span on
+/// the opening words with a larger take box. Templates are starting points
+/// that fill these values in, not limits on them.
 ///
 /// Anchored to the take's own seconds, like captions, so cutting a pause or a
-/// retake inside it keeps the split on the same words instead of sliding it
-/// onto others. Outside every span the take fills the frame as it always has.
+/// retake inside it keeps the layout on the same words. Outside every span
+/// the take fills the frame as it always has.
 struct LayoutSpan: Codable, Equatable, Identifiable, Sendable {
     var id: UUID = UUID()
-    /// The catalog template it came from, for example `half-and-half`.
+    /// The template it started from, for its name. Empty when it was built
+    /// from nothing.
     var templateID: String
     /// The take the span sits on, and where in it, in that take's seconds.
     var mediaID: UUID
     var sourceStart: Double
     var sourceEnd: Double
-    /// Where the camera is drawn while the span is on screen.
-    var region: CameraRegion
-    /// 1 covers the region; higher crops closer.
-    var cameraZoom: Double
-    /// Which line of the take stays in place as it is cropped: 0 the top,
-    /// 1 the bottom.
-    var cameraFocusY: Double
-    /// Space kept clear around the top visual, as a fraction of the frame's
-    /// width.
-    var visualInset: Double = 0
-    /// The overlay filling the area above the camera, once there is one.
-    var topOverlayID: UUID?
-    /// For a card layout: where the top of the scaled take sits relative to
-    /// the region's top, as a fraction of the frame height. `nil` frames the
-    /// take by zoom and focus instead.
-    var cameraTop: Double? = nil
-    /// Rounding of the camera region's corners, as a fraction of the frame
-    /// width. `nil` is square.
-    var cornerRadius: Double? = nil
-    /// Draw the speaker's cut-out again over the region's top edge, so a
+    /// Where the speaker is drawn and how they are framed in their box.
+    var take: LayoutBox
+    /// Every other box, pictures, clips and colours.
+    var layers: [LayoutLayer] = []
+    /// Draw the speaker's cut-out again over the top edge of their box, so a
     /// raised hand comes out past it.
     var popOut: Bool? = nil
-    /// For a card layout: the box the visual is shown whole in, as a card.
-    /// `nil` fills the whole area above the camera instead.
-    var visualBox: OverlayBox? = nil
-    /// Where captions spoken inside sit. `nil` puts them just under the seam.
+    /// Where captions spoken inside sit. `nil` puts them just under the top
+    /// of the take's box.
     var captionY: Double? = nil
-    /// What fills the frame around the camera. `nil` shows the project
+    /// What fills the frame around the boxes. `nil` shows the project
     /// backdrop.
     var background: LayoutSpanBackground? = nil
-    /// A flat colour filling the top slot, when it holds no picture.
-    var topColor: StudioColor? = nil
-    /// How the top visual is cropped in its slot. `nil` fills it, centred.
-    var topFrame: TopVisualFrame? = nil
 
-    /// A card layout scales the take into a rounded card; a split covers its
-    /// region edge to edge.
-    var isCard: Bool { visualBox != nil }
+    enum CodingKeys: String, CodingKey {
+        case id, templateID, mediaID, sourceStart, sourceEnd, take, layers, popOut, captionY, background
+    }
 
     func contains(mediaID: UUID, source time: Double) -> Bool {
         self.mediaID == mediaID && time >= sourceStart && time < sourceEnd
     }
 
-    /// The split's own settings, in the units `editor.styles.setSplit` takes.
-    var settings: StyleSplitSettings {
-        StyleSplitSettings(
-            seam: region.y, cameraZoom: cameraZoom, cameraFocusY: cameraFocusY, visualInset: visualInset,
-            cornerRadius: cornerRadius, cameraTop: cameraTop
-        )
+    func layer(_ id: UUID) -> LayoutLayer? {
+        layers.first { $0.id == id }
     }
-}
 
-/// What `editor.styles.setSplit` changes and its receipt reports.
-struct StyleSplitSettings: Codable, Equatable, Sendable {
-    var seam: Double
-    var cameraZoom: Double
-    var cameraFocusY: Double
-    var visualInset: Double
-    var cornerRadius: Double?
-    var cameraTop: Double?
+    /// The layer showing an overlay, if one does.
+    func layer(showing overlayID: UUID) -> LayoutLayer? {
+        layers.first { $0.overlayID == overlayID }
+    }
+
+    /// The overlays the span keeps on its boxes.
+    var overlayIDs: [UUID] { layers.compactMap(\.overlayID) }
 }
 
 extension EditorProject {
@@ -89,15 +69,8 @@ extension EditorProject {
         return resolvedLayoutSpans.first { $0.contains(mediaID: location.mediaID, source: location.source) }
     }
 
-    /// The framing a span gives a clip of this media: covering its region,
-    /// zoomed about its focus line.
-    func spanFraming(_ span: LayoutSpan, for media: ProjectMedia) -> VideoFraming {
-        CameraRegionFraming.framing(
-            zoom: span.cameraZoom,
-            focusY: span.cameraFocusY,
-            sourceAspect: CompositionBuilder.aspect(of: media),
-            region: span.region,
-            frameAspect: resolvedAspectRatio
-        )
+    /// The span keeping an overlay on one of its boxes, if any.
+    func layoutSpan(owningOverlay overlayID: UUID) -> LayoutSpan? {
+        resolvedLayoutSpans.first { $0.overlayIDs.contains(overlayID) }
     }
 }

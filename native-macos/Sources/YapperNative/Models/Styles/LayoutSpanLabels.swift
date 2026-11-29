@@ -1,26 +1,26 @@
 import Foundation
 
-/// How a laid-out stretch and its parts are named in receipts and the
-/// inspector.
+/// How a laid-out stretch and its parts are named in receipts, Chirpy's
+/// context and the inspector.
 extension LayoutSpan {
     var templateName: String {
-        StyleTemplateCatalog.bundled.template(templateID)?.name ?? templateID
-    }
-}
-
-extension TopVisualFrame {
-    var label: String {
-        String(format: "zoom %.2f, focus %.2f %.2f", zoom, focusX, focusY)
+        guard !templateID.isEmpty else { return "Custom layout" }
+        return StyleTemplateCatalog.bundled.template(templateID)?.name ?? templateID
     }
 }
 
 extension EditorProject {
-    /// What the top slot holds: a media name, a colour, or "empty".
-    func topSlotLabel(_ span: LayoutSpan) -> String {
-        if let overlay = topOverlay(of: span) {
+    /// What a box holds: a media name, a colour, or "empty".
+    func contentLabel(_ layer: LayoutLayer) -> String {
+        switch layer.content {
+        case .media:
+            guard let overlay = overlay(of: layer) else { return "a picture" }
             return media.first { $0.id == overlay.mediaID }?.name ?? "a picture"
+        case let .color(color):
+            return color.hex
+        case .empty:
+            return "empty"
         }
-        return span.topColor?.hex ?? "empty"
     }
 
     func backgroundLabel(_ background: LayoutSpanBackground?) -> String {

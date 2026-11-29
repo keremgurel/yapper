@@ -83,7 +83,7 @@ struct StylesWorkbench: View {
         session.focusedLayoutSpan
     }
 
-    /// "This split" only while one is on screen.
+    /// "This layout" only while one is on screen.
     private var scopes: [StyleScope] {
         spanOnScreen == nil ? [.wholeVideo, .sentence] : StyleScope.allCases
     }
@@ -132,7 +132,7 @@ enum StyleScope: String, CaseIterable, Hashable {
         switch self {
         case .wholeVideo: "Whole video"
         case .sentence: "This sentence"
-        case .span: "This split"
+        case .span: "This layout"
         }
     }
 }

@@ -80,7 +80,7 @@ struct OverlayCanvasItem: View {
             )
                 .clipShape(
                     RoundedRectangle(
-                        cornerRadius: full ? 0 : OverlayFrame.cornerRadius(in: canvasSize),
+                        cornerRadius: full ? 0 : OverlayFrame.cornerRadius(of: displayed, in: canvasSize),
                         style: .continuous
                     )
                 )

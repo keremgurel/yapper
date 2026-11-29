@@ -82,13 +82,16 @@ struct PlayerPanel: View {
                             clock: session.playbackClock,
                             cursor: session.playbackCursor
                         )
+                        // The boxes of a layout, picked and dragged while
+                        // paused. Over the overlays, so a picture in a box
+                        // moves as its box; under text and captions, which
+                        // keep their clicks.
+                        LayoutBoxHandles(session: session, stageSize: stageSize)
                         TextLayerCanvasOverlay(session: session, cursor: session.playbackCursor)
                         // Captions are draggable on the canvas, so this layer
                         // has to take clicks. Only the card itself is hittable;
                         // the rest of the layer stays transparent to the player.
                         CaptionCanvasOverlay(session: session, cursor: session.playbackCursor)
-                        // The seam of a split, draggable while paused.
-                        LayoutSeamHandle(session: session, stageSize: stageSize)
 
                         // Over everything, since it shows what the app will
                         // cover, and it never takes a click.
@@ -101,7 +104,7 @@ struct PlayerPanel: View {
                     // to be something that stands still: see
                     // CanvasCoordinateSpace.
                     .coordinateSpace(name: CanvasCoordinateSpace.stage)
-                    .modifier(LayoutTopSlotDrop(session: session, stageSize: stageSize))
+                    .modifier(LayoutBoxDrop(session: session, stageSize: stageSize))
                     .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                     // Outside the clip on purpose: the box follows the picture,
                     // and the picture is often zoomed past the frame. See

@@ -1,13 +1,16 @@
 import CoreImage
+import CoreImage.CIFilterBuiltins
 import Foundation
 
-/// What one laid-out stretch paints outside its camera: the background behind
-/// everything, and a flat colour in an empty top slot. Prepared once per
+/// What one laid-out stretch paints besides the take and its pictures: the
+/// background behind everything, and its colour boxes. Prepared once per
 /// composition, like the overlay backdrops.
 struct LayoutSpanPaint: @unchecked Sendable {
     var background: OverlayBackdropSpan.Fill?
-    /// A frame-sized picture, clear except for the top slot.
-    var topFill: CIImage?
+    /// Frame-sized pictures, clear except for the colour boxes in front of
+    /// the take and behind it.
+    var colorsInFront: CIImage?
+    var colorsBehind: CIImage?
 }
 
 enum LayoutSpanPaints {
@@ -19,9 +22,12 @@ enum LayoutSpanPaints {
                 background: span.background.flatMap {
                     background($0, project: project, renderSize: renderSize, pictures: &pictures)
                 },
-                topFill: topFill(span, project: project, renderSize: renderSize)
+                colorsInFront: colors(span.layers.filter { !$0.isBehindTake }, renderSize: renderSize),
+                colorsBehind: colors(span.layers.filter(\.isBehindTake), renderSize: renderSize)
             )
-            if paint.background != nil || paint.topFill != nil { paints[span.id] = paint }
+            if paint.background != nil || paint.colorsInFront != nil || paint.colorsBehind != nil {
+                paints[span.id] = paint
+            }
         }
         return paints
     }
@@ -54,21 +60,23 @@ enum LayoutSpanPaints {
         }
     }
 
-    /// The top slot in its colour, on a clear frame so the placement needs no
-    /// transform. Only while the slot holds no picture.
-    private static func topFill(_ span: LayoutSpan, project: EditorProject, renderSize: CGSize) -> CIImage? {
-        guard let color = span.topColor, project.topOverlay(of: span) == nil, let box = project.topBox(of: span) else {
-            return nil
-        }
+    /// The colour boxes among `layers`, rounded as asked, on a clear frame
+    /// so the placement needs no transform.
+    private static func colors(_ layers: [LayoutLayer], renderSize: CGSize) -> CIImage? {
         let frame = CGRect(origin: .zero, size: renderSize)
-        // Core Image measures from the bottom left.
-        let slot = CGRect(
-            x: box.x * renderSize.width,
-            y: (1 - box.y - box.height) * renderSize.height,
-            width: box.width * renderSize.width,
-            height: box.height * renderSize.height
-        )
-        return CIImage(color: color.ciColor).cropped(to: slot)
-            .composited(over: CIImage(color: .clear).cropped(to: frame))
+        var image: CIImage?
+        for layer in layers {
+            guard case let .color(color) = layer.content else { continue }
+            let box = layer.box.rect(in: renderSize)
+            // Core Image measures from the bottom left.
+            let flipped = CGRect(x: box.minX, y: renderSize.height - box.maxY, width: box.width, height: box.height)
+            let generator = CIFilter.roundedRectangleGenerator()
+            generator.extent = flipped
+            generator.radius = Float(layer.box.cornerRadius * renderSize.width)
+            generator.color = color.ciColor
+            guard let shape = generator.outputImage?.cropped(to: frame) else { continue }
+            image = image.map { shape.composited(over: $0) } ?? shape
+        }
+        return image?.composited(over: CIImage(color: .clear).cropped(to: frame))
     }
 }

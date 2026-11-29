@@ -70,6 +70,11 @@ enum OverlayFrame {
         min(size.width, size.height) * 0.018
     }
 
+    /// The same for one overlay: a layout box's own rounding when it has one.
+    static func cornerRadius(of overlay: ProjectOverlay, in size: CGSize) -> CGFloat {
+        overlay.cornerRadius.map { CGFloat($0) * size.width } ?? cornerRadius(in: size)
+    }
+
     /// True when an overlay covers the frame. Something cut to the full frame
     /// is a graphic laid over the picture rather than a card sitting on it, so
     /// it is drawn square-cornered and without a shadow.

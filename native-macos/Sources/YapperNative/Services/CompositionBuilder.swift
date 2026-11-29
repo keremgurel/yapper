@@ -54,9 +54,9 @@ private struct MainSegment {
         return spans.first { $0.contains(mediaID: clip.mediaID, source: source) }
     }
 
-    /// Where the camera may draw while `span` is on screen.
+    /// Where the camera may draw while `span` is on screen: the take's box.
     func cameraRect(for span: LayoutSpan?) -> CGRect? {
-        span?.region.rect(in: renderSize)
+        span?.take.rect(in: renderSize)
     }
 
     /// Where the picture sits at one moment of the finished video.
@@ -64,36 +64,20 @@ private struct MainSegment {
         transform(atTimeline: time, span: span(atTimeline: time))
     }
 
-    /// The same, inside a span already looked up: covering its region at the
-    /// span's zoom and focus, in place of the clip's own framing.
+    /// The same, inside a span already looked up: placed in the take's box
+    /// the way any layout box places what it holds, in place of the clip's
+    /// own framing.
     func transform(atTimeline time: Double, span: LayoutSpan?) -> CGAffineTransform {
-        if let span, let rect = cameraRect(for: span) {
+        if let span {
             let oriented = CGRect(origin: .zero, size: naturalSize).applying(preferredTransform)
-            let sourceAspect = oriented.height != 0 ? abs(oriented.width / oriented.height) : 1
-            let framing: VideoFraming
-            if let top = span.cameraTop {
-                // A card places the take by its headroom: the scaled take's top
-                // edge sits `top` of the frame's height above or below the card's.
-                let width = abs(oriented.width), height = abs(oriented.height)
-                let cover = max(rect.width / max(1, width), rect.height / max(1, height))
-                let drawnHeight = height * cover
-                let centre = rect.minY + top * renderSize.height + drawnHeight / 2
-                framing = VideoFraming(scale: 1, x: 0, y: (centre - rect.midY) / rect.height)
-            } else {
-                framing = CameraRegionFraming.framing(
-                    zoom: span.cameraZoom,
-                    focusY: span.cameraFocusY,
-                    sourceAspect: sourceAspect,
-                    region: span.region,
-                    frameAspect: renderSize.height > 0 ? renderSize.width / renderSize.height : 9.0 / 16.0
-                )
-            }
-            return CompositionBuilder.coveringTransform(
-                naturalSize: naturalSize,
-                preferredTransform: preferredTransform,
-                region: rect,
-                framing: framing
-            )
+            let width = abs(oriented.width), height = abs(oriented.height)
+            guard width > 0, height > 0 else { return preferredTransform }
+            let placed = LayoutPlacement.place(span.take, mediaAspect: width / height, in: renderSize)
+            let scale = placed.drawn.width / width
+            return preferredTransform
+                .concatenating(CGAffineTransform(translationX: -oriented.minX - width / 2, y: -oriented.minY - height / 2))
+                .concatenating(CGAffineTransform(scaleX: scale, y: scale))
+                .concatenating(CGAffineTransform(translationX: placed.drawn.midX, y: placed.drawn.midY))
         }
         let intoClip = max(0, time - range.start.seconds)
         let framing = VideoFramingTrack.framing(
@@ -594,7 +578,7 @@ enum CompositionBuilder {
                     stills[overlay.id] = image
                     if OverlayFrame.drawsAsCard(overlay) {
                         cards[overlay.id] = .standard(
-                            cornerRadius: OverlayFrame.cornerRadius(in: renderSize)
+                            cornerRadius: OverlayFrame.cornerRadius(of: overlay, in: renderSize)
                         )
                     }
                 } else {
@@ -613,6 +597,10 @@ enum CompositionBuilder {
                     )
                     duration = min(overlay.duration, available)
                     guard duration > OverlayCompositionPlan.epsilon else { continue }
+                    // A clip in a rounded layout box is rounded like the take.
+                    if let radius = overlay.cornerRadius, radius > 0, OverlayFrame.drawsAsCard(overlay) {
+                        cards[overlay.id] = .standard(cornerRadius: OverlayFrame.cornerRadius(of: overlay, in: renderSize))
+                    }
 
                     try track.insertTimeRange(
                         CMTimeRange(
@@ -762,6 +750,9 @@ enum CompositionBuilder {
             /// of and the stack has one order. Lifting the overlay above the
             /// one asking to hide is how a creator says otherwise.
             var matteIndex: Int?
+            /// Where each overlay went, so a layout's pictures can be moved
+            /// behind its take.
+            var overlayPlacements: [UUID: Int] = [:]
             for lane in lanes.reversed() {
                 guard
                     let overlay = OverlayCompositionPlan.overlay(in: lane.overlays, from: start, to: end),
@@ -778,6 +769,7 @@ enum CompositionBuilder {
                 if overlay.isBehindSpeaker, matteIndex == nil {
                     matteIndex = placements.count
                 }
+                overlayPlacements[overlay.id] = placements.count
                 // A keyed overlay is given both ends of this stretch, exactly
                 // as the main track is, so a card that slides in or grows is
                 // the same mechanism as a punch-in rather than a second one.
@@ -805,7 +797,7 @@ enum CompositionBuilder {
             // looked up at the middle, since both ends touch its neighbours.
             let layout: LayoutSpan? = segment.span(atTimeline: midpoint)
             let cameraClip: CGRect? = segment.cameraRect(for: layout)
-            let cameraRadius: CGFloat = layout?.cornerRadius.map { CGFloat($0) * segment.renderSize.width } ?? 0
+            let cameraRadius: CGFloat = layout.map { CGFloat($0.take.cornerRadius) * segment.renderSize.width } ?? 0
             let moves = segment.isKeyed && layout == nil
             let mainStart: CGAffineTransform = moves || layout != nil
                 ? segment.transform(atTimeline: start, span: layout)
@@ -831,6 +823,11 @@ enum CompositionBuilder {
                     placements.append(.init(source: .still(image), transform: .identity, fade: fade))
                 }
             }
+            let paint = layout.flatMap { spanPaints[$0.id] }
+            // Colour boxes in front of the speaker.
+            if let colors = paint?.colorsInFront {
+                placements.append(.init(source: .still(colors), transform: .identity))
+            }
             placements.append(
                 .init(
                     source: segment.still.map { .still($0) }
@@ -847,11 +844,22 @@ enum CompositionBuilder {
                     clipRadius: cameraRadius
                 )
             )
-            // Behind the speaker in a split: the top slot's colour, then the
-            // span's own background over the project backdrop.
-            if let layout, let paint = spanPaints[layout.id] {
-                if let fill = paint.topFill {
-                    placements.append(.init(source: .still(fill), transform: .identity))
+            // Behind the speaker: the layout's pictures that asked to be,
+            // its colour boxes, then its own background over the project
+            // backdrop.
+            if let layout {
+                let behind = Set(layout.layers.filter(\.isBehindTake).compactMap(\.overlayID))
+                let moving = overlayPlacements.filter { behind.contains($0.key) }.map(\.value).sorted()
+                let moved = moving.map { placements[$0] }
+                for index in moving.reversed() {
+                    placements.remove(at: index)
+                    if let current = matteIndex, index < current { matteIndex = current - 1 }
+                }
+                placements.append(contentsOf: moved)
+            }
+            if let paint {
+                if let colors = paint.colorsBehind {
+                    placements.append(.init(source: .still(colors), transform: .identity))
                 }
                 switch paint.background {
                 case .frosted:
@@ -1116,7 +1124,7 @@ enum CompositionBuilder {
             // graphic cut to the whole frame is part of the picture, so it gets
             // neither.
             if OverlayFrame.drawsAsCard(overlay) {
-                layer.cornerRadius = OverlayFrame.cornerRadius(in: renderSize)
+                layer.cornerRadius = OverlayFrame.cornerRadius(of: overlay, in: renderSize)
                 layer.shadowColor = NSColor.black.cgColor
                 layer.shadowOpacity = 0.28
                 layer.shadowRadius = 12
@@ -1455,38 +1463,6 @@ enum CompositionBuilder {
                 CGAffineTransform(
                     translationX: centreX + framing.x * renderSize.width,
                     y: centreY + framing.y * renderSize.height
-                )
-            )
-    }
-
-    /// Places the main track's picture inside a camera region: covering it
-    /// and centred, then turned, zoomed and slid exactly as `fittedTransform`
-    /// does on the whole frame, with the region standing in for the frame.
-    /// The compositor cuts what lands outside the region away. See
-    /// `CameraRegion`.
-    static func coveringTransform(
-        naturalSize: CGSize,
-        preferredTransform: CGAffineTransform,
-        region: CGRect,
-        framing: VideoFraming
-    ) -> CGAffineTransform {
-        let orientedRect = CGRect(origin: .zero, size: naturalSize)
-            .applying(preferredTransform)
-        let width = abs(orientedRect.width)
-        let height = abs(orientedRect.height)
-        guard width > 0, height > 0, region.width > 0, region.height > 0 else {
-            return preferredTransform
-        }
-        let cover = max(region.width / width, region.height / height)
-        return preferredTransform
-            .concatenating(CGAffineTransform(translationX: -orientedRect.minX - width / 2,
-                                             y: -orientedRect.minY - height / 2))
-            .concatenating(CGAffineTransform(rotationAngle: framing.rotationRadians))
-            .concatenating(CGAffineTransform(scaleX: cover * framing.scale, y: cover * framing.scale))
-            .concatenating(
-                CGAffineTransform(
-                    translationX: region.midX + framing.x * region.width,
-                    y: region.midY + framing.y * region.height
                 )
             )
     }
