@@ -18,7 +18,7 @@ enum StudioGlyphKind: Hashable {
     // Pane chrome
     case close, splitPane
     // Editor bars
-    case projects, chevronRight, chevronDown, layoutStandard, layoutTallPreview
+    case projects, chevronRight, chevronDown, layoutStandard, layoutTallPreview, layoutTallPanels, panelsCollapse
     case note, plus, minus, export, play, pause, fullScreen, exitFullScreen, aspect
     // Marks
     case check, stop

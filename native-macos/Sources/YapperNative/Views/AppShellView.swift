@@ -460,6 +460,7 @@ private struct StudioTopBar: View {
             Spacer()
 
             if destination == .editor {
+                EditorLayoutMenuButton()
                 Button {
                     ImportPanels.saveExport(for: session)
                 } label: {

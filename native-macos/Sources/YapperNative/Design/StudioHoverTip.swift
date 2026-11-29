@@ -8,8 +8,11 @@ import SwiftUI
 /// this one comes up after a short pause and sits below the button. The parent
 /// has to draw it above its siblings (`zIndex`) for it to show over them.
 struct StudioHoverTip: ViewModifier {
+    enum Edge { case below, trailing }
+
     let title: String
     let shortcut: String?
+    var edge: Edge = .below
 
     @State private var isHovering = false
     @State private var isShowing = false
@@ -28,11 +31,14 @@ struct StudioHoverTip: ViewModifier {
                 }
             }
             .simultaneousGesture(TapGesture().onEnded { isShowing = false })
-            .overlay(alignment: .bottom) {
+            .overlay(alignment: edge == .below ? .bottom : .trailing) {
                 if isShowing {
                     label
                         .fixedSize()
-                        .offset(y: 30)
+                        // Trailing: the label's own leading edge is pinned a
+                        // little past the button's trailing edge.
+                        .alignmentGuide(HorizontalAlignment.trailing) { $0[.leading] - 8 }
+                        .offset(y: edge == .below ? 30 : 0)
                         .allowsHitTesting(false)
                         .transition(.opacity)
                 }
@@ -63,7 +69,11 @@ struct StudioHoverTip: ViewModifier {
 }
 
 extension View {
-    func studioHoverTip(_ title: String, shortcut: String? = nil) -> some View {
-        modifier(StudioHoverTip(title: title, shortcut: shortcut))
+    func studioHoverTip(
+        _ title: String,
+        shortcut: String? = nil,
+        edge: StudioHoverTip.Edge = .below
+    ) -> some View {
+        modifier(StudioHoverTip(title: title, shortcut: shortcut, edge: edge))
     }
 }
