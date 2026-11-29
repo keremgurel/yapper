@@ -58,13 +58,19 @@ struct StyleOfferCard: View {
                 .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                 .overlay {
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .stroke(isChosen ? Color.yapperOrange : Color.studioLine, lineWidth: isChosen ? 2 : 1)
+                        // The same ring every other gallery in the editor
+                        // puts on its choice.
+                        .stroke(isChosen ? Color.studioAccent : Color.studioLine, lineWidth: isChosen ? 1.5 : 1)
                 }
-                HStack(spacing: 4) {
-                    if isChosen { Image(systemName: "checkmark").font(.studioMicro) }
-                    Text(plan.name).font(.studioCaption).lineLimit(1)
-                }
-                .frame(width: 76, alignment: .leading)
+                // The whole name, on two lines when it needs them. "Speaker
+                // bel…" did not say which look it was.
+                Text(plan.name)
+                    .font(isChosen ? .studioCaptionStrong : .studioCaption)
+                    .foregroundStyle(isChosen ? Color.primary : Color.studioTextMuted)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(width: 76, height: 28, alignment: .topLeading)
             }
         }
         .buttonStyle(.plain)

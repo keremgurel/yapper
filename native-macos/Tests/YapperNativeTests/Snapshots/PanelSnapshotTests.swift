@@ -51,6 +51,34 @@ import Testing
     }
 }
 
+extension PanelSnapshotTests {
+    /// The whole editor in one picture: rail, panes, preview and timeline.
+    /// The video itself is drawn by a player layer this capture cannot see,
+    /// so the preview's picture is blank; everything around it is real.
+    @Test func writeTheEditor() async throws {
+        guard let folder = Self.folder else { return }
+        let defaults = UserDefaults.standard
+        let keys = ["workbenchPrimaryTab", "workbenchSecondaryTab", "editorLayoutMode", "mediaPaneShelf"]
+        let saved = keys.map { defaults.object(forKey: $0) }
+        defer { for (key, value) in zip(keys, saved) { defaults.set(value, forKey: key) } }
+        let environment = ProcessInfo.processInfo.environment
+        defaults.set(environment["YAPPER_SNAPSHOT_PRIMARY"] ?? WorkbenchTab.media.rawValue, forKey: "workbenchPrimaryTab")
+        defaults.set(environment["YAPPER_SNAPSHOT_SECONDARY"] ?? WorkbenchTab.quick.rawValue, forKey: "workbenchSecondaryTab")
+        defaults.set(environment["YAPPER_SNAPSHOT_LAYOUT"] ?? EditorLayoutMode.standard.rawValue, forKey: "editorLayoutMode")
+        if let shelf = environment["YAPPER_SNAPSHOT_SHELF"] { defaults.set(shelf, forKey: "mediaPaneShelf") }
+
+        let session = await SnapshotProject.session()
+        for dark in [true, false] {
+            try ViewSnapshot.write(
+                EditorRootView(session: session, embedded: true).background(Color.panelBackground),
+                size: CGSize(width: 1440, height: 860),
+                dark: dark,
+                to: folder.appending(path: "editor-\(dark ? "dark" : "light").png")
+            )
+        }
+    }
+}
+
 /// A small stand-in project: one take, a spoken sentence, captions made from it
 /// and one of them picked.
 @MainActor
@@ -91,6 +119,14 @@ enum SnapshotProject {
             await session.performAppAction(BackgroundClipAddInput(
                 backgroundID: "sunset", placement: .end, duration: nil, replacingClipID: nil
             ))
+        case "layout":
+            // The split screen over the whole video, picked, on a gradient.
+            let applied = await session.performAppAction(StyleApplyInput(templateID: "half-and-half", at: nil, until: nil, topMediaID: nil))
+            if applied.status != .applied { print("Snapshot layout not applied:", applied.message) }
+            if let span = session.project.resolvedLayoutSpans.first {
+                await session.changeSpanBackground(span.id, .gradient, gradientID: "midnight")
+                session.selectedLayoutSpanID = span.id
+            }
         default:
             if let first = session.captions.first { session.setTimelineSelection([.caption(first.id)]) }
         }

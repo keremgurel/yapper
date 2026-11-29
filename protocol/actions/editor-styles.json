@@ -21,7 +21,7 @@
     {
       "id": "editor.styles.setBackground",
       "symbol": "styleBackground",
-      "description": "Choose what fills the frame behind one laid-out stretch (spanID from layoutSpans), around and under its boxes. kind grid is the faint dotted grid (color sets its background), color is one flat colour, blurredTake is the take itself enlarged and blurred, image is a picture from the media list (mediaID), and project goes back to the project backdrop. Each stretch keeps its own, so splits can alternate backgrounds.",
+      "description": "Choose what fills the frame behind one laid-out stretch (spanID from layoutSpans), around and under its boxes. kind grid is the faint dotted grid (color sets its background), color is one flat colour, blurredTake is the take itself enlarged and blurred, image is a picture from the media list (mediaID), gradient is one from the background library (gradientID: sunset, peach, ultraviolet, lagoon, citrus, candy, ember, orchid are vivid; cloud, sand, mint, blush, lilac are soft and light; midnight, forest, wine, graphite, deep-sea, northern are dark), and project goes back to the project backdrop. Each stretch keeps its own, so splits can alternate backgrounds.",
       "input": "StyleBackgroundInput",
       "effect": "reversibleEdit",
       "requiresRebuild": true
@@ -113,6 +113,31 @@
           "type": "string",
           "format": "uuid",
           "description": "A picture from the media list, for kind image."
+        },
+        "gradientID": {
+          "type": "string",
+          "enum": [
+            "sunset",
+            "peach",
+            "ultraviolet",
+            "lagoon",
+            "citrus",
+            "candy",
+            "ember",
+            "orchid",
+            "cloud",
+            "sand",
+            "mint",
+            "blush",
+            "lilac",
+            "midnight",
+            "forest",
+            "wine",
+            "graphite",
+            "deep-sea",
+            "northern"
+          ],
+          "description": "A gradient from the background library, for kind gradient."
         }
       }
     },
@@ -146,7 +171,7 @@
     },
     "StyleBackgroundKind": {
       "type": "string",
-      "enum": ["project", "grid", "color", "blurredTake", "image"]
+      "enum": ["project", "grid", "color", "blurredTake", "image", "gradient"]
     }
   }
 }

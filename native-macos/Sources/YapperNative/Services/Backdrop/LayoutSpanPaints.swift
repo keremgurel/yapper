@@ -49,6 +49,10 @@ enum LayoutSpanPaints {
             return .still(CIImage(color: color.ciColor).cropped(to: frame))
         case .blurredTake:
             return project.isVideoTrackHidden ? nil : .frosted
+        case .gradient:
+            guard let gradient = background.gradient else { return nil }
+            return GradientBackgroundRenderer.image(gradient, width: Int(renderSize.width), height: Int(renderSize.height))
+                .map { .still(CIImage(cgImage: $0)) }
         case .image:
             guard let id = background.mediaID, let file = project.media.first(where: { $0.id == id }), file.isImage else {
                 return nil

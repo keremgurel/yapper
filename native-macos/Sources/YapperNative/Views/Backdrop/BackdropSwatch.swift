@@ -32,6 +32,20 @@ struct BackdropSwatch<Picture: View>: View {
     }
 }
 
+/// A choice with no picture of its own: a symbol on the input surface.
+struct BackdropIconTile: View {
+    let systemImage: String
+
+    var body: some View {
+        ZStack {
+            Color.studioInputBackground
+            Image(systemName: systemImage)
+                .font(.studioLabelStrong)
+                .foregroundStyle(.secondary)
+        }
+    }
+}
+
 /// A preset, painted small.
 struct BackdropPresetPicture: View {
     let preset: BackdropPreset

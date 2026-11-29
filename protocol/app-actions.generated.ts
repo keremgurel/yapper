@@ -466,6 +466,7 @@ export interface StyleBackgroundInput {
   kind: StyleBackgroundKind;
   color?: string;
   mediaID?: string;
+  gradientID?: string;
 }
 
 export interface StyleTimingInput {
@@ -478,7 +479,7 @@ export interface StyleRemoveInput {
   spanID: string;
 }
 
-export type StyleBackgroundKind = "project" | "grid" | "color" | "blurredTake" | "image";
+export type StyleBackgroundKind = "project" | "grid" | "color" | "blurredTake" | "image" | "gradient";
 
 export interface ClipSpeedInput {
   clipIDs: Array<string>;

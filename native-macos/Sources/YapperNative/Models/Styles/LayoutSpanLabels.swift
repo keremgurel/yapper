@@ -29,6 +29,7 @@ extension EditorProject {
         case .grid: return background.color.map { "grid on \($0.hex)" } ?? "grid"
         case .color: return background.color?.hex ?? "colour"
         case .blurredTake: return "blurred take"
+        case .gradient: return background.gradient.map { "\($0.name) gradient" } ?? "gradient"
         case .image: return background.mediaID.flatMap { id in media.first { $0.id == id }?.name } ?? "picture"
         }
     }

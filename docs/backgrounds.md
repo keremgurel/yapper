@@ -22,12 +22,17 @@ Chirpy adds one through `editor.media.addBackground`, with the background's
 id, an optional placement (`start`, `afterCurrentClip`, `end`) and an optional
 length, and changes one by passing its clip as `replacingClipID`.
 
-## Behind one overlay
+## Behind one overlay, or behind a layout
 
 The same gradients are in an overlay's Backdrop row, after the dark presets.
 There the gradient fills the frame behind that one card for as long as the
 card is up, over the speaker. Chirpy sets it with `editor.overlays.setProperties`
 and the gradient's id as `backdrop`.
+
+A layout's Background section lists them too, after the project backdrop, the
+grid, a colour, the blurred take and a picture. There the gradient fills the
+frame around and under the layout's boxes. Chirpy sets it with
+`editor.styles.setBackground`, kind `gradient` and `gradientID`.
 
 ## How it is built
 
@@ -52,9 +57,10 @@ Edit (`EditorProject.spokenClipMediaIDs`).
 
 Add an entry to `GradientCatalog` with a new id. Ids are saved in projects and
 sent by Chirpy, so never change or reuse one. Add the id to the
-`backgroundID` enum in `protocol/actions/editor-project.json` and the
-`backdrop` enum in `protocol/actions/editor-overlays.json`, mention it in both
-actions' descriptions, and run `python3 scripts/app-actions/generate.py`.
+`backgroundID` enum in `protocol/actions/editor-project.json`, the
+`backdrop` enum in `protocol/actions/editor-overlays.json` and the
+`gradientID` enum in `protocol/actions/editor-styles.json`, mention it in all
+three actions' descriptions, and run `python3 scripts/app-actions/generate.py`.
 
 To look at the whole set:
 
@@ -75,7 +81,5 @@ off. Stills now borrow their time from a second of black video
 
 ## Not done yet
 
-- Choosing one of these as the background of a layout, which has its own
-  background setting today.
 - Your own colours in a background.
 - Moving backgrounds.

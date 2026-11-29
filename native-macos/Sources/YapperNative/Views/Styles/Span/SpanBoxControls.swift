@@ -14,9 +14,15 @@ struct SpanBoxControls: View {
         InspectorFoldSection(title, id: "styles.span.box") {
             VStack(alignment: .leading, spacing: 6) {
                 if holdsPicture { framing }
+                // Shown as a percentage of the frame's width. The stored
+                // fraction read as "0.040", which says nothing about roundness.
                 InspectorRow("Corners") {
-                    InspectorCommitSlider(value: box.cornerRadius, range: LayoutBox.cornerRange, decimals: 3) {
-                        await commit(.change(cornerRadius: $0))
+                    InspectorCommitSlider(
+                        value: box.cornerRadius * 100,
+                        range: (LayoutBox.cornerRange.lowerBound * 100) ... (LayoutBox.cornerRange.upperBound * 100),
+                        decimals: 1
+                    ) {
+                        await commit(.change(cornerRadius: $0 / 100))
                     }
                 }
             }
