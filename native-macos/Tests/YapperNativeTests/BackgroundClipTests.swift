@@ -130,6 +130,31 @@ struct BackgroundClipTests {
         #expect(ui.project.clips.first?.duration == footage.duration)
     }
 
+    @Test("A background put in front of footage carries the overlays and text along with it")
+    func insertingMakesRoomForWhatIsLaidOver() async throws {
+        let h = try await ControlParityHarness.make()
+        let ui = try await session(h)
+        defer { h.cleanUp(ui) }
+        // The harness has a cutaway and a text layer at 0.5 s, over the first clip.
+        try await ui.chirpy(BackgroundClipAddInput(backgroundID: "wine", placement: .start, duration: 3, replacingClipID: nil))
+        #expect(ui.project.overlays?.first?.timelineStart == 3.5)
+        #expect(ui.project.textLayers?.first?.timelineStart == 3.5)
+        // One undo puts the clip and everything it moved back.
+        await ui.undo()
+        #expect(ui.project.overlays?.first?.timelineStart == 0.5)
+        #expect(ui.project.textLayers?.first?.timelineStart == 0.5)
+
+        // After the first clip (it ends at 2 s): what starts before that stays.
+        try await ui.chirpy(BackgroundClipAddInput(backgroundID: "wine", placement: .afterCurrentClip, duration: 3, replacingClipID: nil))
+        #expect(ui.project.overlays?.first?.timelineStart == 0.5)
+        #expect(ui.project.textLayers?.first?.timelineStart == 0.5)
+        await ui.undo()
+
+        // At the end nothing has to move.
+        try await ui.chirpy(BackgroundClipAddInput(backgroundID: "wine", placement: .end, duration: 3, replacingClipID: nil))
+        #expect(ui.project.overlays?.first?.timelineStart == 0.5)
+    }
+
     @Test("After the clip under the playhead means between the two clips")
     func placementFollowsThePlayhead() async throws {
         let h = try await ControlParityHarness.make()

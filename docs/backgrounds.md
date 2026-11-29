@@ -15,6 +15,11 @@ it, like a pane of frosted glass. A click adds the background after the clip und
 when the playhead is at the very start. It lasts 4 seconds; drag its edge on
 the timeline to change that.
 
+A background that goes in before footage pushes that footage later. The
+overlays, text and sounds from that point on move later by the same amount, so
+a cutaway timed to a sentence still lands on it. Captions and layouts are tied
+to the recording and move with it on their own.
+
 To change a background, pick its clip on the timeline and click a different
 one in the library. The clip keeps its place, its length and whatever is laid
 over it.

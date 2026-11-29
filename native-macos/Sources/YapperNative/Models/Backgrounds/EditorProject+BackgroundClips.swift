@@ -67,8 +67,32 @@ extension EditorProject {
     ) -> TimelineClip {
         let media = backgroundMedia(background, file: file, duration: duration)
         let clip = TimelineClip(mediaID: media.id, sourceStart: 0, sourceEnd: duration)
-        clips.insert(clip, at: min(max(0, index), clips.count))
+        let position = min(max(0, index), clips.count)
+        makeRoom(of: duration, at: clips.prefix(position).reduce(0) { $0 + $1.duration })
+        clips.insert(clip, at: position)
         return clip
+    }
+
+    /// Moves everything laid over the video from `time` onward later by
+    /// `length`: overlays, text and sounds.
+    ///
+    /// Those sit at times on the timeline, and a background put in front of
+    /// footage pushes the footage later. Left where they were, a cutaway
+    /// timed to a sentence would arrive that much before it. Captions and
+    /// layouts are tied to the recording, so they move with it on their own.
+    /// Something that starts before `time` stays put, even if it runs past it.
+    mutating func makeRoom(of length: Double, at time: Double) {
+        guard length > 0 else { return }
+        let edge = time - 0.0005
+        for index in (overlays ?? []).indices where overlays![index].timelineStart >= edge {
+            overlays![index].timelineStart += length
+        }
+        for index in (textLayers ?? []).indices where textLayers![index].timelineStart >= edge {
+            textLayers![index].timelineStart += length
+        }
+        for index in (audioLayers ?? []).indices where audioLayers![index].timelineStart >= edge {
+            audioLayers![index].timelineStart += length
+        }
     }
 
     /// Gives a background clip a different background, in place. Its length,
