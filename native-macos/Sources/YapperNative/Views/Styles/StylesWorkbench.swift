@@ -1,9 +1,9 @@
 import SwiftUI
 
 /// The style library's ready-made looks, each drawn on this video. One tap
-/// lays it over the whole video or over the sentence under the playhead.
-/// Everything after that is done on the canvas or by asking Chirpy, so this
-/// pane holds no settings of its own.
+/// lays it over the whole video, the sentence under the playhead, or the
+/// stretch already laid out there. Under the cards, the settings of the
+/// stretch on screen. See `LayoutSpanInspector`.
 struct StylesWorkbench: View {
     @Environment(\.showsPaneTitle) private var showsPaneTitle
     @ObservedObject var session: EditorSession
@@ -19,8 +19,8 @@ struct StylesWorkbench: View {
                         .foregroundStyle(.secondary)
                 } else {
                     InspectorSegmentedControl(
-                        options: StyleScope.allCases.map { .init(value: $0, label: $0.label) },
-                        selection: scope,
+                        options: scopes.map { .init(value: $0, label: $0.label) },
+                        selection: scopes.contains(scope) ? scope : .wholeVideo,
                         onSelect: { scope = $0 }
                     )
                     if let offer = offer {
@@ -28,11 +28,15 @@ struct StylesWorkbench: View {
                             .font(.studioCaption)
                             .foregroundStyle(.secondary)
                         cards(offer)
-                    } else {
+                    } else if scope == .sentence {
                         Text("Transcribe the video to put a look on one sentence.")
                             .font(.studioCaption)
                             .foregroundStyle(.secondary)
                     }
+                }
+                if let span = spanOnScreen {
+                    LayoutSpanInspector(session: session, span: span)
+                        .padding(.top, 6)
                 }
                 Spacer(minLength: 0)
             }
@@ -54,8 +58,17 @@ struct StylesWorkbench: View {
         }
     }
 
+    private var spanOnScreen: LayoutSpan? {
+        session.project.layoutSpan(atTimeline: session.currentTime)
+    }
+
+    /// "This split" only while one is on screen.
+    private var scopes: [StyleScope] {
+        spanOnScreen == nil ? [.wholeVideo, .sentence] : StyleScope.allCases
+    }
+
     private func cards(_ offer: StyleOffer) -> some View {
-        let onScreen = session.project.layoutSpan(atTimeline: session.currentTime)?.templateID ?? "talking-head"
+        let onScreen = spanOnScreen?.templateID ?? "talking-head"
         return LazyVGrid(columns: [GridItem(.adaptive(minimum: 80, maximum: 96), spacing: 10, alignment: .top)],
                          alignment: .leading, spacing: 12) {
             ForEach(StyleTemplateCatalog.bundled.templates, id: \.id) { plan in
@@ -69,16 +82,20 @@ struct StylesWorkbench: View {
     /// The stretch a tap will cover.
     private var offer: StyleOffer? {
         let ids = StyleTemplateCatalog.bundled.templates.map(\.id)
-        switch scope {
+        let anchor = { (time: Double) in
+            TimelineAnchorInput(kind: .time, time: time, phrase: nil, occurrence: nil, eventID: nil, offset: nil)
+        }
+        switch scopes.contains(scope) ? scope : .wholeVideo {
         case .wholeVideo:
             return StyleOffer(at: nil, until: nil, start: 0, end: session.duration, templateIDs: ids)
         case .sentence:
             guard let sentence = StyleRange.sentence(at: session.currentTime, in: session.project) else { return nil }
-            let anchor = { (time: Double) in
-                TimelineAnchorInput(kind: .time, time: time, phrase: nil, occurrence: nil, eventID: nil, offset: nil)
-            }
             return StyleOffer(at: anchor(sentence.lowerBound), until: anchor(sentence.upperBound),
                               start: sentence.lowerBound, end: sentence.upperBound, templateIDs: ids)
+        case .span:
+            guard let span = spanOnScreen, let extent = session.project.timelineExtent(of: span) else { return nil }
+            return StyleOffer(at: anchor(extent.lowerBound), until: anchor(extent.upperBound),
+                              start: extent.lowerBound, end: extent.upperBound, templateIDs: ids)
         }
     }
 }
@@ -87,11 +104,14 @@ struct StylesWorkbench: View {
 enum StyleScope: String, CaseIterable, Hashable {
     case wholeVideo
     case sentence
+    /// The laid-out stretch under the playhead, to swap its template.
+    case span
 
     var label: String {
         switch self {
         case .wholeVideo: "Whole video"
         case .sentence: "This sentence"
+        case .span: "This split"
         }
     }
 }

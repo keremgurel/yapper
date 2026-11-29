@@ -46,7 +46,10 @@ extension EditorSession {
                     "start": .number(extent.lowerBound), "end": .number(extent.upperBound),
                     "seam": .number(span.region.y), "cameraZoom": .number(span.cameraZoom),
                     "cameraFocusY": .number(span.cameraFocusY),
-                    "topVisual": project.topOverlay(of: span).flatMap { overlay in project.media.first { $0.id == overlay.mediaID }?.name }.map(ActionJSON.string) ?? .null])
+                    "cornerRadius": span.cornerRadius.map(ActionJSON.number) ?? .null,
+                    "topVisual": .string(project.topSlotLabel(span)),
+                    "topZoom": .number((span.topFrame ?? .centred).zoom),
+                    "background": .string(project.backgroundLabel(span.background))])
             }),
             "media": .array(project.media.map { media in .object(["id": .string(media.id.uuidString), "name": .string(media.name),
                 "duration": .number(media.duration), "width": .number(Double(media.width)), "height": .number(Double(media.height)),

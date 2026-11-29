@@ -41,6 +41,17 @@ struct LayoutSpan: Codable, Equatable, Identifiable, Sendable {
     var visualBox: OverlayBox? = nil
     /// Where captions spoken inside sit. `nil` puts them just under the seam.
     var captionY: Double? = nil
+    /// What fills the frame around the camera. `nil` shows the project
+    /// backdrop.
+    var background: LayoutSpanBackground? = nil
+    /// A flat colour filling the top slot, when it holds no picture.
+    var topColor: StudioColor? = nil
+    /// How the top visual is cropped in its slot. `nil` fills it, centred.
+    var topFrame: TopVisualFrame? = nil
+
+    /// A card layout scales the take into a rounded card; a split covers its
+    /// region edge to edge.
+    var isCard: Bool { visualBox != nil }
 
     func contains(mediaID: UUID, source time: Double) -> Bool {
         self.mediaID == mediaID && time >= sourceStart && time < sourceEnd
@@ -48,7 +59,10 @@ struct LayoutSpan: Codable, Equatable, Identifiable, Sendable {
 
     /// The split's own settings, in the units `editor.styles.setSplit` takes.
     var settings: StyleSplitSettings {
-        StyleSplitSettings(seam: region.y, cameraZoom: cameraZoom, cameraFocusY: cameraFocusY, visualInset: visualInset)
+        StyleSplitSettings(
+            seam: region.y, cameraZoom: cameraZoom, cameraFocusY: cameraFocusY, visualInset: visualInset,
+            cornerRadius: cornerRadius, cameraTop: cameraTop
+        )
     }
 }
 
@@ -58,6 +72,8 @@ struct StyleSplitSettings: Codable, Equatable, Sendable {
     var cameraZoom: Double
     var cameraFocusY: Double
     var visualInset: Double
+    var cornerRadius: Double?
+    var cameraTop: Double?
 }
 
 extension EditorProject {

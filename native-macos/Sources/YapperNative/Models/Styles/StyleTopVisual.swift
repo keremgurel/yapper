@@ -66,12 +66,14 @@ extension EditorProject {
                 overlay.width = whole.width
                 overlay.height = whole.height
                 overlay.flush = nil
-                overlay.crop = nil
+                let crop = (span.topFrame ?? .centred).crop(sizedLike: .full)
+                overlay.crop = crop.isFull ? nil : crop
             } else {
-                let crop = StyleTopVisual.coverCrop(
+                let cover = StyleTopVisual.coverCrop(
                     mediaAspect: CompositionBuilder.aspect(of: media),
                     boxAspect: box.width * resolvedAspectRatio / box.height
                 )
+                let crop = (span.topFrame ?? .centred).crop(sizedLike: cover)
                 overlay.crop = crop.isFull ? nil : crop
             }
         }

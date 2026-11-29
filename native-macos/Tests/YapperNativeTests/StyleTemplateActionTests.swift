@@ -164,7 +164,7 @@ struct StyleTemplateActionTests {
         _ = try await run(StyleApplyInput(templateID: "half-and-half", at: phrase("Signups"), until: nil,
                                           topMediaID: project.media[1].id), in: session)
         let span = try #require(session.project.resolvedLayoutSpans.first)
-        let result = try await run(StyleSplitInput(spanID: span.id, seam: 0.4, cameraZoom: 1.2, cameraFocusY: nil, visualInset: nil), in: session)
+        let result = try await run(StyleSplitInput(spanID: span.id, seam: 0.4, cameraZoom: 1.2, cameraFocusY: nil, visualInset: nil, cornerRadius: nil, cameraTop: nil), in: session)
         #expect(result.status == .applied, "\(result.message)")
         let moved = try #require(session.project.layoutSpan(span.id))
         #expect(moved.region == .below(seam: 0.4) && moved.cameraZoom == 1.2)
@@ -180,7 +180,7 @@ struct StyleTemplateActionTests {
         _ = try await run(StyleApplyInput(templateID: "half-and-half", at: nil, until: nil, topMediaID: project.media[1].id), in: session)
         let span = try #require(session.project.resolvedLayoutSpans.first)
         let first = try #require(session.project.topOverlay(of: span))
-        let result = try await run(StyleTopVisualInput(spanID: span.id, mediaID: project.media[0].id), in: session)
+        let result = try await run(StyleTopVisualInput(spanID: span.id, mediaID: project.media[0].id, color: nil, empty: nil, zoom: nil, focusX: nil, focusY: nil), in: session)
         #expect(result.status == .applied, "\(result.message)")
         let swapped = try #require(session.project.topOverlay(of: span))
         #expect(swapped.id == first.id && swapped.mediaID == project.media[0].id)

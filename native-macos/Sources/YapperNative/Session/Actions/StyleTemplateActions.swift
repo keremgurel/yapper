@@ -10,6 +10,9 @@ extension AppActionRegistry {
         registerStyleApply()
         registerStyleSplit()
         registerStyleTopVisual()
+        registerStyleBackground()
+        registerStyleTiming()
+        registerStyleRemove()
     }
 
     private func registerStyleOffer() {
@@ -64,31 +67,16 @@ extension AppActionRegistry {
             session.project.resolvedLayoutSpans.isEmpty ? .init(reason: "Lay a split over part of the video first.") : .available
         }) { session, input in
             guard let before = session.project.layoutSpan(input.spanID) else { throw AppActionError("That laid-out stretch no longer exists.") }
-            guard input.seam != nil || input.cameraZoom != nil || input.cameraFocusY != nil || input.visualInset != nil else {
-                throw AppActionError("Include seam, cameraZoom, cameraFocusY or visualInset.")
+            guard input.seam != nil || input.cameraZoom != nil || input.cameraFocusY != nil || input.visualInset != nil
+                || input.cornerRadius != nil || input.cameraTop != nil
+            else {
+                throw AppActionError("Include seam, cameraZoom, cameraFocusY, visualInset, cornerRadius or cameraTop.")
             }
             session.updateProject { $0.setSplit(input.spanID, input) }
             let after = session.project.layoutSpan(input.spanID)?.settings ?? before.settings
             let changes = try PropertyChanges.diff(targetID: input.spanID, before: before.settings, after: after, prefix: "split")
             let fields = PropertyChanges.fieldNames(changes).joined(separator: ", ")
             return AppActionMutation(message: changes.isEmpty ? "The split already looks like that." : "Split · \(fields)", changes: changes)
-        }
-    }
-
-    private func registerStyleTopVisual() {
-        register(StyleTopVisualInput.self, availability: { session in
-            session.project.resolvedLayoutSpans.isEmpty ? .init(reason: "Lay a split over part of the video first.") : .available
-        }) { session, input in
-            guard let span = session.project.layoutSpan(input.spanID), session.project.topBox(of: span) != nil else {
-                throw AppActionError("That stretch has no top area. Lay a split over it first.")
-            }
-            let media = try session.styleTopMedia(input.mediaID)
-            let before = session.project.topOverlay(of: span).flatMap { session.media(for: $0)?.name } ?? "empty"
-            let overlay = session.placeStyleTopVisual(media, in: span.id)
-            return AppActionMutation(
-                message: "Top half · \(media.name)",
-                changes: [.init(targetID: overlay?.id ?? span.id, property: "topVisual", before: before, after: media.name)]
-            )
         }
     }
 }
@@ -115,6 +103,7 @@ extension EditorSession {
                 guard let index = project.overlays?.firstIndex(where: { $0.id == existing.id }) else { return }
                 project.overlays![index].mediaID = media.id
                 project.overlays![index].sourceStart = 0
+                project.editSpan(spanID) { $0.topFrame = nil }
                 project.fitTopOverlay(of: spanID)
             }
             return project.topOverlay(of: span)
@@ -124,9 +113,7 @@ extension EditorSession {
                                         duration: max(0.1, media.isImage ? length : min(length, media.duration)))
         updateProject { project in
             project.overlays = (project.overlays ?? []) + [overlay]
-            if let index = project.layoutSpans?.firstIndex(where: { $0.id == spanID }) {
-                project.layoutSpans![index].topOverlayID = overlay.id
-            }
+            project.editSpan(spanID) { $0.topOverlayID = overlay.id; $0.topColor = nil; $0.topFrame = nil }
             project.fitTopOverlay(of: spanID)
         }
         return project.overlays?.first { $0.id == overlay.id }

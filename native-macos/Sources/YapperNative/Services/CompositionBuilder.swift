@@ -389,6 +389,7 @@ enum CompositionBuilder {
             renderSize: renderSize,
             media: project.media
         )
+        let spanPaints = LayoutSpanPaints.make(project, renderSize: renderSize)
         let instructions = instructions(
             segments: segments,
             lanes: lanes,
@@ -402,7 +403,8 @@ enum CompositionBuilder {
             backdrop: backdrop,
             backdropImage: backdropImage,
             backdropSpans: backdropSpans,
-            layoutBoundaries: project.layoutSpanBoundaries
+            layoutBoundaries: project.layoutSpanBoundaries,
+            spanPaints: spanPaints
         )
 
         // Stated, not inferred: see CompositionColorSpace. Taken from the take
@@ -458,7 +460,8 @@ enum CompositionBuilder {
                 backdrop: backdrop,
                 backdropImage: backdropImage,
                 backdropSpans: backdropSpans,
-                layoutBoundaries: project.layoutSpanBoundaries
+                layoutBoundaries: project.layoutSpanBoundaries,
+                spanPaints: spanPaints
             )
             : instructions
         if purpose.needsVisualLayers {
@@ -714,7 +717,8 @@ enum CompositionBuilder {
         backdrop: CIColor,
         backdropImage: CIImage? = nil,
         backdropSpans: [OverlayBackdropSpan] = [],
-        layoutBoundaries: [Double] = []
+        layoutBoundaries: [Double] = [],
+        spanPaints: [UUID: LayoutSpanPaint] = [:]
     ) -> [any AVVideoCompositionInstructionProtocol] {
         var keyframes: [Double] = segments.flatMap(\.keyframeTimes)
         keyframes += lanes.flatMap { $0.motion.values.flatMap(\.keyframeTimes) }
@@ -843,6 +847,27 @@ enum CompositionBuilder {
                     clipRadius: cameraRadius
                 )
             )
+            // Behind the speaker in a split: the top slot's colour, then the
+            // span's own background over the project backdrop.
+            if let layout, let paint = spanPaints[layout.id] {
+                if let fill = paint.topFill {
+                    placements.append(.init(source: .still(fill), transform: .identity))
+                }
+                switch paint.background {
+                case .frosted:
+                    placements.append(
+                        .init(
+                            source: segment.still.map { .still($0) } ?? .track(mainTrack.trackID),
+                            transform: segment.transform(atTimeline: start, span: nil),
+                            frost: true
+                        )
+                    )
+                case let .still(image):
+                    placements.append(.init(source: .still(image), transform: .identity))
+                case nil:
+                    break
+                }
+            }
             // The speaker again, cut out, over the overlays that asked to sit
             // behind them. The same transform as the copy underneath, or a
             // punch-in would move the picture and leave the cut-out behind.

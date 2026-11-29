@@ -80,6 +80,8 @@ struct MediaRow: View {
                 thumbnail: frame,
                 duration: media.isImage || media.isScene ? nil : media.duration
             )
+            // Dragged onto the top of a split in the preview, it fills it.
+            .onDrag { NSItemProvider(object: MediaDragPayload.text(for: media) as NSString) }
             MediaRowDetails(media: media, waveformProgress: waveformProgress, usage: usage)
         }
     }

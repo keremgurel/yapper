@@ -80,6 +80,8 @@ extension EditorProject {
         if let zoom = input.cameraZoom { span.cameraZoom = zoom }
         if let focus = input.cameraFocusY { span.cameraFocusY = focus }
         if let inset = input.visualInset { span.visualInset = min(0.15, max(0, inset)) }
+        if let radius = input.cornerRadius { span.cornerRadius = min(0.12, max(0, radius)) }
+        if let top = input.cameraTop, span.isCard { span.cameraTop = min(0.4, max(-0.4, top)) }
         layoutSpans![index] = span
         setSpanCaptionHeight(span)
         fitTopOverlay(of: id)
@@ -98,12 +100,12 @@ extension EditorProject {
     /// Captions spoken inside the span sit under its seam. Done as each
     /// caption's own height, so the inspector shows it and a caption moved by
     /// hand can be moved again.
-    private mutating func setSpanCaptionHeight(_ span: LayoutSpan) {
+    mutating func setSpanCaptionHeight(_ span: LayoutSpan) {
         let y = min(0.95, span.captionY ?? (span.region.y + Self.captionGapUnderSeam))
         editCaptions(in: span) { $0.override(with: TextStylePatch(y: y)) }
     }
 
-    private mutating func clearSpanCaptionHeight(_ span: LayoutSpan) {
+    mutating func clearSpanCaptionHeight(_ span: LayoutSpan) {
         editCaptions(in: span) { $0.clearOverrides(in: TextStylePatch(y: 0)) }
     }
 
