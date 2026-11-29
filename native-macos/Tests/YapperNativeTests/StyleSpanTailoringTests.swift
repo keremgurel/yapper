@@ -184,6 +184,27 @@ struct StyleSpanTailoringTests {
         _ = try await CompositionBuilder.build(project: session.project)
     }
 
+    @Test func blurredTakeFillsAroundTheCamera() async throws {
+        let (base, root) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let session = await session(base)
+        let span = try await split(at: "Signups", in: session)
+        _ = try await run(StyleBackgroundInput(spanID: span.id, kind: .blurredTake, color: nil, mediaID: nil), in: session)
+
+        var project = session.project
+        project.captionsEnabled = false
+        project.applyStyleBackdrop(ProjectBackdropInput(color: "#0000FF", preset: nil, presetColors: nil))
+        let built = try await CompositionBuilder.build(project: project)
+        let generator = AVAssetImageGenerator(asset: built.asset)
+        generator.videoComposition = built.playbackVideoComposition
+        generator.requestedTimeToleranceBefore = .zero
+        generator.requestedTimeToleranceAfter = .zero
+        let frame = try generator.copyCGImage(at: CMTime(seconds: 1.5, preferredTimescale: 600), actualTime: nil)
+        let above = try #require(frame.sample(x: frame.width / 2, y: frame.height / 4))
+        // The green take, dimmed, where the blue backdrop would otherwise be.
+        #expect(above.green > 40 && above.blue < 60 && above.green > above.blue, "blurred take above the seam: \(above)")
+    }
+
     @Test func timingMovesTheSplitAndItsCaptions() async throws {
         let (project, root) = try await fixture()
         defer { try? FileManager.default.removeItem(at: root) }
