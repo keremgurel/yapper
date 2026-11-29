@@ -502,7 +502,6 @@ private struct TransportBar: View {
                 Spacer(minLength: 0)
             }
 
-            PreviewGuidesToggle()
             PreviewZoomControl(zoom: $zoom)
 
             Button {

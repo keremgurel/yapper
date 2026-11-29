@@ -2,104 +2,47 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-private enum WorkbenchDockFocus {
-    case primary
-    case secondary
-}
-
+/// The open panes: one, or two side by side when there is room for both.
+///
+/// The tabs themselves live in the rail. Each pane is its own hosting view
+/// inside a split, so changing the tab in one pane leaves the other exactly
+/// as it was, divider included.
 struct WorkbenchPanel: View {
     @ObservedObject var session: EditorSession
-    @State private var selectedTab: WorkbenchTab = .media
-    @State private var secondaryTab: WorkbenchTab?
-    @State private var dockFocus: WorkbenchDockFocus = .primary
-    @State private var tabOrder = WorkbenchTab.allCases
-    @State private var panelDropTargeted = false
-    @State private var draggingTab: WorkbenchTab?
-    @State private var workbenchWidth: CGFloat = 0
-    /// Set when the creator closes the second pane by hand. Without it, the
-    /// pane would spring straight back the next time the panel is resized.
-    @State private var secondaryPaneDismissed = false
-    @AppStorage(WorkbenchCollapse.tabOrderKey) private var tabOrderRaw = ""
-    @AppStorage(WorkbenchCollapse.selectedTabKey) private var selectedTabRaw = WorkbenchTab.media.rawValue
-    @AppStorage(WorkbenchCollapse.storageKey) private var collapsed = false
+    @ObservedObject var tabs: WorkbenchTabsState
+    @State private var dropTargeted = false
 
-    /// Below this the two panes cannot both hold their 300pt minimum, so the
-    /// dock falls back to switching between them.
-    private static let splitPaneWidth: CGFloat = 720
+    /// Below this two panes cannot both hold their 260pt minimum, so only the
+    /// focused one shows.
+    private static let splitPaneWidth: CGFloat = 540
 
     var body: some View {
-        VStack(spacing: 0) {
-            workbenchTabStrip
+        GeometryReader { proxy in
+            ZStack {
+                // In steps, not points, so a divider drag does not rebuild the
+                // panes on every frame. See PaneSizeStep.
+                dock(width: PaneSizeStep.rounded(proxy.size.width))
 
-            GeometryReader { proxy in
-                ZStack {
-                    // In steps, not points. The dock reads this to pick between
-                    // one pane and two and to propose a split, neither of which
-                    // changes within a step, and handing it the raw width
-                    // rebuilt both panes and everything in them on every frame
-                    // of a divider drag. See PaneSizeStep.
-                    workbenchDock(width: PaneSizeStep.rounded(proxy.size.width))
-
-                    if panelDropTargeted {
-                        WorkbenchDropGuide()
-                            .transition(.opacity.combined(with: .scale(scale: 0.985)))
-                            .allowsHitTesting(false)
+                if dropTargeted {
+                    WorkbenchDropGuide()
+                        .transition(.opacity)
+                        .allowsHitTesting(false)
+                }
+            }
+            .contentShape(Rectangle())
+            .onDrop(
+                of: [UTType.utf8PlainText.identifier],
+                delegate: WorkbenchDropDelegate(isTargeted: $dropTargeted) { raw, location in
+                    guard let tab = WorkbenchTab(rawValue: raw) else { return }
+                    if location.x > proxy.size.width * 0.52 {
+                        tabs.openBeside(tab)
+                    } else {
+                        tabs.openHere(tab)
                     }
                 }
-                .contentShape(Rectangle())
-                .onDrop(
-                    of: [UTType.utf8PlainText.identifier],
-                    delegate: WorkbenchDropDelegate(
-                        isTargeted: $panelDropTargeted,
-                        onDrop: { raw, location in
-                            handlePanelDrop(raw, at: location, width: proxy.size.width)
-                        }
-                    )
-                )
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            )
         }
         .background(Color.panelBackground)
-        .background {
-            GeometryReader { proxy in
-                Color.clear
-                    .onAppear {
-                        workbenchWidth = PaneSizeStep.rounded(proxy.size.width)
-                        openSecondaryPaneIfRoomy()
-                    }
-                    // Stepped, and only written when the step changes. This is
-                    // `@State` on the panel, so a write here rebuilds the tab
-                    // strip, the dock and both panes: doing that per frame of a
-                    // divider drag, for a number only ever compared against
-                    // 720, was the most expensive thing a resize did.
-                    .onChange(of: proxy.size.width) { _, width in
-                        let stepped = PaneSizeStep.rounded(width)
-                        guard stepped != workbenchWidth else { return }
-                        workbenchWidth = stepped
-                        openSecondaryPaneIfRoomy()
-                    }
-            }
-        }
-        .coordinateSpace(name: "workbenchDock")
-        .onAppear {
-            restoreTabOrder()
-            if let tab = WorkbenchTab(rawValue: selectedTabRaw) { selectedTab = tab }
-        }
-        .onChange(of: selectedTab) { _, tab in selectedTabRaw = tab.rawValue }
-        .onChange(of: session.project.clips.isEmpty) { wasEmpty, isEmpty in
-            // The moment there is something on the timeline, Quick Edit is what
-            // the creator wants next. It opens beside whatever they were on
-            // rather than replacing it.
-            guard wasEmpty, !isEmpty else { return }
-            withAnimation(.easeOut(duration: 0.18)) { focusQuickEdit() }
-        }
-        .onChange(of: session.inspectorRequest) { _, request in
-            guard let request, let tab = WorkbenchTab(rawValue: request.tool) else { return }
-            withAnimation(.easeOut(duration: 0.14)) {
-                selectedTab = tab
-                dockFocus = .primary
-            }
-        }
         .overlay {
             if let stage = session.oneClickEditStage {
                 OneClickEditProgressOverlay(stage: stage, pace: session.oneClickEditPace)
@@ -109,152 +52,104 @@ struct WorkbenchPanel: View {
         .animation(.easeOut(duration: 0.16), value: session.oneClickEditStage)
     }
 
-    /// Two panes side by side, or one. Only offered when the panel is wide
-    /// enough to hold both.
     @ViewBuilder
-    private var splitPaneToggle: some View {
-        if workbenchWidth >= Self.splitPaneWidth {
-            let isSplit = secondaryTab != nil
-            Button {
-                if isSplit {
-                    closeSecondaryPane()
-                } else {
-                    withAnimation(.easeOut(duration: 0.18)) {
-                        secondaryPaneDismissed = false
-                        secondaryTab = companionTab(for: selectedTab)
-                    }
-                }
-            } label: {
-                StudioGlyph(.splitPane, size: 16)
-                    .foregroundStyle(isSplit ? Color.primary : Color.studioTextMuted)
-                    .frame(width: 28, height: 28)
-                    .background(
-                        isSplit ? Color.studioSelectedFill : Color.clear,
-                        in: RoundedRectangle(cornerRadius: StudioRadius.control, style: .continuous)
-                    )
-                    .contentShape(Rectangle())
+    private func dock(width: CGFloat) -> some View {
+        if tabs.secondary != nil, width >= Self.splitPaneWidth {
+            NativeSplitPanes(
+                isVertical: true,
+                minimumFirst: 260,
+                minimumSecond: 260,
+                defaultFraction: 0.5,
+                defaultsKey: "workbenchPaneFraction"
+            ) {
+                WorkbenchPane(session: session, tabs: tabs, slot: .primary)
+            } second: {
+                WorkbenchPane(session: session, tabs: tabs, slot: .secondary)
             }
-            .buttonStyle(.studioPlain)
-            .help(isSplit ? "Show one pane" : "Show two panes side by side")
-            .accessibilityLabel("Two panes")
-            .accessibilityAddTraits(isSplit ? .isSelected : [])
-            .padding(.horizontal, 10)
-            .frame(maxHeight: .infinity)
-            .background(Color.panelBackground)
+        } else {
+            WorkbenchPane(
+                session: session,
+                tabs: tabs,
+                slot: tabs.secondary != nil && tabs.focused == .secondary ? .secondary : .primary
+            )
+        }
+    }
+}
+
+/// One pane: a header that says which tab it is with a close button, and the
+/// tab itself.
+struct WorkbenchPane: View {
+    @ObservedObject var session: EditorSession
+    @ObservedObject var tabs: WorkbenchTabsState
+    let slot: WorkbenchTabsState.Slot
+
+    var body: some View {
+        if let tab = tabs.tab(in: slot) {
+            VStack(spacing: 0) {
+                header(for: tab)
+                WorkbenchTabContent(session: session, tab: tab)
+                    .environment(\.showsPaneTitle, false)
+                    // A different tab is a different view, shown at once, the
+                    // way a tab is.
+                    .id(tab)
+                    .transaction { $0.animation = nil }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            .simultaneousGesture(TapGesture().onEnded { tabs.focus(slot) })
+        } else {
+            Color.panelBackground
         }
     }
 
-    /// Folds the panels down to a rail of icons.
-    private var collapseButton: some View {
-        Button {
-            withAnimation(.easeOut(duration: 0.18)) { collapsed = true }
-        } label: {
-            StudioGlyph(.panelsCollapse, size: 16)
-                .foregroundStyle(Color.studioTextMuted)
-                .frame(width: 28, height: 28)
+    private var isFocused: Bool { tabs.secondary == nil || tabs.focused == slot }
+
+    private func header(for tab: WorkbenchTab) -> some View {
+        HStack(spacing: 8) {
+            StudioGlyph(tab.glyph, size: 15)
+            Text(tab.rawValue)
+                .font(.studioBodyStrong)
+                .lineLimit(1)
+            Spacer(minLength: 8)
+            WorkbenchPaneCloseButton { tabs.close(slot) }
+        }
+        .foregroundStyle(isFocused ? Color.primary : Color.studioTextMuted)
+        .padding(.leading, 14)
+        .padding(.trailing, 8)
+        .frame(height: 38)
+        .overlay(alignment: .bottom) {
+            Rectangle().fill(Color.studioLine).frame(height: 1)
+        }
+    }
+}
+
+private struct WorkbenchPaneCloseButton: View {
+    let action: () -> Void
+    @State private var isHovering = false
+
+    var body: some View {
+        Button(action: action) {
+            StudioGlyph(.close, size: 12)
+                .foregroundStyle(isHovering ? Color.primary : Color.studioTextMuted)
+                .frame(width: 24, height: 24)
+                .background(
+                    isHovering ? Color.studioFaintFill : Color.clear,
+                    in: RoundedRectangle(cornerRadius: StudioRadius.control, style: .continuous)
+                )
                 .contentShape(Rectangle())
         }
         .buttonStyle(.studioPlain)
-        .studioHoverTip("Hide panels", shortcut: "⌘\\")
-        .accessibilityLabel("Hide panels")
-        .padding(.leading, 8)
-        .frame(maxHeight: .infinity)
-        .background(Color.panelBackground)
-        .zIndex(5)
+        .onHover { isHovering = $0 }
+        .help("Close")
+        .accessibilityLabel("Close pane")
     }
+}
 
-    private var workbenchTabStrip: some View {
-        ScrollViewReader { scrollProxy in
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 2) {
-                    ForEach(tabOrder) { tab in
-                        Button {
-                            withAnimation(.easeOut(duration: 0.14)) {
-                                if secondaryTab == tab {
-                                    dockFocus = .secondary
-                                } else {
-                                    selectedTab = tab
-                                    dockFocus = .primary
-                                }
-                            }
-                        } label: {
-                            WorkbenchTabLabel(tab: tab, isActive: isTabActive(tab))
-                        }
-                        .buttonStyle(.studioPlain)
-                        .help(tab.purpose)
-                        .opacity(draggingTab == tab ? 0.58 : 1)
-                        .id(tab.id)
-                        .highPriorityGesture(tabDragGesture(for: tab))
-                        .onDrag {
-                            let provider = NSItemProvider(object: tab.rawValue as NSString)
-                            provider.suggestedName = tab.rawValue
-                            return provider
-                        } preview: {
-                            HStack(spacing: 7) {
-                                StudioGlyph(tab.glyph, size: 16)
-                                Text(tab.rawValue).font(.studioBodyStrong)
-                            }
-                            .padding(.horizontal, 12)
-                            .frame(height: 38)
-                            .background(.regularMaterial)
-                            .clipShape(RoundedRectangle(cornerRadius: StudioRadius.field, style: .continuous))
-                        }
-                        .onDrop(
-                            of: [UTType.utf8PlainText.identifier],
-                            delegate: WorkbenchDropDelegate(
-                                onDrop: { raw, _ in
-                                    _ = reorderTab(raw, before: tab)
-                                }
-                            )
-                        )
-                    }
-                }
-                .padding(.horizontal, 8)
-            }
-            .safeAreaInset(edge: .leading, spacing: 0) { collapseButton }
-            .safeAreaInset(edge: .trailing, spacing: 0) { splitPaneToggle }
-            .frame(height: WorkbenchTabLabel.height + 8)
-            .background(Color.panelBackground)
-            .overlay(alignment: .bottom) {
-                Rectangle().fill(Color.studioLine).frame(height: 1)
-            }
-            .onChange(of: selectedTab) { _, tab in
-                withAnimation(.easeOut(duration: 0.18)) {
-                    scrollProxy.scrollTo(tab.id, anchor: .center)
-                }
-            }
-            .onChange(of: secondaryTab) { _, tab in
-                guard let tab else { return }
-                withAnimation(.easeOut(duration: 0.18)) {
-                    scrollProxy.scrollTo(tab.id, anchor: .center)
-                }
-            }
-        }
-    }
+/// What a tab shows.
+struct WorkbenchTabContent: View {
+    @ObservedObject var session: EditorSession
+    let tab: WorkbenchTab
 
-    /// Two panes when there is room, otherwise the one in focus. A pane has
-    /// no title bar of its own: the highlighted tab above and the heading
-    /// inside already say what it is, and a third label said it again.
-    @ViewBuilder
-    private func workbenchDock(width: CGFloat) -> some View {
-        if let secondaryTab, width >= Self.splitPaneWidth {
-            HSplitView {
-                workbenchContent(for: selectedTab)
-                    .frame(minWidth: 300, idealWidth: width * 0.5, maxHeight: .infinity)
-                    .onTapGesture { dockFocus = .primary }
-                workbenchContent(for: secondaryTab)
-                    .frame(minWidth: 300, idealWidth: width * 0.5, maxHeight: .infinity)
-                    .onTapGesture { dockFocus = .secondary }
-            }
-        } else if let secondaryTab, dockFocus == .secondary {
-            workbenchContent(for: secondaryTab)
-        } else {
-            workbenchContent(for: selectedTab)
-        }
-    }
-
-    @ViewBuilder
-    private func workbenchContent(for tab: WorkbenchTab) -> some View {
+    var body: some View {
         switch tab {
         case .media:
             MediaWorkbench(session: session)
@@ -280,208 +175,7 @@ struct WorkbenchPanel: View {
             CaptionWorkbenchView(session: session)
         case .filters:
             FiltersWorkbench(session: session)
-        default:
-            FeatureWorkbench(tab: tab)
         }
-    }
-
-    /// The tabs whose panes are on screen: both in a split, otherwise only
-    /// the one in focus.
-    private func isTabActive(_ tab: WorkbenchTab) -> Bool {
-        if workbenchWidth >= Self.splitPaneWidth {
-            return tab == selectedTab || tab == secondaryTab
-        }
-        return tab == (dockFocus == .secondary ? secondaryTab ?? selectedTab : selectedTab)
-    }
-
-    private func tabDragGesture(for tab: WorkbenchTab) -> some Gesture {
-        DragGesture(minimumDistance: 5, coordinateSpace: .named("workbenchDock"))
-            .onChanged { value in
-                draggingTab = tab
-                withAnimation(.easeOut(duration: 0.1)) {
-                    panelDropTargeted = value.location.y > WorkbenchTabLabel.height + 8
-                }
-            }
-            .onEnded { value in
-                defer {
-                    draggingTab = nil
-                    withAnimation(.easeOut(duration: 0.1)) {
-                        panelDropTargeted = false
-                    }
-                }
-
-                if value.location.y > WorkbenchTabLabel.height + 8 {
-                    handlePanelDrop(
-                        tab.rawValue,
-                        at: value.location,
-                        width: max(1, workbenchWidth)
-                    )
-                } else if let target = tabTarget(at: value.location.x) {
-                    _ = reorderTab(tab.rawValue, before: target)
-                }
-            }
-    }
-
-    private func tabTarget(at x: CGFloat) -> WorkbenchTab? {
-        var cursor: CGFloat = 8
-        for tab in tabOrder {
-            let width = tab.stripWidth
-            if x < cursor + width { return tab }
-            cursor += width + 2
-        }
-        return tabOrder.last
-    }
-
-    private func closeSecondaryPane() {
-        withAnimation(.easeOut(duration: 0.16)) {
-            secondaryTab = nil
-            secondaryPaneDismissed = true
-            dockFocus = .primary
-        }
-    }
-
-    /// Fills the second pane as soon as the panel is wide enough to show two
-    /// side by side, so the space is never wasted on one tab.
-    private func openSecondaryPaneIfRoomy() {
-        guard
-            workbenchWidth >= Self.splitPaneWidth,
-            secondaryTab == nil,
-            !secondaryPaneDismissed
-        else { return }
-        withAnimation(.easeOut(duration: 0.18)) {
-            secondaryTab = companionTab(for: selectedTab)
-        }
-    }
-
-    /// The tab that pairs naturally with another: the one you reach for next.
-    private func companionTab(for tab: WorkbenchTab) -> WorkbenchTab {
-        switch tab {
-        case .quick, .media, .filters, .styles: .transcript
-        case .transcript, .captions, .audio, .text, .overlays, .video: .quick
-        }
-    }
-
-    /// Brings Quick Edit forward once there is footage to work on. When a
-    /// second pane is free it opens the Transcript beside it, which is the pane
-    /// worth watching while a 1-Click Edit runs.
-    private func focusQuickEdit() {
-        if secondaryTab == .quick {
-            dockFocus = .secondary
-            return
-        }
-        if selectedTab != .quick {
-            selectedTab = .quick
-        }
-        dockFocus = .primary
-        if secondaryTab == nil, workbenchWidth >= Self.splitPaneWidth, !secondaryPaneDismissed {
-            secondaryTab = .transcript
-        }
-    }
-
-    private func handlePanelDrop(_ raw: String, at location: CGPoint, width: CGFloat) {
-        guard let tab = WorkbenchTab(rawValue: raw) else { return }
-        withAnimation(.easeOut(duration: 0.18)) {
-            if location.x > width * 0.52 {
-                if tab != selectedTab {
-                    secondaryTab = tab
-                    dockFocus = .secondary
-                }
-            } else {
-                selectedTab = tab
-                if secondaryTab == tab { secondaryTab = nil }
-                dockFocus = .primary
-            }
-        }
-    }
-
-    private func reorderTab(_ raw: String, before target: WorkbenchTab) -> Bool {
-        guard let moving = WorkbenchTab(rawValue: raw), moving != target,
-              let sourceIndex = tabOrder.firstIndex(of: moving),
-              let targetIndex = tabOrder.firstIndex(of: target)
-        else { return false }
-        withAnimation(.easeOut(duration: 0.16)) {
-            tabOrder.remove(at: sourceIndex)
-            let insertionIndex = sourceIndex < targetIndex ? targetIndex - 1 : targetIndex
-            tabOrder.insert(moving, at: insertionIndex)
-            tabOrderRaw = tabOrder.map(\.rawValue).joined(separator: "|")
-        }
-        return true
-    }
-
-    private func restoreTabOrder() {
-        let restored = tabOrderRaw
-            .split(separator: "|")
-            .compactMap { WorkbenchTab(rawValue: String($0)) }
-        let unique = restored.reduce(into: [WorkbenchTab]()) { result, tab in
-            if !result.contains(tab) { result.append(tab) }
-        }
-        tabOrder = unique + WorkbenchTab.allCases.filter { !unique.contains($0) }
-    }
-}
-
-private struct WorkbenchDropDelegate: DropDelegate {
-    var isTargeted: Binding<Bool>?
-    let onDrop: (String, CGPoint) -> Void
-
-    init(
-        isTargeted: Binding<Bool>? = nil,
-        onDrop: @escaping (String, CGPoint) -> Void
-    ) {
-        self.isTargeted = isTargeted
-        self.onDrop = onDrop
-    }
-
-    func validateDrop(info: DropInfo) -> Bool {
-        info.hasItemsConforming(to: [UTType.utf8PlainText])
-    }
-
-    func dropEntered(info: DropInfo) {
-        isTargeted?.wrappedValue = true
-    }
-
-    func dropExited(info: DropInfo) {
-        isTargeted?.wrappedValue = false
-    }
-
-    func dropUpdated(info: DropInfo) -> DropProposal? {
-        DropProposal(operation: .move)
-    }
-
-    func performDrop(info: DropInfo) -> Bool {
-        defer { isTargeted?.wrappedValue = false }
-        guard let provider = info.itemProviders(for: [UTType.utf8PlainText]).first,
-              let raw = provider.suggestedName
-        else { return false }
-        onDrop(raw, info.location)
-        return true
-    }
-}
-
-private struct WorkbenchDropGuide: View {
-    var body: some View {
-        HStack(spacing: 8) {
-            dropZone("Open here", icon: "rectangle")
-            dropZone("Open beside", icon: "rectangle.split.2x1")
-        }
-        .padding(12)
-        .background(Color.panelBackground.opacity(0.82))
-    }
-
-    private func dropZone(_ title: String, icon: String) -> some View {
-        VStack(spacing: 8) {
-            Image(systemName: icon)
-                .font(.system(size: 22, weight: .medium))
-            Text(title)
-                .font(.studioBodyStrong)
-        }
-        .foregroundStyle(Color.studioAccent)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.studioAccent.opacity(0.08))
-        .overlay(
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .stroke(Color.studioAccent.opacity(0.65), style: StrokeStyle(lineWidth: 1, dash: [6, 4]))
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
     }
 }
 
@@ -704,79 +398,6 @@ private struct TextLayerChip: View {
             .clipShape(RoundedRectangle(cornerRadius: 7))
         }
         .buttonStyle(.studioPlain)
-    }
-}
-
-private struct ChoiceButton: View {
-    let title: String
-    let selected: Bool
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            Text(title)
-                .font(.studioCaptionStrong)
-                .padding(.horizontal, 10)
-                .frame(height: 31)
-                .background(selected ? Color.studioSelectedFill : Color.studioFaintFill)
-                .overlay {
-                    RoundedRectangle(cornerRadius: 6)
-                        .stroke(selected ? Color.studioAccent.opacity(0.78) : Color.studioLine, lineWidth: 1)
-                }
-                .clipShape(RoundedRectangle(cornerRadius: 6))
-        }
-        .buttonStyle(.studioPlain)
-    }
-}
-
-private struct FeatureWorkbench: View {
-    let tab: WorkbenchTab
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .top, spacing: 12) {
-                StudioGlyph(tab.glyph, size: 22)
-                    .foregroundStyle(Color.primary)
-                    .frame(width: 28)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(tab.rawValue)
-                        .font(.studioSectionTitle)
-                    Text(featureDescription)
-                        .font(.studioCaption)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-
-            Text("Controls will appear here when this tool is selected. They remain attached to the native timeline and never replace your edit.")
-                .font(.studioCaption)
-                .foregroundStyle(.secondary)
-                .padding(14)
-                .frame(maxWidth: 440, alignment: .leading)
-                .background(Color.raisedBackground)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8)
-                        .stroke(Color.studioLine, lineWidth: 1)
-                )
-                .clipShape(RoundedRectangle(cornerRadius: 8))
-        }
-        .padding(16)
-        .inspectorPane(maxWidth: 560)
-    }
-
-    private var featureDescription: String {
-        switch tab {
-        case .audio:
-            "Upload audio, add sound effects, and adjust track volume."
-        case .text:
-            "Add freely positioned text layers and text hooks."
-        case .captions:
-            "Generate and style spoken captions without blocking the preview."
-        case .filters:
-            "Apply visual adjustments to selected clips or the full timeline."
-        default:
-            "Edit this part of the project from a focused properties pane."
-        }
     }
 }
 

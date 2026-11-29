@@ -7,6 +7,7 @@ struct TimelineIconButton: View {
     var shortcut: String?
     /// A switch that is on draws a filled tile; an action leaves this nil.
     var isOn: Bool?
+    var tipEdge: StudioHoverTip.Edge = .below
     let action: () -> Void
 
     @Environment(\.isEnabled) private var isEnabled
@@ -25,7 +26,7 @@ struct TimelineIconButton: View {
         .buttonStyle(.studioPlain)
         .opacity(isEnabled ? 1 : 0.34)
         .onHover { isHovering = $0 }
-        .studioHoverTip(title, shortcut: shortcut)
+        .studioHoverTip(title, shortcut: shortcut, edge: tipEdge)
         .accessibilityLabel(title)
     }
 

@@ -10,6 +10,7 @@ struct WorkbenchPaneHeader<Actions: View>: View {
     let title: String
     var detail: String?
     @ViewBuilder var actions: Actions
+    @Environment(\.showsPaneTitle) private var showsTitle
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
@@ -28,8 +29,10 @@ struct WorkbenchPaneHeader<Actions: View>: View {
 
     private var words: some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text(title)
-                .font(.studioSectionTitle)
+            if showsTitle {
+                Text(title)
+                    .font(.studioSectionTitle)
+            }
             if let detail {
                 Text(detail)
                     .font(.studioCaption)

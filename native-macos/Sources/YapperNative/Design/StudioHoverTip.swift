@@ -8,7 +8,7 @@ import SwiftUI
 /// this one comes up after a short pause and sits below the button. The parent
 /// has to draw it above its siblings (`zIndex`) for it to show over them.
 struct StudioHoverTip: ViewModifier {
-    enum Edge { case below, trailing }
+    enum Edge { case below, belowLeading, trailing }
 
     let title: String
     let shortcut: String?
@@ -31,19 +31,29 @@ struct StudioHoverTip: ViewModifier {
                 }
             }
             .simultaneousGesture(TapGesture().onEnded { isShowing = false })
-            .overlay(alignment: edge == .below ? .bottom : .trailing) {
+            .overlay(alignment: overlayAlignment) {
                 if isShowing {
                     label
                         .fixedSize()
                         // Trailing: the label's own leading edge is pinned a
                         // little past the button's trailing edge.
                         .alignmentGuide(HorizontalAlignment.trailing) { $0[.leading] - 8 }
-                        .offset(y: edge == .below ? 30 : 0)
+                        .offset(y: edge == .trailing ? 0 : 30)
                         .allowsHitTesting(false)
                         .transition(.opacity)
                 }
             }
             .accessibilityHint(shortcut.map { "\(title). Keyboard shortcut: \($0)" } ?? title)
+    }
+
+    /// Centred under the button, or flush with its left edge for a button at
+    /// the left of the window, where a centred label would be cut off.
+    private var overlayAlignment: Alignment {
+        switch edge {
+        case .below: .bottom
+        case .belowLeading: .bottomLeading
+        case .trailing: .trailing
+        }
     }
 
     private var label: some View {

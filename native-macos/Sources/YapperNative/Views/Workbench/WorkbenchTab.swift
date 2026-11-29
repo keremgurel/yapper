@@ -4,15 +4,15 @@ import SwiftUI
 enum WorkbenchTab: String, CaseIterable, Identifiable {
     case media = "Media"
     case quick = "Quick Edit"
+    case transcript = "Transcript"
+    case captions = "Captions"
     /// Ready-made looks from the style library, applied in one tap.
     case styles = "Styles"
-    case transcript = "Transcript"
     /// The speaker's own picture: how it sits in the frame, and how it moves.
     case video = "Video"
     case audio = "Audio"
     case text = "Text"
     case overlays = "Overlays"
-    case captions = "Captions"
     case filters = "Filters"
 
     var id: String { rawValue }
@@ -47,7 +47,4 @@ enum WorkbenchTab: String, CaseIterable, Identifiable {
         case .filters: "Colour looks for the whole video"
         }
     }
-
-    /// Width of the tab in the strip. Quick Edit is two words.
-    var stripWidth: CGFloat { self == .quick ? 78 : 64 }
 }

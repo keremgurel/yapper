@@ -1,80 +1,97 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
-/// The panels folded down to their icons, down the left edge of the editor.
+/// The editor's tabs, down the left edge, always there.
 ///
-/// Clicking an icon unfolds the panels on that tab. The order is the one the
-/// tab strip was dragged into.
+/// A click shows the tab in the focused pane; a click on the tab that pane
+/// already shows closes it. Dragging a tab onto the panels opens it there or
+/// beside, and dragging it up or down the rail reorders it.
 struct WorkbenchRail: View {
-    @AppStorage(WorkbenchCollapse.storageKey) private var collapsed = false
-    @AppStorage(WorkbenchCollapse.selectedTabKey) private var selectedTabRaw = WorkbenchTab.media.rawValue
-    @AppStorage(WorkbenchCollapse.tabOrderKey) private var tabOrderRaw = ""
+    @ObservedObject var session: EditorSession
+    @ObservedObject var tabs: WorkbenchTabsState
 
-    static let width: CGFloat = 48
+    static let width: CGFloat = 68
 
     var body: some View {
-        VStack(spacing: 2) {
-            railButton(title: "Show panels", glyph: .panelsCollapse, shortcut: "⌘\\", mirrored: true) {
-                unfold()
-            }
-            Rectangle().fill(Color.studioLine).frame(width: 24, height: 1).padding(.vertical, 6)
-            ForEach(tabs) { tab in
-                railButton(title: tab.rawValue, glyph: tab.glyph) {
-                    selectedTabRaw = tab.rawValue
-                    unfold()
+        ScrollView(.vertical, showsIndicators: false) {
+            VStack(spacing: 2) {
+                ForEach(tabs.order) { tab in
+                    Button {
+                        tabs.select(tab)
+                    } label: {
+                        WorkbenchRailItem(tab: tab, state: state(of: tab))
+                    }
+                    .buttonStyle(.studioPlain)
+                    .help(help(for: tab))
+                    .accessibilityLabel(tab.rawValue)
+                    .accessibilityAddTraits(tabs.slot(of: tab) != nil ? .isSelected : [])
+                    .onDrag {
+                        let provider = NSItemProvider(object: tab.rawValue as NSString)
+                        provider.suggestedName = tab.rawValue
+                        return provider
+                    }
+                    .onDrop(
+                        of: [UTType.utf8PlainText.identifier],
+                        delegate: WorkbenchDropDelegate { raw, _ in
+                            guard let moving = WorkbenchTab(rawValue: raw) else { return }
+                            tabs.move(moving, before: tab)
+                        }
+                    )
                 }
             }
-            Spacer(minLength: 0)
+            .padding(.vertical, 8)
         }
-        .padding(.top, 8)
         .frame(width: Self.width)
         .frame(maxHeight: .infinity)
         .background(Color.panelBackground)
-        .zIndex(10)
+        .onChange(of: session.inspectorRequest) { _, request in
+            guard let request, let tab = WorkbenchTab(rawValue: request.tool) else { return }
+            tabs.show(tab)
+        }
+        .onChange(of: session.project.clips.isEmpty) { wasEmpty, isEmpty in
+            // The moment there is footage, Quick Edit is what comes next.
+            guard wasEmpty, !isEmpty else { return }
+            tabs.show(.quick)
+        }
     }
 
-    private var tabs: [WorkbenchTab] {
-        let stored = tabOrderRaw.split(separator: "|").compactMap { WorkbenchTab(rawValue: String($0)) }
-        var seen = Set<WorkbenchTab>()
-        let unique = stored.filter { seen.insert($0).inserted }
-        return unique + WorkbenchTab.allCases.filter { !unique.contains($0) }
+    private func state(of tab: WorkbenchTab) -> WorkbenchRailItem.State {
+        guard let slot = tabs.slot(of: tab) else { return .closed }
+        return slot == tabs.focused || tabs.secondary == nil ? .focused : .open
     }
 
-    private func unfold() {
-        withAnimation(.easeOut(duration: 0.18)) { collapsed = false }
-    }
-
-    private func railButton(
-        title: String,
-        glyph: StudioGlyphKind,
-        shortcut: String? = nil,
-        mirrored: Bool = false,
-        action: @escaping () -> Void
-    ) -> some View {
-        RailIcon(glyph: glyph, mirrored: mirrored, action: action)
-            .studioHoverTip(title, shortcut: shortcut, edge: .trailing)
-            .accessibilityLabel(title)
+    private func help(for tab: WorkbenchTab) -> String {
+        tabs.slot(of: tab) == nil ? tab.purpose : "\(tab.purpose). Click again to close."
     }
 }
 
-private struct RailIcon: View {
-    let glyph: StudioGlyphKind
-    let mirrored: Bool
-    let action: () -> Void
-    @State private var isHovering = false
+struct WorkbenchRailItem: View {
+    enum State { case closed, open, focused }
+
+    let tab: WorkbenchTab
+    let state: State
+    @SwiftUI.State private var isHovering = false
 
     var body: some View {
-        Button(action: action) {
-            StudioGlyph(glyph, size: 18)
-                .scaleEffect(x: mirrored ? -1 : 1, y: 1)
-                .foregroundStyle(isHovering ? Color.primary : Color.studioTextMuted)
-                .frame(width: 36, height: 32)
-                .background(
-                    isHovering ? Color.studioFaintFill : Color.clear,
-                    in: RoundedRectangle(cornerRadius: StudioRadius.control, style: .continuous)
-                )
-                .contentShape(Rectangle())
+        VStack(spacing: 4) {
+            StudioGlyph(tab.glyph, size: 18)
+            Text(tab.rawValue)
+                .font(.studioCaptionStrong)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
         }
-        .buttonStyle(.studioPlain)
+        .foregroundStyle(state == .closed && !isHovering ? Color.studioTextMuted : Color.primary)
+        .frame(width: WorkbenchRail.width - 8, height: 50)
+        .background(fill, in: RoundedRectangle(cornerRadius: StudioRadius.field, style: .continuous))
+        .contentShape(Rectangle())
         .onHover { isHovering = $0 }
+    }
+
+    private var fill: Color {
+        switch state {
+        case .focused: .studioSelectedFill
+        case .open: .studioFaintFill
+        case .closed: isHovering ? .studioFaintFill : .clear
+        }
     }
 }
