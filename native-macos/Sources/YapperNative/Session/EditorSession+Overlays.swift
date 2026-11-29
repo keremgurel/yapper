@@ -45,6 +45,7 @@ extension EditorSession {
             // Stored, not visible: hiding the captions must not take away the row
             // carrying the eye that shows them again.
             hasCaptions: hasCaptions,
+            hasLayout: !project.resolvedLayoutSpans.isEmpty,
             audioTrackCount: AudioTracks.count(for: project.audioLayers ?? [])
         )
     }
@@ -218,6 +219,21 @@ extension EditorSession {
     @discardableResult
     func commitOverlayEdit(_ updated: ProjectOverlay, leadingTrim: Bool = false) -> Task<AppActionResult?, Never> {
         guard let existing = overlays.first(where: { $0.id == updated.id }) else { return Task { nil } }
+        // A picture in a layout box is moved as its box, or the layout would
+        // put it back the next time it fits its pictures.
+        if let span = project.layoutSpan(owningOverlay: updated.id), let layer = span.layer(showing: updated.id) {
+            let box = OverlayBox(x: updated.x, y: updated.y, width: updated.width, height: updated.height)
+            guard box != OverlayBox(x: existing.x, y: existing.y, width: existing.width, height: existing.height) else {
+                return Task { nil }
+            }
+            let change = LayoutBoxInput.change(x: box.x, y: box.y, width: box.width, height: box.height)
+            return Task {
+                await performAppAction(LayoutSetLayerInput(
+                    spanID: span.id, layerID: layer.id, box: change,
+                    mediaID: nil, color: nil, empty: nil, behindTake: nil
+                ))
+            }
+        }
         // A lane the drop asked for but that is busy at the new time is not
         // worth refusing a drag over: without it, the action settles the
         // overlay on the lowest free lane, as it does for any retime.

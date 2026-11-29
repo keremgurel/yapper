@@ -46,6 +46,10 @@ struct TimelineTrackRail: View {
                 captionRow
             }
 
+            if layout.hasLayout {
+                TrackRailRow(glyph: .splitPane, name: "Layouts", height: TimelineRowLayout.layoutRowHeight)
+            }
+
             videoRow
 
             // One row per audio lane, so the rail stays a column of equals

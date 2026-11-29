@@ -40,14 +40,7 @@ extension EditorSession {
             "canUndo": .bool(canUndo), "canRedo": .bool(canRedo),
             "videoTrackVolume": .number(project.resolvedVideoTrackVolume),
             "speechAvailable": .bool(!TimelineCue.words(in: project).isEmpty),
-            "layoutSpans": .array(project.resolvedLayoutSpans.compactMap { span in
-                guard let extent = project.timelineExtent(of: span) else { return nil }
-                return .object(["id": .string(span.id.uuidString), "templateID": .string(span.templateID),
-                    "start": .number(extent.lowerBound), "end": .number(extent.upperBound),
-                    "seam": .number(span.region.y), "cameraZoom": .number(span.cameraZoom),
-                    "cameraFocusY": .number(span.cameraFocusY),
-                    "topVisual": project.topOverlay(of: span).flatMap { overlay in project.media.first { $0.id == overlay.mediaID }?.name }.map(ActionJSON.string) ?? .null])
-            }),
+            "layoutSpans": .array(project.layoutSpanContext),
             "media": .array(project.media.map { media in .object(["id": .string(media.id.uuidString), "name": .string(media.name),
                 "duration": .number(media.duration), "width": .number(Double(media.width)), "height": .number(Double(media.height)),
                 "kind": .string(media.isScene ? "scene" : media.isImage ? "image" : "video"),

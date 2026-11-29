@@ -312,6 +312,9 @@ struct ProjectOverlay: Codable, Equatable, Identifiable, Sendable {
     /// the picture: the top half of a split. Drawn with square corners and no
     /// shadow, like an overlay cut to the whole frame. `nil` reads as off.
     var flush: Bool?
+    /// Rounding of the corners as a fraction of the frame's width, for a box
+    /// in a layout. `nil` uses the standard card corners.
+    var cornerRadius: Double?
 
     init(
         id: UUID = UUID(),

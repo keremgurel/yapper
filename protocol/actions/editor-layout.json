@@ -1,0 +1,216 @@
+{
+  "description": "Layouts on the open project, built from boxes: where the take sits and how it is framed, and the pictures, clips and colours around it. Any arrangement a creator asks for is made from these, with or without a template to start from.",
+  "runtime": "client",
+  "actions": [
+    {
+      "id": "editor.layout.create",
+      "symbol": "layoutCreate",
+      "description": "Give a stretch of the video its own layout, starting from the take filling the frame, so it can then be rearranged: for example \"make me bigger and centred for the first sentence\" is create on those words with a take box. at and until are the same phrase anchors editor.overlays.add takes; leave both out for the whole video. take changes the take's box straight away. Replaces any layout already on those words. Read the new spanID from layoutSpans afterwards.",
+      "input": "LayoutCreateInput",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true
+    },
+    {
+      "id": "editor.layout.setTake",
+      "symbol": "layoutTake",
+      "description": "Move, resize or reframe the take in one laid-out stretch (spanID from layoutSpans): box changes where it sits, fill or fit, how close it is cropped, which part of the speaker stays in view, and its corners. popOut draws the speaker's cut-out again over the top edge of a box that does not reach the top of the frame, so a raised hand comes out past it. The captions spoken in that stretch follow the top of the take's box.",
+      "input": "LayoutTakeInput",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true
+    },
+    {
+      "id": "editor.layout.addLayer",
+      "symbol": "layoutAddLayer",
+      "description": "Add a box to one laid-out stretch (spanID): mediaID puts imported media in it (a picture, clip or generated overlay from the media list), color fills it with a flat colour, and neither leaves it empty for the creator to drop something on. fit fill crops the picture to the box; fit fit shows it whole, which is what \"don't crop my chart\" means. behindTake draws it under the take, as a screen recording under a face cam.",
+      "input": "LayoutAddLayerInput",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true
+    },
+    {
+      "id": "editor.layout.setLayer",
+      "symbol": "layoutSetLayer",
+      "description": "Change one box of a laid-out stretch (spanID, layerID from that span's layers in layoutSpans): box moves, resizes and reframes it, mediaID, color or empty changes what it holds, behindTake puts it under or over the take. Send only what changes, and at most one of mediaID, color or empty.",
+      "input": "LayoutSetLayerInput",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true
+    },
+    {
+      "id": "editor.layout.removeLayer",
+      "symbol": "layoutRemoveLayer",
+      "description": "Take one box out of a laid-out stretch (spanID, layerID), with the picture in it.",
+      "input": "LayoutRemoveLayerInput",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true
+    }
+  ],
+  "$defs": {
+    "LayoutCreateInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/TimelineAnchorInput"
+        },
+        "until": {
+          "$ref": "#/$defs/TimelineAnchorInput"
+        },
+        "take": {
+          "$ref": "#/$defs/LayoutBoxInput"
+        }
+      }
+    },
+    "LayoutTakeInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spanID"],
+      "properties": {
+        "spanID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "box": {
+          "$ref": "#/$defs/LayoutBoxInput"
+        },
+        "popOut": {
+          "type": "boolean"
+        }
+      }
+    },
+    "LayoutAddLayerInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spanID", "box"],
+      "properties": {
+        "spanID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "box": {
+          "$ref": "#/$defs/LayoutBoxInput"
+        },
+        "mediaID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "color": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 9,
+          "description": "A hex colour like #101828."
+        },
+        "behindTake": {
+          "type": "boolean"
+        }
+      }
+    },
+    "LayoutSetLayerInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spanID", "layerID"],
+      "properties": {
+        "spanID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "layerID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "box": {
+          "$ref": "#/$defs/LayoutBoxInput"
+        },
+        "mediaID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "color": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 9,
+          "description": "A hex colour like #101828."
+        },
+        "empty": {
+          "type": "boolean"
+        },
+        "behindTake": {
+          "type": "boolean"
+        }
+      }
+    },
+    "LayoutRemoveLayerInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spanID", "layerID"],
+      "properties": {
+        "spanID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "layerID": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    },
+    "LayoutBoxInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "description": "Any of these; what is left out keeps its value. x, y, width and height are fractions of the frame from its top left.",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1
+        },
+        "fit": {
+          "$ref": "#/$defs/LayoutFitKind"
+        },
+        "zoom": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 4,
+          "description": "1 exactly fills or fits the box. Higher crops closer, lower shrinks it inside the box."
+        },
+        "focusX": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The point kept in view: 0 the left edge, 1 the right."
+        },
+        "focusY": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 the top edge, 1 the bottom."
+        },
+        "cornerRadius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.2,
+          "description": "Rounding as a fraction of the frame width."
+        }
+      }
+    },
+    "LayoutFitKind": {
+      "type": "string",
+      "enum": ["fill", "fit"]
+    }
+  }
+}

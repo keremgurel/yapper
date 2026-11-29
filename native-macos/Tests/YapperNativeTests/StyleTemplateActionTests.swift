@@ -62,6 +62,11 @@ struct StyleTemplateActionTests {
         TimelineAnchorInput(kind: .phrase, time: nil, phrase: text, occurrence: nil, eventID: nil, offset: nil)
     }
 
+    /// The overlay in a span's first box.
+    private func picture(_ span: LayoutSpan, in project: EditorProject) -> ProjectOverlay? {
+        span.layers.first.flatMap { project.overlay(of: $0) }
+    }
+
     private func captionY(_ project: EditorProject, _ index: Int) -> Double {
         project.storedCaptions[index].resolvedStyle(base: project.captionStyleOrDefault).y
     }
@@ -76,19 +81,6 @@ struct StyleTemplateActionTests {
         #expect(top.height == 0.5)
         #expect(zoom == 1 && focus == 0.3)
         #expect(StyleTemplateCatalog.bundled.template("talking-head")?.layout == .fullFrame)
-    }
-
-    @Test func coverFramingKeepsTheFocusLineInPlace() {
-        let framing = CameraRegionFraming.framing(
-            zoom: 1, focusY: 0.3, sourceAspect: 9.0 / 16.0,
-            region: .below(seam: 0.5), frameAspect: 9.0 / 16.0
-        )
-        #expect(abs(framing.y - 0.2) < 0.0001)
-        let wide = CameraRegionFraming.framing(
-            zoom: 1, focusY: 0.3, sourceAspect: 16.0 / 9.0,
-            region: .below(seam: 0.5), frameAspect: 9.0 / 16.0
-        )
-        #expect(abs(wide.y) < 0.0001)
     }
 
     @Test func splitCoversOnlyTheWordsItWasAskedFor() async throws {
@@ -109,7 +101,7 @@ struct StyleTemplateActionTests {
         #expect(abs(captionY(session.project, 1) - 0.525) < 0.0001)
         #expect(captionY(session.project, 0) == captionY(project, 0))
         // The top visual lasts as long as the split, square and cropped to fill.
-        let top = try #require(session.project.topOverlay(of: span))
+        let top = try #require(picture(span, in: session.project))
         #expect(abs(top.timelineStart - 1.1) < 0.01 && abs(top.duration - 0.8) < 0.01)
         #expect(top.height == 0.5 && !OverlayFrame.drawsAsCard(top))
         #expect((top.crop?.width ?? 1) < 1)
@@ -153,24 +145,23 @@ struct StyleTemplateActionTests {
         // The longer side, before "Then", keeps the split and its top visual.
         #expect(span.sourceStart == 0 && abs(span.sourceEnd - 2.1) < 0.01)
         #expect(session.project.layoutSpan(atTimeline: 2.5) == nil)
-        #expect(session.project.topOverlay(of: span) != nil)
+        #expect(picture(span, in: session.project) != nil)
         #expect(captionY(session.project, 2) == captionY(project, 2))
     }
 
-    @Test func splitSettingsMoveTheSeamTopVisualAndCaptions() async throws {
+    @Test func movingTheTakeMovesItsCaptions() async throws {
         let (project, root) = try await fixture()
         defer { try? FileManager.default.removeItem(at: root) }
         let session = await session(project)
         _ = try await run(StyleApplyInput(templateID: "half-and-half", at: phrase("Signups"), until: nil,
                                           topMediaID: project.media[1].id), in: session)
         let span = try #require(session.project.resolvedLayoutSpans.first)
-        let result = try await run(StyleSplitInput(spanID: span.id, seam: 0.4, cameraZoom: 1.2, cameraFocusY: nil, visualInset: nil), in: session)
+        let result = try await run(LayoutTakeInput(spanID: span.id, box: .change(y: 0.4, height: 0.6, zoom: 1.2), popOut: nil), in: session)
         #expect(result.status == .applied, "\(result.message)")
         let moved = try #require(session.project.layoutSpan(span.id))
-        #expect(moved.region == .below(seam: 0.4) && moved.cameraZoom == 1.2)
-        #expect(abs((session.project.topOverlay(of: moved)?.height ?? 0) - 0.4) < 0.0001)
+        #expect(moved.take.frame.y == 0.4 && moved.take.frame.height == 0.6 && moved.take.zoom == 1.2)
         #expect(abs(captionY(session.project, 1) - 0.425) < 0.0001)
-        #expect(result.changes.map(\.property).contains("split.seam"))
+        #expect(result.changes.map(\.property).contains("take"))
     }
 
     @Test func topVisualSwapsMediaInPlace() async throws {
@@ -179,10 +170,12 @@ struct StyleTemplateActionTests {
         let session = await session(project)
         _ = try await run(StyleApplyInput(templateID: "half-and-half", at: nil, until: nil, topMediaID: project.media[1].id), in: session)
         let span = try #require(session.project.resolvedLayoutSpans.first)
-        let first = try #require(session.project.topOverlay(of: span))
-        let result = try await run(StyleTopVisualInput(spanID: span.id, mediaID: project.media[0].id), in: session)
+        let first = try #require(picture(span, in: session.project))
+        let layer = try #require(span.layers.first)
+        let result = try await run(LayoutSetLayerInput(spanID: span.id, layerID: layer.id, box: nil, mediaID: project.media[0].id,
+                                                       color: nil, empty: nil, behindTake: nil), in: session)
         #expect(result.status == .applied, "\(result.message)")
-        let swapped = try #require(session.project.topOverlay(of: span))
+        let swapped = try #require(picture(span, in: session.project))
         #expect(swapped.id == first.id && swapped.mediaID == project.media[0].id)
         #expect(session.project.overlays?.count == 1)
     }
@@ -264,8 +257,8 @@ struct StyleTemplateActionTests {
         let result = try await run(StyleApplyInput(templateID: "speaker-card", at: nil, until: nil, topMediaID: base.media[1].id), in: session)
         #expect(result.status == .applied, "\(result.message)")
         let span = try #require(session.project.resolvedLayoutSpans.first)
-        #expect(span.popOut == true && span.cornerRadius != nil && span.visualBox != nil)
-        let top = try #require(session.project.topOverlay(of: span))
+        #expect(span.popOut == true && span.take.cornerRadius > 0 && span.layers.first?.box.fit == .fit)
+        let top = try #require(picture(span, in: session.project))
         // Whole, not cropped, and drawn as a card.
         #expect(top.crop == nil && OverlayFrame.drawsAsCard(top))
         #expect(abs(captionY(session.project, 1) - 0.5234) < 0.001)
@@ -283,7 +276,7 @@ struct StyleTemplateActionTests {
         func pixel(_ u: Double, _ v: Double) throws -> SampledPixel {
             try #require(frame.sample(x: Int(u * Double(frame.width)), y: Int(v * Double(frame.height))))
         }
-        let card = span.region
+        let card = span.take.frame
         let inside = try pixel(0.5, card.y + card.height * 0.5)
         #expect(inside.green > 200 && inside.blue < 60, "inside the card: \(inside)")
         let above = try pixel(0.5, card.y - 0.03)

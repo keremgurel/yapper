@@ -304,6 +304,51 @@
       "runtime": "client"
     },
     {
+      "id": "editor.layout.addLayer",
+      "symbol": "layoutAddLayer",
+      "description": "Add a box to one laid-out stretch (spanID): mediaID puts imported media in it (a picture, clip or generated overlay from the media list), color fills it with a flat colour, and neither leaves it empty for the creator to drop something on. fit fill crops the picture to the box; fit fit shows it whole, which is what \"don't crop my chart\" means. behindTake draws it under the take, as a screen recording under a face cam.",
+      "input": "LayoutAddLayerInput",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true,
+      "runtime": "client"
+    },
+    {
+      "id": "editor.layout.create",
+      "symbol": "layoutCreate",
+      "description": "Give a stretch of the video its own layout, starting from the take filling the frame, so it can then be rearranged: for example \"make me bigger and centred for the first sentence\" is create on those words with a take box. at and until are the same phrase anchors editor.overlays.add takes; leave both out for the whole video. take changes the take's box straight away. Replaces any layout already on those words. Read the new spanID from layoutSpans afterwards.",
+      "input": "LayoutCreateInput",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true,
+      "runtime": "client"
+    },
+    {
+      "id": "editor.layout.removeLayer",
+      "symbol": "layoutRemoveLayer",
+      "description": "Take one box out of a laid-out stretch (spanID, layerID), with the picture in it.",
+      "input": "LayoutRemoveLayerInput",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true,
+      "runtime": "client"
+    },
+    {
+      "id": "editor.layout.setLayer",
+      "symbol": "layoutSetLayer",
+      "description": "Change one box of a laid-out stretch (spanID, layerID from that span's layers in layoutSpans): box moves, resizes and reframes it, mediaID, color or empty changes what it holds, behindTake puts it under or over the take. Send only what changes, and at most one of mediaID, color or empty.",
+      "input": "LayoutSetLayerInput",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true,
+      "runtime": "client"
+    },
+    {
+      "id": "editor.layout.setTake",
+      "symbol": "layoutTake",
+      "description": "Move, resize or reframe the take in one laid-out stretch (spanID from layoutSpans): box changes where it sits, fill or fit, how close it is cropped, which part of the speaker stays in view, and its corners. popOut draws the speaker's cut-out again over the top edge of a box that does not reach the top of the frame, so a raised hand comes out past it. The captions spoken in that stretch follow the top of the take's box.",
+      "input": "LayoutTakeInput",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true,
+      "runtime": "client"
+    },
+    {
       "id": "editor.masks.remove",
       "symbol": "maskRemove",
       "input": "MaskRemoveInput",
@@ -470,7 +515,7 @@
     {
       "id": "editor.styles.apply",
       "symbol": "styleApply",
-      "description": "Lay a style library template over a stretch of the video, or the whole video when at and until are left out. half-and-half puts the camera in the bottom half, cropped to fill, keeps the top half for a picture or clip, sets a dark grid backdrop and moves the captions spoken in that stretch just under the seam. speaker-card puts the speaker in a rounded card at the bottom that they break out of, with a picture or clip shown whole above on the grid (the Kallaway look). speaker-below is the same card without the break-out. talking-head gives that stretch the whole frame back. Use it when the creator names a template or picks one; otherwise use editor.styles.offer. topMediaID puts imported media in the top half straight away. Caption style and backdrop become ordinary project values afterwards: change them with editor.captions.setStyle and editor.project.setBackdrop.",
+      "description": "Lay a style library template over a stretch of the video, or the whole video when at and until are left out. Templates are starting points: every box they place can be changed afterwards with the editor.layout actions. half-and-half puts the take in the bottom half, cropped to fill, with an empty picture box in the top half, a dark grid backdrop and the captions spoken in that stretch just under the take. speaker-card puts the speaker in a rounded box at the bottom that they break out of, with a picture box above that shows its picture whole (the Kallaway look). speaker-below is the same without the break-out. talking-head gives that stretch the whole frame back. Use it when the creator names a template or picks one; otherwise use editor.styles.offer, or build the layout from scratch with editor.layout.create. Different stretches can carry different templates: apply one per stretch. topMediaID puts imported media in the first picture box straight away. Caption style and backdrop become ordinary project values afterwards: change them with editor.captions.setStyle and editor.project.setBackdrop.",
       "input": "StyleApplyInput",
       "effect": "reversibleEdit",
       "requiresRebuild": true,
@@ -486,19 +531,28 @@
       "runtime": "client"
     },
     {
-      "id": "editor.styles.setSplit",
-      "symbol": "styleSplit",
-      "description": "Change one laid-out stretch (spanID from layoutSpans in the context): seam is where the camera starts as a fraction of the frame height from the top (0.5 is the middle, lower gives the camera more room); cameraZoom (1 fills the camera area) and cameraFocusY (0 keeps the top of the take in view, 1 the bottom) reframe the speaker in it; visualInset is the margin around the top visual as a fraction of the frame width. The top visual and that stretch's captions follow the seam. Send only the fields to change.",
-      "input": "StyleSplitInput",
+      "id": "editor.styles.remove",
+      "symbol": "styleRemove",
+      "description": "Take one laid-out stretch away (spanID from layoutSpans): the take fills the frame there again, its pictures go and its captions move back.",
+      "input": "StyleRemoveInput",
       "effect": "reversibleEdit",
       "requiresRebuild": true,
       "runtime": "client"
     },
     {
-      "id": "editor.styles.setTopVisual",
-      "symbol": "styleTopVisual",
-      "description": "Put imported media (a picture, clip or generated overlay from the media list) in the top half of one laid-out stretch (spanID from layoutSpans), cropped to fill it for as long as the stretch is on screen. Replaces whatever is there.",
-      "input": "StyleTopVisualInput",
+      "id": "editor.styles.setBackground",
+      "symbol": "styleBackground",
+      "description": "Choose what fills the frame behind one laid-out stretch (spanID from layoutSpans), around and under its boxes. kind grid is the faint dotted grid (color sets its background), color is one flat colour, blurredTake is the take itself enlarged and blurred, image is a picture from the media list (mediaID), and project goes back to the project backdrop. Each stretch keeps its own, so splits can alternate backgrounds.",
+      "input": "StyleBackgroundInput",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true,
+      "runtime": "client"
+    },
+    {
+      "id": "editor.styles.setTiming",
+      "symbol": "styleTiming",
+      "description": "Move one laid-out stretch (spanID from layoutSpans) onto other words: at and until are the same phrase anchors editor.overlays.add takes, and until may be left out to run to the end of the sentence. Its boxes, pictures and background go with it, and any other stretch it now overlaps is cut back.",
+      "input": "StyleTimingInput",
       "effect": "reversibleEdit",
       "requiresRebuild": true,
       "runtime": "client"
@@ -1967,6 +2021,188 @@
         }
       }
     },
+    "LayoutCreateInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/TimelineAnchorInput"
+        },
+        "until": {
+          "$ref": "#/$defs/TimelineAnchorInput"
+        },
+        "take": {
+          "$ref": "#/$defs/LayoutBoxInput"
+        }
+      }
+    },
+    "LayoutTakeInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spanID"
+      ],
+      "properties": {
+        "spanID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "box": {
+          "$ref": "#/$defs/LayoutBoxInput"
+        },
+        "popOut": {
+          "type": "boolean"
+        }
+      }
+    },
+    "LayoutAddLayerInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spanID",
+        "box"
+      ],
+      "properties": {
+        "spanID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "box": {
+          "$ref": "#/$defs/LayoutBoxInput"
+        },
+        "mediaID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "color": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 9,
+          "description": "A hex colour like #101828."
+        },
+        "behindTake": {
+          "type": "boolean"
+        }
+      }
+    },
+    "LayoutSetLayerInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spanID",
+        "layerID"
+      ],
+      "properties": {
+        "spanID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "layerID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "box": {
+          "$ref": "#/$defs/LayoutBoxInput"
+        },
+        "mediaID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "color": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 9,
+          "description": "A hex colour like #101828."
+        },
+        "empty": {
+          "type": "boolean"
+        },
+        "behindTake": {
+          "type": "boolean"
+        }
+      }
+    },
+    "LayoutRemoveLayerInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spanID",
+        "layerID"
+      ],
+      "properties": {
+        "spanID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "layerID": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    },
+    "LayoutBoxInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "description": "Any of these; what is left out keeps its value. x, y, width and height are fractions of the frame from its top left.",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1
+        },
+        "fit": {
+          "$ref": "#/$defs/LayoutFitKind"
+        },
+        "zoom": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 4,
+          "description": "1 exactly fills or fits the box. Higher crops closer, lower shrinks it inside the box."
+        },
+        "focusX": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The point kept in view: 0 the left edge, 1 the right."
+        },
+        "focusY": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0 the top edge, 1 the bottom."
+        },
+        "cornerRadius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.2,
+          "description": "Rounding as a fraction of the frame width."
+        }
+      }
+    },
+    "LayoutFitKind": {
+      "type": "string",
+      "enum": [
+        "fill",
+        "fit"
+      ]
+    },
     "RevealPolicy": {
       "type": "string",
       "enum": [
@@ -2663,11 +2899,59 @@
         "topMediaID": {
           "type": "string",
           "format": "uuid",
-          "description": "Imported media for the top half of a split. Ignored by talking-head."
+          "description": "Imported media for the first picture box. Ignored by talking-head."
         }
       }
     },
-    "StyleSplitInput": {
+    "StyleBackgroundInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spanID",
+        "kind"
+      ],
+      "properties": {
+        "spanID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "kind": {
+          "$ref": "#/$defs/StyleBackgroundKind"
+        },
+        "color": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 9,
+          "description": "A hex colour like #101828."
+        },
+        "mediaID": {
+          "type": "string",
+          "format": "uuid",
+          "description": "A picture from the media list, for kind image."
+        }
+      }
+    },
+    "StyleTimingInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spanID",
+        "at"
+      ],
+      "properties": {
+        "spanID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "at": {
+          "$ref": "#/$defs/TimelineAnchorInput"
+        },
+        "until": {
+          "$ref": "#/$defs/TimelineAnchorInput"
+        }
+      }
+    },
+    "StyleRemoveInput": {
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -2677,46 +2961,18 @@
         "spanID": {
           "type": "string",
           "format": "uuid"
-        },
-        "seam": {
-          "type": "number",
-          "minimum": 0.3,
-          "maximum": 0.72
-        },
-        "cameraZoom": {
-          "type": "number",
-          "minimum": 1,
-          "maximum": 2
-        },
-        "cameraFocusY": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "visualInset": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 0.15
         }
       }
     },
-    "StyleTopVisualInput": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "spanID",
-        "mediaID"
-      ],
-      "properties": {
-        "spanID": {
-          "type": "string",
-          "format": "uuid"
-        },
-        "mediaID": {
-          "type": "string",
-          "format": "uuid"
-        }
-      }
+    "StyleBackgroundKind": {
+      "type": "string",
+      "enum": [
+        "project",
+        "grid",
+        "color",
+        "blurredTake",
+        "image"
+      ]
     },
     "ClipSpeedInput": {
       "type": "object",

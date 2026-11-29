@@ -13,24 +13,32 @@
     {
       "id": "editor.styles.apply",
       "symbol": "styleApply",
-      "description": "Lay a style library template over a stretch of the video, or the whole video when at and until are left out. half-and-half puts the camera in the bottom half, cropped to fill, keeps the top half for a picture or clip, sets a dark grid backdrop and moves the captions spoken in that stretch just under the seam. speaker-card puts the speaker in a rounded card at the bottom that they break out of, with a picture or clip shown whole above on the grid (the Kallaway look). speaker-below is the same card without the break-out. talking-head gives that stretch the whole frame back. Use it when the creator names a template or picks one; otherwise use editor.styles.offer. topMediaID puts imported media in the top half straight away. Caption style and backdrop become ordinary project values afterwards: change them with editor.captions.setStyle and editor.project.setBackdrop.",
+      "description": "Lay a style library template over a stretch of the video, or the whole video when at and until are left out. Templates are starting points: every box they place can be changed afterwards with the editor.layout actions. half-and-half puts the take in the bottom half, cropped to fill, with an empty picture box in the top half, a dark grid backdrop and the captions spoken in that stretch just under the take. speaker-card puts the speaker in a rounded box at the bottom that they break out of, with a picture box above that shows its picture whole (the Kallaway look). speaker-below is the same without the break-out. talking-head gives that stretch the whole frame back. Use it when the creator names a template or picks one; otherwise use editor.styles.offer, or build the layout from scratch with editor.layout.create. Different stretches can carry different templates: apply one per stretch. topMediaID puts imported media in the first picture box straight away. Caption style and backdrop become ordinary project values afterwards: change them with editor.captions.setStyle and editor.project.setBackdrop.",
       "input": "StyleApplyInput",
       "effect": "reversibleEdit",
       "requiresRebuild": true
     },
     {
-      "id": "editor.styles.setSplit",
-      "symbol": "styleSplit",
-      "description": "Change one laid-out stretch (spanID from layoutSpans in the context): seam is where the camera starts as a fraction of the frame height from the top (0.5 is the middle, lower gives the camera more room); cameraZoom (1 fills the camera area) and cameraFocusY (0 keeps the top of the take in view, 1 the bottom) reframe the speaker in it; visualInset is the margin around the top visual as a fraction of the frame width. The top visual and that stretch's captions follow the seam. Send only the fields to change.",
-      "input": "StyleSplitInput",
+      "id": "editor.styles.setBackground",
+      "symbol": "styleBackground",
+      "description": "Choose what fills the frame behind one laid-out stretch (spanID from layoutSpans), around and under its boxes. kind grid is the faint dotted grid (color sets its background), color is one flat colour, blurredTake is the take itself enlarged and blurred, image is a picture from the media list (mediaID), and project goes back to the project backdrop. Each stretch keeps its own, so splits can alternate backgrounds.",
+      "input": "StyleBackgroundInput",
       "effect": "reversibleEdit",
       "requiresRebuild": true
     },
     {
-      "id": "editor.styles.setTopVisual",
-      "symbol": "styleTopVisual",
-      "description": "Put imported media (a picture, clip or generated overlay from the media list) in the top half of one laid-out stretch (spanID from layoutSpans), cropped to fill it for as long as the stretch is on screen. Replaces whatever is there.",
-      "input": "StyleTopVisualInput",
+      "id": "editor.styles.setTiming",
+      "symbol": "styleTiming",
+      "description": "Move one laid-out stretch (spanID from layoutSpans) onto other words: at and until are the same phrase anchors editor.overlays.add takes, and until may be left out to run to the end of the sentence. Its boxes, pictures and background go with it, and any other stretch it now overlaps is cut back.",
+      "input": "StyleTimingInput",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true
+    },
+    {
+      "id": "editor.styles.remove",
+      "symbol": "styleRemove",
+      "description": "Take one laid-out stretch away (spanID from layoutSpans): the take fills the frame there again, its pictures go and its captions move back.",
+      "input": "StyleRemoveInput",
       "effect": "reversibleEdit",
       "requiresRebuild": true
     }
@@ -41,13 +49,21 @@
       "additionalProperties": false,
       "required": [],
       "properties": {
-        "at": { "$ref": "#/$defs/TimelineAnchorInput" },
-        "until": { "$ref": "#/$defs/TimelineAnchorInput" },
+        "at": {
+          "$ref": "#/$defs/TimelineAnchorInput"
+        },
+        "until": {
+          "$ref": "#/$defs/TimelineAnchorInput"
+        },
         "templateIDs": {
           "type": "array",
           "maxItems": 8,
           "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1, "maxLength": 64 }
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
         }
       }
     },
@@ -62,35 +78,75 @@
           "maxLength": 64,
           "description": "A template id from the bundled catalog: half-and-half, speaker-card, speaker-below or talking-head."
         },
-        "at": { "$ref": "#/$defs/TimelineAnchorInput" },
-        "until": { "$ref": "#/$defs/TimelineAnchorInput" },
+        "at": {
+          "$ref": "#/$defs/TimelineAnchorInput"
+        },
+        "until": {
+          "$ref": "#/$defs/TimelineAnchorInput"
+        },
         "topMediaID": {
           "type": "string",
           "format": "uuid",
-          "description": "Imported media for the top half of a split. Ignored by talking-head."
+          "description": "Imported media for the first picture box. Ignored by talking-head."
         }
       }
     },
-    "StyleSplitInput": {
+    "StyleBackgroundInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spanID", "kind"],
+      "properties": {
+        "spanID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "kind": {
+          "$ref": "#/$defs/StyleBackgroundKind"
+        },
+        "color": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 9,
+          "description": "A hex colour like #101828."
+        },
+        "mediaID": {
+          "type": "string",
+          "format": "uuid",
+          "description": "A picture from the media list, for kind image."
+        }
+      }
+    },
+    "StyleTimingInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spanID", "at"],
+      "properties": {
+        "spanID": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "at": {
+          "$ref": "#/$defs/TimelineAnchorInput"
+        },
+        "until": {
+          "$ref": "#/$defs/TimelineAnchorInput"
+        }
+      }
+    },
+    "StyleRemoveInput": {
       "type": "object",
       "additionalProperties": false,
       "required": ["spanID"],
       "properties": {
-        "spanID": { "type": "string", "format": "uuid" },
-        "seam": { "type": "number", "minimum": 0.3, "maximum": 0.72 },
-        "cameraZoom": { "type": "number", "minimum": 1, "maximum": 2 },
-        "cameraFocusY": { "type": "number", "minimum": 0, "maximum": 1 },
-        "visualInset": { "type": "number", "minimum": 0, "maximum": 0.15 }
+        "spanID": {
+          "type": "string",
+          "format": "uuid"
+        }
       }
     },
-    "StyleTopVisualInput": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["spanID", "mediaID"],
-      "properties": {
-        "spanID": { "type": "string", "format": "uuid" },
-        "mediaID": { "type": "string", "format": "uuid" }
-      }
+    "StyleBackgroundKind": {
+      "type": "string",
+      "enum": ["project", "grid", "color", "blurredTake", "image"]
     }
   }
 }

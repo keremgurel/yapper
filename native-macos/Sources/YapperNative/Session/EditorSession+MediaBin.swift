@@ -56,6 +56,9 @@ extension EditorSession {
     /// Imports what a drop was carrying, saying so when it was carrying nothing
     /// this editor can open.
     func importDropped(_ urls: [URL]) async {
+        // A row dragged out of this list and let go over it again arrives as
+        // a `yapper-media:` link, not a file. There is nothing to import.
+        let urls = urls.filter(\.isFileURL)
         let usable = Self.importableURLs(urls)
         guard !usable.isEmpty else {
             if !urls.isEmpty {

@@ -16,36 +16,44 @@ extension EditorProject {
             for range in ranges { clearLayout(mediaID: range.mediaID, source: range.source) }
             return []
         case let .card(camera, cameraTop, cornerRadius, popOut, visual):
-            let card = LayoutSpanCard(
-                cameraTop: cameraTop, cornerRadius: cornerRadius, popOut: popOut,
-                visual: OverlayBox(x: visual.x, y: visual.y, width: visual.width, height: visual.height),
-                captionY: plan.captions?.style.y
-            )
+            // The take in a rounded box placed by its headroom, and a box above
+            // that shows a picture whole.
             return ranges.map { range in
-                placeLayoutSpan(
-                    templateID: plan.id,
-                    camera: CameraRegion(x: camera.x, y: camera.y, width: camera.width, height: camera.height),
-                    zoom: 1, focusY: 0.5, inset: 0,
-                    mediaID: range.mediaID, source: range.source, card: card
+                let picture = LayoutLayer(box: LayoutBox(frame: visual.box, fit: .fit, cornerRadius: 0.018))
+                var take = LayoutBox(frame: camera.box, cornerRadius: cornerRadius)
+                take.focusY = cardFocus(cameraTop: cameraTop, card: take.frame, mediaID: range.mediaID)
+                return placeLayoutSpan(
+                    templateID: plan.id, take: take, layers: [picture], popOut: popOut,
+                    captionY: plan.captions?.style.y, mediaID: range.mediaID, source: range.source
                 )
             }
         case let .split(camera, zoom, focusY, top):
             return ranges.map { range in
                 placeLayoutSpan(
                     templateID: plan.id,
-                    camera: CameraRegion(x: camera.x, y: camera.y, width: camera.width, height: camera.height),
-                    zoom: zoom, focusY: focusY, inset: max(0, top.x),
+                    take: LayoutBox(frame: camera.box, zoom: zoom, focusY: focusY),
+                    layers: [LayoutLayer(box: LayoutBox(frame: top.box))],
                     mediaID: range.mediaID, source: range.source
                 )
             }
         }
     }
 
+    /// Where a card shows the take when the template placed it by headroom:
+    /// the take's top edge `cameraTop` of the frame's height from the card's.
+    private func cardFocus(cameraTop: Double, card: OverlayBox, mediaID: UUID) -> Double {
+        let mediaAspect = media.first { $0.id == mediaID }.map(CompositionBuilder.aspect(of:)) ?? 9.0 / 16.0
+        let width = card.width * resolvedAspectRatio
+        let drawnHeight = max(width / max(0.01, mediaAspect), card.height)
+        let excess = drawnHeight - card.height
+        return excess > 0.001 ? min(1, max(0, -cameraTop / excess)) : 0.5
+    }
+
     /// From the first moment any of these stretches is on screen to the last.
     func timelineExtent(of ranges: [StyleRange]) -> ClosedRange<Double> {
         let spans = ranges.map {
             LayoutSpan(templateID: "", mediaID: $0.mediaID, sourceStart: $0.source.lowerBound, sourceEnd: $0.source.upperBound,
-                       region: .below(seam: 0.5), cameraZoom: 1, cameraFocusY: 0.5)
+                       take: .fullFrame)
         }
         let extents = spans.compactMap(timelineExtent(of:))
         guard let first = extents.map(\.lowerBound).min(), let last = extents.map(\.upperBound).max() else { return 0 ... 0 }
