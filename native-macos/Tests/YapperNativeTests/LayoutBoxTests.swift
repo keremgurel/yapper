@@ -204,6 +204,25 @@ struct LayoutBoxTests {
         }
     }
 
+    /// Picking a backdrop for a cutaway card is remembered for the next card.
+    /// A box in a layout must not take it: it would cover the take.
+    @Test func aLayoutBoxIgnoresTheBackdropRememberedFromCards() async throws {
+        let (base, root) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let remembered = OverlayBackdropDefault.current
+        defer { OverlayBackdropDefault.remember(remembered) }
+        OverlayBackdropDefault.remember(.preset(.aurora))
+
+        let session = await session(base)
+        _ = try await run(LayoutCreateInput(at: nil, until: nil, take: .change(x: 0.6, y: 0.7, width: 0.35, height: 0.25)), in: session)
+        let span = try #require(session.project.resolvedLayoutSpans.first)
+        let added = try await run(LayoutAddLayerInput(spanID: span.id, box: .change(x: 0, y: 0, width: 1, height: 1),
+                                                      mediaID: base.media[1].id, color: nil, behindTake: true), in: session)
+        #expect(added.status == .applied, "\(added.message)")
+        let layer = try #require(session.project.layoutSpan(span.id)?.layers.first)
+        #expect(session.project.overlay(of: layer)?.backdrop == nil)
+    }
+
     /// A face cam: a small take box over a clip that fills the frame behind it.
     @Test func aBoxBehindTheTakeIsDrawnUnderIt() async throws {
         let (base, root) = try await fixture()
