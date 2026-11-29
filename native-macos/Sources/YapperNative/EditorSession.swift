@@ -1018,11 +1018,23 @@ final class EditorSession: ObservableObject {
         }
     }
 
+    /// When a loop last sent the player back to the top. For the instant that
+    /// seek is in flight the player reads as paused at the end.
+    private var loopRestartedAt: Date?
+
     func togglePlayback() {
         // The player's own status is the only honest answer to "is it running".
         // Tracking it in a flag let the two disagree, and a first click that
         // only paused a player which had already stopped read as a dead button.
         if player.timeControlStatus != .paused {
+            pausePlayback()
+            return
+        }
+        // A press that lands while a loop is on its way back to the top means
+        // "stop", not "play": the video was playing as far as anyone watching
+        // could tell. Without this it read as play and the pause was lost.
+        if let restarted = loopRestartedAt, Date().timeIntervalSince(restarted) < 0.5 {
+            loopRestartedAt = nil
             pausePlayback()
             return
         }
@@ -2811,6 +2823,7 @@ final class EditorSession: ObservableObject {
                 // With loop on, the end is the start: straight back to the
                 // top and on playing, the way a feed plays a short video.
                 if PlaybackLoop.isOn, self.duration > 0 {
+                    self.loopRestartedAt = Date()
                     self.seek(to: 0, exact: true, playAfter: true)
                     self.timelineSeekReveal.reveal(at: 0)
                     return

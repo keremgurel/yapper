@@ -1,6 +1,17 @@
 import Foundation
 
 extension EditorProject {
+    /// The clip the video takes its frame from: the first one that is not a
+    /// library background, or the first clip when backgrounds are all there
+    /// is.
+    ///
+    /// A background has no shape or size of its own. It is painted to fit
+    /// whatever frame the footage sets, so it must never set that frame: one
+    /// placed first used to bring 4K footage down to its own 1080.
+    var frameSettingClip: TimelineClip? {
+        clips.first { clip in media.first { $0.id == clip.mediaID }?.isBackground != true } ?? clips.first
+    }
+
     /// The media on the main track that can have something said in it, each
     /// once, in track order. Pictures and backgrounds are left out: there is
     /// nothing in them to transcribe, and asking failed the whole run.
@@ -109,8 +120,12 @@ extension EditorProject {
         else { return false }
         let replacement = backgroundMedia(background, file: file, duration: clips[index].duration)
         clips[index].mediaID = replacement.id
-        // A background nothing uses any more leaves the bin with it.
-        let stillUsed = clips.contains { $0.mediaID == old.id } || (overlays ?? []).contains { $0.mediaID == old.id }
+        // A background nothing uses any more leaves the bin with it. "Uses"
+        // is every way a picture can be on screen: as a clip, as an overlay,
+        // behind an overlay card, or behind a layout.
+        let stillUsed = clips.contains { $0.mediaID == old.id }
+            || (overlays ?? []).contains { $0.mediaID == old.id || $0.backdrop?.mediaID == old.id }
+            || resolvedLayoutSpans.contains { $0.background?.mediaID == old.id }
         if !stillUsed { media.removeAll { $0.id == old.id } }
         return true
     }

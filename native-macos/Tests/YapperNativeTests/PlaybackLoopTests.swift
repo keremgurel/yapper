@@ -44,6 +44,27 @@ struct PlaybackLoopTests {
         #expect(session.currentTime < session.duration - 0.5)
     }
 
+    @Test("Pause pressed while a loop is on its way back to the top pauses")
+    func pauseDuringTheRestartIsKept() async throws {
+        let saved = UserDefaults.standard.object(forKey: PlaybackLoop.storageKey)
+        defer { UserDefaults.standard.set(saved, forKey: PlaybackLoop.storageKey) }
+        UserDefaults.standard.set(true, forKey: PlaybackLoop.storageKey)
+
+        let h = try await ControlParityHarness.make()
+        let (session, _) = try await h.session()
+        defer {
+            session.pausePlayback()
+            h.cleanUp(session)
+        }
+        // The end arrives and, before the restart has landed, pause is pressed.
+        NotificationCenter.default.post(name: .AVPlayerItemDidPlayToEndTime, object: session.player.currentItem)
+        session.togglePlayback()
+        for _ in 0 ..< 400 { await Task.yield() }
+        try await Task.sleep(for: .milliseconds(300))
+        #expect(session.player.rate == 0)
+        #expect(!session.isPlaying)
+    }
+
     @Test("Another player's video ending is ignored")
     func otherItemsAreIgnored() async throws {
         let h = try await ControlParityHarness.make()

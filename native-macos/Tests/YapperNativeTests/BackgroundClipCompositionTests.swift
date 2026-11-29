@@ -120,8 +120,15 @@ struct BackgroundClipCompositionTests {
         let file = try BackgroundClipFile.write(ember, aspect: project.resolvedAspectRatio, into: directory)
         project.insertBackgroundClip(ember, file: file, at: 0, duration: 2)
 
+        let alone = try await CompositionBuilder.build(project: EditorProject(
+            media: [take], clips: [TimelineClip(mediaID: take.id, sourceStart: 0, sourceEnd: 2)], aspectRatio: .source
+        ))
         let built = try await CompositionBuilder.build(project: project)
         #expect(abs(built.asset.duration.seconds - 4) < 0.05)
+        // The footage still sets the frame: a background in front of it
+        // changes neither its size nor its shape.
+        #expect(built.renderSize == alone.renderSize)
+        #expect(project.frameSettingClip?.mediaID == take.id)
         let generator = AVAssetImageGenerator(asset: built.asset)
         generator.videoComposition = built.videoComposition
         generator.requestedTimeToleranceBefore = .zero
@@ -132,6 +139,44 @@ struct BackgroundClipCompositionTests {
         let later = try normalized(generator.copyCGImage(at: CMTime(seconds: 3, preferredTimescale: 600), actualTime: nil))
         let green = try #require(later.sample(x: later.width / 2, y: later.height / 2))
         #expect(green.green > green.red + 40 && green.green > green.blue + 40)
+    }
+
+    @Test("A video that ends on a background exports at its full length, picture included")
+    func exportKeepsATrailingBackground() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: "yapper-background-export-\(UUID())")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        let takeURL = directory.appending(path: "take.mov")
+        try await SyntheticVideo.write(
+            color: CGColor(red: 0, green: 0.6, blue: 0, alpha: 1),
+            size: CGSize(width: 360, height: 640), seconds: 2, to: takeURL
+        )
+        let take = try await MediaProbe.inspect(url: takeURL)
+        let sunset = try #require(GradientCatalog.background(id: "sunset"))
+        var project = EditorProject(
+            media: [take],
+            clips: [TimelineClip(mediaID: take.id, sourceStart: 0, sourceEnd: 2)],
+            aspectRatio: .source
+        )
+        let file = try BackgroundClipFile.write(sunset, aspect: project.resolvedAspectRatio, into: directory)
+        project.insertBackgroundClip(sunset, file: file, at: 1, duration: 3)
+
+        let output = directory.appending(path: "out.mp4")
+        try await ExportService.export(project: project, to: output)
+
+        let asset = AVURLAsset(url: output)
+        #expect(abs(try await asset.load(.duration).seconds - 5) < 0.1)
+        // The picture track itself runs to the end, not only the file.
+        let video = try #require(try await asset.loadTracks(withMediaType: .video).first)
+        #expect(abs(try await video.load(.timeRange).duration.seconds - 5) < 0.1)
+
+        let generator = AVAssetImageGenerator(asset: asset)
+        generator.requestedTimeToleranceBefore = .zero
+        generator.requestedTimeToleranceAfter = .zero
+        let late = try normalized(generator.copyCGImage(at: CMTime(seconds: 4.5, preferredTimescale: 600), actualTime: nil))
+        let pixel = try #require(late.sample(x: late.width / 8, y: late.height / 7))
+        #expect(pixel.red > 200 && pixel.red > pixel.green + 60, "the last second is still the background: \(pixel)")
     }
 
     /// Displayed colours, whatever space the renderer encoded them in.

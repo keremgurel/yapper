@@ -855,7 +855,7 @@ struct EditorProject: Codable, Equatable, Sendable {
 
     var resolvedAspectRatio: Double {
         if let ratio = selectedAspectRatio.ratio { return ratio }
-        if let firstClip = clips.first,
+        if let firstClip = frameSettingClip,
            let source = media(for: firstClip),
            source.width > 0,
            source.height > 0

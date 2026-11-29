@@ -231,7 +231,9 @@ enum CompositionBuilder {
             preferredTrackID: kCMPersistentTrackID_Invalid
         )
 
-        let firstMedia = try media(for: project.clips[0], in: project)
+        // The frame comes from the footage, never from a library background
+        // that happens to be first. See `frameSettingClip`.
+        let firstMedia = try media(for: project.frameSettingClip ?? project.clips[0], in: project)
         var renderSize = renderSize(
             sourceWidth: firstMedia.width,
             sourceHeight: firstMedia.height,

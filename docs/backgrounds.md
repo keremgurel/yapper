@@ -55,7 +55,15 @@ with `backgroundID` set, and a `TimelineClip` pointing at it. That reuses the
 still path in the preview, the export, trimming and Undo. The composition
 paints the frame from `backgroundID` at the size being rendered, so a
 background fills 9:16 and 16:9 alike and does not depend on its file. The PNG
-written beside the project is only what the media bin and the timeline show.
+is what the media bin, an overlay made from the background and the export's
+copy of the sources read. It is kept in the app's own folder, not inside the
+project's package, and is written again whenever a project is opened and finds
+it missing (`BackgroundClipFile.healed`), so a rename, a duplicate or another
+Mac never shows a background as offline.
+
+A background never sets the video's frame. The footage does
+(`EditorProject.frameSettingClip`), so one placed first does not bring 4K
+footage down to its own size.
 
 Pictures and backgrounds are skipped by transcription, captions and 1-Click
 Edit (`EditorProject.spokenClipMediaIDs`).
@@ -84,7 +92,9 @@ A still at the end of the main track used to be an empty stretch of the
 composition's video track, and a track only lasts as long as its last real
 sample. The player stopped before a trailing picture and the export cut it
 off. Stills now borrow their time from a second of black video
-(`BlankVideoFiller`), which the compositor paints over.
+(`BlankVideoFiller`), which the compositor paints over. A stretch with no
+source track is also drawn every frame at export; drawn once, as a still
+instruction is, the writer stopped at that one frame.
 
 ## Not done yet
 

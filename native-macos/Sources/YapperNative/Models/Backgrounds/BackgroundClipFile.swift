@@ -39,4 +39,34 @@ enum BackgroundClipFile {
         guard CGImageDestinationFinalize(destination) else { throw CocoaError(.fileWriteUnknown) }
         return (url, size.width, size.height)
     }
+
+    /// Where background pictures are kept: the app's own folder, shared by
+    /// every project. Not inside a project's package, whose path changes when
+    /// the project is renamed and would leave the picture behind.
+    static var sharedFolder: URL { ProjectStore.directory }
+
+    /// `project` with every library background pointing at a picture that
+    /// exists, written again where it has gone missing.
+    ///
+    /// The frame never needs the file, but the media bin, an overlay made
+    /// from the background and the export's copy of the sources all read it.
+    /// A project renamed, duplicated or opened on another Mac would otherwise
+    /// show its background as offline and refuse to export.
+    static func healed(_ project: EditorProject, into folder: URL = sharedFolder) -> EditorProject {
+        var result = project
+        for index in result.media.indices {
+            let media = result.media[index]
+            guard
+                let id = media.backgroundID,
+                let background = GradientCatalog.background(id: id),
+                !FileManager.default.isReadableFile(atPath: media.url.path),
+                media.width > 0, media.height > 0,
+                let file = try? write(background, aspect: Double(media.width) / Double(media.height), into: folder)
+            else { continue }
+            result.media[index].url = file.url
+            // It is the app's copy again, not one the package owns.
+            result.media[index].packagedSource = nil
+        }
+        return result
+    }
 }

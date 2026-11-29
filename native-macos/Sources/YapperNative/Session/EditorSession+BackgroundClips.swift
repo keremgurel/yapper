@@ -3,10 +3,10 @@ import Foundation
 /// Backgrounds from the library, as clips on the main track.
 @MainActor
 extension EditorSession {
-    /// Where background pictures are written: with the project when it has a
-    /// package, otherwise beside the app's own projects.
+    /// Where background pictures are written: the app's shared folder, never
+    /// inside the project's package. See `BackgroundClipFile.sharedFolder`.
     var backgroundFolder: URL {
-        generatedAssetRoot ?? projectNavigation.currentPackage?.url ?? ProjectStore.directory
+        generatedAssetRoot ?? BackgroundClipFile.sharedFolder
     }
 
     /// Where a background picked in the gallery goes: after the clip under

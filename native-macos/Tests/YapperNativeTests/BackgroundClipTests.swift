@@ -155,6 +155,62 @@ struct BackgroundClipTests {
         #expect(ui.project.overlays?.first?.timelineStart == 0.5)
     }
 
+    @Test("A background whose picture has gone missing gets it back when the project is opened")
+    func aMissingPictureIsWrittenAgain() throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "yapper-background-heal-\(UUID())")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let mint = try #require(GradientCatalog.background(id: "mint"))
+        var project = EditorProject(media: [], clips: [], aspectRatio: .source)
+        // As after a rename: the picture was inside a package that has moved.
+        project.insertBackgroundClip(
+            mint,
+            file: (folder.appending(path: "Old name.yapper/Backgrounds/mint-1080x1920.png"), 1080, 1920),
+            at: 0,
+            duration: 4
+        )
+        project.media[0].packagedSource = true
+        #expect(!FileManager.default.fileExists(atPath: project.media[0].url.path))
+
+        let healed = BackgroundClipFile.healed(project, into: folder)
+        #expect(FileManager.default.isReadableFile(atPath: healed.media[0].url.path))
+        #expect(healed.media[0].packagedSource == nil)
+        #expect(healed.media[0].backgroundID == "mint")
+        // Nothing is offline, so export is not refused.
+        #expect(MediaAvailability.offlineAssets(in: healed).isEmpty)
+        #expect(!MediaAvailability.offlineAssets(in: project).isEmpty)
+
+        // One that is already there is left alone.
+        #expect(BackgroundClipFile.healed(healed, into: folder) == healed)
+    }
+
+    @Test("Changing a background keeps its picture when something else still shows it")
+    func aPictureStillInUseIsKept() throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "yapper-background-kept-\(UUID())")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let sunset = try #require(GradientCatalog.background(id: "sunset"))
+        let wine = try #require(GradientCatalog.background(id: "wine"))
+        var project = EditorProject(media: [], clips: [], aspectRatio: .source)
+        let first = try BackgroundClipFile.write(sunset, aspect: 9.0 / 16.0, into: folder)
+        let second = try BackgroundClipFile.write(wine, aspect: 9.0 / 16.0, into: folder)
+        let clip = project.insertBackgroundClip(sunset, file: first, at: 0, duration: 4)
+        let picture = project.media[0]
+
+        // The same picture is also the backdrop behind a cutaway card.
+        var card = ProjectOverlay(mediaID: UUID(), timelineStart: 0, duration: 2)
+        card.backdrop = .image(picture.id)
+        project.overlays = [card]
+
+        let changed = project.changeBackground(ofClip: clip.id, to: wine, file: second)
+        #expect(changed)
+        #expect(project.media.contains { $0.id == picture.id })
+
+        // With nothing left showing it, the next change lets it go.
+        project.overlays = []
+        let changedBack = project.changeBackground(ofClip: clip.id, to: sunset, file: first)
+        #expect(changedBack)
+        #expect(!project.media.contains { $0.backgroundID == "wine" })
+    }
+
     @Test("After the clip under the playhead means between the two clips")
     func placementFollowsThePlayhead() async throws {
         let h = try await ControlParityHarness.make()
