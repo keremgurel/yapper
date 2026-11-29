@@ -8,10 +8,10 @@ import Foundation
 /// one is a few lines in `GradientCatalog`.
 struct GradientBackground: Identifiable, Hashable, Sendable {
     /// Where it sits in the library, and what a creator is choosing between:
-    /// loud colour, quiet light surfaces, or dark ones that keep white
-    /// captions readable.
+    /// loud colour, quiet light surfaces, frosted glass with a band of
+    /// light across it, or dark ones that keep white captions readable.
     enum Mood: String, CaseIterable, Identifiable, Sendable {
-        case vivid, soft, dark
+        case vivid, soft, frost, dark
 
         var id: String { rawValue }
 
@@ -19,6 +19,7 @@ struct GradientBackground: Identifiable, Hashable, Sendable {
             switch self {
             case .vivid: "Vivid"
             case .soft: "Soft"
+            case .frost: "Frost"
             case .dark: "Dark"
             }
         }
@@ -56,4 +57,7 @@ struct GradientBackground: Identifiable, Hashable, Sendable {
     /// Grain, in 0 to 1 of full scale. Stops banding and gives the surface
     /// its tooth.
     var grain: Double = 0.045
+    /// A soft band of light running corner to corner, the way a pane of
+    /// frosted glass catches it. 0 is none; 0.15 is plainly visible.
+    var sheen: Double = 0
 }

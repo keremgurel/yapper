@@ -9,8 +9,9 @@ shown on its own, or a closing slide.
 
 ## Where it is in the app
 
-Media tab, Backgrounds shelf. The library is grouped into Vivid, Soft and
-Dark. A click adds the background after the clip under the playhead, or first
+Media tab, Backgrounds shelf. The library is grouped into Vivid, Soft, Frost
+and Dark. Frost is muted colour with heavier grain and a band of light across
+it, like a pane of frosted glass. A click adds the background after the clip under the playhead, or first
 when the playhead is at the very start. It lasts 4 seconds; drag its edge on
 the timeline to change that.
 
@@ -38,7 +39,7 @@ frame around and under the layout's boxes. Chirpy sets it with
 
 A background is described by numbers, not stored as a picture: a base colour,
 a few pools of colour with a position and a radius, how far the frame is bent
-before the pools are read, and a grain amount. `GradientCatalog` holds the
+before the pools are read, a grain amount, and for Frost a sheen. `GradientCatalog` holds the
 list. `GradientBackgroundShader` gives the colour at a point and
 `GradientBackgroundRenderer` paints a frame, the same way the existing overlay
 backdrop presets are painted.

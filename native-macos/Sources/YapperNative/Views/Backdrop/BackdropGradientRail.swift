@@ -12,7 +12,7 @@ struct BackdropGradientRail: View {
     let onSelect: (GradientBackground) -> Void
 
     private static let ordered: [GradientBackground] =
-        [GradientBackground.Mood.dark, .soft, .vivid].flatMap(GradientCatalog.backgrounds(in:))
+        [GradientBackground.Mood.dark, .frost, .soft, .vivid].flatMap(GradientCatalog.backgrounds(in:))
 
     var body: some View {
         ScrollViewReader { proxy in

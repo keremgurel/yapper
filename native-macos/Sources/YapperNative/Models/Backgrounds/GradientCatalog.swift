@@ -5,7 +5,7 @@ import Foundation
 /// A small set to start, grouped by mood. Ids are permanent; names and
 /// numbers can be tuned.
 enum GradientCatalog {
-    static let all: [GradientBackground] = vivid + soft + dark
+    static let all: [GradientBackground] = vivid + soft + frost + dark
 
     static func background(id: String) -> GradientBackground? {
         all.first { $0.id == id }
@@ -73,6 +73,30 @@ enum GradientCatalog {
             Pool("#CFC6F7", x: 0.14, y: 0.14), Pool("#F3D9F2", x: 0.86, y: 0.28),
             Pool("#D7E6FB", x: 0.80, y: 0.90), Pool("#F6F2FF", x: 0.18, y: 0.76),
         ], grain: 0.03),
+    ]
+
+    /// Glass: muted colour, heavier grain and a band of light across it.
+    private static let frost: [GradientBackground] = [
+        GradientBackground(id: "frost-ice", name: "Ice", mood: .frost, base: "#C9D6E6", pools: [
+            Pool("#E8F0FA", x: 0.18, y: 0.12), Pool("#A9BDD8", x: 0.86, y: 0.30),
+            Pool("#D6E2F2", x: 0.80, y: 0.88), Pool("#B7C7DD", x: 0.14, y: 0.80),
+        ], bend: 0.06, grain: 0.075, sheen: 0.14),
+        GradientBackground(id: "frost-rose", name: "Rose glass", mood: .frost, base: "#E3C9CF", pools: [
+            Pool("#F4E3E6", x: 0.84, y: 0.12), Pool("#CFA9B6", x: 0.14, y: 0.30),
+            Pool("#E9D3DA", x: 0.18, y: 0.90), Pool("#D8B5C2", x: 0.86, y: 0.78),
+        ], bend: 0.06, grain: 0.075, sheen: 0.14),
+        GradientBackground(id: "frost-sage", name: "Sage glass", mood: .frost, base: "#C5D3C8", pools: [
+            Pool("#E1EBE2", x: 0.16, y: 0.14), Pool("#A5B9AC", x: 0.86, y: 0.26),
+            Pool("#D3E0D6", x: 0.82, y: 0.90), Pool("#B4C6BA", x: 0.14, y: 0.78),
+        ], bend: 0.06, grain: 0.075, sheen: 0.14),
+        GradientBackground(id: "frost-smoke", name: "Smoke", mood: .frost, base: "#3A3F47", pools: [
+            Pool("#565C66", x: 0.84, y: 0.12), Pool("#2A2E35", x: 0.14, y: 0.32),
+            Pool("#4A505A", x: 0.20, y: 0.92, weight: 0.8), Pool("#24272D", x: 0.86, y: 0.80),
+        ], bend: 0.06, grain: 0.08, sheen: 0.10),
+        GradientBackground(id: "frost-dusk", name: "Dusk glass", mood: .frost, base: "#2B3350", pools: [
+            Pool("#4A5580", x: 0.16, y: 0.12), Pool("#5A4A78", x: 0.86, y: 0.28, weight: 0.8),
+            Pool("#232A44", x: 0.82, y: 0.90), Pool("#39446B", x: 0.14, y: 0.80, weight: 0.8),
+        ], bend: 0.06, grain: 0.08, sheen: 0.10),
     ]
 
     private static let dark: [GradientBackground] = [

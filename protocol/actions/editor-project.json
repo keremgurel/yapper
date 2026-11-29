@@ -30,7 +30,7 @@
       "id": "editor.media.addBackground",
       "symbol": "backgroundClipAdd",
       "input": "BackgroundClipAddInput",
-      "description": "Put a generated gradient background on the main track as its own clip, with no footage in it, so pictures, text and overlays can sit on it. Vivid: sunset, peach, ultraviolet, lagoon, citrus, candy, ember, orchid. Soft and light: cloud, sand, mint, blush, lilac. Dark, best under white captions: midnight, forest, wine, graphite, deep-sea, northern. The clip can be trimmed longer or shorter afterwards. To change a background that is already on the track, pass its clip as replacingClipID.",
+      "description": "Put a generated gradient background on the main track as its own clip, with no footage in it, so pictures, text and overlays can sit on it. Vivid: sunset, peach, ultraviolet, lagoon, citrus, candy, ember, orchid. Soft and light: cloud, sand, mint, blush, lilac. Frosted glass with a band of light: frost-ice, frost-rose, frost-sage (light), frost-smoke, frost-dusk (dark). Dark, best under white captions: midnight, forest, wine, graphite, deep-sea, northern. The clip can be trimmed longer or shorter afterwards. To change a background that is already on the track, pass its clip as replacingClipID.",
       "effect": "reversibleEdit",
       "requiresRebuild": true
     }
@@ -160,6 +160,11 @@
             "mint",
             "blush",
             "lilac",
+            "frost-ice",
+            "frost-rose",
+            "frost-sage",
+            "frost-smoke",
+            "frost-dusk",
             "midnight",
             "forest",
             "wine",

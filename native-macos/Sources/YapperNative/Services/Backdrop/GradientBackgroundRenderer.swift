@@ -22,6 +22,7 @@ struct GradientBackgroundShader: Sendable {
     /// aspect and the same background suits 9:16 and 16:9.
     private let scaleX: Double
     private let scaleY: Double
+    private let sheen: Double
     let grain: Double
 
     init(_ background: GradientBackground, aspect: Double) {
@@ -30,6 +31,7 @@ struct GradientBackgroundShader: Sendable {
         scaleY = max(1, 1 / aspect)
         bend = background.bend
         grain = background.grain
+        sheen = background.sheen
         pools = background.pools.map {
             Pool(
                 color: ShadeColor(hexString: $0.color),
@@ -59,7 +61,13 @@ struct GradientBackgroundShader: Sendable {
             g += pool.color.g * pull
             b += pool.color.b * pull
         }
-        return ShadeColor(unit: r / total, g / total, b / total)
+        let mixed = ShadeColor(unit: r / total, g / total, b / total)
+        guard sheen > 0 else { return mixed }
+        // The band runs from the bottom left to the top right, widest in the
+        // middle, and only ever adds light.
+        let across = (u * scaleX - v * scaleY) / (scaleX + scaleY) + 0.5
+        let band = Shade.gaussian(across, centre: 0.42, width: 0.16) + 0.5 * Shade.gaussian(across, centre: 0.74, width: 0.07)
+        return mixed.under(ShadeColor(unit: 1, 1, 1), alpha: sheen * band)
     }
 }
 
