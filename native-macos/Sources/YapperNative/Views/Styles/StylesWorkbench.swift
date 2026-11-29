@@ -13,30 +13,23 @@ struct StylesWorkbench: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 header
-                if session.project.clips.isEmpty {
-                    Text("Import a video to try a look on it.")
-                        .font(.studioBody)
-                        .foregroundStyle(.secondary)
-                } else {
-                    InspectorSegmentedControl(
-                        options: scopes.map { .init(value: $0, label: $0.label) },
-                        selection: scopes.contains(scope) ? scope : .wholeVideo,
-                        onSelect: { scope = $0 }
-                    )
-                    if let offer = offer {
-                        Text("For \(StyleOfferLabel.range(offer))")
-                            .font(.studioCaption)
-                            .foregroundStyle(.secondary)
-                        cards(offer)
-                    } else if scope == .sentence {
-                        Text("Transcribe the video to put a look on one sentence.")
-                            .font(.studioCaption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
                 if let span = spanOnScreen {
-                    LayoutSpanInspector(session: session, span: span)
-                        .padding(.top, 6)
+                    // Side by side when the pane is wide enough, so the
+                    // settings are in view without scrolling past the cards.
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .top, spacing: 20) {
+                            picker.frame(width: 380, alignment: .topLeading)
+                            Divider()
+                            LayoutSpanInspector(session: session, span: span)
+                                .frame(minWidth: 300, maxWidth: 460, alignment: .topLeading)
+                        }
+                        VStack(alignment: .leading, spacing: 20) {
+                            picker
+                            LayoutSpanInspector(session: session, span: span)
+                        }
+                    }
+                } else {
+                    picker
                 }
                 Spacer(minLength: 0)
             }
@@ -44,6 +37,33 @@ struct StylesWorkbench: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .inspectorPane(maxWidth: 660)
+    }
+
+    /// The scope and the template cards.
+    @ViewBuilder private var picker: some View {
+        if session.project.clips.isEmpty {
+            Text("Import a video to try a look on it.")
+                .font(.studioBody)
+                .foregroundStyle(.secondary)
+        } else {
+            VStack(alignment: .leading, spacing: 14) {
+                InspectorSegmentedControl(
+                    options: scopes.map { .init(value: $0, label: $0.label) },
+                    selection: scopes.contains(scope) ? scope : .wholeVideo,
+                    onSelect: { scope = $0 }
+                )
+                if let offer = offer {
+                    Text("For \(StyleOfferLabel.range(offer))")
+                        .font(.studioCaption)
+                        .foregroundStyle(.secondary)
+                    cards(offer)
+                } else if scope == .sentence {
+                    Text("Transcribe the video to put a look on one sentence.")
+                        .font(.studioCaption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
     }
 
     private var header: some View {

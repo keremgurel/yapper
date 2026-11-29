@@ -20,8 +20,10 @@ struct LayoutSeamHandle: View {
                     .frame(width: stageSize.width, height: 1)
                     .offset(y: stageSize.height * seam)
                     .allowsHitTesting(false)
+                // At the edge, so it never sits on the captions that hang
+                // just under the seam.
                 grip
-                    .position(x: stageSize.width / 2, y: stageSize.height * seam)
+                    .position(x: stageSize.width - 22, y: stageSize.height * seam)
                     .gesture(drag(span))
             }
             .frame(width: stageSize.width, height: stageSize.height, alignment: .topLeading)
@@ -32,7 +34,7 @@ struct LayoutSeamHandle: View {
     private var grip: some View {
         Capsule(style: .continuous)
             .fill(Color.yapperOrange)
-            .frame(width: 44, height: 14)
+            .frame(width: 30, height: 16)
             .overlay {
                 Image(systemName: "arrow.up.and.down")
                     .font(.system(size: 8, weight: .bold))
