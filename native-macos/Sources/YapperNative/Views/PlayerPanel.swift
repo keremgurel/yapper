@@ -523,16 +523,16 @@ private struct TransportBar: View {
 
             Menu {
                 ForEach(ProjectAspectRatio.allCases) { aspectRatio in
-                    Button {
-                        Task { await session.setAspectRatio(aspectRatio) }
-                    } label: {
-                        HStack {
-                            Label(aspectRatio.title, systemImage: aspectSymbol(aspectRatio))
-                            Spacer()
-                            if session.project.selectedAspectRatio == aspectRatio {
-                                Image(systemName: "checkmark")
-                            }
-                        }
+                    // A toggle, so the menu draws its own tick, with the
+                    // platforms each shape is for on a second line: "9:16"
+                    // alone asks you to know that is the Reels shape.
+                    Toggle(isOn: Binding(
+                        get: { session.project.selectedAspectRatio == aspectRatio },
+                        set: { _ in Task { await session.setAspectRatio(aspectRatio) } }
+                    )) {
+                        Image(systemName: aspectSymbol(aspectRatio))
+                        Text(aspectRatio.title)
+                        Text(aspectRatio.hint)
                     }
                 }
             } label: {

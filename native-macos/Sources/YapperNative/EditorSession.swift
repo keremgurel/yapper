@@ -2808,6 +2808,13 @@ final class EditorSession: ObservableObject {
                 // frame short, and the next play then asked a player sitting on
                 // its last frame to carry on from there: nothing moved, and the
                 // button flipped to pause anyway.
+                // With loop on, the end is the start: straight back to the
+                // top and on playing, the way a feed plays a short video.
+                if PlaybackLoop.isOn, self.duration > 0 {
+                    self.seek(to: 0, exact: true, playAfter: true)
+                    self.timelineSeekReveal.reveal(at: 0)
+                    return
+                }
                 self.pausePlayback()
                 self.currentTime = self.duration
             }
