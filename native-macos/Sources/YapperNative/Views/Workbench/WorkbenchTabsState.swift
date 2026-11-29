@@ -63,14 +63,12 @@ final class WorkbenchTabsState: ObservableObject {
     /// The tab whose pane has the focus, which is the one a click replaces.
     var focusedTab: WorkbenchTab? { tab(in: focused) ?? primary }
 
-    /// A click on a tab in the rail.
+    /// A click on a tab in the rail: like a browser, it shows the tab in the
+    /// pane you last clicked in. A tab already open somewhere is focused
+    /// where it is rather than opened twice.
     func select(_ tab: WorkbenchTab) {
         if let slot = slot(of: tab) {
-            if slot == focused || secondary == nil {
-                close(slot)
-            } else {
-                focused = slot
-            }
+            focused = slot
             return
         }
         place(tab, in: primary == nil ? .primary : focused)

@@ -34,7 +34,7 @@ struct TimelineTrackRail: View {
             Color.panelBackground.frame(height: TimelineRowLayout.rulerHeight)
 
             if layout.hasText {
-                TrackRailRow(glyph: .text, height: TimelineRowLayout.textRowHeight)
+                TrackRailRow(glyph: .text, name: "Text", height: TimelineRowLayout.textRowHeight)
             }
 
             // Highest lane first: the rail reads the way the lanes composite.
@@ -62,7 +62,7 @@ struct TimelineTrackRail: View {
 
     private func audioRow(_ lane: Int, layers: [ProjectAudioLayer]) -> some View {
         let muted = layers.allSatisfy(\.isMuted)
-        return TrackRailRow(glyph: .audio, height: TimelineRowLayout.audioRowHeight) {
+        return TrackRailRow(glyph: .audio, name: "Audio row \(lane + 1)", height: TimelineRowLayout.audioRowHeight) {
             TrackControlButton(
                 icon: muted ? .speakerMuted : .speakerMid,
                 help: muted ? "Unmute audio row \(lane + 1)" : "Mute audio row \(lane + 1)",
@@ -84,6 +84,7 @@ struct TimelineTrackRail: View {
         let isEmpty = OverlayTracks.on(track, in: session.overlays).isEmpty
         return TrackRailRow(
             glyph: .overlays,
+            name: "Overlay lane \(track + 1)",
             height: TimelineRowLayout.overlayRowHeight
         ) {
             TrackControlButton(
@@ -110,6 +111,7 @@ struct TimelineTrackRail: View {
     private var captionRow: some View {
         TrackRailRow(
             glyph: .captions,
+            name: "Captions",
             height: TimelineRowLayout.captionRowHeight
         ) {
             TrackControlButton(
@@ -126,6 +128,7 @@ struct TimelineTrackRail: View {
     private var videoRow: some View {
         TrackRailRow(
             glyph: .media,
+            name: "Video track",
             height: TimelineRowLayout.videoRowHeight,
             background: Color.studioFaintFill.opacity(0.55)
         ) {
@@ -160,17 +163,20 @@ struct TimelineTrackRail: View {
 /// equals rather than a stack of differently sized cards.
 private struct TrackRailRow<Controls: View>: View {
     let glyph: StudioGlyphKind
+    let name: String
     let height: Double
     var background: Color = .clear
     @ViewBuilder var controls: Controls
 
     init(
         glyph: StudioGlyphKind,
+        name: String,
         height: Double,
         background: Color = .clear,
         @ViewBuilder controls: () -> Controls = { EmptyView() }
     ) {
         self.glyph = glyph
+        self.name = name
         self.height = height
         self.background = background
         self.controls = controls()
@@ -178,9 +184,12 @@ private struct TrackRailRow<Controls: View>: View {
 
     var body: some View {
         HStack(spacing: 2) {
-            StudioGlyph(glyph, size: 15)
+            StudioGlyph(glyph, size: 16, weight: 1.1)
                 .foregroundStyle(.tertiary)
-                .frame(width: 18)
+                .frame(width: 22, height: 24)
+                .contentShape(Rectangle())
+                .studioHoverTip(name)
+                .accessibilityLabel(name)
             controls
             Spacer(minLength: 0)
         }
@@ -213,15 +222,19 @@ private struct TrackVolumeMenu: View {
         Button {
             isOpen.toggle()
         } label: {
-            StudioGlyph(icon, size: 15)
+            StudioGlyph(icon, size: 16, weight: 1.1)
                 .foregroundStyle(tint)
-                .frame(width: 20, height: 22)
+                .frame(width: 24, height: 24)
+                .background(
+                    isHovering ? Color.studioFaintFill : Color.clear,
+                    in: RoundedRectangle(cornerRadius: StudioRadius.control, style: .continuous)
+                )
                 .contentShape(Rectangle())
         }
         .buttonStyle(.studioPlain)
         .clickableCursor()
         .onHover { isHovering = $0 }
-        .help("Volume for the video track · \(AudioLevel.percent(volume))%")
+        .studioHoverTip("Volume", shortcut: "\(AudioLevel.percent(volume))%")
         .accessibilityLabel("Volume for the video track")
         .popover(isPresented: $isOpen, arrowEdge: .trailing) {
             VStack(alignment: .leading, spacing: 10) {
@@ -272,15 +285,19 @@ private struct TrackControlButton: View {
 
     var body: some View {
         Button(action: action) {
-            StudioGlyph(icon, size: 15)
+            StudioGlyph(icon, size: 16, weight: 1.1)
                 .foregroundStyle(tint)
-                .frame(width: 20, height: 22)
+                .frame(width: 24, height: 24)
+                .background(
+                    isHovering ? Color.studioFaintFill : Color.clear,
+                    in: RoundedRectangle(cornerRadius: StudioRadius.control, style: .continuous)
+                )
                 .contentShape(Rectangle())
         }
         .buttonStyle(.studioPlain)
         .clickableCursor()
         .onHover { isHovering = $0 }
-        .help(help)
+        .studioHoverTip(help)
         .accessibilityLabel(help)
     }
 
@@ -307,9 +324,9 @@ private struct TrackOverflowMenu<Content: View>: View {
         Menu {
             content
         } label: {
-            StudioGlyph.image(.more, size: 15)
+            StudioGlyph.image(.more, size: 16)
                 .foregroundStyle(isHovering ? Color.primary : Color.studioTextMuted)
-                .frame(width: 20, height: 22)
+                .frame(width: 24, height: 24)
                 .contentShape(Rectangle())
         }
         .menuStyle(.borderlessButton)
@@ -317,6 +334,7 @@ private struct TrackOverflowMenu<Content: View>: View {
         .fixedSize()
         .clickableCursor()
         .onHover { isHovering = $0 }
-        .help(help)
+        .studioHoverTip(help)
+        .accessibilityLabel(help)
     }
 }

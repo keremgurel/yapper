@@ -3,28 +3,36 @@ import UniformTypeIdentifiers
 
 /// The editor's tabs, down the left edge, always there.
 ///
-/// A click shows the tab in the focused pane; a click on the tab that pane
-/// already shows closes it. Dragging a tab onto the panels opens it there or
-/// beside, and dragging it up or down the rail reorders it.
+/// Like a browser: a click shows the tab in the pane you last clicked in.
+/// ⌘-click, the right-click menu or dragging onto the right half opens it in a
+/// second pane beside the first. Dragging up or down the rail reorders.
 struct WorkbenchRail: View {
     @ObservedObject var session: EditorSession
     @ObservedObject var tabs: WorkbenchTabsState
 
-    static let width: CGFloat = 68
+    static let width: CGFloat = 52
 
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
-            VStack(spacing: 2) {
+            VStack(spacing: 4) {
                 ForEach(tabs.order) { tab in
-                    Button {
-                        tabs.select(tab)
-                    } label: {
-                        WorkbenchRailItem(tab: tab, state: state(of: tab))
+                    WorkbenchRailItem(tab: tab, state: state(of: tab)) {
+                        if NSEvent.modifierFlags.contains(.command) {
+                            tabs.openBeside(tab)
+                        } else {
+                            tabs.select(tab)
+                        }
                     }
-                    .buttonStyle(.studioPlain)
-                    .help(help(for: tab))
-                    .accessibilityLabel(tab.rawValue)
-                    .accessibilityAddTraits(tabs.slot(of: tab) != nil ? .isSelected : [])
+                    .studioHoverTip(tab.rawValue, edge: .trailing)
+                    .contextMenu {
+                        Button("Open") { tabs.select(tab) }
+                        Button("Open beside") { tabs.openBeside(tab) }
+                            .disabled(tabs.primary == tab && tabs.secondary == nil)
+                        if let slot = tabs.slot(of: tab) {
+                            Divider()
+                            Button("Close") { tabs.close(slot) }
+                        }
+                    }
                     .onDrag {
                         let provider = NSItemProvider(object: tab.rawValue as NSString)
                         provider.suggestedName = tab.rawValue
@@ -40,6 +48,7 @@ struct WorkbenchRail: View {
                 }
             }
             .padding(.vertical, 8)
+            .frame(maxWidth: .infinity)
         }
         .frame(width: Self.width)
         .frame(maxHeight: .infinity)
@@ -59,38 +68,35 @@ struct WorkbenchRail: View {
         guard let slot = tabs.slot(of: tab) else { return .closed }
         return slot == tabs.focused || tabs.secondary == nil ? .focused : .open
     }
-
-    private func help(for tab: WorkbenchTab) -> String {
-        tabs.slot(of: tab) == nil ? tab.purpose : "\(tab.purpose). Click again to close."
-    }
 }
 
+/// One tab on the rail: the icon on its own, its name on hover.
 struct WorkbenchRailItem: View {
     enum State { case closed, open, focused }
 
     let tab: WorkbenchTab
     let state: State
+    let action: () -> Void
     @SwiftUI.State private var isHovering = false
 
     var body: some View {
-        VStack(spacing: 4) {
-            StudioGlyph(tab.glyph, size: 18)
-            Text(tab.rawValue)
-                .font(.studioCaptionStrong)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
+        Button(action: action) {
+            StudioGlyph(tab.glyph, size: 20, weight: 1.2)
+                .foregroundStyle(state == .closed && !isHovering ? Color.studioTextMuted : Color.primary)
+                .frame(width: 40, height: 36)
+                .background(fill, in: RoundedRectangle(cornerRadius: StudioRadius.field, style: .continuous))
+                .contentShape(Rectangle())
         }
-        .foregroundStyle(state == .closed && !isHovering ? Color.studioTextMuted : Color.primary)
-        .frame(width: WorkbenchRail.width - 8, height: 50)
-        .background(fill, in: RoundedRectangle(cornerRadius: StudioRadius.field, style: .continuous))
-        .contentShape(Rectangle())
+        .buttonStyle(.studioPlain)
         .onHover { isHovering = $0 }
+        .accessibilityLabel(tab.rawValue)
+        .accessibilityAddTraits(state == .closed ? [] : .isSelected)
     }
 
     private var fill: Color {
         switch state {
         case .focused: .studioSelectedFill
-        case .open: .studioFaintFill
+        case .open: isHovering ? .studioSelectedFill : .studioFaintFill
         case .closed: isHovering ? .studioFaintFill : .clear
         }
     }

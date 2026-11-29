@@ -354,7 +354,7 @@ private struct StudioSidebar: View {
                             }
                             .buttonStyle(.studioPlain)
         .clickableCursor()
-                            .help(item.title)
+                            .studioHoverTip(item.title, edge: .trailing)
                         }
                     }
                 }
@@ -422,7 +422,7 @@ private struct StudioTopBar: View {
         .clickableCursor()
             .foregroundStyle(.secondary)
             .studioGlass(radius: 8)
-            .help(sidebarExpanded ? "Collapse sidebar" : "Expand sidebar")
+            .studioHoverTip(sidebarExpanded ? "Collapse sidebar" : "Expand sidebar")
 
             Rectangle().fill(Color.studioLine).frame(width: 1, height: 22)
             if destination == .editor {
@@ -553,7 +553,7 @@ private struct NativeThemeSwitcher: View {
         .buttonStyle(.studioPlain)
         .clickableCursor()
         .animation(.spring(response: 0.32, dampingFraction: 0.78), value: theme)
-        .help(theme == .dark ? "Switch to light mode" : "Switch to dark mode")
+        .studioHoverTip(theme == .dark ? "Light mode" : "Dark mode")
         .accessibilityLabel(theme == .dark ? "Switch to light mode" : "Switch to dark mode")
     }
 

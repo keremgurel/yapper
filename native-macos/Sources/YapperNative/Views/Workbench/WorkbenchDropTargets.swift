@@ -31,10 +31,21 @@ struct WorkbenchDropDelegate: DropDelegate {
 
     func performDrop(info: DropInfo) -> Bool {
         defer { isTargeted?.wrappedValue = false }
-        guard let provider = info.itemProviders(for: [UTType.utf8PlainText]).first,
-              let raw = provider.suggestedName
-        else { return false }
-        onDrop(raw, info.location)
+        guard let provider = info.itemProviders(for: [UTType.utf8PlainText]).first else { return false }
+        let location = info.location
+        // The name set on the provider at the start of the drag does not
+        // always survive to the drop, which is why dropping a tab beside
+        // another did nothing. The string itself always does.
+        if let raw = provider.suggestedName, WorkbenchTab(rawValue: raw) != nil {
+            onDrop(raw, location)
+            return true
+        }
+        // Called back off the main thread; the drop is handled back on it.
+        nonisolated(unsafe) let onDrop = onDrop
+        _ = provider.loadObject(ofClass: NSString.self) { object, _ in
+            guard let raw = (object as? NSString).map(String.init) else { return }
+            DispatchQueue.main.async { onDrop(raw, location) }
+        }
         return true
     }
 }

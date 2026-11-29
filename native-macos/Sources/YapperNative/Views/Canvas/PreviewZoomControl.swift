@@ -12,7 +12,7 @@ struct PreviewZoomControl: View {
         HStack(spacing: 2) {
             stepButton(.minus, to: zoom.stepped(by: -PreviewZoom.step))
                 .disabled(zoom.isMinimum)
-                .help("Smaller, for reaching handles outside the frame")
+                .studioHoverTip("Zoom out")
 
             Button {
                 zoom = .fit
@@ -25,11 +25,11 @@ struct PreviewZoomControl: View {
             }
             .buttonStyle(.studioPlain)
             .disabled(zoom.isFit)
-            .help("Fit the preview to the panel")
+            .studioHoverTip("Fit")
 
             stepButton(.plus, to: zoom.stepped(by: PreviewZoom.step))
                 .disabled(zoom.isMaximum)
-                .help("Larger, up to \(Int(PreviewZoom.maximumScale * 100))%, for looking at detail. Scroll to move around.")
+                .studioHoverTip("Zoom in")
         }
         .padding(.horizontal, 2)
         .frame(height: StudioBarButtonStyle.height)

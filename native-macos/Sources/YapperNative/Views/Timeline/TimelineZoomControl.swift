@@ -9,17 +9,23 @@ struct TimelineZoomControl: View {
     let layout: TimelineViewportLayout
 
     var body: some View {
-        HStack(spacing: 8) {
-            StudioGlyph(.zoomOut, size: 15)
+        HStack(spacing: 4) {
+            TimelineIconButton(title: "Zoom out", glyph: .zoomOut) { step(by: 0.8) }
             Slider(value: zoom, in: TimelineZoomGeometry.scaleRange)
                 .frame(width: 120)
                 .controlSize(.mini)
-                .help("Pinch or ⌘-scroll over the timeline to zoom")
+                .studioHoverTip("Zoom", shortcut: "pinch or ⌘-scroll")
                 .accessibilityLabel("Timeline zoom")
-            StudioGlyph(.zoomIn, size: 15)
+            TimelineIconButton(title: "Zoom in", glyph: .zoomIn) { step(by: 1.25) }
         }
         .foregroundStyle(Color.studioTextMuted)
         .fixedSize()
+    }
+
+    private func step(by factor: Double) {
+        let range = TimelineZoomGeometry.scaleRange
+        let next = min(range.upperBound, max(range.lowerBound, viewport.pointsPerSecond * factor))
+        viewport.setPointsPerSecond(next, anchorX: layout.viewportWidth / 2, layout: layout)
     }
 
     /// The slider has no pointer to anchor to, so it zooms about the middle of
