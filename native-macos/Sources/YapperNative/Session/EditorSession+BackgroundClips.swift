@@ -40,4 +40,17 @@ extension EditorSession {
             replacingClipID: nil
         ))
     }
+
+    /// How long a still or a background stays on screen, typed as a number.
+    /// The same edit as dragging its edge on the timeline.
+    func setStillLength(_ seconds: Double, of clip: TimelineClip) async {
+        guard project.media(for: clip)?.isImage == true, abs(seconds - clip.duration) > 0.001 else { return }
+        await performAppAction(ClipSourceRangeInput(clipID: clip.id, sourceStart: 0, sourceEnd: seconds))
+    }
+
+    /// Opens the Media tab on its Backgrounds shelf.
+    func showBackgroundLibrary() {
+        UserDefaults.standard.set(MediaShelf.backgrounds.rawValue, forKey: "mediaPaneShelf")
+        requestInspector(WorkbenchTab.media.rawValue)
+    }
 }

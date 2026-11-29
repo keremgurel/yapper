@@ -35,11 +35,20 @@ struct VideoWorkbench: View {
         .inspectorPane(maxWidth: 660)
     }
 
+    /// What the tab is for, which depends on what the playhead is on.
+    private var detail: String {
+        let media = session.speedClip.flatMap { session.project.media(for: $0) }
+        if media?.isBackground == true {
+            return "A background from the library. Lay pictures, text and overlays over it."
+        }
+        if media?.isImage == true {
+            return "A picture on the main track. Set how long it stays and how it is framed."
+        }
+        return "Frame the shot or keyframe a push-in. These act on the clip under the playhead."
+    }
+
     private var header: some View {
-        WorkbenchPaneHeader(
-            title: "Video",
-            detail: "Frame the shot or keyframe a push-in. These act on the clip under the playhead."
-        )
+        WorkbenchPaneHeader(title: "Video", detail: detail)
         .padding(.bottom, 8)
     }
 

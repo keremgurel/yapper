@@ -108,6 +108,28 @@ struct BackgroundClipTests {
         #expect(ui.project.clips == h.project.clips)
     }
 
+    @Test("Typing a length is the same edit as dragging the clip's edge")
+    func lengthMatchesTheSourceRangeAction() async throws {
+        let h = try await ControlParityHarness.make()
+        let ui = try await session(h), chat = try await session(h)
+        defer { h.cleanUp(ui, chat) }
+        for editor in [ui, chat] {
+            try await editor.chirpy(BackgroundClipAddInput(backgroundID: "cloud", placement: .end, duration: nil, replacingClipID: nil))
+        }
+        let clip = try #require(ui.project.clips.last), planned = try #require(chat.project.clips.last)
+
+        await ui.setStillLength(7.5, of: clip)
+        try await chat.chirpy(ClipSourceRangeInput(clipID: planned.id, sourceStart: 0, sourceEnd: 7.5))
+
+        #expect(ui.lastReceipt?.action == "editor.clips.setSourceRange" && ui.lastReceipt?.status == .applied)
+        #expect(ui.project.clips.last?.duration == 7.5)
+        #expect(chat.project.clips.last?.duration == 7.5)
+        // Footage is left alone: its length is its recording.
+        let footage = h.project.clips[0]
+        await ui.setStillLength(9, of: footage)
+        #expect(ui.project.clips.first?.duration == footage.duration)
+    }
+
     @Test("After the clip under the playhead means between the two clips")
     func placementFollowsThePlayhead() async throws {
         let h = try await ControlParityHarness.make()

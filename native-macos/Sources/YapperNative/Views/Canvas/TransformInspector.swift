@@ -23,37 +23,58 @@ struct TransformInspector: View {
 
     private var framing: VideoFraming { session.displayedFraming }
 
+    /// What the clip under the playhead shows: footage, a picture, or a
+    /// background from the library. Speed, framing, the room behind the
+    /// speaker and retouch are about footage, so a background gets none of
+    /// them and a picture gets its length where speed would be.
+    private var clipMedia: ProjectMedia? {
+        session.speedClip.flatMap { session.project.media(for: $0) }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            speedSection
-            Divider().opacity(0.45)
-            InspectorSection(
-                "Framing",
-                id: "video.position",
-                accessory: AnyView(ApplyToAllButton(what: "scale and position", count: session.otherClipCount) {
-                    session.applyFramingToAllClips()
-                })
-            ) {
-                essentials
-                positionRow
-                rotationRow
-                if session.isFramingKeyed { keyframeSummary }
+            if clipMedia?.isBackground == true {
+                StillClipSection(session: session)
+            } else {
+                footageSections
             }
-            .disabled(session.framingClip?.locked == true)
-            Divider().opacity(0.45)
-            InspectorSection(
-                "Background",
-                id: "video.background",
-                accessory: AnyView(ApplyToAllButton(what: "background", count: session.otherClipCount) {
-                    session.applyBackgroundToAllClips()
-                })
-            ) {
-                backgroundRow
-                if session.removesBackground { backdropRow }
-            }
-            Divider().opacity(0.45)
-            RetouchInspector(session: session, clock: clock)
         }
+    }
+
+    @ViewBuilder
+    private var footageSections: some View {
+        if clipMedia?.isImage == true {
+            StillClipSection(session: session)
+        } else {
+            speedSection
+        }
+        Divider().opacity(0.45)
+        InspectorSection(
+            "Framing",
+            id: "video.position",
+            accessory: AnyView(ApplyToAllButton(what: "scale and position", count: session.otherClipCount) {
+                session.applyFramingToAllClips()
+            })
+        ) {
+            essentials
+            positionRow
+            rotationRow
+            if session.isFramingKeyed { keyframeSummary }
+        }
+        .disabled(session.framingClip?.locked == true)
+        Divider().opacity(0.45)
+        InspectorSection(
+            "Background",
+            id: "video.background",
+            accessory: AnyView(ApplyToAllButton(what: "background", count: session.otherClipCount) {
+                session.applyBackgroundToAllClips()
+            })
+        ) {
+            backgroundRow
+            if session.removesBackground { backdropRow }
+        }
+        Divider().opacity(0.45)
+        RetouchInspector(session: session, clock: clock)
     }
 
     private var speedSection: some View {

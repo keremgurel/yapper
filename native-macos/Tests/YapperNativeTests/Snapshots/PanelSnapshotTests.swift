@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 import SwiftUI
 import Testing
@@ -55,21 +56,24 @@ import Testing
 @MainActor
 enum SnapshotProject {
     static func session() async -> EditorSession {
-        let session = EditorSession(store: SnapshotStore())
+        let scratch = FileManager.default.temporaryDirectory.appending(path: "yapper-panel-snapshots")
+        let session = EditorSession(store: SnapshotStore(), generatedAssetRoot: scratch)
         for _ in 0 ..< 500 where session.isBusy { await Task.yield() }
-        let mediaID = UUID()
+        // A real file, so actions that rebuild the composition can run.
+        try? FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
+        let takeURL = scratch.appending(path: "Take 1.mov")
+        var take = ProjectMedia(url: takeURL, name: "Take 1.mov", duration: 12, width: 1080, height: 1920, hasAudio: true)
+        if (try? await SyntheticVideo.write(
+            color: CGColor(red: 0.22, green: 0.24, blue: 0.3, alpha: 1),
+            size: CGSize(width: 180, height: 320), seconds: 12, to: takeURL
+        )) != nil, let probed = try? await MediaProbe.inspect(url: takeURL) {
+            take = probed
+        }
+        let mediaID = take.id
         let words = "Most people film ten takes and still post the first one because editing takes too long so here is the faster way"
             .split(separator: " ").map(String.init)
         session.updateProject { project in
-            project.media = [ProjectMedia(
-                id: mediaID,
-                url: URL(filePath: "/tmp/snapshot-take.mov"),
-                name: "Take 1.mov",
-                duration: 12,
-                width: 1080,
-                height: 1920,
-                hasAudio: true
-            )]
+            project.media = [take]
             project.clips = [TimelineClip(mediaID: mediaID, sourceStart: 0, sourceEnd: 12)]
             project.transcript = words.enumerated().map { index, word in
                 TranscriptWord(mediaID: mediaID, text: word, start: Double(index) * 0.5, end: Double(index) * 0.5 + 0.4)
@@ -77,9 +81,18 @@ enum SnapshotProject {
             project.captionWordsPerCard = 2
             project.regenerateCaptions()
         }
+        try? await session.rebuildComposition(preserveTime: false)
         await session.insertTextLayer(asHook: true)
-        if let first = session.captions.first, ProcessInfo.processInfo.environment["YAPPER_SNAPSHOT_SELECT"] != "text" {
-            session.setTimelineSelection([.caption(first.id)])
+        switch ProcessInfo.processInfo.environment["YAPPER_SNAPSHOT_SELECT"] {
+        case "text":
+            break
+        case "background":
+            // A library background at the end of the track, picked.
+            await session.performAppAction(BackgroundClipAddInput(
+                backgroundID: "sunset", placement: .end, duration: nil, replacingClipID: nil
+            ))
+        default:
+            if let first = session.captions.first { session.setTimelineSelection([.caption(first.id)]) }
         }
         return session
     }
