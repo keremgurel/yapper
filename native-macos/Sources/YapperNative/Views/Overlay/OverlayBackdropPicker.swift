@@ -77,16 +77,12 @@ struct OverlayBackdropPicker: View {
                     }
                 }
 
-                // The same library the Media tab's Backgrounds shelf has.
-                ForEach(GradientCatalog.all) { gradient in
-                    let selected = backdrop?.gradient == gradient
-                    BackdropSwatch(name: gradient.name, selected: selected) {
-                        guard !selected else { return }
-                        session.setOverlayBackdrop(overlay, to: .gradient(gradient))
-                    } picture: {
-                        BackdropGradientPicture(gradient: gradient)
-                    }
-                }
+            }
+
+            // The same library the Media tab's Backgrounds shelf has.
+            BackdropGradientRail(selectedID: backdrop?.gradient?.id) { gradient in
+                guard backdrop?.gradient != gradient else { return }
+                session.setOverlayBackdrop(overlay, to: .gradient(gradient))
             }
 
             Text(summary)

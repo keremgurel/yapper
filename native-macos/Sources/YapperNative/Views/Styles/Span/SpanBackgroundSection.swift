@@ -52,17 +52,13 @@ struct SpanBackgroundSection: View {
                     BackdropSwatch(name: "Picture", selected: shown == .image) { select(.image) } picture: {
                         BackdropIconTile(systemImage: "photo")
                     }
-                    // The same library the Media tab's Backgrounds shelf has.
-                    ForEach(GradientCatalog.all) { gradient in
-                        let selected = !pickingImage && span.background?.gradient == gradient
-                        BackdropSwatch(name: gradient.name, selected: selected) {
-                            pickingImage = false
-                            guard !selected else { return }
-                            Task { await session.changeSpanBackground(span.id, .gradient, gradientID: gradient.id) }
-                        } picture: {
-                            BackdropGradientPicture(gradient: gradient)
-                        }
-                    }
+                }
+                // The same library the Media tab's Backgrounds shelf has.
+                BackdropGradientRail(selectedID: pickingImage ? nil : span.background?.gradient?.id) { gradient in
+                    let already = !pickingImage && span.background?.gradient == gradient
+                    pickingImage = false
+                    guard !already else { return }
+                    Task { await session.changeSpanBackground(span.id, .gradient, gradientID: gradient.id) }
                 }
                 details
             }

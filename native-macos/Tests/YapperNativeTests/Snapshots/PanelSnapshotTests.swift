@@ -1,7 +1,9 @@
 import CoreGraphics
 import Foundation
+import ImageIO
 import SwiftUI
 import Testing
+import UniformTypeIdentifiers
 
 @testable import YapperNative
 
@@ -119,6 +121,23 @@ enum SnapshotProject {
             await session.performAppAction(BackgroundClipAddInput(
                 backgroundID: "sunset", placement: .end, duration: nil, replacingClipID: nil
             ))
+        case "overlay":
+            // A chart-like picture as a cutaway card over the take, picked.
+            let pictureURL = scratch.appending(path: "Chart.png")
+            if let background = GradientCatalog.background(id: "cloud"),
+               let image = GradientBackgroundRenderer.image(background, width: 480, height: 300),
+               let destination = CGImageDestinationCreateWithURL(pictureURL as CFURL, UTType.png.identifier as CFString, 1, nil) {
+                CGImageDestinationAddImage(destination, image, nil)
+                CGImageDestinationFinalize(destination)
+            }
+            if let picture = try? await MediaProbe.inspect(url: pictureURL) {
+                session.updateProject { $0.media.append(picture) }
+                let added = await session.performAppAction(OverlayAddInput(
+                    mediaID: picture.id, at: .playhead, duration: 3, until: nil, sourceStart: nil
+                ))
+                if added.status != .applied { print("Snapshot overlay not added:", added.message) }
+                if let overlay = session.project.overlays?.last { session.selectTimelineItem(.overlay(overlay.id)) }
+            }
         case "layout":
             // The split screen over the whole video, picked, on a gradient.
             let applied = await session.performAppAction(StyleApplyInput(templateID: "half-and-half", at: nil, until: nil, topMediaID: nil))
