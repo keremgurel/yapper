@@ -26,7 +26,7 @@ struct AudioWorkbench: View {
                 SoundEffectsSection(session: session)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(16)
+            .padding(InspectorMetrics.paneInset)
         }
         .inspectorPane(maxWidth: AudioWorkbenchMetrics.width + 32)
     }

@@ -1,13 +1,13 @@
 import SwiftUI
 
-/// The five things people change on captions after picking a look, each on
+/// The six things people change on captions after picking a look, each on
 /// one row, every control ending at the same right edge.
 struct CaptionAdjustSection: View {
     @ObservedObject var session: EditorSession
     let editor: TextStyleEditor
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
             InspectorRow("Words") {
                 InspectorSegmentedControl(
                     options: [1, 2, 3, 4, 5, CaptionWordsPerCard.auto].map { .init(value: $0, label: CaptionWordsPerCard.label($0)) },
@@ -17,6 +17,10 @@ struct CaptionAdjustSection: View {
             }
             .help("How many spoken words each caption shows. Changing it rebuilds every caption.")
 
+            InspectorRow("Font") {
+                InspectorFontPicker(selection: editor.appearance.font) { editor.set(TextStylePatch(font: $0)) }
+            }
+
             InspectorRow("Size") {
                 InspectorSlider(
                     value: editor.displaySize,
@@ -25,13 +29,24 @@ struct CaptionAdjustSection: View {
                 )
             }
 
-            InspectorRow("Position", detail: "Or drag a caption on the video.") {
+            // The three usual places, and the exact height beside them for
+            // anywhere else. The number is how far down the frame the caption
+            // sits, so it reads the same as a text layer's Y.
+            InspectorRow("Position") {
                 InspectorSegmentedControl(
                     options: CaptionPlacement.allCases.map { .init(value: $0, label: $0.title) },
                     selection: CaptionPlacement(y: editor.y),
                     onSelect: { editor.set(TextStylePatch(y: $0.y)) }
                 )
+                InspectorNumberField(
+                    value: (editor.y * 100).rounded(),
+                    range: 5 ... 95,
+                    onCommit: { editor.set(TextStylePatch(y: $0 / 100)) }
+                )
+                .environment(\.inspectorControlLabel, "Caption height in percent from the top")
+                .studioHoverTip("Percent from the top")
             }
+            .help("Pick a place, type how far down the frame, or drag a caption on the video.")
 
             InspectorRow("Case") {
                 InspectorSegmentedControl(
@@ -42,7 +57,7 @@ struct CaptionAdjustSection: View {
             }
 
             InspectorRow("Colour") {
-                CaptionColorRow(color: editor.appearance.color) { color, live in
+                InspectorColorSwatches(color: editor.appearance.color) { color, live in
                     editor.set(TextStylePatch(color: color), live: live)
                 }
             }
@@ -79,39 +94,5 @@ enum CaptionPlacement: CaseIterable, Hashable {
 
     init(y: Double) {
         self = CaptionPlacement.allCases.first { abs($0.y - y) < 0.04 } ?? .custom
-    }
-}
-
-/// A few colours captions are actually set in, and the full picker after them.
-private struct CaptionColorRow: View {
-    let color: StudioColor
-    let onChange: (StudioColor, Bool) -> Void
-
-    private static let swatches = ["#FFFFFF", "#FFD93D", "#B8F34A", "#FF7A21", "#FF5A5F", "#000000"]
-
-    var body: some View {
-        HStack(spacing: 8) {
-            ForEach(Self.swatches, id: \.self) { hex in
-                let swatch = StudioColor(hex: hex) ?? .white
-                let isOn = swatch.hex.uppercased() == color.withOpacity(1).hex.uppercased()
-                Button { onChange(swatch, false) } label: {
-                    Circle()
-                        .fill(swatch.swiftUIColor)
-                        .frame(width: 20, height: 20)
-                        .overlay { Circle().strokeBorder(Color.studioLineStrong, lineWidth: 0.7) }
-                        .overlay {
-                            if isOn { Circle().inset(by: -3).strokeBorder(Color.studioAccent, lineWidth: 1.5) }
-                        }
-                        .padding(3)
-                        .contentShape(Circle())
-                }
-                .buttonStyle(.studioPlain)
-                .help(hex)
-                .accessibilityLabel("Colour \(hex)")
-                .accessibilityAddTraits(isOn ? .isSelected : [])
-            }
-            Spacer(minLength: 4)
-            InspectorColorWell(color: color, onChange: onChange)
-        }
     }
 }

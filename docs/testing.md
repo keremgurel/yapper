@@ -87,3 +87,22 @@ one check that something nearby still works. Mark each step run or not run.
 A missing Clerk setup is never a reason to skip dev: everything it needs is on
 this page. If a step really can't run, name the blocker and the command that
 would clear it.
+
+## Looking at the Mac editor's panels without the app
+
+`PanelSnapshotTests` draws every editor tab to a PNG, light and dark, at a
+narrow and a wide pane width. It needs no sign-in and does not touch the
+installed app, so run it after any change to a panel and look at the pictures
+before installing a build.
+
+```bash
+cd native-macos && YAPPER_SNAPSHOT_DIR=/tmp/panels swift test --filter PanelSnapshotTests
+```
+
+`YAPPER_SNAPSHOT_TABS=captions,text` limits it to those tabs.
+`YAPPER_SNAPSHOT_SELECT=text` selects the text layer so the Text tab shows its
+properties; the default selects a caption. The test does nothing when
+`YAPPER_SNAPSHOT_DIR` is unset, which is how CI runs it.
+
+It draws the panels only. Dragging, hover labels, the preview and the timeline
+still need the real app.

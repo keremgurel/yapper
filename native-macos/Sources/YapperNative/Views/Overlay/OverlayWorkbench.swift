@@ -27,7 +27,7 @@ struct OverlayWorkbench: View {
                     }
                 }
             }
-            .padding(16)
+            .padding(InspectorMetrics.paneInset)
             .frame(maxWidth: 680, alignment: .leading)
         }
         .inspectorPane(maxWidth: 680)

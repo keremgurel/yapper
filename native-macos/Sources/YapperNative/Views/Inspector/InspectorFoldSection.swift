@@ -9,6 +9,7 @@ struct InspectorFoldSection<Accessory: View, Content: View>: View {
     @AppStorage private var isOpen: Bool
     let accessory: Accessory
     let content: Content
+    @Environment(\.inspectorSectionDepth) private var depth
 
     init(
         _ title: String,
@@ -32,12 +33,7 @@ struct InspectorFoldSection<Accessory: View, Content: View>: View {
                     withAnimation(.easeOut(duration: 0.16)) { isOpen.toggle() }
                 } label: {
                     HStack(spacing: 6) {
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: 9, weight: .bold))
-                            .foregroundStyle(Color.studioTextMuted)
-                            .rotationEffect(.degrees(isOpen ? 90 : 0))
-                            .frame(width: 10)
-                        Text(title).font(.studioBodyStrong)
+                        InspectorSectionTitle(title: title, isOpen: isOpen)
                         if let summary, !isOpen {
                             Text(summary)
                                 .font(.studioCaption)
@@ -53,11 +49,12 @@ struct InspectorFoldSection<Accessory: View, Content: View>: View {
                 .accessibilityValue(isOpen ? "Open" : "Folded")
                 accessory
             }
-            .frame(minHeight: 40)
+            .frame(height: InspectorSectionTitle.height(depth: depth))
 
             if isOpen {
                 content
-                    .padding(.bottom, 14)
+                    .environment(\.inspectorSectionDepth, depth + 1)
+                    .padding(.bottom, 12)
                     .transition(.opacity)
             }
         }

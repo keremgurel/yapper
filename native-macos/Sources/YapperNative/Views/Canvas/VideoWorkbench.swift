@@ -29,21 +29,18 @@ struct VideoWorkbench: View {
                 }
                 Spacer(minLength: 0)
             }
-            .padding(16)
+            .padding(InspectorMetrics.paneInset)
             .frame(maxWidth: 620, alignment: .leading)
         }
         .inspectorPane(maxWidth: 660)
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text("Video")
-                .font(.system(size: 15, weight: .bold))
-            Text("Frame the shot, or keyframe a push-in · these act on the clip under the playhead")
-                .font(.studioBody)
-                .foregroundStyle(.secondary)
-        }
-        .padding(.bottom, 12)
+        WorkbenchPaneHeader(
+            title: "Video",
+            detail: "Frame the shot or keyframe a push-in. These act on the clip under the playhead."
+        )
+        .padding(.bottom, 8)
     }
 
     private var shortcuts: some View {

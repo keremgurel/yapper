@@ -23,6 +23,7 @@ struct InspectorSection<Content: View>: View {
 
     @AppStorage private var isExpanded: Bool
     @State private var isHovering = false
+    @Environment(\.inspectorSectionDepth) private var depth
 
     init(
         _ title: String,
@@ -47,9 +48,10 @@ struct InspectorSection<Content: View>: View {
         VStack(alignment: .leading, spacing: 0) {
             header
             if isExpanded {
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
                     content
                 }
+                .environment(\.inspectorSectionDepth, depth + 1)
                 .padding(.bottom, 12)
                 // A disabled effect stays readable rather than vanishing: the
                 // creator can see what turning it back on would give them.
@@ -65,17 +67,8 @@ struct InspectorSection<Content: View>: View {
             Button {
                 withAnimation(.easeOut(duration: 0.12)) { isExpanded.toggle() }
             } label: {
-                HStack(spacing: 5) {
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 9, weight: .semibold))
-                        .foregroundStyle(Color.studioTextMuted)
-                        .frame(width: 10)
-                        .rotationEffect(.degrees(isExpanded ? 90 : 0))
-                    Text(title)
-                        .font(.studioLabelStrong)
-                        .foregroundStyle(.primary)
-                }
-                .contentShape(Rectangle())
+                InspectorSectionTitle(title: title, isOpen: isExpanded)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.studioPlain)
         .clickableCursor()
@@ -103,6 +96,6 @@ struct InspectorSection<Content: View>: View {
                 StudioSwitch(isOn: isEnabled)
             }
         }
-        .frame(height: 32)
+        .frame(height: InspectorSectionTitle.height(depth: depth))
     }
 }

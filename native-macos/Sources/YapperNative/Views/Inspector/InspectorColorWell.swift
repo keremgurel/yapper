@@ -7,6 +7,8 @@ struct InspectorColorWell: View {
     @Environment(\.inspectorControlLabel) private var controlLabel
     let color: StudioColor
     var supportsOpacity = true
+    /// The hex readout beside the swatch. Off where the row has no room.
+    var showsHex = true
     /// `live` is true while a slider or the system picker is streaming, so the
     /// caller can fold the whole gesture into one undo step.
     let onChange: (StudioColor, Bool) -> Void
@@ -31,9 +33,11 @@ struct InspectorColorWell: View {
                 )
             }
 
-            Text(color.hex)
-                .font(.studioTimecode)
-                .foregroundStyle(Color.studioTextMuted)
+            if showsHex {
+                Text(color.hex)
+                    .font(.studioTimecode)
+                    .foregroundStyle(Color.studioTextMuted)
+            }
         }
     }
 

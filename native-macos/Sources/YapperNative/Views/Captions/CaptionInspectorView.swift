@@ -37,7 +37,7 @@ struct CaptionInspectorView: View {
                     CaptionLookGrid(session: session, current: style.appearance) { session.applyCaptionTemplate($0) }
                 }
                 Divider().opacity(0.45)
-                InspectorFoldSection("Adjust", id: "captions.adjust", summary: "Words, size, position, case, colour") {
+                InspectorFoldSection("Adjust", id: "captions.adjust", summary: "Words, font, size, position, case, colour") {
                     CaptionAdjustSection(session: session, editor: editor)
                 }
                 Divider().opacity(0.45)
@@ -56,7 +56,8 @@ struct CaptionInspectorView: View {
             let count = session.selectedCaptionIDs.count
             let items = Set(session.selectedCaptionIDs.map { TimelineSelectionItem.caption($0) })
             let locked = items.allSatisfy { session.isLocked($0) }
-            VStack(alignment: .leading, spacing: 8) {
+            // One row: who a change lands on, and the lock for those cards.
+            HStack(spacing: InspectorMetrics.controlSpacing) {
                 InspectorSegmentedControl(
                     options: [
                         .init(value: true, label: "All captions"),
@@ -66,12 +67,13 @@ struct CaptionInspectorView: View {
                     onSelect: { session.captionApplyToAll = $0 }
                 )
                 .environment(\.inspectorFillsWidth, true)
-                Button {
+                InspectorIconButton(
+                    title: locked ? "Unlock selected" : "Lock selected",
+                    systemImage: locked ? "lock.fill" : "lock.open",
+                    isOn: locked
+                ) {
                     Task { await session.setTimelineItemsLocked(!locked, items: items) }
-                } label: {
-                    Label(locked ? "Unlock selected" : "Lock selected", systemImage: locked ? "lock.open" : "lock.fill")
                 }
-                .buttonStyle(EditorGhostButtonStyle(size: .mini))
                 .disabled(!session.appActions.availability(.timelineLock, in: session).isAvailable)
             }
             .padding(.vertical, 12)

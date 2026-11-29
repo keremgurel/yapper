@@ -27,7 +27,23 @@ struct TextLayerInspectorView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            essentials
+            words
+            Divider().opacity(0.45)
+            InspectorFoldSection(
+                "Look",
+                id: "text.look",
+                summary: TextTemplate.all.first { $0.matches(layer.appearance) }?.name
+            ) {
+                InspectorLookRail(
+                    templates: TextTemplate.all,
+                    selection: TextTemplate.all.first { $0.matches(layer.appearance) }?.id,
+                    onSelect: { session.applyTextLayerTemplate($0, to: layer.id) }
+                )
+            }
+            Divider().opacity(0.45)
+            InspectorFoldSection("Adjust", id: "text.adjust", summary: "Font, size, case, colour") {
+                adjust
+            }
             Divider().opacity(0.45)
             AppearancePositionSection(editor: editor)
             Divider().opacity(0.45)
@@ -41,41 +57,31 @@ struct TextLayerInspectorView: View {
         }
     }
 
-    private var essentials: some View {
-        VStack(alignment: .leading, spacing: 9) {
-            TextLayerContentEditor(text: layer.text) {
-                session.setTextLayerText($0, for: layer.id)
-            } onCommit: { [id = layer.id] in
-                Task { await session.commitTextLayerText(for: id) }
-            }
-            .id(layer.id)
-            .font(.system(size: 14, weight: .semibold))
-            .scrollContentBackground(.hidden)
-            .padding(7)
-            .frame(minHeight: 60, maxHeight: 100)
-            .background(Color.studioInputBackground)
-            .overlay {
-                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .strokeBorder(Color.studioLine, lineWidth: 1)
-            }
-            .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+    private var words: some View {
+        TextLayerContentEditor(text: layer.text) {
+            session.setTextLayerText($0, for: layer.id)
+        } onCommit: { [id = layer.id] in
+            Task { await session.commitTextLayerText(for: id) }
+        }
+        .id(layer.id)
+        .font(.system(size: 14, weight: .semibold))
+        .scrollContentBackground(.hidden)
+        .padding(7)
+        .frame(minHeight: 60, maxHeight: 100)
+        .background(Color.studioInputBackground)
+        .overlay {
+            RoundedRectangle(cornerRadius: StudioRadius.field, style: .continuous)
+                .strokeBorder(Color.studioLine, lineWidth: 1)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: StudioRadius.field, style: .continuous))
+        .padding(.vertical, 12)
+    }
 
-            InspectorRow("Look", alignment: .top) {
-                InspectorLookRail(
-                    templates: TextTemplate.all,
-                    selection: TextTemplate.all.first { $0.matches(layer.appearance) }?.id,
-                    onSelect: { session.applyTextLayerTemplate($0, to: layer.id) }
-                )
-            }
-
+    /// The same rows, in the same order, as a caption's Adjust section.
+    private var adjust: some View {
+        VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
             InspectorRow("Font") {
-                InspectorSegmentedControl(
-                    options: TextLayerFont.allCases.map {
-                        .init(value: $0, label: $0.title, font: $0.previewFont())
-                    },
-                    selection: editor.appearance.font,
-                    onSelect: { editor.set(TextStylePatch(font: $0)) }
-                )
+                InspectorFontPicker(selection: editor.appearance.font) { editor.set(TextStylePatch(font: $0)) }
             }
 
             InspectorRow("Size") {
@@ -95,13 +101,13 @@ struct TextLayerInspectorView: View {
                 .help("As typed, lowercase, or UPPERCASE")
             }
 
-            InspectorRow("Fill") {
-                InspectorColorWell(color: editor.appearance.color) { color, live in
+            InspectorRow("Colour") {
+                InspectorColorSwatches(color: editor.appearance.color) { color, live in
                     editor.set(TextStylePatch(color: color), live: live)
                 }
             }
         }
-        .padding(.vertical, 10)
+        .environment(\.inspectorFillsWidth, true)
     }
 
     private var footer: some View {
