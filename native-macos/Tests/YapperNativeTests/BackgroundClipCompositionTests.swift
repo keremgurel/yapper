@@ -70,6 +70,70 @@ struct BackgroundClipCompositionTests {
         }
     }
 
+    @Test("A video made of nothing but a background still has a length and a picture")
+    func aBackgroundOnItsOwnPlays() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: "yapper-background-only-\(UUID())")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        let lagoon = try #require(GradientCatalog.background(id: "lagoon"))
+        var project = EditorProject(media: [], clips: [], aspectRatio: .source)
+        let file = try BackgroundClipFile.write(lagoon, aspect: project.resolvedAspectRatio, into: directory)
+        project.insertBackgroundClip(lagoon, file: file, at: 0, duration: 3)
+
+        let built = try await CompositionBuilder.build(project: project)
+        #expect(abs(built.asset.duration.seconds - 3) < 0.05)
+        // With no footage to take a shape from, the frame is the phone shape
+        // the background was made for.
+        #expect(built.renderSize.width < built.renderSize.height)
+
+        for composition in [built.videoComposition, built.playbackVideoComposition] {
+            let generator = AVAssetImageGenerator(asset: built.asset)
+            generator.videoComposition = composition
+            generator.requestedTimeToleranceBefore = .zero
+            generator.requestedTimeToleranceAfter = .zero
+            let frame = try normalized(generator.copyCGImage(at: CMTime(seconds: 1.5, preferredTimescale: 600), actualTime: nil))
+            // Lagoon is light blue at the top left: plainly not black.
+            let pixel = try #require(frame.sample(x: frame.width / 6, y: frame.height / 8))
+            #expect(pixel.blue > 150 && pixel.blue > pixel.red + 40)
+        }
+    }
+
+    @Test("A background that opens the video sets the frame, and the take follows it")
+    func aBackgroundFirstThenTheTake() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: "yapper-background-first-\(UUID())")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        let takeURL = directory.appending(path: "take.mov")
+        try await SyntheticVideo.write(
+            color: CGColor(red: 0, green: 0.6, blue: 0, alpha: 1),
+            size: CGSize(width: 360, height: 640), seconds: 2, to: takeURL
+        )
+        let take = try await MediaProbe.inspect(url: takeURL)
+        let ember = try #require(GradientCatalog.background(id: "ember"))
+        var project = EditorProject(
+            media: [take],
+            clips: [TimelineClip(mediaID: take.id, sourceStart: 0, sourceEnd: 2)],
+            aspectRatio: .source
+        )
+        let file = try BackgroundClipFile.write(ember, aspect: project.resolvedAspectRatio, into: directory)
+        project.insertBackgroundClip(ember, file: file, at: 0, duration: 2)
+
+        let built = try await CompositionBuilder.build(project: project)
+        #expect(abs(built.asset.duration.seconds - 4) < 0.05)
+        let generator = AVAssetImageGenerator(asset: built.asset)
+        generator.videoComposition = built.videoComposition
+        generator.requestedTimeToleranceBefore = .zero
+        generator.requestedTimeToleranceAfter = .zero
+        let opening = try normalized(generator.copyCGImage(at: CMTime(seconds: 1, preferredTimescale: 600), actualTime: nil))
+        let warm = try #require(opening.sample(x: opening.width * 5 / 6, y: opening.height / 10))
+        #expect(warm.red > 200 && warm.red > warm.blue + 80)
+        let later = try normalized(generator.copyCGImage(at: CMTime(seconds: 3, preferredTimescale: 600), actualTime: nil))
+        let green = try #require(later.sample(x: later.width / 2, y: later.height / 2))
+        #expect(green.green > green.red + 40 && green.green > green.blue + 40)
+    }
+
     /// Displayed colours, whatever space the renderer encoded them in.
     private func normalized(_ frame: CGImage) throws -> CGImage {
         let context = try #require(CGContext(
