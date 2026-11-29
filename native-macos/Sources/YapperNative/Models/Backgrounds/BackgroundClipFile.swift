@@ -12,8 +12,13 @@ import UniformTypeIdentifiers
 enum BackgroundClipFile {
     /// The frame a background is painted at for a video of this shape: 1080
     /// on the shorter side.
+    ///
+    /// The shape is held between 1:4 and 4:1. It can come from a saved
+    /// project's stored width and height, and a file edited to say one pixel
+    /// by a million would otherwise ask for a picture of a billion pixels.
     static func size(aspect: Double) -> (width: Int, height: Int) {
-        let ratio = aspect.isFinite && aspect > 0 ? aspect : 9.0 / 16.0
+        let asked = aspect.isFinite && aspect > 0 ? aspect : 9.0 / 16.0
+        let ratio = min(max(asked, 0.25), 4)
         if ratio >= 1 { return (even(1080 * ratio), 1080) }
         return (1080, even(1080 / ratio))
     }

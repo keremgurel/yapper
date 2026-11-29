@@ -79,8 +79,17 @@ enum GradientBackgroundRenderer {
     nonisolated(unsafe) private static var order: [String] = []
     private static let limit = 48
 
-    static func image(_ background: GradientBackground, width: Int, height: Int) -> CGImage? {
-        guard width > 0, height > 0 else { return nil }
+    /// The longest side a background is ever painted at. Anything larger is
+    /// painted at this and scaled up by whoever draws it, which a soft
+    /// gradient survives. It also keeps a project file that claims a frame
+    /// millions of pixels wide from asking for that much memory.
+    static let longestSide = 4320
+
+    static func image(_ background: GradientBackground, width requestedWidth: Int, height requestedHeight: Int) -> CGImage? {
+        guard requestedWidth > 0, requestedHeight > 0 else { return nil }
+        let scale = min(1, Double(longestSide) / Double(max(requestedWidth, requestedHeight)))
+        let width = max(1, Int((Double(requestedWidth) * scale).rounded()))
+        let height = max(1, Int((Double(requestedHeight) * scale).rounded()))
         let key = "\(background.id)-\(width)x\(height)"
         if let cached = cached(key) { return cached }
 

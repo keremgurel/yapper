@@ -239,6 +239,11 @@ struct BackgroundClipTests {
         #expect(BackgroundClipFile.size(aspect: 16.0 / 9.0) == (1920, 1080))
         #expect(BackgroundClipFile.size(aspect: 1) == (1080, 1080))
         #expect(BackgroundClipFile.size(aspect: .nan) == (1080, 1920))
+        // A saved project cannot ask for an absurd picture.
+        #expect(BackgroundClipFile.size(aspect: 1.0 / 1_000_000) == (1080, 4320))
+        #expect(BackgroundClipFile.size(aspect: 1_000_000) == (4320, 1080))
+        #expect(BackgroundClipFile.size(aspect: -3) == (1080, 1920))
+        #expect(BackgroundClipFile.size(aspect: .infinity) == (1080, 1920))
     }
 
     @Test("An unknown background is refused with a reason")

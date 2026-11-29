@@ -62,6 +62,15 @@ import UniformTypeIdentifiers
         }
     }
 
+    @Test("A frame of absurd size is painted at a size memory can hold")
+    func hugeFramesAreCapped() throws {
+        let background = try #require(GradientCatalog.background(id: "plain-navy"))
+        let image = try #require(GradientBackgroundRenderer.image(background, width: 2_000_000, height: 1_000_000))
+        #expect(image.width == GradientBackgroundRenderer.longestSide)
+        #expect(image.height == GradientBackgroundRenderer.longestSide / 2)
+        #expect(GradientBackgroundRenderer.image(background, width: 0, height: 10) == nil)
+    }
+
     @Test("A plain background is exactly its colour")
     func plainIsFlat() throws {
         let white = try #require(GradientCatalog.background(id: "plain-white"))
