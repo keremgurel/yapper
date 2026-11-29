@@ -17,12 +17,27 @@ extension EditorSession {
         return currentTime <= 0.001 ? .start : .afterCurrentClip
     }
 
-    /// The gallery's click.
+    /// The background clip picked on the timeline, if the picked clip is one.
+    var selectedBackgroundClipID: UUID? {
+        guard let id = selectedClipID, project.background(ofClip: id) != nil else { return nil }
+        return id
+    }
+
+    /// The gallery's click: change the background that is picked, or add one
+    /// when none is.
     func addBackgroundClip(_ background: GradientBackground) async {
+        if let picked = selectedBackgroundClipID {
+            guard project.background(ofClip: picked)?.id != background.id else { return }
+            await performAppAction(BackgroundClipAddInput(
+                backgroundID: background.id, placement: nil, duration: nil, replacingClipID: picked
+            ))
+            return
+        }
         await performAppAction(BackgroundClipAddInput(
             backgroundID: background.id,
             placement: backgroundPlacement,
-            duration: nil
+            duration: nil,
+            replacingClipID: nil
         ))
     }
 }

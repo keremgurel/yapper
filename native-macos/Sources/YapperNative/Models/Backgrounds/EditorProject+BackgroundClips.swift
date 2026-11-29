@@ -30,6 +30,32 @@ extension EditorProject {
         }
     }
 
+    /// The project's media for a library background at this size, made if it
+    /// is not there yet.
+    mutating func backgroundMedia(
+        _ background: GradientBackground,
+        file: (url: URL, width: Int, height: Int),
+        duration: Double
+    ) -> ProjectMedia {
+        if let existing = media.first(where: {
+            $0.backgroundID == background.id && $0.width == file.width && $0.height == file.height
+        }) {
+            return existing
+        }
+        var created = ProjectMedia(
+            url: file.url,
+            name: "\(background.name) background",
+            duration: duration,
+            width: file.width,
+            height: file.height,
+            hasAudio: false,
+            kind: .image
+        )
+        created.backgroundID = background.id
+        media.append(created)
+        return created
+    }
+
     /// Puts a library background on the main track, reusing its media when the
     /// project already has that background at that size. Returns the new clip.
     @discardableResult
@@ -39,27 +65,35 @@ extension EditorProject {
         at index: Int,
         duration: Double
     ) -> TimelineClip {
-        let media: ProjectMedia
-        if let existing = self.media.first(where: {
-            $0.backgroundID == background.id && $0.width == file.width && $0.height == file.height
-        }) {
-            media = existing
-        } else {
-            var created = ProjectMedia(
-                url: file.url,
-                name: "\(background.name) background",
-                duration: duration,
-                width: file.width,
-                height: file.height,
-                hasAudio: false,
-                kind: .image
-            )
-            created.backgroundID = background.id
-            self.media.append(created)
-            media = created
-        }
+        let media = backgroundMedia(background, file: file, duration: duration)
         let clip = TimelineClip(mediaID: media.id, sourceStart: 0, sourceEnd: duration)
         clips.insert(clip, at: min(max(0, index), clips.count))
         return clip
+    }
+
+    /// Gives a background clip a different background, in place. Its length,
+    /// position and anything laid over it stay as they are. False when the
+    /// clip is not a background.
+    mutating func changeBackground(
+        ofClip clipID: UUID,
+        to background: GradientBackground,
+        file: (url: URL, width: Int, height: Int)
+    ) -> Bool {
+        guard
+            let index = clips.firstIndex(where: { $0.id == clipID }),
+            let old = media.first(where: { $0.id == clips[index].mediaID }), old.isBackground
+        else { return false }
+        let replacement = backgroundMedia(background, file: file, duration: clips[index].duration)
+        clips[index].mediaID = replacement.id
+        // A background nothing uses any more leaves the bin with it.
+        let stillUsed = clips.contains { $0.mediaID == old.id } || (overlays ?? []).contains { $0.mediaID == old.id }
+        if !stillUsed { media.removeAll { $0.id == old.id } }
+        return true
+    }
+
+    /// The background a clip shows, when it is one.
+    func background(ofClip clipID: UUID?) -> GradientBackground? {
+        guard let clipID, let clip = clips.first(where: { $0.id == clipID }) else { return nil }
+        return media.first { $0.id == clip.mediaID }?.backgroundID.flatMap(GradientCatalog.background(id:))
     }
 }

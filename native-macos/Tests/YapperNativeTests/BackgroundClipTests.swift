@@ -27,7 +27,7 @@ struct BackgroundClipTests {
 
         // The playhead is at the very start, so the background opens the video.
         await ui.addBackgroundClip(sunset)
-        try await chat.chirpy(BackgroundClipAddInput(backgroundID: "sunset", placement: .start, duration: nil))
+        try await chat.chirpy(BackgroundClipAddInput(backgroundID: "sunset", placement: .start, duration: nil, replacingClipID: nil))
 
         #expect(ui.lastReceipt?.action == "editor.media.addBackground" && ui.lastReceipt?.status == .applied)
         #expect(ui.project.clips.count == 3 && chat.project.clips.count == 3)
@@ -51,12 +51,61 @@ struct BackgroundClipTests {
         let h = try await ControlParityHarness.make()
         let ui = try await session(h)
         defer { h.cleanUp(ui) }
-        try await ui.chirpy(BackgroundClipAddInput(backgroundID: "midnight", placement: .end, duration: 2))
-        try await ui.chirpy(BackgroundClipAddInput(backgroundID: "midnight", placement: .end, duration: 6))
+        try await ui.chirpy(BackgroundClipAddInput(backgroundID: "midnight", placement: .end, duration: 2, replacingClipID: nil))
+        try await ui.chirpy(BackgroundClipAddInput(backgroundID: "midnight", placement: .end, duration: 6, replacingClipID: nil))
         let backgrounds = ui.project.media.filter(\.isBackground)
         #expect(backgrounds.count == 1)
         #expect(ui.project.clips.suffix(2).map(\.duration) == [2, 6])
         #expect(ui.project.clips.suffix(2).allSatisfy { $0.mediaID == backgrounds[0].id })
+    }
+
+    @Test("With a background picked on the timeline, the gallery changes it in place")
+    func galleryChangesThePickedBackground() async throws {
+        let h = try await ControlParityHarness.make()
+        let ui = try await session(h), chat = try await session(h)
+        defer { h.cleanUp(ui, chat) }
+        let sunset = try #require(GradientCatalog.background(id: "sunset"))
+        let midnight = try #require(GradientCatalog.background(id: "midnight"))
+
+        for editor in [ui, chat] {
+            try await editor.chirpy(BackgroundClipAddInput(backgroundID: "sunset", placement: .end, duration: 3, replacingClipID: nil))
+        }
+        let clip = try #require(ui.project.clips.last)
+        let planned = try #require(chat.project.clips.last)
+        #expect(ui.selectedBackgroundClipID == clip.id)
+
+        await ui.addBackgroundClip(midnight)
+        try await chat.chirpy(BackgroundClipAddInput(backgroundID: "midnight", placement: nil, duration: nil, replacingClipID: planned.id))
+
+        #expect(ui.lastReceipt?.action == "editor.media.addBackground" && ui.lastReceipt?.status == .applied)
+        // Same clip, same place, same length; only the background moved on.
+        #expect(ui.project.clips.count == 3)
+        #expect(ui.project.clips.last?.id == clip.id)
+        #expect(ui.project.clips.last?.duration == 3)
+        #expect(ui.project.background(ofClip: clip.id)?.id == "midnight")
+        #expect(chat.project.background(ofClip: planned.id)?.id == "midnight")
+        // The sunset picture nothing uses any more has left the bin.
+        #expect(!ui.project.media.contains { $0.backgroundID == "sunset" })
+
+        // Picking the one it already has changes nothing and saves nothing.
+        let receipts = ui.appActions.recentResults.count
+        await ui.addBackgroundClip(midnight)
+        #expect(ui.appActions.recentResults.count == receipts)
+
+        await ui.undo()
+        #expect(ui.project.background(ofClip: clip.id)?.id == sunset.id)
+    }
+
+    @Test("Footage cannot be turned into a background")
+    func footageIsNotReplaced() async throws {
+        let h = try await ControlParityHarness.make()
+        let ui = try await session(h)
+        defer { h.cleanUp(ui) }
+        let result = try await ui.chirpy(BackgroundClipAddInput(
+            backgroundID: "sunset", placement: nil, duration: nil, replacingClipID: h.project.clips[0].id
+        ))
+        #expect(result.status != .applied)
+        #expect(ui.project.clips == h.project.clips)
     }
 
     @Test("After the clip under the playhead means between the two clips")
@@ -76,7 +125,7 @@ struct BackgroundClipTests {
         let h = try await ControlParityHarness.make()
         let ui = try await session(h)
         defer { h.cleanUp(ui) }
-        try await ui.chirpy(BackgroundClipAddInput(backgroundID: "cloud", placement: .afterCurrentClip, duration: nil))
+        try await ui.chirpy(BackgroundClipAddInput(backgroundID: "cloud", placement: .afterCurrentClip, duration: nil, replacingClipID: nil))
         #expect(ui.project.clips.count == 3)
         #expect(ui.project.spokenClipMediaIDs == [h.video.id])
     }
@@ -94,7 +143,7 @@ struct BackgroundClipTests {
         let h = try await ControlParityHarness.make()
         let ui = try await session(h)
         defer { h.cleanUp(ui) }
-        let result = try await ui.chirpy(BackgroundClipAddInput(backgroundID: "no-such", placement: nil, duration: nil))
+        let result = try await ui.chirpy(BackgroundClipAddInput(backgroundID: "no-such", placement: nil, duration: nil, replacingClipID: nil))
         #expect(result.status != .applied)
         #expect(ui.project.clips == h.project.clips)
     }

@@ -29,7 +29,7 @@ struct BackgroundGallery: View {
                         .foregroundStyle(Color.studioTextMuted)
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
                         ForEach(GradientCatalog.backgrounds(in: mood)) { background in
-                            BackgroundTile(background: background, aspect: aspect) {
+                            BackgroundTile(background: background, aspect: aspect, isCurrent: background.id == currentID) {
                                 Task { await session.addBackgroundClip(background) }
                             }
                         }
@@ -40,14 +40,23 @@ struct BackgroundGallery: View {
         .disabled(session.isBusy)
     }
 
+    /// The background of the clip picked on the timeline, which a click here
+    /// would change.
+    private var currentID: String? {
+        session.project.background(ofClip: session.selectedBackgroundClipID)?.id
+    }
+
     private var hint: String {
+        if currentID != nil {
+            return "Click one to change the background picked on the timeline. Click away from it there to add another."
+        }
         switch session.backgroundPlacement {
         case .start:
-            "Click one to open the video with it. Put pictures and text over it, and drag its edge on the timeline to make it longer."
+            return "Click one to open the video with it. Put pictures and text over it, and drag its edge on the timeline to make it longer."
         case .afterCurrentClip:
-            "Click one to add it after the clip under the playhead. Put pictures and text over it, and drag its edge on the timeline to make it longer."
+            return "Click one to add it after the clip under the playhead. Put pictures and text over it, and drag its edge on the timeline to make it longer."
         case .end:
-            "Click one to put it on the main track. Put pictures and text over it, and drag its edge on the timeline to make it longer."
+            return "Click one to put it on the main track. Put pictures and text over it, and drag its edge on the timeline to make it longer."
         }
     }
 }
@@ -56,6 +65,7 @@ struct BackgroundGallery: View {
 private struct BackgroundTile: View {
     let background: GradientBackground
     let aspect: Double
+    let isCurrent: Bool
     let action: () -> Void
 
     @State private var isHovering = false
@@ -80,8 +90,11 @@ private struct BackgroundTile: View {
                     }
                     .clipShape(shape)
                     .overlay { shape.strokeBorder(Color.studioLine, lineWidth: 0.5) }
+                    .overlay {
+                        if isCurrent { shape.inset(by: -2.5).strokeBorder(Color.studioAccent, lineWidth: 1.5) }
+                    }
                     .overlay(alignment: .bottomTrailing) {
-                        if isHovering {
+                        if isHovering, !isCurrent {
                             Image(systemName: "plus")
                                 .font(.system(size: 10, weight: .bold))
                                 .foregroundStyle(Color.studioAccentForeground)
@@ -94,8 +107,8 @@ private struct BackgroundTile: View {
                     .scaleEffect(isHovering ? 1.02 : 1)
                     .animation(.easeOut(duration: 0.12), value: isHovering)
                 Text(background.name)
-                    .font(.studioCaption)
-                    .foregroundStyle(isHovering ? Color.primary : Color.studioTextMuted)
+                    .font(isCurrent ? .studioCaptionStrong : .studioCaption)
+                    .foregroundStyle(isHovering || isCurrent ? Color.primary : Color.studioTextMuted)
                     .lineLimit(1)
             }
             .contentShape(Rectangle())
@@ -104,5 +117,6 @@ private struct BackgroundTile: View {
         .onHover { isHovering = $0 }
         .accessibilityLabel("\(background.name) background")
         .accessibilityHint("Adds it to the main track")
+        .accessibilityAddTraits(isCurrent ? .isSelected : [])
     }
 }

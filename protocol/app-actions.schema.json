@@ -370,7 +370,7 @@
       "id": "editor.media.addBackground",
       "symbol": "backgroundClipAdd",
       "input": "BackgroundClipAddInput",
-      "description": "Put a generated gradient background on the main track as its own clip, with no footage in it, so pictures, text and overlays can sit on it. Vivid: sunset, peach, ultraviolet, lagoon, citrus, candy, ember, orchid. Soft and light: cloud, sand, mint, blush, lilac. Dark, best under white captions: midnight, forest, wine, graphite, deep-sea, northern. The clip can be trimmed longer or shorter afterwards.",
+      "description": "Put a generated gradient background on the main track as its own clip, with no footage in it, so pictures, text and overlays can sit on it. Vivid: sunset, peach, ultraviolet, lagoon, citrus, candy, ember, orchid. Soft and light: cloud, sand, mint, blush, lilac. Dark, best under white captions: midnight, forest, wine, graphite, deep-sea, northern. The clip can be trimmed longer or shorter afterwards. To change a background that is already on the track, pass its clip as replacingClipID.",
       "effect": "reversibleEdit",
       "requiresRebuild": true,
       "runtime": "client"
@@ -2880,6 +2880,11 @@
           "minimum": 0.5,
           "maximum": 600,
           "description": "Seconds the background stays on screen. Leave it out for 4 seconds."
+        },
+        "replacingClipID": {
+          "type": "string",
+          "format": "uuid",
+          "description": "A background clip already on the main track. It keeps its place and length and takes this background. placement and duration are ignored."
         }
       }
     },

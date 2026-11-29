@@ -14,9 +14,13 @@ Dark. A click adds the background after the clip under the playhead, or first
 when the playhead is at the very start. It lasts 4 seconds; drag its edge on
 the timeline to change that.
 
+To change a background, pick its clip on the timeline and click a different
+one in the library. The clip keeps its place, its length and whatever is laid
+over it.
+
 Chirpy adds one through `editor.media.addBackground`, with the background's
 id, an optional placement (`start`, `afterCurrentClip`, `end`) and an optional
-length.
+length, and changes one by passing its clip as `replacingClipID`.
 
 ## How it is built
 

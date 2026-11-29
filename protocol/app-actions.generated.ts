@@ -438,6 +438,7 @@ export interface BackgroundClipAddInput {
   backgroundID: string;
   placement?: BackgroundClipPlacement;
   duration?: number;
+  replacingClipID?: string;
 }
 
 export type BackgroundClipPlacement = "start" | "afterCurrentClip" | "end";
