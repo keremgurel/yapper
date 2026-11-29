@@ -11,19 +11,19 @@ struct SpanBoxList: View {
         InspectorFoldSection("Boxes", id: "styles.span.boxes", summary: "\(span.layers.count + 1)") {
             VStack(alignment: .leading, spacing: 2) {
                 row(title: "You", detail: span.take.fit == .fit ? "fit" : "fill", isPicked: picked == nil) {
-                    session.selectedLayoutLayerID = nil
+                    pick(nil)
                 }
                 ForEach(span.layers) { layer in
                     row(title: session.project.contentLabel(layer),
                         detail: layer.isBehindTake ? "behind you" : nil,
                         isPicked: picked == layer.id) {
-                        session.selectedLayoutLayerID = layer.id
+                        pick(layer.id)
                     }
                 }
                 Button {
                     Task {
                         await session.addLayoutBox(span.id, .change(x: 0.1, y: 0.08, width: 0.8, height: 0.34))
-                        session.selectedLayoutLayerID = session.project.layoutSpan(span.id)?.layers.last?.id
+                        pick(session.project.layoutSpan(span.id)?.layers.last?.id)
                     }
                 } label: {
                     Label("Add a box", systemImage: "plus")
@@ -32,6 +32,13 @@ struct SpanBoxList: View {
                 .padding(.top, 6)
             }
         }
+    }
+
+    /// Picks the box here and on the preview, which outlines the picked box
+    /// of the picked layout only.
+    private func pick(_ layer: UUID?) {
+        session.selectedLayoutSpanID = span.id
+        session.selectedLayoutLayerID = layer
     }
 
     private func row(title: String, detail: String?, isPicked: Bool, pick: @escaping () -> Void) -> some View {

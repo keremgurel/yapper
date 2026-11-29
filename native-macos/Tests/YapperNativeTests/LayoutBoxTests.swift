@@ -140,6 +140,30 @@ struct LayoutBoxTests {
         #expect(result.status == .rejected)
     }
 
+    /// A file dropped from Finder on an empty box is imported and fills it;
+    /// a file the editor cannot open leaves the box as it was.
+    @Test func aFileDroppedOnABoxFillsIt() async throws {
+        let (project, root) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let session = await session(project)
+        let span = try await split(at: "Signups", in: session)
+        let layer = try #require(span.layers.first)
+        #expect(layer.content == .empty)
+
+        let notes = root.appending(path: "notes.txt")
+        try Data("not a picture".utf8).write(to: notes)
+        await session.dropOnLayoutBox([notes], spanID: span.id, layerID: layer.id)
+        #expect(session.project.layoutSpan(span.id)?.layer(layer.id)?.content == .empty)
+
+        let dropped = root.appending(path: "dropped.mov")
+        try await SyntheticVideo.write(color: NSColor.blue.cgColor, size: CGSize(width: 320, height: 180), seconds: 2, to: dropped)
+        await session.dropOnLayoutBox([dropped], spanID: span.id, layerID: layer.id)
+        let filled = try #require(session.project.layoutSpan(span.id)?.layer(layer.id))
+        let overlay = try #require(session.project.overlay(of: filled))
+        #expect(session.project.media.count == project.media.count + 1)
+        #expect(overlay.mediaID == session.project.media.last?.id)
+    }
+
     /// "Don't crop my chart": the box shows its picture whole.
     @Test func showingThePictureWholeStopsCroppingIt() async throws {
         let (project, root) = try await fixture()

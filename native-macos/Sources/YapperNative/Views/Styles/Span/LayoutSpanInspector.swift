@@ -20,7 +20,8 @@ struct LayoutSpanInspector: View {
             SpanBoxList(session: session, span: span, picked: picked?.id)
             if let layer = picked {
                 SpanLayerContentSection(session: session, span: span, layer: layer)
-                SpanBoxControls(title: "Picture in its box", box: layer.box) { change in
+                SpanBoxControls(title: layer.overlayID == nil ? "The box" : "Picture in its box",
+                                box: layer.box, holdsPicture: layer.overlayID != nil) { change in
                     await session.changeLayoutBox(span.id, layer.id, box: change)
                 }
             } else {
