@@ -204,11 +204,11 @@ struct YapperNativeApp: App {
                 }
                 .disabled(session.isBusy)
                 Divider()
-                Button("Auto-trim Silent Gaps") {
-                    Task { await session.autoTrimSilences(clipIDs: session.selectedClipIDs.isEmpty ? nil : session.selectedClipIDs) }
+                Button("Remove silent gaps from selected clips") {
+                    Task { await session.autoTrimSelectedClips() }
                 }
                 .keyboardShortcut("t", modifiers: [.command, .shift])
-                .disabled(session.isBusy)
+                .disabled(!session.canAutoTrimSelection)
             }
             CommandMenu("Playback") {
                 // No key equivalent on purpose. Space is handled by the

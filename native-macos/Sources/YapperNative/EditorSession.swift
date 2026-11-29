@@ -1874,10 +1874,25 @@ final class EditorSession: ObservableObject {
         return await performAppAction(CaptionVisibilityInput(visible: true, regenerate: true)).status == .canceled
     }
 
+    /// Cuts silent gaps from the clips selected on the timeline, which is what
+    /// the toolbar button and the menu item do. Nothing selected is nothing to
+    /// trim: falling back to the whole timeline cut clips nobody pointed at.
+    @discardableResult
+    func autoTrimSelectedClips() async -> Bool {
+        let ids = selectedClipIDs
+        guard !ids.isEmpty else { return false }
+        return await autoTrimSilences(clipIDs: ids)
+    }
+
+    /// Whether the selection has clips to remove silent gaps from.
+    var canAutoTrimSelection: Bool {
+        !selectedClipIDs.isEmpty && !isBusy
+    }
+
     /// Cuts silent gaps, through the silence workflow Chirpy runs. With
     /// `clipIDs`, only the parts of the recording those clips show are
-    /// touched; without, the whole timeline is trimmed. Returns whether it was
-    /// canceled.
+    /// touched; without, the whole timeline is trimmed, which only Chirpy asks
+    /// for. Returns whether it was canceled.
     @discardableResult
     func autoTrimSilences(clipIDs: Set<UUID>? = nil) async -> Bool {
         guard !project.clips.isEmpty else { return false }
@@ -1940,6 +1955,13 @@ final class EditorSession: ObservableObject {
                 project = original
                 throw NativeEditorError.aiFailed("Auto-trim found no usable video, so the original was restored.")
             }
+            let cutNothing = project.clips == original.clips
+            if cutNothing, project == original {
+                // Nothing to save and nothing to undo; saying "complete" here
+                // read as a button that does nothing.
+                statusMessage = Self.noSilenceFound(scoped: clipIDs != nil)
+                return
+            }
             if let clipIDs {
                 // The creator was looking at these clips; stay there.
                 let remaining = project.clips.filter { clipIDs.contains($0.id) }.map(\.id)
@@ -1956,7 +1978,9 @@ final class EditorSession: ObservableObject {
             try Task.checkCancellation()
             try await persist()
             recordHistory(before: original)
-            statusMessage = "Auto-trim complete · \(project.clips.count) clips"
+            statusMessage = cutNothing
+                ? Self.noSilenceFound(scoped: clipIDs != nil)
+                : "Silent gaps removed · \(project.clips.count) clips"
         } catch is CancellationError {
             markCurrentLongOperationCanceled()
             await restoreCanceledEditState(
@@ -1967,6 +1991,10 @@ final class EditorSession: ObservableObject {
         } catch {
             await restoreEditState(rollbackState, rebuildPlayer: true, preserving: error)
         }
+    }
+
+    static func noSilenceFound(scoped: Bool) -> String {
+        scoped ? "No silent gaps found in the selected clips" : "No silent gaps found"
     }
 
     /// The parts of each silence that fall inside the scoped clips' source
