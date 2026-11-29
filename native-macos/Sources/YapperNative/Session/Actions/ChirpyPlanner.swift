@@ -45,7 +45,10 @@ extension EditorSession {
                 "duration": .number(media.duration), "width": .number(Double(media.width)), "height": .number(Double(media.height)),
                 "kind": .string(media.isScene ? "scene" : media.isImage ? "image" : "video"),
                 "onMainTrack": .bool(project.clips.contains { $0.mediaID == media.id }),
-                "usedAsOverlay": .bool((project.overlays ?? []).contains { $0.mediaID == media.id })]) }),
+                "usedAsOverlay": .bool((project.overlays ?? []).contains { $0.mediaID == media.id }),
+                // Says a picture is a library background, and which, so "make
+                // the background darker" finds its clip and knows what it is.
+                "libraryBackground": media.backgroundID.map(ActionJSON.string) ?? .null]) }),
             "selectedOverlayImage": await overlayVisualReference(),
             "overlays": try .encoding(overlays), "masks": .array(maskOverlays),
             "animationEvents": try .encoding(try await animationEvents()),
@@ -91,7 +94,8 @@ extension EditorSession {
             let start = project.timelineStart(for: clip.id) ?? 0
             items.append((start, .object(["id": .string(clip.id.uuidString), "kind": .string("clip"),
                 "start": .number(start), "end": .number(start + clip.duration), "locked": .bool(clip.locked),
-                "media": .string(project.media(for: clip)?.name ?? "")])))
+                "media": .string(project.media(for: clip)?.name ?? ""),
+                "libraryBackground": project.media(for: clip)?.backgroundID.map(ActionJSON.string) ?? .null])))
         }
         let captions = Dictionary(project.storedCaptions.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         for cue in project.captionCues {
