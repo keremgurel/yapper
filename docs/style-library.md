@@ -203,9 +203,19 @@ Checked before deciding: the player and the export both draw the main track thro
 
 Inside a region a clip's `VideoFraming` keeps its meaning, measured against the region: scale 1 covers it, and `x` and `y` slide by fractions of its size. `CameraRegionFraming` converts the gallery's zoom and focus (CSS `object-fit: cover` with `object-position`) into that framing for the take's real shape.
 
-Three client actions carry what belongs to the template itself, in `protocol/actions/editor-styles.json`: `editor.styles.apply`, `editor.styles.setSplit` (seam, camera zoom and focus, margin around the top visual) and `editor.styles.setTopVisual`. Everything else a template sets is an ordinary project value with an action it already had, so "make the captions yellow" after a template is `editor.captions.setStyle` and "change the background" is `editor.project.setBackdrop`. Chirpy plans over all of them. Applying a template is one undo step.
+The client actions for what belongs to a laid-out stretch are in `protocol/actions/editor-styles.json`: `editor.styles.apply`, `editor.styles.setSplit` (seam, camera zoom and focus, margin around the top visual, card corners and the take's height in a card), `editor.styles.setTopVisual` (a picture or clip, a colour or nothing in the top slot, and its zoom and pan), `editor.styles.setBackground`, `editor.styles.setTiming` and `editor.styles.remove`. Everything else a template sets is an ordinary project value with an action it already had, so "make the captions yellow" after a template is `editor.captions.setStyle` and "change the backdrop everywhere" is `editor.project.setBackdrop`. Chirpy plans over all of them. Applying a template is one undo step.
 
-What the editor leaves out today, reported in the action's receipt: the blurred take and your own image or video as a backdrop (a flat colour stands in), the line on the seam, a card in the top slot, the speaker-below layout, and the caption weight (the editor's caption font has one weight).
+What the editor leaves out today, reported in the action's receipt: a video as a backdrop, the line on the seam, a card in the top slot, and the caption weight (the editor's caption font has one weight).
+
+### Tailoring a stretch after picking it
+
+Added November 29, 2026. Kerem wanted to arrange the clips after choosing half-and-half, pick what goes on top and change the background, and could do none of it.
+
+When a stretch laid out by a template is under the playhead, the Styles tab shows its settings in four folding sections under the cards. Top chooses between a picture or clip from the project, a flat colour, and nothing (the background shows through), with zoom and pan for the picture. Background chooses the project backdrop, the grid, a colour, the take blurred, or a picture, for that stretch alone, which is how one split can sit on the blurred take and the next on the grid. Camera holds the seam, the camera's zoom and focus and the margin around the top visual for a split, or the corners and the take's height for a card. Timing moves either end to the playhead or gives the stretch the full frame back. A third scope beside "Whole video" and "This sentence", "This split", swaps the template of the stretch on screen and keeps its timing.
+
+On the preview, the seam has a grip you can drag while paused, and a picture or clip dropped on the top slot fills it, from Finder or from a thumbnail in the Media tab.
+
+The span stores the new settings itself (`background`, `topColor`, `topFrame` on `LayoutSpan`). Its background and top colour are drawn by `StudioVideoCompositor` behind the camera, from `LayoutSpanPaints`, so the player and the export match; `StyleSpanTailoringTests` checks the pixels in both. The top visual stays an ordinary overlay, cropped to its slot through `TopVisualFrame`.
 
 The connector at `/api/mcp` cannot reach any of this. It runs server actions, and editor actions run inside the Mac app on the open project. Letting Claude or ChatGPT edit an open project needs an MCP server in the Mac app over `AppActionRegistry`, which is not built.
 
@@ -236,7 +246,7 @@ So the project needs layouts as spans on the timeline, each with its own camera 
 
 ## Not built yet
 
-A template covers one arrangement for as long as it is on screen. A video that cuts between a full frame and a split needs a timeline of templates, which does not exist yet.
+Spans already carry their own template, settings and background, and a video can hold several. What is missing is seeing them on the timeline: a lane of spans you can select, move and stretch by their edges, the way Edits shows adjustment layers. Today a span's ends move from the Styles tab, by words through Chirpy, or by applying a card to "This sentence".
 
 Not verified: the connector against a real Claude or ChatGPT client, and Clerk's OAuth sign-in for it. Turning it on needs dynamic client registration enabled in the Clerk dashboard, `YAPPER_MCP=1`, and migration `0043` applied. The `/api/styles` routes and Chirpy's planner have not been run against a live database or a live model either, and Chirpy has no eval cases for looks.
 
