@@ -5,6 +5,7 @@ import SwiftUI
 struct TimelineSettingsButton: View {
     @ObservedObject var session: EditorSession
     @AppStorage(PreviewGuides.storageKey) private var showsGuides = false
+    @AppStorage(PlaybackLoop.storageKey) private var loops = false
     @State private var isOpen = false
 
     var body: some View {
@@ -36,6 +37,12 @@ struct TimelineSettingsButton: View {
                         get: { session.isTimelineSnappingEnabled },
                         set: { if $0 != session.isTimelineSnappingEnabled { session.toggleTimelineSnapping() } }
                     )
+                )
+                row(
+                    "Loop playback",
+                    detail: "At the end, start again from the top, the way a feed replays a short video.",
+                    glyph: .restart,
+                    isOn: $loops
                 )
                 row(
                     "Show guides",
@@ -75,4 +82,11 @@ struct TimelineSettingsButton: View {
         }
         .padding(8)
     }
+}
+
+/// Whether playback starts over when it reaches the end. A preference for the
+/// whole app, read by the player when a video finishes.
+enum PlaybackLoop {
+    static let storageKey = "timelineLoopsPlayback"
+    static var isOn: Bool { UserDefaults.standard.bool(forKey: storageKey) }
 }

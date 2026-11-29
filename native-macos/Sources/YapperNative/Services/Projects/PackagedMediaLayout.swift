@@ -19,7 +19,9 @@ enum PackagedMediaLayout {
             guard let layer = result.audioLayers?[index], let id = layer.packagedMediaID else { continue }
             result.audioLayers?[index].url = file(for: id, extension: layer.url.pathExtension, in: root)
         }
-        return ManagedProjectMedia.resolved(result, in: ProjectPackage(url: root))
+        // Last, so a background whose packaged copy did not come along is
+        // given its picture back rather than left pointing at nothing.
+        return BackgroundClipFile.healed(ManagedProjectMedia.resolved(result, in: ProjectPackage(url: root)))
     }
 
     static func copyAssets(in project: EditorProject, to root: URL) throws {

@@ -204,6 +204,51 @@ struct LayoutBoxTests {
         }
     }
 
+    /// Picking a backdrop for a cutaway card is remembered for the next card.
+    /// A box in a layout must not take it: it would cover the take.
+    @Test func aLayoutBoxIgnoresTheBackdropRememberedFromCards() async throws {
+        let (base, root) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let remembered = OverlayBackdropDefault.current
+        defer { OverlayBackdropDefault.remember(remembered) }
+        OverlayBackdropDefault.remember(.preset(.aurora))
+
+        let session = await session(base)
+        _ = try await run(LayoutCreateInput(at: nil, until: nil, take: .change(x: 0.6, y: 0.7, width: 0.35, height: 0.25)), in: session)
+        let span = try #require(session.project.resolvedLayoutSpans.first)
+        let added = try await run(LayoutAddLayerInput(spanID: span.id, box: .change(x: 0, y: 0, width: 1, height: 1),
+                                                      mediaID: base.media[1].id, color: nil, behindTake: true), in: session)
+        #expect(added.status == .applied, "\(added.message)")
+        let layer = try #require(session.project.layoutSpan(span.id)?.layers.first)
+        #expect(session.project.overlay(of: layer)?.backdrop == nil)
+    }
+
+    /// "Put a sunset behind this one": a gradient from the background library
+    /// fills the frame around the take, in preview and export.
+    @Test func aLibraryGradientFillsTheFrameAroundTheTake() async throws {
+        let (base, root) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let session = await session(base)
+        _ = try await run(LayoutCreateInput(at: nil, until: nil, take: .change(x: 0.3, y: 0.4, width: 0.4, height: 0.3)), in: session)
+        let span = try #require(session.project.resolvedLayoutSpans.first)
+
+        let result = try await run(StyleBackgroundInput(spanID: span.id, kind: .gradient, color: nil, mediaID: nil, gradientID: "sunset"), in: session)
+        #expect(result.status == .applied, "\(result.message)")
+        #expect(session.project.layoutSpan(span.id)?.background?.gradient?.id == "sunset")
+        #expect(session.project.backgroundLabel(session.project.layoutSpan(span.id)?.background) == "Sunset gradient")
+
+        for pixel in try await renders(session.project, root: root) {
+            // Sunset is pink at the top left; the take is green in its box.
+            let corner = try pixel(1.5, 0.12, 0.12)
+            #expect(corner.red > 200 && corner.red > corner.green + 60, "the gradient around the take: \(corner)")
+            let take = try pixel(1.5, 0.5, 0.55)
+            #expect(take.green > 200 && take.red < 60, "the take in its box: \(take)")
+        }
+
+        let missing = try await run(StyleBackgroundInput(spanID: span.id, kind: .gradient, color: nil, mediaID: nil, gradientID: nil), in: session)
+        #expect(missing.status != .applied)
+    }
+
     /// A face cam: a small take box over a clip that fills the frame behind it.
     @Test func aBoxBehindTheTakeIsDrawnUnderIt() async throws {
         let (base, root) = try await fixture()
@@ -231,12 +276,12 @@ struct LayoutBoxTests {
         let first = try await split(at: "Signups", in: session)
         let second = try await split(at: "Bye", in: session)
 
-        var result = try await run(StyleBackgroundInput(spanID: first.id, kind: .color, color: "#FF00FF", mediaID: nil), in: session)
+        var result = try await run(StyleBackgroundInput(spanID: first.id, kind: .color, color: "#FF00FF", mediaID: nil, gradientID: nil), in: session)
         #expect(result.status == .applied, "\(result.message)")
         let colourBox = try #require(second.layers.first)
         result = try await run(setLayer(second, colourBox.id, color: "#FFFF00"), in: session)
         #expect(result.status == .applied, "\(result.message)")
-        result = try await run(StyleBackgroundInput(spanID: second.id, kind: .color, color: nil, mediaID: nil), in: session)
+        result = try await run(StyleBackgroundInput(spanID: second.id, kind: .color, color: nil, mediaID: nil, gradientID: nil), in: session)
         #expect(result.status == .rejected)
 
         for pixel in try await renders(session.project, root: root) {
@@ -254,9 +299,9 @@ struct LayoutBoxTests {
         defer { try? FileManager.default.removeItem(at: root) }
         let session = await session(base)
         let span = try await split(at: "Signups", in: session)
-        _ = try await run(StyleBackgroundInput(spanID: span.id, kind: .blurredTake, color: nil, mediaID: nil), in: session)
+        _ = try await run(StyleBackgroundInput(spanID: span.id, kind: .blurredTake, color: nil, mediaID: nil, gradientID: nil), in: session)
         #expect(session.project.layoutSpan(span.id)?.background == .blurredTake)
-        let refused = try await run(StyleBackgroundInput(spanID: span.id, kind: .image, color: nil, mediaID: base.media[1].id), in: session)
+        let refused = try await run(StyleBackgroundInput(spanID: span.id, kind: .image, color: nil, mediaID: base.media[1].id, gradientID: nil), in: session)
         #expect(refused.status == .rejected, "a clip is not a picture")
 
         var project = session.project

@@ -32,8 +32,12 @@ extension EditorSession {
             return
         }
         let length = extent.upperBound - extent.lowerBound
-        let overlay = introducedOverlay(media: media, timelineStart: extent.lowerBound,
+        var overlay = introducedOverlay(media: media, timelineStart: extent.lowerBound,
                                         duration: max(0.1, media.isImage ? length : min(length, media.duration)))
+        // A box in a layout is not a cutaway card. The backdrop remembered
+        // from the last card would fill the frame behind it and hide the
+        // take; the layout has its own background.
+        overlay.backdrop = nil
         updateProject { project in
             project.overlays = (project.overlays ?? []) + [overlay]
             project.editLayout(spanID) { span in

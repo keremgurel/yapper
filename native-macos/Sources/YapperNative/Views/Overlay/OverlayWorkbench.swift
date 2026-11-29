@@ -46,23 +46,25 @@ struct OverlayWorkbench: View {
         }
     }
 
-    private var emptyState: some View {
-        VStack(alignment: .leading, spacing: 9) {
-            Label { Text("No overlays yet") } icon: { StudioGlyph(.overlays, size: 30) }
-                .font(.studioBodyStrong)
-            Text("Import an image or a clip in Media, then add it as an overlay, or ask Chirpy where your files belong and let him place them against the transcript.")
-                .font(.studioCaption)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+    @ViewBuilder private var emptyState: some View {
+        if session.project.clips.isEmpty {
+            WorkbenchEmptyState(
+                glyph: .overlays,
+                title: "No overlays yet",
+                detail: "Import a video first. Pictures and clips you add after it can be laid over the speaker."
+            ) {
+                ImportMediaButton(session: session)
+            }
+        } else {
+            WorkbenchEmptyState(
+                glyph: .overlays,
+                title: "No overlays yet",
+                detail: "Import a picture or a clip in Media, then add it as an overlay. Or ask Chirpy where your files belong and he places them against the transcript."
+            ) {
+                Button("Open Media") { session.requestInspector(WorkbenchTab.media.rawValue) }
+                    .buttonStyle(EditorSecondaryButtonStyle(size: .small))
+            }
         }
-        .padding(14)
-        .frame(maxWidth: 480, alignment: .leading)
-        .background(Color.raisedBackground)
-        .overlay {
-            RoundedRectangle(cornerRadius: 8)
-                .stroke(Color.studioLine, lineWidth: 1)
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 

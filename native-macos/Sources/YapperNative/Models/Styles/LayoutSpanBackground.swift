@@ -15,16 +15,28 @@ struct LayoutSpanBackground: Codable, Equatable, Sendable {
         case blurredTake
         /// A picture from the project, cropped to fill the frame.
         case image
+        /// A gradient from the background library. See `GradientCatalog`.
+        case gradient
     }
 
     var kind: Kind
     var color: StudioColor?
     var mediaID: UUID?
+    /// Which library gradient, when `kind` is `.gradient`.
+    var gradientID: String?
 
     static let grid = LayoutSpanBackground(kind: .grid)
     static let blurredTake = LayoutSpanBackground(kind: .blurredTake)
     static func flat(_ color: StudioColor) -> LayoutSpanBackground { .init(kind: .color, color: color) }
     static func image(_ mediaID: UUID) -> LayoutSpanBackground { .init(kind: .image, mediaID: mediaID) }
+    static func gradient(_ background: GradientBackground) -> LayoutSpanBackground {
+        .init(kind: .gradient, gradientID: background.id)
+    }
+
+    /// The library gradient this background shows, when it is one.
+    var gradient: GradientBackground? {
+        kind == .gradient ? gradientID.flatMap(GradientCatalog.background(id:)) : nil
+    }
 
     /// The grid's colours with `color` as its background, in the order
     /// `BackdropPreset.shapeGrid` takes them.

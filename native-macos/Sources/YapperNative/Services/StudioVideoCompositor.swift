@@ -172,10 +172,16 @@ final class StudioCompositionInstruction: NSObject, AVVideoCompositionInstructio
         self.backdropImage = backdropImage
         // A matted layer is a different shape on every frame even when nothing
         // in the edit moves, so an instruction carrying one is never a still.
+        //
+        // Nor is one with no source track at all: a picture or a background
+        // on the main track. AVFoundation asks a still instruction for one
+        // frame and, with no source to keep time by, the writer stopped
+        // there, so a video that ended on a picture exported without it.
+        // Drawn every frame, it lasts as long as the instruction does.
         containsTweening = layers.contains {
             $0.endTransform != nil || $0.overlayMotion != nil || $0.matte || !$0.retouch.isNeutral
                 || $0.frost || $0.fade != nil
-        }
+        } || !layers.contains { $0.trackID != nil }
         // A track drawn both whole and cut out is named twice, and asking
         // AVFoundation for the same source twice is not a request it honours.
         // Stills are not sources at all: they are already decoded.

@@ -24,8 +24,16 @@ extension EditorSession {
         await performAppAction(LayoutRemoveLayerInput(spanID: spanID, layerID: layerID))
     }
 
-    func changeSpanBackground(_ spanID: UUID, _ kind: StyleBackgroundKind, color: StudioColor? = nil, mediaID: UUID? = nil) async {
-        await performAppAction(StyleBackgroundInput(spanID: spanID, kind: kind, color: color?.hex, mediaID: mediaID))
+    func changeSpanBackground(
+        _ spanID: UUID,
+        _ kind: StyleBackgroundKind,
+        color: StudioColor? = nil,
+        mediaID: UUID? = nil,
+        gradientID: String? = nil
+    ) async {
+        await performAppAction(StyleBackgroundInput(
+            spanID: spanID, kind: kind, color: color?.hex, mediaID: mediaID, gradientID: gradientID
+        ))
     }
 
     func retimeSpan(_ spanID: UUID, from start: Double, to end: Double) async {

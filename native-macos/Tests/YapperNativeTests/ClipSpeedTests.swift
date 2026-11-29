@@ -118,7 +118,12 @@ struct ClipSpeedTests {
             #expect(end > start)
             let crossings = (start + 1..<end).count { samples[$0 - 1] <= 0 && samples[$0] > 0 }
             let frequency = Double(crossings) / (Double(end - start) / 48000)
-            #expect(abs(frequency - 220) < 3, "Pitch was \(frequency) Hz in \(window); expected 220 Hz")
+            // Counting zero crossings over a 0.6 second window resolves the
+            // pitch to about 1.7 Hz per crossing, so two stray crossings at
+            // the window's edges were enough to fail a 3 Hz limit on a busy
+            // CI machine. A pitch that followed the speed would be 55 Hz or
+            // more away (110, 275 or 440 Hz), so 6 Hz still tells them apart.
+            #expect(abs(frequency - 220) < 6, "Pitch was \(frequency) Hz in \(window); expected 220 Hz")
         }
     }
 

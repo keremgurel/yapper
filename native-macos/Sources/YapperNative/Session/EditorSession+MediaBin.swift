@@ -29,7 +29,7 @@ extension EditorSession {
     /// Lays everything picked onto the main track, in the order it sits in the
     /// bin.
     func appendSelectedMediaToTimeline() async {
-        let wanted = project.media.filter { mediaSelection.contains($0.id) && !$0.isImage }
+        let wanted = project.media.filter { mediaSelection.contains($0.id) && !$0.isScene }
         await appendMediaToTimeline(wanted.map(\.id))
     }
 

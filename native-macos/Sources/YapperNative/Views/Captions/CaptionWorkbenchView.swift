@@ -130,10 +130,6 @@ struct CaptionWorkbenchView: View {
                     .font(.studioCaption)
                     .foregroundStyle(Color.studioTextMuted)
                     .monospacedDigit()
-            } else if !showsPaneTitle {
-                Text("No captions yet")
-                    .font(.studioCaption)
-                    .foregroundStyle(Color.studioTextMuted)
             }
         }
         .lineLimit(1)
@@ -172,15 +168,21 @@ struct CaptionWorkbenchView: View {
         }
     }
 
-    private var emptyState: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("No captions yet")
-                .font(.studioBodyStrong)
-            Text("Generate them from the transcript. Cards follow the recording, so later trims re-time them for you, and they are burned into the export.")
-                .font(.studioCaption)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+    @ViewBuilder private var emptyState: some View {
+        if session.project.clips.isEmpty {
+            WorkbenchEmptyState(
+                glyph: .captions,
+                title: "No captions yet",
+                detail: "Import a video first. Captions are made from what is said in it."
+            ) {
+                ImportMediaButton(session: session)
+            }
+        } else {
+            WorkbenchEmptyState(
+                glyph: .captions,
+                title: "No captions yet",
+                detail: "Generate them from the transcript. Cards follow the recording, so later trims re-time them for you, and they are burned into the export."
+            )
         }
-        .frame(maxWidth: 420, alignment: .leading)
     }
 }

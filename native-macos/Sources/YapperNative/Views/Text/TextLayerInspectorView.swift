@@ -110,15 +110,19 @@ struct TextLayerInspectorView: View {
         .environment(\.inspectorFillsWidth, true)
     }
 
+    /// When the layer is on screen, and the way to remove it. The times were
+    /// the small print under a Delete button that sat in a row called Timing.
     private var footer: some View {
-        InspectorRow(
-            "Timing",
-            detail: "\(formatTimePrecise(layer.timelineStart)) to \(formatTimePrecise(layer.timelineStart + layer.duration)). Trim it on the timeline."
-        ) {
+        VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
+            InspectorRow("Timing", detail: "Drag its ends on the timeline to change it.") {
+                Text("\(formatTimePrecise(layer.timelineStart)) to \(formatTimePrecise(layer.timelineStart + layer.duration))")
+                    .font(.studioTimecode)
+                    .foregroundStyle(.primary)
+            }
             Button(role: .destructive) {
                 session.deleteSelectedTextLayer()
             } label: {
-                Label("Delete", systemImage: "trash")
+                Label("Delete text layer", systemImage: "trash")
             }
             .buttonStyle(EditorSecondaryButtonStyle(size: .mini))
         }

@@ -100,9 +100,16 @@ cd native-macos && YAPPER_SNAPSHOT_DIR=/tmp/panels swift test --filter PanelSnap
 ```
 
 `YAPPER_SNAPSHOT_TABS=captions,text` limits it to those tabs.
-`YAPPER_SNAPSHOT_SELECT=text` selects the text layer so the Text tab shows its
-properties; the default selects a caption. The test does nothing when
+`YAPPER_SNAPSHOT_SELECT` picks what is selected: `text` for the text layer,
+`background` for a library background added to the track, `layout` for a split
+screen with a gradient behind it. The default selects a caption.
+`YAPPER_SNAPSHOT_SHELF=backgrounds` opens the Media tab on its library.
+
+The same run writes `editor-dark.png` and `editor-light.png`: the whole editor
+with its rail, panes and timeline. `YAPPER_SNAPSHOT_PRIMARY`,
+`YAPPER_SNAPSHOT_SECONDARY` and `YAPPER_SNAPSHOT_LAYOUT` choose its panes and
+layout. The video in the preview is blank there, because a player layer
+cannot be captured this way. The test does nothing when
 `YAPPER_SNAPSHOT_DIR` is unset, which is how CI runs it.
 
-It draws the panels only. Dragging, hover labels, the preview and the timeline
-still need the real app.
+Dragging, hover labels and the video in the preview still need the real app.

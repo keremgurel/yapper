@@ -1,7 +1,11 @@
 import SwiftUI
 
-/// What fills the frame behind one stretch: the project's own backdrop, the
-/// grid, a flat colour, the take blurred, or a picture.
+/// What fills the frame behind one stretch, picked from small pictures of
+/// each choice: the project's own backdrop, the grid, a flat colour, the take
+/// blurred, a picture, or a gradient from the background library.
+///
+/// Pictures, like an overlay's Backdrop row, because the choice is visual and
+/// a row of six words was wider than a narrow pane.
 struct SpanBackgroundSection: View {
     @ObservedObject var session: EditorSession
     let span: LayoutSpan
@@ -13,23 +17,49 @@ struct SpanBackgroundSection: View {
         case .color: .color
         case .blurredTake: .blurredTake
         case .image: .image
+        case .gradient: .gradient
         }
     }
 
     @State private var pickingImage = false
     private static let defaultColor = StudioColor(hex: "#0B1020")!
 
+    /// What the swatches show as chosen: the picture picker while it is open,
+    /// otherwise what the stretch has.
+    private var shown: StyleBackgroundKind { pickingImage ? .image : kind }
+
+    private var speakerFrame: CGImage? {
+        session.project.clips.first.flatMap { session.thumbnailsByMedia[$0.mediaID]?.first }
+    }
+
     var body: some View {
         InspectorFoldSection("Background", id: "styles.span.background",
                              summary: session.project.backgroundLabel(span.background)) {
-            VStack(alignment: .leading, spacing: 10) {
-                InspectorSegmentedControl(
-                    options: [.init(value: StyleBackgroundKind.project, label: "Project"),
-                              .init(value: .grid, label: "Grid"), .init(value: .color, label: "Colour"),
-                              .init(value: .blurredTake, label: "Blur"), .init(value: .image, label: "Picture")],
-                    selection: pickingImage ? .image : kind,
-                    onSelect: select
-                )
+            VStack(alignment: .leading, spacing: 8) {
+                LazyVGrid(columns: BackdropSwatchGrid.columns, alignment: .leading, spacing: 6) {
+                    BackdropSwatch(name: "Project backdrop", selected: shown == .project) { select(.project) } picture: {
+                        BackdropIconTile(systemImage: "rectangle.dashed")
+                    }
+                    BackdropSwatch(name: "Dotted grid", selected: shown == .grid) { select(.grid) } picture: {
+                        BackdropPresetPicture(preset: .shapeGrid, colors: kind == .grid ? span.background?.gridColors : nil)
+                    }
+                    BackdropSwatch(name: "Colour", selected: shown == .color) { select(.color) } picture: {
+                        (kind == .color ? span.background?.color ?? Self.defaultColor : Self.defaultColor).swiftUIColor
+                    }
+                    BackdropSwatch(name: "Blurred take", selected: shown == .blurredTake) { select(.blurredTake) } picture: {
+                        blurredTake
+                    }
+                    BackdropSwatch(name: "Picture", selected: shown == .image) { select(.image) } picture: {
+                        BackdropIconTile(systemImage: "photo")
+                    }
+                }
+                // The same library the Media tab's Backgrounds shelf has.
+                BackdropGradientRail(selectedID: pickingImage ? nil : span.background?.gradient?.id) { gradient in
+                    let already = !pickingImage && span.background?.gradient == gradient
+                    pickingImage = false
+                    guard !already else { return }
+                    Task { await session.changeSpanBackground(span.id, .gradient, gradientID: gradient.id) }
+                }
                 details
             }
         }
@@ -37,7 +67,7 @@ struct SpanBackgroundSection: View {
     }
 
     @ViewBuilder private var details: some View {
-        switch pickingImage ? .image : kind {
+        switch shown {
         case .project:
             note("The same backdrop as the rest of the video. Set it in the Video tab.")
         case .grid, .color:
@@ -48,6 +78,8 @@ struct SpanBackgroundSection: View {
             }
         case .blurredTake:
             note("The take itself, enlarged and blurred behind the camera.")
+        case .gradient:
+            note("\(span.background?.gradient?.name ?? "A gradient"), from the background library.")
         case .image:
             SpanMediaPicker(session: session, picturesOnly: true, chosen: span.background?.mediaID) { media in
                 pickingImage = false
@@ -56,9 +88,25 @@ struct SpanBackgroundSection: View {
         }
     }
 
+    private var blurredTake: some View {
+        ZStack {
+            if let speakerFrame {
+                Image(decorative: speakerFrame, scale: 1)
+                    .resizable()
+                    .scaledToFill()
+                    .scaleEffect(1.5)
+                    .blur(radius: 3)
+                    .brightness(-0.07)
+            } else {
+                BackdropIconTile(systemImage: "drop")
+            }
+        }
+        .clipped()
+    }
+
     private func select(_ choice: StyleBackgroundKind) {
         pickingImage = choice == .image
-        guard choice != .image else { return }
+        guard choice != .image, choice != .gradient else { return }
         let color = choice == .color ? span.background?.color ?? Self.defaultColor : nil
         Task { await session.changeSpanBackground(span.id, choice, color: color) }
     }

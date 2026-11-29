@@ -367,6 +367,15 @@
       "runtime": "client"
     },
     {
+      "id": "editor.media.addBackground",
+      "symbol": "backgroundClipAdd",
+      "input": "BackgroundClipAddInput",
+      "description": "Put a generated gradient background on the main track as its own clip, with no footage in it, so pictures, text and overlays can sit on it. Vivid: sunset, peach, ultraviolet, lagoon, citrus, candy, ember, orchid. Soft and light: cloud, sand, mint, blush, lilac. Frosted glass with a band of light: frost-ice, frost-rose, frost-sage (light), frost-smoke, frost-dusk (dark). Dark, best under white captions: midnight, forest, wine, graphite, deep-sea, northern. Plain: plain-black, plain-charcoal, plain-navy, plain-cream and plain-white are one flat colour. When it goes in before footage, overlays, text and sounds from that point on move later with the footage, so they stay in step with what is said. The clip can be trimmed longer or shorter afterwards. To change a background that is already on the track, pass its clip as replacingClipID.",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true,
+      "runtime": "client"
+    },
+    {
       "id": "editor.media.edit",
       "symbol": "mediaEdit",
       "input": "MediaEditInput",
@@ -441,7 +450,7 @@
     {
       "id": "editor.overlays.setProperties",
       "symbol": "overlayProperties",
-      "description": "Edit existing overlays: visibility, behind-speaker depth, backdrop (what fills the frame behind the card: frosted is the speaker blurred and dimmed; image is a picture already in the project's media, named by backdropMediaID; navyGlow, aurora, lightRays, grainient and shapeGrid are dark generated surfaces; none removes it), source in point, timeline start/duration, or zero-based lane. Only supplied fields change. all=true targets every overlay; otherwise use overlayIDs. Cannot put generated scenes behind the speaker, exceed video source bounds, or collide on a lane.",
+      "description": "Edit existing overlays: visibility, behind-speaker depth, backdrop (what fills the frame behind the card: frosted is the speaker blurred and dimmed; image is a picture already in the project's media, named by backdropMediaID; navyGlow, aurora, lightRays, grainient and shapeGrid are dark generated surfaces; the library gradients are sunset, peach, ultraviolet, lagoon, citrus, candy, ember and orchid (vivid), cloud, sand, mint, blush and lilac (soft and light), frost-ice, frost-rose, frost-sage, frost-smoke and frost-dusk (frosted glass), and midnight, forest, wine, graphite, deep-sea and northern (dark), and plain-black, plain-charcoal, plain-navy, plain-cream and plain-white (one flat colour); none removes it), source in point, timeline start/duration, or zero-based lane. Only supplied fields change. all=true targets every overlay; otherwise use overlayIDs. Cannot put generated scenes behind the speaker, exceed video source bounds, or collide on a lane.",
       "input": "OverlayPropertiesInput",
       "effect": "reversibleEdit",
       "requiresRebuild": true,
@@ -542,7 +551,7 @@
     {
       "id": "editor.styles.setBackground",
       "symbol": "styleBackground",
-      "description": "Choose what fills the frame behind one laid-out stretch (spanID from layoutSpans), around and under its boxes. kind grid is the faint dotted grid (color sets its background), color is one flat colour, blurredTake is the take itself enlarged and blurred, image is a picture from the media list (mediaID), and project goes back to the project backdrop. Each stretch keeps its own, so splits can alternate backgrounds.",
+      "description": "Choose what fills the frame behind one laid-out stretch (spanID from layoutSpans), around and under its boxes. kind grid is the faint dotted grid (color sets its background), color is one flat colour, blurredTake is the take itself enlarged and blurred, image is a picture from the media list (mediaID), gradient is one from the background library (gradientID: sunset, peach, ultraviolet, lagoon, citrus, candy, ember, orchid are vivid; cloud, sand, mint, blush, lilac are soft and light; frost-ice, frost-rose, frost-sage, frost-smoke, frost-dusk are frosted glass; midnight, forest, wine, graphite, deep-sea, northern are dark), and project goes back to the project backdrop. Each stretch keeps its own, so splits can alternate backgrounds.",
       "input": "StyleBackgroundInput",
       "effect": "reversibleEdit",
       "requiresRebuild": true,
@@ -2604,7 +2613,36 @@
             "aurora",
             "lightRays",
             "grainient",
-            "shapeGrid"
+            "shapeGrid",
+            "sunset",
+            "peach",
+            "ultraviolet",
+            "lagoon",
+            "citrus",
+            "candy",
+            "ember",
+            "orchid",
+            "cloud",
+            "sand",
+            "mint",
+            "blush",
+            "lilac",
+            "frost-ice",
+            "frost-rose",
+            "frost-sage",
+            "frost-smoke",
+            "frost-dusk",
+            "midnight",
+            "forest",
+            "wine",
+            "graphite",
+            "deep-sea",
+            "northern",
+            "plain-black",
+            "plain-charcoal",
+            "plain-navy",
+            "plain-cream",
+            "plain-white"
           ]
         },
         "backdropColors": {
@@ -2831,6 +2869,73 @@
         }
       }
     },
+    "BackgroundClipAddInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backgroundID"
+      ],
+      "properties": {
+        "backgroundID": {
+          "type": "string",
+          "enum": [
+            "sunset",
+            "peach",
+            "ultraviolet",
+            "lagoon",
+            "citrus",
+            "candy",
+            "ember",
+            "orchid",
+            "cloud",
+            "sand",
+            "mint",
+            "blush",
+            "lilac",
+            "frost-ice",
+            "frost-rose",
+            "frost-sage",
+            "frost-smoke",
+            "frost-dusk",
+            "midnight",
+            "forest",
+            "wine",
+            "graphite",
+            "deep-sea",
+            "northern",
+            "plain-black",
+            "plain-charcoal",
+            "plain-navy",
+            "plain-cream",
+            "plain-white"
+          ],
+          "description": "Which background from the library."
+        },
+        "placement": {
+          "$ref": "#/$defs/BackgroundClipPlacement"
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 600,
+          "description": "Seconds the background stays on screen. Leave it out for 4 seconds."
+        },
+        "replacingClipID": {
+          "type": "string",
+          "format": "uuid",
+          "description": "A background clip already on the main track. It keeps its place and length and takes this background. placement and duration are ignored."
+        }
+      }
+    },
+    "BackgroundClipPlacement": {
+      "type": "string",
+      "enum": [
+        "start",
+        "afterCurrentClip",
+        "end"
+      ],
+      "description": "Where on the main track the background goes: before everything, right after the clip under the playhead, or after everything. Leave it out for the end."
+    },
     "PropertiesPasteInput": {
       "type": "object",
       "additionalProperties": false,
@@ -2928,6 +3033,41 @@
           "type": "string",
           "format": "uuid",
           "description": "A picture from the media list, for kind image."
+        },
+        "gradientID": {
+          "type": "string",
+          "enum": [
+            "sunset",
+            "peach",
+            "ultraviolet",
+            "lagoon",
+            "citrus",
+            "candy",
+            "ember",
+            "orchid",
+            "cloud",
+            "sand",
+            "mint",
+            "blush",
+            "lilac",
+            "frost-ice",
+            "frost-rose",
+            "frost-sage",
+            "frost-smoke",
+            "frost-dusk",
+            "midnight",
+            "forest",
+            "wine",
+            "graphite",
+            "deep-sea",
+            "northern",
+            "plain-black",
+            "plain-charcoal",
+            "plain-navy",
+            "plain-cream",
+            "plain-white"
+          ],
+          "description": "A gradient from the background library, for kind gradient."
         }
       }
     },
@@ -2971,7 +3111,8 @@
         "grid",
         "color",
         "blurredTake",
-        "image"
+        "image",
+        "gradient"
       ]
     },
     "ClipSpeedInput": {

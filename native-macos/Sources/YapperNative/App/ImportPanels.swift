@@ -28,7 +28,7 @@ enum ImportPanels {
         let panel = NSSavePanel()
         panel.title = "Export video"
         panel.prompt = "Export"
-        if let clip = session.project.clips.first,
+        if let clip = session.project.frameSettingClip,
            let source = session.project.media.first(where: { $0.id == clip.mediaID }) {
             let size = CompositionBuilder.renderSize(sourceWidth: source.width, sourceHeight: source.height,
                 aspectRatio: session.project.selectedAspectRatio)

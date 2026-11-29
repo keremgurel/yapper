@@ -18,6 +18,7 @@ extension AppActionRegistry {
         registry.registerOverlayPropertyActions()
         registry.registerProjectSettings()
         registry.registerMediaEditActions()
+        registry.registerBackgroundClipActions()
         registry.registerAdditionalPropertyActions()
         registry.registerEditorIOActions()
         registry.registerMaskActions()

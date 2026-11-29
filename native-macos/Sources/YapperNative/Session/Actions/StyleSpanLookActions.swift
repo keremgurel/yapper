@@ -17,6 +17,11 @@ extension AppActionRegistry {
                 background = .flat(color)
             case .blurredTake:
                 background = .blurredTake
+            case .gradient:
+                guard let id = input.gradientID, let gradient = GradientCatalog.background(id: id) else {
+                    throw AppActionError("Send gradientID with kind gradient, for example midnight.")
+                }
+                background = .gradient(gradient)
             case .image:
                 guard let id = input.mediaID else { throw AppActionError("Send mediaID with kind image.") }
                 guard let media = session.project.media.first(where: { $0.id == id }) else {

@@ -76,6 +76,13 @@ struct OverlayBackdropPicker: View {
                         BackdropPresetPicture(preset: preset, colors: selected ? backdrop?.colors : nil)
                     }
                 }
+
+            }
+
+            // The same library the Media tab's Backgrounds shelf has.
+            BackdropGradientRail(selectedID: backdrop?.gradient?.id) { gradient in
+                guard backdrop?.gradient != gradient else { return }
+                session.setOverlayBackdrop(overlay, to: .gradient(gradient))
             }
 
             Text(summary)
@@ -107,6 +114,8 @@ struct OverlayBackdropPicker: View {
             return "Frosted: your picture, blurred and dimmed"
         case .preset:
             return "\(backdrop.preset?.title ?? "Preset"), fades in with the card"
+        case .gradient:
+            return "\(backdrop.gradient?.name ?? "Gradient"), fades in with the card"
         case .image:
             let name = backdrop.mediaID.flatMap { id in session.project.media.first { $0.id == id }?.name } ?? "Picture"
             return "\(name), fills the frame behind the card"

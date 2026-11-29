@@ -7,7 +7,9 @@ struct MediaActions: View {
     let canOverlay: Bool
 
     var body: some View {
-        if !media.isImage {
+        // Pictures go on the main track too, as a still held for a few
+        // seconds. Generated visuals are overlays only.
+        if !media.isScene {
             Button {
                 Task { await session.appendMediaToTimeline(media.id) }
             } label: {

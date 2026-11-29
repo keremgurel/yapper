@@ -25,6 +25,14 @@
       "description": "Append imported media to the main track, remove media and its timeline instances (original files kept), or reset its main-track cuts to the full source. Uses media IDs from context. Removing/resetting locked clips is rejected.",
       "effect": "reversibleEdit",
       "requiresRebuild": true
+    },
+    {
+      "id": "editor.media.addBackground",
+      "symbol": "backgroundClipAdd",
+      "input": "BackgroundClipAddInput",
+      "description": "Put a generated gradient background on the main track as its own clip, with no footage in it, so pictures, text and overlays can sit on it. Vivid: sunset, peach, ultraviolet, lagoon, citrus, candy, ember, orchid. Soft and light: cloud, sand, mint, blush, lilac. Frosted glass with a band of light: frost-ice, frost-rose, frost-sage (light), frost-smoke, frost-dusk (dark). Dark, best under white captions: midnight, forest, wine, graphite, deep-sea, northern. Plain: plain-black, plain-charcoal, plain-navy, plain-cream and plain-white are one flat colour. When it goes in before footage, overlays, text and sounds from that point on move later with the footage, so they stay in step with what is said. The clip can be trimmed longer or shorter afterwards. To change a background that is already on the track, pass its clip as replacingClipID.",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true
     }
   ],
   "$defs": {
@@ -130,6 +138,67 @@
           "description": "With append, the recording second the new clip ends at. Leave it out to run to the end of the file. Ignored for pictures."
         }
       }
+    },
+    "BackgroundClipAddInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["backgroundID"],
+      "properties": {
+        "backgroundID": {
+          "type": "string",
+          "enum": [
+            "sunset",
+            "peach",
+            "ultraviolet",
+            "lagoon",
+            "citrus",
+            "candy",
+            "ember",
+            "orchid",
+            "cloud",
+            "sand",
+            "mint",
+            "blush",
+            "lilac",
+            "frost-ice",
+            "frost-rose",
+            "frost-sage",
+            "frost-smoke",
+            "frost-dusk",
+            "midnight",
+            "forest",
+            "wine",
+            "graphite",
+            "deep-sea",
+            "northern",
+            "plain-black",
+            "plain-charcoal",
+            "plain-navy",
+            "plain-cream",
+            "plain-white"
+          ],
+          "description": "Which background from the library."
+        },
+        "placement": {
+          "$ref": "#/$defs/BackgroundClipPlacement"
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 600,
+          "description": "Seconds the background stays on screen. Leave it out for 4 seconds."
+        },
+        "replacingClipID": {
+          "type": "string",
+          "format": "uuid",
+          "description": "A background clip already on the main track. It keeps its place and length and takes this background. placement and duration are ignored."
+        }
+      }
+    },
+    "BackgroundClipPlacement": {
+      "type": "string",
+      "enum": ["start", "afterCurrentClip", "end"],
+      "description": "Where on the main track the background goes: before everything, right after the clip under the playhead, or after everything. Leave it out for the end."
     }
   }
 }

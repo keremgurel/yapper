@@ -134,16 +134,22 @@ struct TranscriptWorkbench: View {
             }
 
             if words.isEmpty {
-                ContentUnavailableView {
-                    Label {
-                        Text("No transcript yet")
-                    } icon: {
-                        StudioGlyph(.transcript, size: 30)
+                if session.project.clips.isEmpty {
+                    WorkbenchEmptyState(
+                        glyph: .transcript,
+                        title: "No transcript yet",
+                        detail: "Import a video first. Its words appear here, and deleting words cuts the take."
+                    ) {
+                        ImportMediaButton(session: session)
                     }
-                } description: {
-                    Text("Transcribe your take to cut it by deleting words and to make captions. Your timeline is kept as it is.")
+                } else {
+                    WorkbenchEmptyState(
+                        glyph: .transcript,
+                        title: "No transcript yet",
+                        detail: "Transcribe your take to cut it by deleting words and to make captions. Your timeline is kept as it is."
+                    )
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                Spacer(minLength: 0)
             } else {
                 // Measured here rather than reported up from a preference. The
                 // wrapping is arithmetic over this width, so it has to be the

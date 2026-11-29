@@ -10,12 +10,12 @@ struct SpanBoxList: View {
     var body: some View {
         InspectorFoldSection("Boxes", id: "styles.span.boxes", summary: "\(span.layers.count + 1)") {
             VStack(alignment: .leading, spacing: 2) {
-                row(title: "You", detail: span.take.fit == .fit ? "fit" : "fill", isPicked: picked == nil) {
+                row(title: "You", detail: span.take.fit == .fit ? "Whole" : "Fill", isPicked: picked == nil) {
                     pick(nil)
                 }
                 ForEach(span.layers) { layer in
-                    row(title: session.project.contentLabel(layer),
-                        detail: layer.isBehindTake ? "behind you" : nil,
+                    row(title: title(of: layer),
+                        detail: layer.isBehindTake ? "Behind you" : nil,
                         isPicked: picked == layer.id) {
                         pick(layer.id)
                     }
@@ -28,9 +28,18 @@ struct SpanBoxList: View {
                 } label: {
                     Label("Add a box", systemImage: "plus")
                 }
-                .buttonStyle(EditorSecondaryButtonStyle())
+                .buttonStyle(EditorSecondaryButtonStyle(size: .small))
                 .padding(.top, 6)
             }
+        }
+    }
+
+    /// A box's name in the list: its file, its colour, or that it is empty.
+    private func title(of layer: LayoutLayer) -> String {
+        switch layer.content {
+        case .empty: "Empty box"
+        case .color: "Colour \(session.project.contentLabel(layer))"
+        case .media: session.project.contentLabel(layer)
         }
     }
 
@@ -54,7 +63,7 @@ struct SpanBoxList: View {
             .frame(height: 28)
             .background(
                 RoundedRectangle(cornerRadius: StudioRadius.control, style: .continuous)
-                    .fill(isPicked ? Color.yapperOrange.opacity(0.16) : Color.clear)
+                    .fill(isPicked ? Color.studioSelectedFill : Color.clear)
             )
             .contentShape(Rectangle())
         }

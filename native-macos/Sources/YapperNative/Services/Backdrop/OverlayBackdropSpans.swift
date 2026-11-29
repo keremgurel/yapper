@@ -71,6 +71,12 @@ enum OverlayBackdropSpans {
                 )
             else { return nil }
             fill = .still(CIImage(cgImage: image))
+        case .gradient:
+            guard
+                let gradient = backdrop.gradient,
+                let image = GradientBackgroundRenderer.image(gradient, width: Int(renderSize.width), height: Int(renderSize.height))
+            else { return nil }
+            fill = .still(CIImage(cgImage: image))
         case .image:
             guard let id = backdrop.mediaID, let file = media.first(where: { $0.id == id }) else { return nil }
             if pictures[id] == nil {

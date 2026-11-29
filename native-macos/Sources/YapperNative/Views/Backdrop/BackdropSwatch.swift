@@ -25,9 +25,24 @@ struct BackdropSwatch<Picture: View>: View {
                 }
         }
         .buttonStyle(.studioPlain)
-        .help(name)
+        // A picture with no words on it, so its name comes up quickly.
+        .studioHoverTip(name)
         .accessibilityLabel("Backdrop: \(name)")
         .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+/// A choice with no picture of its own: a symbol on the input surface.
+struct BackdropIconTile: View {
+    let systemImage: String
+
+    var body: some View {
+        ZStack {
+            Color.studioInputBackground
+            Image(systemName: systemImage)
+                .font(.studioLabelStrong)
+                .foregroundStyle(.secondary)
+        }
     }
 }
 
@@ -38,6 +53,19 @@ struct BackdropPresetPicture: View {
 
     var body: some View {
         if let image = BackdropPresetRenderer.image(preset, width: 68, height: 96, colors: colors) {
+            Image(decorative: image, scale: 2).resizable()
+        } else {
+            Color.black
+        }
+    }
+}
+
+/// A library gradient, painted small.
+struct BackdropGradientPicture: View {
+    let gradient: GradientBackground
+
+    var body: some View {
+        if let image = GradientBackgroundRenderer.image(gradient, width: 68, height: 96) {
             Image(decorative: image, scale: 2).resizable()
         } else {
             Color.black

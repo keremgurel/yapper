@@ -19,6 +19,8 @@ struct OverlayBackdrop: Codable, Equatable, Hashable, Sendable {
         /// A picture in the project's media, filling the frame: one the
         /// creator imported, or one generated from a sentence.
         case image
+        /// A gradient from the background library. See `GradientCatalog`.
+        case gradient
     }
 
     var kind: Kind
@@ -29,6 +31,8 @@ struct OverlayBackdrop: Codable, Equatable, Hashable, Sendable {
     var colors: [String]?
     /// The picture, when `kind` is `.image`.
     var mediaID: UUID?
+    /// Which library gradient, when `kind` is `.gradient`.
+    var gradientID: String?
 
     /// The colours a preset is drawn with: the creator's where they set them,
     /// the preset's own everywhere else.
@@ -40,10 +44,18 @@ struct OverlayBackdrop: Codable, Equatable, Hashable, Sendable {
     /// The same look, whatever its colours. What a swatch compares against.
     func isSameLook(as other: OverlayBackdrop?) -> Bool {
         guard let other else { return false }
-        return kind == other.kind && preset == other.preset && mediaID == other.mediaID
+        return kind == other.kind && preset == other.preset && mediaID == other.mediaID && gradientID == other.gradientID
     }
 
     static let frosted = OverlayBackdrop(kind: .frosted)
+    static func gradient(_ background: GradientBackground) -> OverlayBackdrop {
+        OverlayBackdrop(kind: .gradient, gradientID: background.id)
+    }
+
+    /// The library gradient this backdrop shows, when it is one.
+    var gradient: GradientBackground? {
+        kind == .gradient ? gradientID.flatMap(GradientCatalog.background(id:)) : nil
+    }
     static func preset(_ preset: BackdropPreset) -> OverlayBackdrop {
         OverlayBackdrop(kind: .preset, preset: preset)
     }
@@ -63,6 +75,7 @@ struct OverlayBackdrop: Codable, Equatable, Hashable, Sendable {
         case .frosted: true
         case .preset: preset != nil
         case .image: mediaID != nil
+        case .gradient: gradient != nil
         }
     }
 
@@ -73,6 +86,7 @@ struct OverlayBackdrop: Codable, Equatable, Hashable, Sendable {
         case .frosted: "frosted"
         case .preset: preset?.rawValue ?? "none"
         case .image: "image"
+        case .gradient: gradientID ?? "none"
         }
     }
 
@@ -82,16 +96,25 @@ struct OverlayBackdrop: Codable, Equatable, Hashable, Sendable {
             self = .frosted
         } else if let preset = BackdropPreset(rawValue: token) {
             self = .preset(preset)
+        } else if let background = GradientCatalog.background(id: token) {
+            self = .gradient(background)
         } else {
             return nil
         }
     }
 
-    init(kind: Kind, preset: BackdropPreset? = nil, colors: [String]? = nil, mediaID: UUID? = nil) {
+    init(
+        kind: Kind,
+        preset: BackdropPreset? = nil,
+        colors: [String]? = nil,
+        mediaID: UUID? = nil,
+        gradientID: String? = nil
+    ) {
         self.kind = kind
         self.preset = preset
         self.colors = colors
         self.mediaID = mediaID
+        self.gradientID = gradientID
     }
 }
 

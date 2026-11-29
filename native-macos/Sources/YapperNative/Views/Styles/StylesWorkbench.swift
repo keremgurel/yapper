@@ -5,7 +5,6 @@ import SwiftUI
 /// stretch already laid out there. Under the cards, the settings of the
 /// stretch on screen. See `LayoutSpanInspector`.
 struct StylesWorkbench: View {
-    @Environment(\.showsPaneTitle) private var showsPaneTitle
     @ObservedObject var session: EditorSession
     @State private var scope: StyleScope = .wholeVideo
 
@@ -33,7 +32,7 @@ struct StylesWorkbench: View {
                 }
                 Spacer(minLength: 0)
             }
-            .padding(16)
+            .padding(InspectorMetrics.paneInset)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .inspectorPane(maxWidth: 660)
@@ -42,9 +41,13 @@ struct StylesWorkbench: View {
     /// The scope and the template cards.
     @ViewBuilder private var picker: some View {
         if session.project.clips.isEmpty {
-            Text("Import a video to try a look on it.")
-                .font(.studioBody)
-                .foregroundStyle(.secondary)
+            WorkbenchEmptyState(
+                glyph: WorkbenchTab.styles.glyph,
+                title: "Nothing to style yet",
+                detail: "Import a video to try a look on it."
+            ) {
+                ImportMediaButton(session: session)
+            }
         } else {
             VStack(alignment: .leading, spacing: 14) {
                 InspectorSegmentedControl(
@@ -67,15 +70,10 @@ struct StylesWorkbench: View {
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            if showsPaneTitle {
-                Text("Styles")
-                    .font(.system(size: 15, weight: .bold))
-            }
-            Text("Tap a look to use it. Or ask Chirpy, for example “split screen when I talk about pricing”.")
-                .font(.studioBody)
-                .foregroundStyle(.secondary)
-        }
+        WorkbenchPaneHeader(
+            title: "Styles",
+            detail: "Click a look to use it. Or ask Chirpy, for example “split screen when I talk about pricing”."
+        )
     }
 
     /// The stretch on screen, or the one picked on the timeline's layout lane.
@@ -90,7 +88,9 @@ struct StylesWorkbench: View {
 
     private func cards(_ offer: StyleOffer) -> some View {
         let onScreen = spanOnScreen?.templateID ?? "talking-head"
-        return LazyVGrid(columns: [GridItem(.adaptive(minimum: 80, maximum: 96), spacing: 10, alignment: .top)],
+        return // Cells the width of a card, so the first card starts on the
+        // pane's left edge like everything above and below it.
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 76, maximum: 76), spacing: 14, alignment: .topLeading)],
                          alignment: .leading, spacing: 12) {
             ForEach(StyleTemplateCatalog.bundled.templates, id: \.id) { plan in
                 StyleOfferCard(session: session, plan: plan, offer: offer, isChosen: plan.id == onScreen) {
