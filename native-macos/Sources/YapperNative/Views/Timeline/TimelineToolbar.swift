@@ -84,12 +84,11 @@ private struct TimelineTransport: View {
             TimelineIconButton(
                 title: session.isPlaying ? "Pause" : "Play",
                 glyph: session.isPlaying ? .pause : .play,
-                shortcut: "Space",
-                tipEdge: .belowLeading
+                shortcut: "Space"
             ) {
                 session.togglePlayback()
             }
-            TimelineIconButton(title: "Play from start", glyph: .restart, tipEdge: .belowLeading) {
+            TimelineIconButton(title: "Play from start", glyph: .restart) {
                 session.playFromStart()
             }
             PlaybackTimeReadout(clock: session.playbackClock, duration: session.duration)

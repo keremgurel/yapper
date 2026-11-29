@@ -137,7 +137,7 @@ struct FloatingAssistant: View {
             }
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { toggle(open: true, in: bounds) }
-            .help("Ask Yapper for an edit · drag to move")
+            .studioHoverTip("Ask Chirpy", shortcut: "⌘K")
             .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isDragging)
             .animation(.easeOut(duration: 0.14), value: isHovering)
     }

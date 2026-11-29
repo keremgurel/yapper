@@ -95,13 +95,16 @@ struct WorkbenchPane: View {
                     .transaction { $0.animation = nil }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            .simultaneousGesture(TapGesture().onEnded { tabs.focus(slot) })
+            .background(PaneClickWatcher { tabs.focus(slot) })
         } else {
             Color.panelBackground
         }
     }
 
     private var isFocused: Bool { tabs.secondary == nil || tabs.focused == slot }
+    /// With two panes, the one a tab click goes to has a lit header, the
+    /// way the active tab does in a browser.
+    private var showsFocus: Bool { tabs.secondary != nil && tabs.focused == slot }
 
     private func header(for tab: WorkbenchTab) -> some View {
         HStack(spacing: 8) {
@@ -116,6 +119,7 @@ struct WorkbenchPane: View {
         .padding(.leading, 14)
         .padding(.trailing, 8)
         .frame(height: 38)
+        .background(showsFocus ? Color.studioSelectedFill : Color.clear)
         .overlay(alignment: .bottom) {
             Rectangle().fill(Color.studioLine).frame(height: 1)
         }
@@ -139,7 +143,7 @@ private struct WorkbenchPaneCloseButton: View {
         }
         .buttonStyle(.studioPlain)
         .onHover { isHovering = $0 }
-        .help("Close")
+        .studioHoverTip("Close")
         .accessibilityLabel("Close pane")
     }
 }
