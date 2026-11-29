@@ -15,9 +15,14 @@ struct VideoWorkbench: View {
                 header
 
                 if session.project.clips.isEmpty {
-                    Text("Import a video to frame it.")
-                        .font(.studioBody)
-                        .foregroundStyle(.secondary)
+                    WorkbenchEmptyState(
+                        glyph: .video,
+                        title: "No video yet",
+                        detail: "Import a video to frame it, change its speed or retouch it."
+                    ) {
+                        ImportMediaButton(session: session)
+                    }
+                    .padding(.top, 6)
                 } else {
                     TransformInspector(
                         session: session,

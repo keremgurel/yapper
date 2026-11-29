@@ -41,9 +41,13 @@ struct StylesWorkbench: View {
     /// The scope and the template cards.
     @ViewBuilder private var picker: some View {
         if session.project.clips.isEmpty {
-            Text("Import a video to try a look on it.")
-                .font(.studioBody)
-                .foregroundStyle(.secondary)
+            WorkbenchEmptyState(
+                glyph: WorkbenchTab.styles.glyph,
+                title: "Nothing to style yet",
+                detail: "Import a video to try a look on it."
+            ) {
+                ImportMediaButton(session: session)
+            }
         } else {
             VStack(alignment: .leading, spacing: 14) {
                 InspectorSegmentedControl(

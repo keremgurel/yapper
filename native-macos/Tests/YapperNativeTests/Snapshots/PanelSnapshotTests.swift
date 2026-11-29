@@ -89,6 +89,8 @@ enum SnapshotProject {
         let scratch = FileManager.default.temporaryDirectory.appending(path: "yapper-panel-snapshots")
         let session = EditorSession(store: SnapshotStore(), generatedAssetRoot: scratch)
         for _ in 0 ..< 500 where session.isBusy { await Task.yield() }
+        // A project nobody has put anything in yet.
+        if ProcessInfo.processInfo.environment["YAPPER_SNAPSHOT_SELECT"] == "empty" { return session }
         // A real file, so actions that rebuild the composition can run.
         try? FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         let takeURL = scratch.appending(path: "Take 1.mov")

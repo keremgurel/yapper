@@ -326,22 +326,21 @@ struct TextWorkbench: View {
                 }
 
                 if layers.isEmpty {
-                    VStack(alignment: .leading, spacing: 9) {
-                        Label("No text layers", systemImage: "textformat")
-                            .font(.studioBodyStrong)
-                        Text("Add regular text anywhere on the canvas, or start with a top-line hook built for short-form video.")
-                            .font(.studioCaption)
-                            .foregroundStyle(.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
+                    if session.project.clips.isEmpty {
+                        WorkbenchEmptyState(
+                            glyph: .text,
+                            title: "No text layers",
+                            detail: "Import a video first, then put a title or a hook over it."
+                        ) {
+                            ImportMediaButton(session: session)
+                        }
+                    } else {
+                        WorkbenchEmptyState(
+                            glyph: .text,
+                            title: "No text layers",
+                            detail: "Add regular text anywhere on the canvas, or start with a top-line hook built for short-form video."
+                        )
                     }
-                    .padding(14)
-                    .frame(maxWidth: 480, alignment: .leading)
-                    .background(Color.raisedBackground)
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 8)
-                            .stroke(Color.studioLine, lineWidth: 1)
-                    }
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
                 } else {
                     VStack(alignment: .leading, spacing: 7) {
                         Text("Text layers")
