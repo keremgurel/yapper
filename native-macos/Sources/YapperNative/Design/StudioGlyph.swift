@@ -29,10 +29,14 @@ enum StudioGlyphKind: Hashable {
 struct StudioGlyph: View {
     let kind: StudioGlyphKind
     var size: CGFloat = 16
+    /// Multiplies the stroke. Above 1 for glyphs that stand alone without a
+    /// label, where a heavier line reads at a glance.
+    var weight: CGFloat = 1
 
-    init(_ kind: StudioGlyphKind, size: CGFloat = 16) {
+    init(_ kind: StudioGlyphKind, size: CGFloat = 16, weight: CGFloat = 1) {
         self.kind = kind
         self.size = size
+        self.weight = weight
     }
 
     var body: some View {
@@ -40,7 +44,7 @@ struct StudioGlyph: View {
             .stroke(style: StrokeStyle(
                 // Held a little heavier than a straight scale at small sizes,
                 // where a 1.2-point line starts to look thin beside 12pt text.
-                lineWidth: max(1.35, 1.6 * size / 20),
+                lineWidth: max(1.35, 1.6 * size / 20) * weight,
                 lineCap: .round,
                 lineJoin: .round
             ))

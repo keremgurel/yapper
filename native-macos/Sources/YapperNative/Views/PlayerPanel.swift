@@ -484,7 +484,7 @@ private struct TransportBar: View {
                 }
                 .buttonStyle(StudioBarButtonStyle(isProminent: true))
                 .disabled(session.project.clips.isEmpty)
-                .help(session.isPlaying ? "Pause · Space" : "Play · Space")
+                .studioHoverTip(session.isPlaying ? "Pause" : "Play", shortcut: "Space")
                 .accessibilityLabel(session.isPlaying ? "Pause" : "Play")
 
                 PlaybackTimeReadout(clock: session.playbackClock, duration: session.duration)
@@ -513,7 +513,7 @@ private struct TransportBar: View {
             .accessibilityLabel(
                 previewPresentation.isFullScreen ? "Exit full screen" : "Watch preview full screen"
             )
-            .help(previewPresentation.isFullScreen ? "Exit full screen" : "Watch preview full screen")
+            .studioHoverTip(previewPresentation.isFullScreen ? "Exit full screen" : "Full screen preview")
 
             Menu {
                 ForEach(ProjectAspectRatio.allCases) { aspectRatio in
