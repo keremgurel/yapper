@@ -44,7 +44,7 @@ extension AppActionRegistry {
                         copy.backdrop = .image(id)
                     } else {
                         guard token == "none" || OverlayBackdrop(token: token) != nil else {
-                            throw AppActionError("Choose none, frosted, image or one of the backdrop presets.")
+                            throw AppActionError("Choose none, frosted, image, one of the backdrop presets or a library gradient.")
                         }
                         copy.backdrop = OverlayBackdrop(token: token)
                     }
