@@ -1948,17 +1948,22 @@ final class EditorSession: ObservableObject {
                     unresolvedSpeech: project.unresolvedTranscriptionSpeech?[mediaID.uuidString] ?? []
                 )
                 try Task.checkCancellation()
-                project.removeSourceRanges(Self.silences(ranges, within: scope?.filter { $0.mediaID == mediaID }), for: mediaID)
+                project.removeSourceRanges(
+                    Self.silences(ranges, within: scope?.filter { $0.mediaID == mediaID }),
+                    for: mediaID,
+                    clipIDs: scope.map { Set($0.map(\.id)) }
+                )
                 aiProgress = Double(index + 1) / Double(max(1, mediaIDs.count))
             }
             guard !project.clips.isEmpty else {
                 project = original
                 throw NativeEditorError.aiFailed("Auto-trim found no usable video, so the original was restored.")
             }
-            let cutNothing = project.clips == original.clips
-            if cutNothing, project == original {
-                // Nothing to save and nothing to undo; saying "complete" here
-                // read as a button that does nothing.
+            if project.clips == original.clips {
+                // Transcription was preparation for the edit. Without a cut,
+                // keep the original project and leave its history alone.
+                try Task.checkCancellation()
+                project = original
                 statusMessage = Self.noSilenceFound(scoped: clipIDs != nil)
                 return
             }
@@ -1978,9 +1983,7 @@ final class EditorSession: ObservableObject {
             try Task.checkCancellation()
             try await persist()
             recordHistory(before: original)
-            statusMessage = cutNothing
-                ? Self.noSilenceFound(scoped: clipIDs != nil)
-                : "Silent gaps removed · \(project.clips.count) clips"
+            statusMessage = "Silent gaps removed · \(project.clips.count) clips"
         } catch is CancellationError {
             markCurrentLongOperationCanceled()
             await restoreCanceledEditState(

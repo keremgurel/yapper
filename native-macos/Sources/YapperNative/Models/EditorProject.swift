@@ -1156,14 +1156,23 @@ struct EditorProject: Codable, Equatable, Sendable {
     /// than a glitch, and it is well under any real spoken word.
     static let shortestClipWorthKeeping = 0.25
 
-    mutating func removeSourceRanges(_ ranges: [(Double, Double)], for mediaID: UUID) {
+    mutating func removeSourceRanges(
+        _ ranges: [(Double, Double)],
+        for mediaID: UUID,
+        clipIDs: Set<UUID>? = nil
+    ) {
         guard !ranges.isEmpty else { return }
         let merged = Self.merge(ranges)
         let spokenAnchors = (transcript ?? [])
             .filter { $0.mediaID == mediaID }
             .map(\.playbackAnchor)
-        clips = clips.flatMap { clip in
+        let remaining = clips.flatMap { clip -> [TimelineClip] in
             guard clip.mediaID == mediaID else { return [clip] }
+            if let clipIDs {
+                guard clipIDs.contains(clip.id), !clip.locked,
+                      merged.contains(where: { $0.1 > clip.sourceStart && $0.0 < clip.sourceEnd })
+                else { return [clip] }
+            }
             var kept = [(clip.sourceStart, clip.sourceEnd)]
             for cut in merged {
                 kept = kept.flatMap { range in
@@ -1184,6 +1193,8 @@ struct EditorProject: Codable, Equatable, Sendable {
                 return fragment
             }
         }
+        guard remaining != clips else { return }
+        clips = remaining
         updatedAt = Date()
     }
 
