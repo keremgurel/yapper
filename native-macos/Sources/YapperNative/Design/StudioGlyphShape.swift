@@ -169,6 +169,39 @@ struct StudioGlyphShape: Shape {
             p.polyline([(6.6, 7), (10, 3.6), (13.4, 7)])
         case .play:
             p.polyline([(6.4, 4.4), (15.6, 10), (6.4, 15.6)], closed: true)
+        case .restart:
+            // Back to the start, then play.
+            p.line(4.6, 4.8, 4.6, 15.2)
+            p.polyline([(8.4, 4.8), (16, 10), (8.4, 15.2)], closed: true)
+        case .undo:
+            // A hook turning back to the left.
+            p.polyline([(7.2, 4.4), (3.8, 7.8), (7.2, 11.2)])
+            p.line(3.8, 7.8, 12, 7.8)
+            p.arc(from: (12, 7.8), to: (12, 15.6), control: (17.8, 11.7))
+            p.line(12, 15.6, 7.4, 15.6)
+        case .redo:
+            p.polyline([(12.8, 4.4), (16.2, 7.8), (12.8, 11.2)])
+            p.line(16.2, 7.8, 8, 7.8)
+            p.arc(from: (8, 7.8), to: (8, 15.6), control: (2.2, 11.7))
+            p.line(8, 15.6, 12.6, 15.6)
+        case .settings:
+            // Three sliders, each knob in a different place.
+            p.line(3.5, 5, 9.4, 5)
+            p.circle(11.4, 5, 1.8)
+            p.line(13.4, 5, 16.5, 5)
+            p.line(3.5, 10, 4.6, 10)
+            p.circle(6.6, 10, 1.8)
+            p.line(8.6, 10, 16.5, 10)
+            p.line(3.5, 15, 11.4, 15)
+            p.circle(13.4, 15, 1.8)
+            p.line(15.4, 15, 16.5, 15)
+        case .guides:
+            // A tall frame with the safe area marked inside it.
+            p.rounded(5, 2.8, 10, 14.4, 2)
+            p.line(7.4, 5.8, 10.6, 5.8)
+            p.circle(12.4, 11, 0.6)
+            p.circle(12.4, 13.2, 0.6)
+            p.line(7.4, 14, 10.2, 14)
         case .check:
             p.polyline([(4.8, 10.6), (8.4, 14.2), (15.2, 6.2)])
         case .stop:

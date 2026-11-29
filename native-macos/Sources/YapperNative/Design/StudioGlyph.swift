@@ -12,6 +12,7 @@ enum StudioGlyphKind: Hashable {
     case media, quickEdit, transcript, video, audio, text, overlays, captions, filters
     // Timeline actions
     case snap, split, trimStart, trimEnd, delete, autoTrim, zoomOut, zoomIn
+    case undo, redo, restart, settings, guides
     // Track rail
     case eye, eyeOff, speakerMuted, speakerLow, speakerMid, speakerHigh, more
     // Pane chrome

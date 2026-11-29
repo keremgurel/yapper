@@ -1035,6 +1035,13 @@ final class EditorSession: ObservableObject {
         }
     }
 
+    /// Rewinds to the first frame and plays from there.
+    func playFromStart() {
+        guard player.currentItem != nil, duration > 0 else { return }
+        seek(to: 0, exact: true, playAfter: true)
+        timelineSeekReveal.reveal(at: 0)
+    }
+
     /// Whether the player is sitting on the last frame of its item.
     private var isParkedAtEnd: Bool {
         guard let item = player.currentItem else { return false }
