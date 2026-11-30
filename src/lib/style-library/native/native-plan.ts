@@ -23,10 +23,35 @@ export interface NativeBox {
   height: number;
 }
 
+/** A box and how what it holds is shown in it, as the editor's `LayoutBox`. */
+export interface NativeLayoutBox extends NativeBox {
+  /** `fill` crops to cover the box, `fit` shows all of it. */
+  fit: "fill" | "fit";
+  /** 1 is exactly filled or fitted. Higher crops closer. */
+  zoom: number;
+  /** The point kept in view: 0 the left or top, 1 the right or bottom. */
+  focusX: number;
+  focusY: number;
+  /** Rounding of the corners, as a fraction of the frame width. */
+  cornerRadius: number;
+}
+
+/** A box for a clip or picture. It starts empty. */
+export interface NativeLayoutLayer extends NativeLayoutBox {
+  /** Drawn under the take, as a screen recording under a face cam is. */
+  behindTake: boolean;
+}
+
+/** What fills the frame behind one laid-out stretch, as the editor's span background. */
+export type NativeSpanBackground =
+  | { kind: "blurredTake" }
+  | { kind: "grid"; color: string }
+  | { kind: "color"; color: string };
+
 /**
  * Where the camera goes. `fullFrame` leaves it as every project has it today.
  * `split` draws it only inside `camera`, cropped to fill, and keeps `top` for
- * the visual.
+ * the visual. `boxes` places the take and any number of clip boxes freely.
  */
 export type NativeLayout =
   | { kind: "fullFrame" }
@@ -51,6 +76,14 @@ export type NativeLayout =
       popOut: boolean;
       /** The box above, where the visual is shown whole as a card. */
       visual: NativeBox;
+    }
+  | {
+      kind: "boxes";
+      take: NativeLayoutBox;
+      /** In the order they are filled: the first clip added goes in the first. */
+      layers: NativeLayoutLayer[];
+      /** The stretch's own background. `null` shows the project's backdrop. */
+      background: NativeSpanBackground | null;
     };
 
 /** The `editor.project.setBackdrop` input. */

@@ -55,6 +55,8 @@ enum StyleLayoutPlan: Decodable, Equatable, Sendable {
     /// The take in a rounded card at the bottom, placed by its headroom, with
     /// an optional pop-out, and a box above for a visual shown whole.
     case card(camera: StyleBoxPlan, cameraTop: Double, cornerRadius: Double, popOut: Bool, visual: StyleBoxPlan)
+    /// The take and any number of clip boxes placed freely. See `StyleBoxesPlan`.
+    case boxes(StyleBoxesPlan)
 
     private enum CodingKeys: String, CodingKey {
         case kind, camera, cameraZoom, cameraFocusY, top, cameraTop, cornerRadius, popOut, visual
@@ -80,6 +82,8 @@ enum StyleLayoutPlan: Decodable, Equatable, Sendable {
                 popOut: try container.decode(Bool.self, forKey: .popOut),
                 visual: try container.decode(StyleBoxPlan.self, forKey: .visual)
             )
+        case "boxes":
+            self = .boxes(try StyleBoxesPlan(from: decoder))
         case let other:
             throw DecodingError.dataCorruptedError(
                 forKey: .kind, in: container, debugDescription: "Unknown layout '\(other)'."

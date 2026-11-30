@@ -163,6 +163,96 @@ export const TEMPLATES: readonly Template[] = [
       captions,
     ],
   },
+  {
+    id: "face-cam",
+    name: "Face cam",
+    summary:
+      "A clip or screen recording on the whole frame, you in a rounded card in the bottom right corner.",
+    layers: [
+      layout({
+        styleId: "splits.face-cam",
+        slots: {
+          screen: { styleId: "overlays.media", content: { src: SAMPLE_CLIP } },
+        },
+      }),
+      overlay(),
+      captions,
+    ],
+  },
+  {
+    id: "face-bubble",
+    name: "Face bubble",
+    summary:
+      "A clip or screen recording on the whole frame, you in a circle in the bottom left corner.",
+    layers: [
+      layout({
+        styleId: "splits.face-cam",
+        options: { shape: "circle", corner: "bottomLeft", speakerWidth: 340 },
+        slots: {
+          screen: { styleId: "overlays.media", content: { src: SAMPLE_CLIP } },
+        },
+      }),
+      overlay(),
+      captions,
+    ],
+  },
+  {
+    id: "you-on-top",
+    name: "You on top",
+    summary:
+      "You in the top half, a clip or screenshot in the bottom half, captions just above the seam.",
+    layers: [
+      layout({
+        styleId: "splits.half-and-half",
+        options: { cameraSide: "top" },
+        slots: {
+          top: { styleId: "overlays.media", content: { src: SAMPLE_CLIP } },
+        },
+      }),
+      overlay(),
+      captions,
+    ],
+  },
+  {
+    id: "framed",
+    name: "Framed",
+    summary:
+      "You in a rounded card with a margin around it, on the blurred take. No clip needed.",
+    layers: [layout({ styleId: "layouts.framed" }), overlay(), captions],
+  },
+  {
+    id: "two-up",
+    name: "Two up",
+    summary:
+      "Two clips or screenshots next to each other on the dotted grid, you below. For a before and after.",
+    layers: [
+      layout({
+        styleId: "splits.two-up",
+        slots: {
+          left: { styleId: "overlays.media", content: { src: SAMPLE_CLIP } },
+          right: { styleId: "overlays.media", content: { src: SAMPLE_CLIP } },
+        },
+      }),
+      overlay(),
+      captions,
+    ],
+  },
+  {
+    id: "side-by-side",
+    name: "Side by side",
+    summary:
+      "You on the left for the whole height of the frame, a clip on the right. For reacting to something as it plays.",
+    layers: [
+      layout({
+        styleId: "splits.side-by-side",
+        slots: {
+          side: { styleId: "overlays.media", content: { src: SAMPLE_CLIP } },
+        },
+      }),
+      overlay(),
+      captions,
+    ],
+  },
 ];
 
 export const getTemplate = (id: string): Template | undefined =>

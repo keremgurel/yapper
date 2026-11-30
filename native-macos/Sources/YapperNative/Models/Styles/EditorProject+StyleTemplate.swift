@@ -27,6 +27,18 @@ extension EditorProject {
                     captionY: plan.captions?.style.y, mediaID: range.mediaID, source: range.source
                 )
             }
+        case let .boxes(boxes):
+            return ranges.map { range in
+                let span = placeLayoutSpan(
+                    templateID: plan.id, take: boxes.take.box, layers: boxes.layers.map(\.layer),
+                    captionY: plan.captions?.style.y, mediaID: range.mediaID, source: range.source
+                )
+                // Its own background, so the rest of the video keeps the
+                // backdrop it had.
+                guard let background = boxes.background?.background else { return span }
+                setSpanBackground(span.id, background)
+                return layoutSpan(span.id) ?? span
+            }
         case let .split(camera, zoom, focusY, top):
             return ranges.map { range in
                 placeLayoutSpan(

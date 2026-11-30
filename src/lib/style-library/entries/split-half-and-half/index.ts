@@ -2,6 +2,7 @@ import { defineStyle } from "../../format/style-definition";
 import { SAMPLE_CLIP, SAMPLE_TAKE } from "../../samples/sample-take";
 import { interFont } from "../../shared/ink";
 import { takeContent } from "../../shared/take-content";
+import { halfCaptionY } from "./half-boxes";
 import { halfOptions } from "./options";
 import { SplitHalfAndHalf } from "./SplitHalfAndHalf";
 
@@ -12,17 +13,16 @@ export const splitHalfAndHalf = defineStyle({
   category: "splits",
   weight: "native",
   summary:
-    "The camera fills the bottom half, cropped to fit, and a picture, clip or card takes the top half.",
+    "The camera fills one half, cropped to fit, and a picture, clip or card takes the other. The camera is below unless it is switched to the top.",
   output: "video",
   layer: "frame",
   fonts: [interFont([600, 700, 800])],
   options: halfOptions,
   content: takeContent,
   slots: {
-    top: { label: "Top half", accepts: ["overlays", "cards"] },
+    top: { label: "Other half", accepts: ["overlays", "cards"] },
   },
-  // Just under the seam, on the camera: the top half may be a white screenshot.
-  captionY: (options) => options.splitAt + 48,
+  captionY: halfCaptionY,
   rules: [
     {
       rule: "The camera is cropped to fill its half. The take's own shape is not kept.",
@@ -33,11 +33,11 @@ export const splitHalfAndHalf = defineStyle({
       why: "Carried over from the hard-edge rule of the other split. Not yet checked against a reference for this layout.",
     },
     {
-      rule: "Captions sit just under the seam, on the camera half.",
-      why: "The top half is often a white screenshot, and white captions across the seam lose their top edge on it.",
+      rule: "Captions sit next to the seam, on the camera half: just under it with the camera below, just over it with the camera on top.",
+      why: "The other half is often a white screenshot, and white captions across the seam lose an edge on it.",
     },
     {
-      rule: "The top half is one area with one thing in it: a clip, a screenshot or a card.",
+      rule: "The other half is one area with one thing in it: a clip, a screenshot or a card.",
     },
   ],
   preview: {

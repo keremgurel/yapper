@@ -197,6 +197,7 @@ struct StyleTemplateActionTests {
         #expect(cards.templateIDs == [
             "talking-head", "half-and-half", "speaker-card", "speaker-below",
             "big-picture", "banner", "picture-card", "small-speaker",
+            "face-cam", "face-bubble", "you-on-top", "framed", "two-up", "side-by-side",
         ])
         #expect(session.project.resolvedLayoutSpans.isEmpty)
 
