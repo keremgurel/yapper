@@ -99,6 +99,34 @@ struct LayoutBoxTests {
         }
     }
 
+    /// The preview's box outlines follow the playback cursor, which has to
+    /// name the layout under the playhead and let go of it once the playhead
+    /// leaves. It used to keep showing the boxes after the layout had ended.
+    @Test func thePlaybackCursorNamesTheLayoutOnlyWhileThePlayheadIsInsideIt() async throws {
+        let (project, _) = try await fixture()
+        let session = await session(project)
+        let span = try await split(at: "Signups flat", in: session)
+        let extent = try #require(session.project.timelineExtent(of: span))
+        #expect(extent.upperBound < session.project.duration, "the layout has to end before the video does")
+
+        session.seekToTimelineTime((extent.lowerBound + extent.upperBound) / 2)
+        #expect(session.playbackCursor.canvasItems.layoutSpanID == span.id)
+
+        session.seekToTimelineTime(min(session.project.duration - 0.05, extent.upperBound + 0.3))
+        #expect(session.playbackCursor.canvasItems.layoutSpanID == nil)
+
+        if extent.lowerBound > 0.2 {
+            session.seekToTimelineTime(extent.lowerBound - 0.15)
+            #expect(session.playbackCursor.canvasItems.layoutSpanID == nil)
+        }
+
+        // Removing the layout with the playhead parked on it lets go as well.
+        session.seekToTimelineTime((extent.lowerBound + extent.upperBound) / 2)
+        #expect(session.playbackCursor.canvasItems.layoutSpanID == span.id)
+        session.updateProject { $0.layoutSpans = [] }
+        #expect(session.playbackCursor.canvasItems.layoutSpanID == nil)
+    }
+
     @Test func fillCropsFitShowsItWholeAndZoomAndFocusPan() {
         let size = CGSize(width: 9, height: 16)
         let box = LayoutBox(frame: OverlayBox(x: 0, y: 0, width: 1, height: 0.5))

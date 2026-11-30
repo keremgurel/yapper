@@ -10,6 +10,9 @@ import SwiftUI
 /// reaches them, and over the overlays, so a picture in a box moves as a box.
 struct LayoutBoxHandles: View {
     @ObservedObject var session: EditorSession
+    /// Watched so the outlines come and go with the layout under the
+    /// playhead. The session does not publish the time itself.
+    @ObservedObject var cursor: PlaybackCursor
     let stageSize: CGSize
 
     @State private var draft: Draft?
@@ -20,7 +23,7 @@ struct LayoutBoxHandles: View {
     }
 
     var body: some View {
-        if !session.isPlaying, let span = session.project.layoutSpan(atTimeline: session.currentTime) {
+        if !session.isPlaying, let id = cursor.canvasItems.layoutSpanID, let span = session.project.layoutSpan(id) {
             ZStack(alignment: .topLeading) {
                 // Back to front, the way they are drawn, so the front-most
                 // box under a click is the one that gets it.

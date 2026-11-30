@@ -6,7 +6,15 @@ import SwiftUI
 /// stretch on screen. See `LayoutSpanInspector`.
 struct StylesWorkbench: View {
     @ObservedObject var session: EditorSession
+    /// Watched so the layout shown here changes as the playhead moves from
+    /// one layout to another.
+    @ObservedObject private var cursor: PlaybackCursor
     @State private var scope: StyleScope = .wholeVideo
+
+    init(session: EditorSession) {
+        self.session = session
+        _cursor = ObservedObject(wrappedValue: session.playbackCursor)
+    }
 
     var body: some View {
         ScrollView {

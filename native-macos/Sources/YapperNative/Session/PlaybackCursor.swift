@@ -22,6 +22,10 @@ final class PlaybackCursor: ObservableObject {
         var overlayIDs: [UUID] = []
         var textLayerIDs: [UUID] = []
         var captionID: UUID?
+        /// The layout the playhead is inside, if any. The preview's box
+        /// outlines and the Styles tab follow this: without it they kept
+        /// showing a layout's boxes after the playhead had left it.
+        var layoutSpanID: UUID?
     }
 
     func setCanvasItems(_ items: CanvasItems) {
