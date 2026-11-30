@@ -20,7 +20,8 @@ import UniformTypeIdentifiers
         if let directory { try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true) }
         let session = await SnapshotProject.session()
         #expect(StyleTemplateCatalog.bundled.templates.count >= 8)
-        for plan in StyleTemplateCatalog.bundled.templates where plan.id != "talking-head" {
+        // Talking head and Framed are you alone, with no box for a clip.
+        for plan in StyleTemplateCatalog.bundled.templates where !["talking-head", "framed"].contains(plan.id) {
             #expect(!plan.layout.pictureBoxes.isEmpty, "\(plan.id) has nowhere for a picture")
         }
         let anchor = { (time: Double) in
