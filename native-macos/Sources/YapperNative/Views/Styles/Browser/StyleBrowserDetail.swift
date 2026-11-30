@@ -1,0 +1,85 @@
+import SwiftUI
+
+/// The picked look, large and playing on the creator's own video, with what
+/// it is, where it will go and the button that uses it.
+struct StyleBrowserDetail: View {
+    @ObservedObject var session: EditorSession
+    let plan: StyleTemplatePlan
+    let offer: StyleOffer
+    @ObservedObject var preview: StylePreviewPlayer
+    let use: () -> Void
+
+    private var aspect: Double {
+        min(16.0 / 9.0, max(9.0 / 16.0, session.project.resolvedAspectRatio))
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            // The card's still until the video is ready, so switching looks
+            // never shows the last one's frame.
+            StyleLivePreview(
+                preview: preview, planID: plan.id,
+                still: StyleThumbnailRenderer.remembered(StyleBrowserCard.stillKey(plan, offer: offer, project: session.project))
+            )
+            .id(plan.id)
+                .aspectRatio(aspect, contentMode: .fit)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(alignment: .bottomLeading) { playButton.padding(10) }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .layoutPriority(1)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(plan.shelf.label.uppercased())
+                    .font(.studioMicro)
+                    .tracking(0.6)
+                    .foregroundStyle(Color.studioTextMuted)
+                Text(plan.name).font(.system(size: 20, weight: .semibold))
+                Text(plan.summary)
+                    .font(.studioBody)
+                    .foregroundStyle(Color.studioTextMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            HStack(spacing: 12) {
+                Button("Use this look", action: use)
+                    .buttonStyle(EditorPrimaryButtonStyle())
+                    .keyboardShortcut(.defaultAction)
+                Text(whereItGoes)
+                    .font(.studioCaption)
+                    .foregroundStyle(Color.studioTextMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(24)
+        .frame(width: 400)
+        .frame(maxHeight: .infinity, alignment: .top)
+        .onAppear(perform: load)
+        .onChange(of: plan.id) { _, _ in load() }
+    }
+
+    private var playButton: some View {
+        Button(action: preview.togglePlaying) {
+            Image(systemName: preview.isPlaying ? "pause.fill" : "play.fill")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 32, height: 32)
+                .background(Circle().fill(Color.black.opacity(0.55)))
+        }
+        .buttonStyle(.studioPlain)
+        .clickableCursor()
+        .studioHoverTip(preview.isPlaying ? "Pause" : "Play")
+        .accessibilityLabel(preview.isPlaying ? "Pause the preview" : "Play the preview")
+        .opacity(preview.isReady ? 1 : 0)
+    }
+
+    /// Said before the click, so nobody has to guess what part of the video
+    /// changes.
+    private var whereItGoes: String {
+        let range = "\(StyleOfferLabel.clock(offer.start)) to \(StyleOfferLabel.clock(offer.end))"
+        if session.focusedLayoutSpan != nil { return "Replaces the style at \(range)." }
+        return offer.at == nil ? "Goes on the whole video." : "Goes on \(range), from the playhead."
+    }
+
+    private func load() {
+        preview.show(plan, offer: offer, project: session.project, playhead: session.currentTime,
+                     size: 900, autoplay: true)
+    }
+}

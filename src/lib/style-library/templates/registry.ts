@@ -26,6 +26,7 @@ const captions: TemplateLayer = {
 export const TEMPLATES: readonly Template[] = [
   {
     id: "talking-head",
+    category: "you",
     name: "Talking head",
     summary:
       "The take on the whole frame with captions under the chin. Room for one card above the speaker.",
@@ -33,6 +34,7 @@ export const TEMPLATES: readonly Template[] = [
   },
   {
     id: "half-and-half",
+    category: "split",
     name: "Half and half",
     summary:
       "Camera in the bottom half, a clip or screenshot in the top half, captions just under the seam.",
@@ -49,6 +51,7 @@ export const TEMPLATES: readonly Template[] = [
   },
   {
     id: "speaker-card",
+    category: "card",
     name: "Speaker card",
     summary:
       "The speaker in a rounded card at the bottom, breaking out past its edge, a picture or clip above on the dotted grid.",
@@ -66,6 +69,7 @@ export const TEMPLATES: readonly Template[] = [
   },
   {
     id: "speaker-below",
+    category: "card",
     name: "Speaker below",
     summary:
       "The speaker as a card at the bottom, a glass card on the blurred take above.",
@@ -90,6 +94,7 @@ export const TEMPLATES: readonly Template[] = [
   },
   {
     id: "big-picture",
+    category: "split",
     name: "Big picture",
     summary:
       "A clip or screenshot on the top two thirds of the frame, you along the bottom.",
@@ -107,6 +112,7 @@ export const TEMPLATES: readonly Template[] = [
   },
   {
     id: "banner",
+    category: "split",
     name: "Banner",
     summary:
       "You on most of the frame, a clip or screenshot across the top third, captions low on the speaker.",
@@ -125,6 +131,7 @@ export const TEMPLATES: readonly Template[] = [
   },
   {
     id: "picture-card",
+    category: "split",
     name: "Picture card",
     summary:
       "A clip or screenshot as a card with a margin around it on the dotted grid, you in the bottom half.",
@@ -142,6 +149,7 @@ export const TEMPLATES: readonly Template[] = [
   },
   {
     id: "small-speaker",
+    category: "card",
     name: "Small speaker",
     summary:
       "You in a small card at the bottom, a big picture or clip above on the dotted grid.",
@@ -165,6 +173,7 @@ export const TEMPLATES: readonly Template[] = [
   },
   {
     id: "face-cam",
+    category: "overClip",
     name: "Face cam",
     summary:
       "A clip or screen recording on the whole frame, you in a rounded card in the bottom right corner.",
@@ -181,6 +190,7 @@ export const TEMPLATES: readonly Template[] = [
   },
   {
     id: "face-bubble",
+    category: "overClip",
     name: "Face bubble",
     summary:
       "A clip or screen recording on the whole frame, you in a circle in the bottom left corner.",
@@ -198,6 +208,7 @@ export const TEMPLATES: readonly Template[] = [
   },
   {
     id: "you-on-top",
+    category: "split",
     name: "You on top",
     summary:
       "You in the top half, a clip or screenshot in the bottom half, captions just above the seam.",
@@ -215,6 +226,7 @@ export const TEMPLATES: readonly Template[] = [
   },
   {
     id: "framed",
+    category: "you",
     name: "Framed",
     summary:
       "You in a rounded card with a margin around it, on the blurred take. No clip needed.",
@@ -222,6 +234,7 @@ export const TEMPLATES: readonly Template[] = [
   },
   {
     id: "two-up",
+    category: "sideBySide",
     name: "Two up",
     summary:
       "Two clips or screenshots next to each other on the dotted grid, you below. For a before and after.",
@@ -239,6 +252,7 @@ export const TEMPLATES: readonly Template[] = [
   },
   {
     id: "side-by-side",
+    category: "sideBySide",
     name: "Side by side",
     summary:
       "You on the left for the whole height of the frame, a clip on the right. For reacting to something as it plays.",

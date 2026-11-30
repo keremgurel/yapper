@@ -37,4 +37,22 @@ struct LookSnapshotTests {
             #expect(CGImageDestinationFinalize(destination))
         }
     }
+
+    /// The style browser over a 1,388 by 780 point editor, dark and light.
+    /// The playing preview is drawn by a player layer this capture cannot
+    /// see, so the large preview shows the card's still or nothing.
+    @Test func writeTheBrowser() async throws {
+        guard let folder = ProcessInfo.processInfo.environment["YAPPER_SNAPSHOT_DIR"].map({ URL(filePath: $0) }) else {
+            return
+        }
+        let session = await SnapshotProject.session()
+        for dark in [true, false] {
+            try await ViewSnapshot.write(
+                StyleBrowser(session: session),
+                size: CGSize(width: 1388, height: 780),
+                dark: dark,
+                to: folder.appending(path: "browser-\(dark ? "dark" : "light").png")
+            )
+        }
+    }
 }

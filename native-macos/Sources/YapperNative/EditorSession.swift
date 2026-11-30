@@ -75,6 +75,9 @@ final class EditorSession: ObservableObject {
     /// Held here rather than inside the view so ⌘K and Escape can reach it. A
     /// flag that only the bird can see is a flag only the bird can toggle.
     @Published var isAssistantOpen = false
+    /// Whether the style browser covers the editor. Held here so the Styles
+    /// tab can open it and Escape can close it. See `StyleBrowser`.
+    @Published var isStyleBrowserOpen = false
     @Published private(set) var timelineSelection: Set<TimelineSelectionItem> = []
     /// Live drag values live on `timelineDrag`; these read through to it so the
     /// editing logic below is unchanged. They are private on purpose: a view
