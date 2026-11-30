@@ -249,6 +249,40 @@ struct LayoutBoxTests {
         #expect(missing.status != .applied)
     }
 
+    /// A chart dropped into the top half is wider than the half is tall, and
+    /// filling the box would cut its sides off. It goes in whole unless the
+    /// request says how it should sit. Footage keeps filling.
+    @Test func aPictureThatWouldBeCroppedGoesInWhole() async throws {
+        let (base, root) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        var project = base
+        // A wide chart: three times as wide as it is tall.
+        let chart = ProjectMedia(url: root.appending(path: "chart.png"), name: "chart.png", duration: 4,
+                                 width: 1800, height: 600, hasAudio: false, kind: .image)
+        project.media.append(chart)
+        let session = await session(project)
+        let span = try await split(at: "Signups", in: session, top: nil)
+        let layer = try #require(span.layers.first)
+        #expect(layer.content == .empty)
+
+        var result = try await run(setLayer(span, layer.id, mediaID: chart.id), in: session)
+        #expect(result.status == .applied, "\(result.message)")
+        #expect(result.message.contains("chart.png is in the box, shown whole"))
+        #expect(session.project.layoutSpan(span.id)?.layer(layer.id)?.box.fit == .fit)
+
+        // Asked to fill, it fills.
+        result = try await run(setLayer(span, layer.id, box: .change(fit: .fill)), in: session)
+        #expect(session.project.layoutSpan(span.id)?.layer(layer.id)?.box.fit == .fill)
+        // And swapping the picture later leaves that choice alone.
+        result = try await run(setLayer(span, layer.id, mediaID: chart.id), in: session)
+        #expect(session.project.layoutSpan(span.id)?.layer(layer.id)?.box.fit == .fill)
+
+        // A clip keeps filling its box.
+        _ = try await run(setLayer(span, layer.id, empty: true), in: session)
+        _ = try await run(setLayer(span, layer.id, mediaID: base.media[1].id), in: session)
+        #expect(session.project.layoutSpan(span.id)?.layer(layer.id)?.box.fit == .fill)
+    }
+
     /// A face cam: a small take box over a clip that fills the frame behind it.
     @Test func aBoxBehindTheTakeIsDrawnUnderIt() async throws {
         let (base, root) = try await fixture()

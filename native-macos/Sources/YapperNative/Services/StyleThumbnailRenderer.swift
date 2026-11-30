@@ -6,6 +6,20 @@ import Foundation
 /// Chirpy offers. Drawn by the same composition the player and the export use,
 /// on a copy of the project, so the card shows what tapping it will do.
 enum StyleThumbnailRenderer {
+    /// Stills already drawn, by the card's key. Switching tabs and coming
+    /// back used to rebuild a composition for every card and show a row of
+    /// spinners while it did.
+    @MainActor private static var drawn: [String: CGImage] = [:]
+    @MainActor private static var order: [String] = []
+
+    @MainActor static func remembered(_ key: String) -> CGImage? { drawn[key] }
+
+    @MainActor static func remember(_ image: CGImage, for key: String) {
+        if drawn[key] == nil { order.append(key) }
+        drawn[key] = image
+        while order.count > 64 { drawn[order.removeFirst()] = nil }
+    }
+
     /// What a card shows where the creator's picture will go.
     static let standIn = StudioColor(hex: "#C9D4E8")!
 

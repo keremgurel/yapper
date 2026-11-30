@@ -61,19 +61,23 @@ struct StyleOfferCard: View {
         return "\(plan.id)-\(offer.start)-\(offer.end)-\(aspect)-\(clips.joined())"
     }
 
+    /// The still to draw: this card's own, or one drawn earlier for the same
+    /// key, so a card coming back on screen has its picture at once.
+    private var shown: CGImage? { still ?? StyleThumbnailRenderer.remembered(stillKey) }
+
     var body: some View {
         Button(action: choose) {
             VStack(alignment: .leading, spacing: 6) {
                 Color.studioFaintFill
                     .aspectRatio(aspect, contentMode: .fit)
                     .overlay {
-                        if let still {
-                            Image(decorative: still, scale: 1).resizable().scaledToFill()
+                        if let shown {
+                            Image(decorative: shown, scale: 1).resizable().scaledToFill()
                         } else {
                             ProgressView().controlSize(.small)
                         }
                     }
-                    .overlay { if still != nil { slotMarks } }
+                    .overlay { if shown != nil { slotMarks } }
                     .clipShape(shape)
                     .overlay { shape.strokeBorder(Color.studioLineStrong, lineWidth: 1) }
                     .overlay {
@@ -102,9 +106,16 @@ struct StyleOfferCard: View {
         .accessibilityHint(plan.summary)
         .accessibilityAddTraits(isChosen ? .isSelected : [])
         .task(id: stillKey) {
-            still = await StyleThumbnailRenderer.still(
+            let key = stillKey
+            if let remembered = StyleThumbnailRenderer.remembered(key) {
+                still = remembered
+                return
+            }
+            guard let drawn = await StyleThumbnailRenderer.still(
                 of: plan, offer: offer, project: session.project, playhead: session.currentTime
-            )
+            ) else { return }
+            StyleThumbnailRenderer.remember(drawn, for: key)
+            still = drawn
         }
     }
 
