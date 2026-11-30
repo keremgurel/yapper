@@ -211,6 +211,40 @@ struct BackgroundClipTests {
         #expect(!project.media.contains { $0.backgroundID == "wine" })
     }
 
+    @Test("A caption whose words sit either side of a background ends where the background begins")
+    func aCaptionDoesNotRunAcrossABackground() throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "yapper-background-caption-\(UUID())")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let take = ProjectMedia(url: folder.appending(path: "take.mov"), name: "take.mov", duration: 6, width: 1080, height: 1920, hasAudio: true)
+        // "so" is said just before a cut and "here" just after it, on one card.
+        let words = [
+            TranscriptWord(mediaID: take.id, text: "so", start: 1.6, end: 1.9),
+            TranscriptWord(mediaID: take.id, text: "here", start: 3.1, end: 3.4),
+        ]
+        var project = EditorProject(
+            media: [take],
+            clips: [TimelineClip(mediaID: take.id, sourceStart: 0, sourceEnd: 2),
+                    TimelineClip(mediaID: take.id, sourceStart: 3, sourceEnd: 5)],
+            transcript: words,
+            captionsEnabled: true,
+            captions: [ProjectCaption(mediaID: take.id, text: "so here", sourceStart: 1.6, sourceEnd: 3.4,
+                                      wordIDs: words.map(\.id))]
+        )
+        let before = try #require(project.captionCues.first)
+        #expect(before.timelineEnd > 2.3, "the card covers both words across the cut")
+
+        let cloud = try #require(GradientCatalog.background(id: "cloud"))
+        let file = try BackgroundClipFile.write(cloud, aspect: 9.0 / 16.0, into: folder)
+        project.insertBackgroundClip(cloud, file: file, at: 1, duration: 4)
+
+        #expect(project.stillClipRanges == [2.0 ... 6.0])
+        let after = try #require(project.captionCues.first)
+        #expect(abs(after.timelineStart - before.timelineStart) < 0.001)
+        #expect(abs(after.timelineEnd - 2.0) < 0.001, "it ends where the background begins, not four seconds later")
+        // Nothing is shown over the background.
+        #expect(project.captionCue(at: 4) == nil)
+    }
+
     @Test("After the clip under the playhead means between the two clips")
     func placementFollowsThePlayhead() async throws {
         let h = try await ControlParityHarness.make()

@@ -248,7 +248,7 @@ describe("a connector session", () => {
     });
     expect(result.isError).toBe(true);
     expect(result.content[0].text).toContain(
-      "talking-head, half-and-half, speaker-card, speaker-below",
+      "talking-head, half-and-half, speaker-card, speaker-below, big-picture, banner, picture-card, small-speaker",
     );
   });
 

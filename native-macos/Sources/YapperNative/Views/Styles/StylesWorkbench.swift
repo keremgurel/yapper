@@ -17,7 +17,7 @@ struct StylesWorkbench: View {
                     // settings are in view without scrolling past the cards.
                     ViewThatFits(in: .horizontal) {
                         HStack(alignment: .top, spacing: 20) {
-                            picker.frame(width: 380, alignment: .topLeading)
+                            picker.frame(width: 400, alignment: .topLeading)
                             Divider()
                             LayoutSpanInspector(session: session, span: span)
                                 .frame(minWidth: 300, maxWidth: 460, alignment: .topLeading)
@@ -86,19 +86,47 @@ struct StylesWorkbench: View {
         spanOnScreen == nil ? [.wholeVideo, .sentence] : StyleScope.allCases
     }
 
+    /// The layouts on one line that scrolls sideways, each drawn on this
+    /// video. One line, so the gallery stays the same height however many
+    /// layouts there are and the layout being worked on is never pushed off
+    /// the bottom of the pane.
     private func cards(_ offer: StyleOffer) -> some View {
         let onScreen = spanOnScreen?.templateID ?? "talking-head"
-        return // Cells the width of a card, so the first card starts on the
-        // pane's left edge like everything above and below it.
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 76, maximum: 76), spacing: 14, alignment: .topLeading)],
-                         alignment: .leading, spacing: 12) {
-            ForEach(StyleTemplateCatalog.bundled.templates, id: \.id) { plan in
-                StyleOfferCard(session: session, plan: plan, offer: offer, isChosen: plan.id == onScreen) {
-                    Task { await session.applyStyle(plan.id, to: offer) }
+        return ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 12) {
+                    ForEach(StyleTemplateCatalog.bundled.templates, id: \.id) { plan in
+                        StyleOfferCard(session: session, plan: plan, offer: offer, isChosen: plan.id == onScreen) {
+                            Task { await session.applyStyle(plan.id, to: offer) }
+                        }
+                        .frame(width: Self.cardWidth)
+                        .id(plan.id)
+                    }
+                }
+                // Room for the selection ring, and for the last card to
+                // clear the fade.
+                .padding(.vertical, 4)
+                .padding(.leading, 4)
+                .padding(.trailing, 32)
+            }
+            .padding(.leading, -4)
+            .mask {
+                HStack(spacing: 0) {
+                    Rectangle()
+                    LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing)
+                        .frame(width: 32)
                 }
             }
+            .onAppear { proxy.scrollTo(onScreen, anchor: .center) }
+            .onChange(of: onScreen) { _, id in
+                withAnimation(.easeOut(duration: 0.15)) { proxy.scrollTo(id, anchor: .center) }
+            }
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Layouts")
     }
+
+    private static let cardWidth: CGFloat = 104
 
     /// The stretch a tap will cover.
     private var offer: StyleOffer? {

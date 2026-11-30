@@ -11,8 +11,8 @@ struct SpanBoxControls: View {
     let commit: (LayoutBoxInput) async -> Void
 
     var body: some View {
-        InspectorFoldSection(title, id: "styles.span.box") {
-            VStack(alignment: .leading, spacing: 6) {
+        InspectorFoldSection(title, id: "styles.span.adjust", summary: "Fill or whole, zoom, corners", openByDefault: false) {
+            VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
                 if holdsPicture { framing }
                 // Shown as a percentage of the frame's width. The stored
                 // fraction read as "0.040", which says nothing about roundness.

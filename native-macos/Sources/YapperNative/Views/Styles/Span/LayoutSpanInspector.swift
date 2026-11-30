@@ -16,35 +16,45 @@ struct LayoutSpanInspector: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             header
-            Divider().padding(.vertical, 6)
             SpanBoxList(session: session, span: span, picked: picked?.id)
+                .padding(.top, 10)
+                .padding(.bottom, 8)
+            Divider().opacity(0.45)
+            // Folded until asked for. What most people do after picking a
+            // layout is put a picture in it, which the rows above offer;
+            // zoom and corners are for after that.
             if let layer = picked {
-                SpanLayerContentSection(session: session, span: span, layer: layer)
-                SpanBoxControls(title: layer.overlayID == nil ? "The box" : "Picture in its box",
-                                box: layer.box, holdsPicture: layer.overlayID != nil) { change in
+                SpanBoxControls(title: "Adjust this box", box: layer.box, holdsPicture: layer.overlayID != nil) { change in
                     await session.changeLayoutBox(span.id, layer.id, box: change)
                 }
+                Divider().opacity(0.45)
+                SpanLayerContentSection(session: session, span: span, layer: layer)
             } else {
-                SpanBoxControls(title: "You in your box", box: span.take) { change in
+                SpanBoxControls(title: "Adjust you", box: span.take) { change in
                     await session.changeTake(span.id, change)
                 }
             }
+            Divider().opacity(0.45)
             SpanBackgroundSection(session: session, span: span)
+            Divider().opacity(0.45)
             SpanTimingSection(session: session, span: span)
         }
     }
 
+    /// Which layout this is and when it is on, with the way out of it.
     private var header: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text("This layout").font(.studioBodyStrong)
-            Text("\(span.templateName) · \(extentLabel)")
-                .font(.studioCaption)
-                .foregroundStyle(Color.studioTextMuted)
-            Text("Drag a box on the preview to move it, or tell Chirpy, for example “make me bigger and round the corners”.")
-                .font(.studioCaption)
-                .foregroundStyle(Color.studioTextMuted)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 4)
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(span.templateName).font(.studioSectionTitle)
+                Text("\(extentLabel) · drag a box on the preview to move it")
+                    .font(.studioCaption)
+                    .foregroundStyle(Color.studioTextMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 8)
+            Button("Remove") { Task { await session.removeSpan(span.id) } }
+                .buttonStyle(EditorGhostButtonStyle(size: .mini))
+                .help("Take this layout off and go back to the full frame")
         }
     }
 

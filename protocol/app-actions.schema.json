@@ -2993,7 +2993,7 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 64,
-          "description": "A template id from the bundled catalog: half-and-half, speaker-card, speaker-below or talking-head."
+          "description": "A template id from the bundled catalog: talking-head, half-and-half, speaker-card, speaker-below, big-picture (picture on the top two thirds), banner (picture across the top third), picture-card (picture as an inset card over the bottom-half camera) or small-speaker (a small speaker card under a big picture)."
         },
         "at": {
           "$ref": "#/$defs/TimelineAnchorInput"

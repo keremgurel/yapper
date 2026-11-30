@@ -6,6 +6,9 @@ import Foundation
 /// Chirpy offers. Drawn by the same composition the player and the export use,
 /// on a copy of the project, so the card shows what tapping it will do.
 enum StyleThumbnailRenderer {
+    /// What a card shows where the creator's picture will go.
+    static let standIn = StudioColor(hex: "#C9D4E8")!
+
     static func still(
         of plan: StyleTemplatePlan,
         offer: StyleOffer,
@@ -16,7 +19,17 @@ enum StyleThumbnailRenderer {
         guard let ranges = try? StyleRange.resolve(at: offer.at, until: offer.until, project: copy, playhead: playhead) else {
             return nil
         }
-        _ = copy.applyStyleTemplate(plan, over: ranges)
+        let spans = copy.applyStyleTemplate(plan, over: ranges)
+        // An empty picture box is drawn as a soft block, so a card shows
+        // where the picture goes. Left empty, every split looked the same:
+        // the speaker at the bottom and nothing above.
+        for span in spans {
+            copy.editLayout(span.id) { edited in
+                for index in edited.layers.indices where edited.layers[index].content == .empty {
+                    edited.layers[index].content = .color(Self.standIn)
+                }
+            }
+        }
         // The cards are small; a short render keeps three of them quick.
         guard let built = try? await CompositionBuilder.build(project: copy, maximumRenderDimension: 360) else { return nil }
         let generator = AVAssetImageGenerator(asset: built.asset)

@@ -46,7 +46,9 @@ struct LayoutBoxHandles: View {
         let shown = draft?.box == id && draft != nil ? draft!.frame : frame
         let rect = rect(shown)
         let picked = isPicked(id, in: span)
+        let isEmpty = id.flatMap { span.layer($0) }?.content == .empty
         LayoutBoxOutline(isPicked: picked, isDragging: draft?.box == id && draft != nil)
+            .background { if isEmpty { LayoutBoxPlaceholder(size: rect.size) } }
             .frame(width: max(1, rect.width), height: max(1, rect.height))
             .contentShape(Rectangle())
             .onTapGesture { pick(id, in: span) }

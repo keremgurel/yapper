@@ -184,6 +184,21 @@ extension EditorProject {
         }
         .sorted { $0.timelineStart < $1.timelineStart }
 
+        // A card's words can sit either side of a cut. Put a picture or a
+        // background into that cut and the card used to run across all of
+        // it, a spoken line over a silent card. It ends where the still
+        // begins: its last words are heard after the still, and the next
+        // card picks them up there.
+        let stills = stillClipRanges
+        if !stills.isEmpty {
+            for index in cues.indices {
+                guard let still = stills.first(where: {
+                    $0.lowerBound > cues[index].timelineStart - 0.000_5 && $0.lowerBound < cues[index].timelineEnd
+                }) else { continue }
+                cues[index].timelineEnd = max(cues[index].timelineStart + 0.12, still.lowerBound)
+            }
+        }
+
         for index in cues.indices.dropLast() {
             cues[index].timelineEnd = min(
                 cues[index].timelineEnd,
@@ -191,6 +206,19 @@ extension EditorProject {
             )
         }
         return cues
+    }
+
+    /// Where on the timeline the main track shows a picture or a background
+    /// rather than footage. Nothing is said there.
+    var stillClipRanges: [ClosedRange<Double>] {
+        var cursor = 0.0
+        var ranges: [ClosedRange<Double>] = []
+        for clip in clips {
+            let length = clip.duration
+            if media(for: clip)?.isImage == true, length > 0 { ranges.append(cursor ... cursor + length) }
+            cursor += length
+        }
+        return ranges
     }
 
     func captionCue(at timelineTime: Double) -> ProjectCaptionCue? {

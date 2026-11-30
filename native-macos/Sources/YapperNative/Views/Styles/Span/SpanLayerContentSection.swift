@@ -25,7 +25,7 @@ struct SpanLayerContentSection: View {
     }
 
     var body: some View {
-        InspectorFoldSection("Holds", id: "styles.span.holds", summary: session.project.contentLabel(layer)) {
+        InspectorFoldSection("What it holds", id: "styles.span.content", summary: "Picture, colour or nothing", openByDefault: false) {
             VStack(alignment: .leading, spacing: 10) {
                 InspectorSegmentedControl(
                     options: [.init(value: Fill.media, label: "Picture"), .init(value: .color, label: "Colour"),
@@ -58,7 +58,7 @@ struct SpanLayerContentSection: View {
                 } label: {
                     Label("Remove this box", systemImage: "trash")
                 }
-                .buttonStyle(EditorSecondaryButtonStyle())
+                .buttonStyle(EditorSecondaryButtonStyle(size: .mini))
             }
         }
         .onChange(of: layer.id) { _, _ in pickingMedia = false }

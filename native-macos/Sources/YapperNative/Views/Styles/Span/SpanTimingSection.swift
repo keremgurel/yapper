@@ -7,7 +7,7 @@ struct SpanTimingSection: View {
     let span: LayoutSpan
 
     var body: some View {
-        InspectorFoldSection("Timing", id: "styles.span.timing") {
+        InspectorFoldSection("Timing", id: "styles.span.when", summary: "Start or end it at the playhead", openByDefault: false) {
             VStack(alignment: .leading, spacing: 8) {
                 if let extent = session.project.timelineExtent(of: span) {
                     HStack(spacing: 8) {
@@ -20,13 +20,11 @@ struct SpanTimingSection: View {
                         }
                         .disabled(session.currentTime - extent.lowerBound < 0.5)
                     }
-                    .buttonStyle(EditorSecondaryButtonStyle())
+                    .buttonStyle(EditorSecondaryButtonStyle(size: .small))
                 }
-                Text("Moves the start or the end to the playhead. To lay this look over other words, pick a card above with This sentence, or ask Chirpy.")
+                Text("Moves the start or the end to the playhead. You can also drag the ends of its bar on the timeline.")
                     .font(.studioCaption).foregroundStyle(Color.studioTextMuted)
                     .fixedSize(horizontal: false, vertical: true)
-                Button("Back to full frame") { Task { await session.removeSpan(span.id) } }
-                    .buttonStyle(EditorSecondaryButtonStyle())
             }
         }
     }

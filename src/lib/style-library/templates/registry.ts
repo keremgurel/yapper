@@ -88,6 +88,81 @@ export const TEMPLATES: readonly Template[] = [
       captions,
     ],
   },
+  {
+    id: "big-picture",
+    name: "Big picture",
+    summary:
+      "A clip or screenshot on the top two thirds of the frame, you along the bottom.",
+    layers: [
+      layout({
+        styleId: "splits.half-and-half",
+        options: { splitAt: 1250 },
+        slots: {
+          top: { styleId: "overlays.media", content: { src: SAMPLE_CLIP } },
+        },
+      }),
+      overlay(),
+      captions,
+    ],
+  },
+  {
+    id: "banner",
+    name: "Banner",
+    summary:
+      "You on most of the frame, a clip or screenshot across the top third, captions low on the speaker.",
+    layers: [
+      layout({
+        styleId: "splits.half-and-half",
+        options: { splitAt: 640 },
+        slots: {
+          top: { styleId: "overlays.media", content: { src: SAMPLE_CLIP } },
+        },
+      }),
+      overlay(),
+      // Set by hand: at the seam they would sit across the speaker's forehead.
+      { ...captions, block: { ...captions.block!, options: { y: 1440 } } },
+    ],
+  },
+  {
+    id: "picture-card",
+    name: "Picture card",
+    summary:
+      "A clip or screenshot as a card with a margin around it on the dotted grid, you in the bottom half.",
+    layers: [
+      layout({
+        styleId: "splits.half-and-half",
+        options: { visualInset: 60 },
+        slots: {
+          top: { styleId: "overlays.media", content: { src: SAMPLE_CLIP } },
+        },
+      }),
+      overlay(),
+      captions,
+    ],
+  },
+  {
+    id: "small-speaker",
+    name: "Small speaker",
+    summary:
+      "You in a small card at the bottom, a big picture or clip above on the dotted grid.",
+    layers: [
+      layout({
+        styleId: "splits.speaker-below",
+        options: {
+          backdrop: "dots",
+          speakerScale: 0.6,
+          speakerTop: 1240,
+          visualTop: 120,
+          edgeLine: false,
+        },
+        slots: {
+          visual: { styleId: "overlays.media", content: { src: SAMPLE_CLIP } },
+        },
+      }),
+      overlay(),
+      captions,
+    ],
+  },
 ];
 
 export const getTemplate = (id: string): Template | undefined =>

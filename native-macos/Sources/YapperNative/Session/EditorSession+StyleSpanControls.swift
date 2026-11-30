@@ -1,4 +1,6 @@
+import AppKit
 import Foundation
+import UniformTypeIdentifiers
 
 /// What the layout inspector, the canvas handles and the timeline lane call.
 /// Each goes through the registered action, so a slider, a drag, a Chirpy
@@ -42,6 +44,19 @@ extension EditorSession {
 
     func removeSpan(_ spanID: UUID) async {
         await performAppAction(StyleRemoveInput(spanID: spanID))
+    }
+
+    /// "Choose a file" on an empty box: the open panel, then the same thing a
+    /// drop does.
+    func chooseFileForLayoutBox(spanID: UUID, layerID: UUID) async {
+        let panel = NSOpenPanel()
+        panel.title = "Choose a picture or clip"
+        panel.prompt = "Use"
+        panel.allowedContentTypes = [.movie, .mpeg4Movie, .quickTimeMovie, .image]
+        panel.allowsMultipleSelection = false
+        panel.canChooseDirectories = false
+        guard await FilePanelPresenter.present(panel) == .OK, !panel.urls.isEmpty else { return }
+        await dropOnLayoutBox(panel.urls, spanID: spanID, layerID: layerID)
     }
 
     /// Files dropped from Finder onto a box: imported, then the first one
