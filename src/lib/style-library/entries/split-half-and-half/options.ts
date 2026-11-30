@@ -1,16 +1,29 @@
-import { booleanOption, numberOption } from "../../format/option-builders";
+import {
+  booleanOption,
+  enumOption,
+  numberOption,
+} from "../../format/option-builders";
 import { backdropOptions } from "../../shared/backdrop/backdrop-options";
 
 /**
- * The camera fills the bottom of the frame, cropped to fit, and the top is one
- * open area. These defaults are a starting point, not measured off an approved
+ * The camera fills one side of the seam, cropped to fit, and the other side is
+ * one open area. The camera is below unless `cameraSide` says otherwise. These defaults are a starting point, not measured off an approved
  * reference yet.
  */
 export const halfOptions = {
   ...backdropOptions("dots"),
+  cameraSide: enumOption({
+    label: "Camera side",
+    help: "Below is the usual split. Above puts the speaker on top and the clip under them.",
+    default: "bottom",
+    choices: [
+      { value: "bottom", label: "Below the seam" },
+      { value: "top", label: "Above the seam" },
+    ],
+  }),
   splitAt: numberOption({
-    label: "Where the camera starts",
-    help: "960 is the middle of the frame. Lower numbers give the camera more room.",
+    label: "Where the seam is",
+    help: "960 is the middle of the frame. With the camera below, lower numbers give it more room.",
     default: 960,
     min: 600,
     max: 1400,

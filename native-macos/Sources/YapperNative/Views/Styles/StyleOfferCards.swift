@@ -146,6 +146,7 @@ extension StyleLayoutPlan {
         case .fullFrame: []
         case let .split(_, _, _, top): [top.box]
         case let .card(_, _, _, _, visual): [visual.box]
+        case let .boxes(boxes): boxes.layers.map(\.box.box.frame)
         }
     }
 }

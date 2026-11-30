@@ -181,6 +181,47 @@ struct StylePictureLaneTests {
         #expect(abs(offer.start - 0.5) < 0.05 && abs(offer.end - 2.5) < 0.05, "\(offer.start) \(offer.end)")
     }
 
+    /// The looks drawn from boxes: where the take goes, how many clip boxes
+    /// there are, and the stretch's own background.
+    @Test func theBoxLooksPlaceTheTakeAndTheirClipBoxes() async throws {
+        let ids = StyleTemplateCatalog.bundled.templates.map(\.id)
+        #expect(ids.count == 14)
+        #expect(ids.suffix(6) == ["face-cam", "face-bubble", "you-on-top", "framed", "two-up", "side-by-side"])
+
+        let (session, clip) = try await session()
+        let projectBackdrop = session.project.backdropPreset
+
+        let cam = try await style("face-cam", from: 0, to: 2, holding: clip.id, in: session)
+        #expect(cam.take.frame.x > 0.5 && cam.take.frame.y > 0.5 && cam.take.cornerRadius > 0)
+        #expect(cam.layers.count == 1 && cam.layers[0].isBehindTake)
+        #expect(cam.layers[0].box.frame == OverlayBox(x: 0, y: 0, width: 1, height: 1))
+        #expect(cam.background?.kind == .grid)
+        // The look brings its own background and leaves the project's alone.
+        #expect(session.project.backdropPreset == projectBackdrop)
+        let screen = try #require(session.project.overlay(of: cam.layers[0]))
+        #expect(screen.mediaID == clip.id && screen.isInLayout)
+
+        let bubble = try await style("face-bubble", from: 0, to: 2, holding: nil, in: session)
+        #expect(bubble.take.frame.x < 0.1)
+        // A circle: as tall as it is wide on a 9:16 frame, rounded by half its width.
+        #expect(abs(bubble.take.frame.width * 9 - bubble.take.frame.height * 16) < 0.01)
+        #expect(abs(bubble.take.cornerRadius - bubble.take.frame.width / 2) < 0.001)
+        // The clip from the look it replaced came along.
+        #expect(session.project.overlay(of: bubble.layers[0])?.mediaID == clip.id)
+
+        let framed = try await style("framed", from: 2, to: 4, holding: nil, in: session)
+        #expect(framed.layers.isEmpty && framed.background?.kind == .blurredTake)
+        #expect(framed.take.frame.x > 0 && framed.take.cornerRadius > 0)
+
+        let two = try await style("two-up", from: 4, to: 6, holding: nil, in: session)
+        #expect(two.layers.count == 2)
+        #expect(session.project.styleBlockParts(of: two).map(\.title) == ["You", "Add clip", "Add clip", "Grid"])
+
+        let top = try await style("you-on-top", from: 4, to: 6, holding: nil, in: session)
+        #expect(top.take.frame.y == 0 && abs(top.take.frame.height - 0.5) < 0.001)
+        #expect(abs((top.layers.first?.box.frame.y ?? 0) - 0.5) < 0.001)
+    }
+
     /// Clicking another look on a style changes its arrangement. The clip
     /// that was put in it goes into the new look's box, and its timing stays.
     @Test func clickingAnotherLookKeepsTheStylesTimingAndItsClip() async throws {

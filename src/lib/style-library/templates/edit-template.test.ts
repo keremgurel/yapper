@@ -185,6 +185,10 @@ describe("describeTemplate", () => {
       "layouts.full-frame",
       "splits.speaker-below",
       "splits.half-and-half",
+      "splits.face-cam",
+      "splits.two-up",
+      "splits.side-by-side",
+      "layouts.framed",
     ]);
     const keys = layout.block?.options.map((option) => option.key);
     expect(keys).toContain("dotOpacity");

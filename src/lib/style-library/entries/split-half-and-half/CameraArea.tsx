@@ -1,19 +1,19 @@
-import { DESIGN_FRAME } from "../../runtime/design-frame";
+import type { FrameBox } from "../../shared/boxes/layout-boxes";
 import { useStyleMedia } from "../../runtime/style-runtime";
 
 /**
- * The take cropped to fill everything below `top`. Its own shape is not kept:
- * the area is wider than it is tall, so the sides stay and the top and bottom
- * of the take go.
+ * The take cropped to fill the camera's side of the seam. Its own shape is not
+ * kept: the area is wider than it is tall, so the sides stay and the top and
+ * bottom of the take go.
  */
 export function CameraArea({
   take,
-  top,
+  box,
   zoom,
   focusY,
 }: {
   take: string;
-  top: number;
+  box: FrameBox;
   zoom: number;
   focusY: number;
 }) {
@@ -22,10 +22,7 @@ export function CameraArea({
     <div
       style={{
         position: "absolute",
-        left: 0,
-        top,
-        width: DESIGN_FRAME.width,
-        height: DESIGN_FRAME.height - top,
+        ...box,
         overflow: "hidden",
       }}
     >

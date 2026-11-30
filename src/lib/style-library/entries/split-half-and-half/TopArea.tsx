@@ -1,25 +1,20 @@
 import type { ReactNode } from "react";
-import { DESIGN_FRAME } from "../../runtime/design-frame";
+import type { FrameBox } from "../../shared/boxes/layout-boxes";
 import { interStack } from "../../shared/ink";
 
-/** Everything above the camera. Whatever is put here is centred, or fills it when it asks to. */
+/** The side of the seam the camera is not on. Whatever is put here is centred, or fills it when it asks to. */
 export function TopArea({
-  height,
-  inset,
+  box,
   children,
 }: {
-  height: number;
-  inset: number;
+  box: FrameBox;
   children: ReactNode;
 }) {
   return (
     <div
       style={{
         position: "absolute",
-        left: inset,
-        top: inset,
-        width: DESIGN_FRAME.width - inset * 2,
-        height: Math.max(0, height - inset * 2),
+        ...box,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
