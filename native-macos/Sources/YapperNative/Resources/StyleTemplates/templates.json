@@ -154,6 +154,171 @@
         "The top holds cards.smoked-glass, which the editor cannot draw yet. It stays empty for a picture or clip.",
         "The frosted backdrop is a flat colour in the editor for now."
       ]
+    },
+    {
+      "id": "big-picture",
+      "name": "Big picture",
+      "summary": "A clip or screenshot on the top two thirds of the frame, you along the bottom.",
+      "layout": {
+        "kind": "split",
+        "camera": {
+          "x": 0,
+          "y": 0.651,
+          "width": 1,
+          "height": 0.349
+        },
+        "cameraZoom": 1,
+        "cameraFocusY": 0.3,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 0.651
+        }
+      },
+      "backdrop": {
+        "preset": "shapeGrid",
+        "presetColors": ["#0A0A0A"]
+      },
+      "captions": {
+        "style": {
+          "x": 0.5,
+          "y": 0.676,
+          "width": 0.8333,
+          "fontScale": 0.026,
+          "font": "modern",
+          "color": "#FFFFFF",
+          "strokeEnabled": false,
+          "backgroundEnabled": false,
+          "shadowEnabled": true
+        },
+        "wordsPerCard": 3
+      },
+      "unsupported": []
+    },
+    {
+      "id": "banner",
+      "name": "Banner",
+      "summary": "You on most of the frame, a clip or screenshot across the top third, captions low on the speaker.",
+      "layout": {
+        "kind": "split",
+        "camera": {
+          "x": 0,
+          "y": 0.3333,
+          "width": 1,
+          "height": 0.6667
+        },
+        "cameraZoom": 1,
+        "cameraFocusY": 0.3,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 0.3333
+        }
+      },
+      "backdrop": {
+        "preset": "shapeGrid",
+        "presetColors": ["#0A0A0A"]
+      },
+      "captions": {
+        "style": {
+          "x": 0.5,
+          "y": 0.75,
+          "width": 0.8333,
+          "fontScale": 0.026,
+          "font": "modern",
+          "color": "#FFFFFF",
+          "strokeEnabled": false,
+          "backgroundEnabled": false,
+          "shadowEnabled": true
+        },
+        "wordsPerCard": 3
+      },
+      "unsupported": []
+    },
+    {
+      "id": "picture-card",
+      "name": "Picture card",
+      "summary": "A clip or screenshot as a card with a margin around it on the dotted grid, you in the bottom half.",
+      "layout": {
+        "kind": "split",
+        "camera": {
+          "x": 0,
+          "y": 0.5,
+          "width": 1,
+          "height": 0.5
+        },
+        "cameraZoom": 1,
+        "cameraFocusY": 0.3,
+        "top": {
+          "x": 0.0556,
+          "y": 0.0313,
+          "width": 0.8889,
+          "height": 0.4375
+        }
+      },
+      "backdrop": {
+        "preset": "shapeGrid",
+        "presetColors": ["#0A0A0A"]
+      },
+      "captions": {
+        "style": {
+          "x": 0.5,
+          "y": 0.525,
+          "width": 0.8333,
+          "fontScale": 0.026,
+          "font": "modern",
+          "color": "#FFFFFF",
+          "strokeEnabled": false,
+          "backgroundEnabled": false,
+          "shadowEnabled": true
+        },
+        "wordsPerCard": 3
+      },
+      "unsupported": []
+    },
+    {
+      "id": "small-speaker",
+      "name": "Small speaker",
+      "summary": "You in a small card at the bottom, a big picture or clip above on the dotted grid.",
+      "layout": {
+        "kind": "card",
+        "camera": {
+          "x": 0.2,
+          "y": 0.6458,
+          "width": 0.6,
+          "height": 0.3542
+        },
+        "cameraTop": -0.0875,
+        "cornerRadius": 0.0444,
+        "popOut": false,
+        "visual": {
+          "x": 0.037,
+          "y": 0.0625,
+          "width": 0.9259,
+          "height": 0.5729
+        }
+      },
+      "backdrop": {
+        "preset": "shapeGrid",
+        "presetColors": ["#0A0A0A"]
+      },
+      "captions": {
+        "style": {
+          "x": 0.5,
+          "y": 0.6484,
+          "width": 0.8333,
+          "fontScale": 0.026,
+          "font": "modern",
+          "color": "#FFFFFF",
+          "strokeEnabled": false,
+          "backgroundEnabled": false,
+          "shadowEnabled": true
+        },
+        "wordsPerCard": 3
+      },
+      "unsupported": []
     }
   ],
   "skipped": []

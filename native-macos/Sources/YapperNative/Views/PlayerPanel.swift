@@ -86,7 +86,7 @@ struct PlayerPanel: View {
                         // paused. Over the overlays, so a picture in a box
                         // moves as its box; under text and captions, which
                         // keep their clicks.
-                        LayoutBoxHandles(session: session, stageSize: stageSize)
+                        LayoutBoxHandles(session: session, cursor: session.playbackCursor, stageSize: stageSize)
                         TextLayerCanvasOverlay(session: session, cursor: session.playbackCursor)
                         // Captions are draggable on the canvas, so this layer
                         // has to take clicks. Only the card itself is hittable;

@@ -47,6 +47,33 @@ extension EditorSession {
         }
     }
 
+    /// Shows a still picture whole when filling its box would cut a good part
+    /// of it off.
+    ///
+    /// What goes in a box is mostly a chart or a screenshot, and one cropped
+    /// to fill loses its title or its last column. Footage is left filling:
+    /// a clip with its edges trimmed still reads, a chart does not. Only
+    /// called when nobody said how the picture should sit.
+    func showWholePictureIfCropped(_ media: ProjectMedia, spanID: UUID, layerID: UUID) {
+        guard
+            media.isPicture, media.width > 0, media.height > 0,
+            let layer = project.layoutSpan(spanID)?.layer(layerID),
+            layer.box.fit == .fill
+        else { return }
+        let frame = layer.box.frame
+        guard frame.width > 0, frame.height > 0 else { return }
+        let boxShape = frame.width * project.resolvedAspectRatio / frame.height
+        let pictureShape = Double(media.width) / Double(media.height)
+        // More than a fifth of the picture would be outside the box.
+        guard max(boxShape / pictureShape, pictureShape / boxShape) > 1.25 else { return }
+        updateProject { project in
+            project.editLayout(spanID) { span in
+                guard let index = span.layers.firstIndex(where: { $0.id == layerID }) else { return }
+                span.layers[index].box.fit = .fit
+            }
+        }
+    }
+
     /// The first box of a span that can take a picture, for "put my
     /// screenshot on top" with no box named.
     func firstPictureBox(of spanID: UUID) -> UUID? {

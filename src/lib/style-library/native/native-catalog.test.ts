@@ -88,6 +88,10 @@ describe("native style catalog", () => {
       "half-and-half",
       "speaker-card",
       "speaker-below",
+      "big-picture",
+      "banner",
+      "picture-card",
+      "small-speaker",
     ]);
     expect(catalog.skipped).toEqual([]);
     const below = catalog.templates.find((item) => item.id === "speaker-below");

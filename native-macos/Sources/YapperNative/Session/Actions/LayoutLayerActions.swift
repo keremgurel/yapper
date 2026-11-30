@@ -18,12 +18,21 @@ extension AppActionRegistry {
             var layer = LayoutLayer(box: start.merging(input.box), behindTake: input.behindTake == true ? true : nil)
             if let color { layer.content = .color(color) }
             session.updateProject { $0.editLayout(span.id) { $0.layers.append(layer) } }
-            if let media { session.placeLayoutMedia(media, in: span.id, layerID: layer.id) }
+            if let media {
+                session.placeLayoutMedia(media, in: span.id, layerID: layer.id)
+                if input.box.fit == nil { session.showWholePictureIfCropped(media, spanID: span.id, layerID: layer.id) }
+            }
             let added = session.project.layoutSpan(span.id)?.layer(layer.id) ?? layer
             let holds = session.project.contentLabel(added)
+            // Words for the person, numbers for Chirpy: the message is what
+            // the status line shows, and the changes carry the box's id and
+            // where it sits.
             return AppActionMutation(
-                message: "Box added (\(layer.id.uuidString)) · \(holds) · \(added.box.label)",
-                changes: [.init(targetID: layer.id, property: "layer", before: "", after: holds)]
+                message: (media == nil && color == nil ? "Box added" : "Box added with \(holds)") + " · ⌘Z to undo",
+                changes: [
+                    .init(targetID: layer.id, property: "layer", before: "", after: holds),
+                    .init(targetID: layer.id, property: "box", before: "", after: added.box.label),
+                ]
             )
         }
     }
@@ -50,7 +59,14 @@ extension AppActionRegistry {
                     if input.empty == true { span.layers[index].content = .empty }
                 }
             }
-            if let media { session.placeLayoutMedia(media, in: span.id, layerID: layer.id) }
+            if let media {
+                session.placeLayoutMedia(media, in: span.id, layerID: layer.id)
+                // Only when the box was waiting for its first picture and
+                // nobody said how it should sit.
+                if layer.content == .empty, input.box?.fit == nil {
+                    session.showWholePictureIfCropped(media, spanID: span.id, layerID: layer.id)
+                }
+            }
 
             guard let after = session.project.layoutSpan(span.id)?.layer(layer.id) else {
                 throw AppActionError("That box no longer exists.")
@@ -66,10 +82,21 @@ extension AppActionRegistry {
             if after.isBehindTake != layer.isBehindTake {
                 changes.append(.init(targetID: layer.id, property: "behindTake", before: String(layer.isBehindTake), after: String(after.isBehindTake)))
             }
-            return AppActionMutation(
-                message: changes.isEmpty ? "That box already looks like that." : "Box · \(afterHolds) · \(after.box.label)",
-                changes: changes
-            )
+            let message: String
+            if changes.isEmpty {
+                message = "That box already looks like that."
+            } else if afterHolds != beforeHolds {
+                switch after.content {
+                case .empty: message = "Box emptied · ⌘Z to undo"
+                case .color: message = "Box is \(afterHolds) now · ⌘Z to undo"
+                case .media: message = "\(afterHolds) is in the box\(after.box.fit == .fit ? ", shown whole" : "") · ⌘Z to undo"
+                }
+            } else if after.isBehindTake != layer.isBehindTake {
+                message = (after.isBehindTake ? "Box is behind you now" : "Box is in front of you now") + " · ⌘Z to undo"
+            } else {
+                message = "Box changed · ⌘Z to undo"
+            }
+            return AppActionMutation(message: message, changes: changes)
         }
     }
 
@@ -80,7 +107,7 @@ extension AppActionRegistry {
             let holds = session.project.contentLabel(layer)
             session.updateProject { $0.editLayout(span.id) { $0.layers.removeAll { $0.id == layer.id } } }
             return AppActionMutation(
-                message: "Box removed · \(holds)",
+                message: "Box removed · ⌘Z to undo",
                 changes: [.init(targetID: layer.id, property: "layer", before: holds, after: "")]
             )
         }

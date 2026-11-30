@@ -543,7 +543,8 @@ final class EditorSession: ObservableObject {
                 textLayerIDs: (project.textLayers ?? [])
                     .filter { $0.isVisible(at: currentTime) }
                     .map(\.id),
-                captionID: captionCueCache.cue(at: currentTime)?.id
+                captionID: captionCueCache.cue(at: currentTime)?.id,
+                layoutSpanID: project.layoutSpan(atTimeline: currentTime)?.id
             )
         )
     }

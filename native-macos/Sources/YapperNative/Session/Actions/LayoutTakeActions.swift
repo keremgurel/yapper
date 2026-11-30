@@ -42,7 +42,7 @@ extension AppActionRegistry {
             if let popOut = input.popOut, popOut != (span.popOut == true) {
                 changes.append(.init(targetID: span.id, property: "popOut", before: String(!popOut), after: String(popOut)))
             }
-            return AppActionMutation(message: changes.isEmpty ? "The take already sits like that." : "Take · \(take.label)", changes: changes)
+            return AppActionMutation(message: changes.isEmpty ? "The take already sits like that." : "Your box changed · ⌘Z to undo", changes: changes)
         }
     }
 

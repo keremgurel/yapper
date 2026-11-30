@@ -194,7 +194,10 @@ struct StyleTemplateActionTests {
         await session.runAssistant(instruction: "split screen when I talk about signups")
         let reply = try #require(session.conversation.messages.last)
         let cards = try #require(reply.offer)
-        #expect(cards.templateIDs == ["talking-head", "half-and-half", "speaker-card", "speaker-below"])
+        #expect(cards.templateIDs == [
+            "talking-head", "half-and-half", "speaker-card", "speaker-below",
+            "big-picture", "banner", "picture-card", "small-speaker",
+        ])
         #expect(session.project.resolvedLayoutSpans.isEmpty)
 
         await session.chooseOfferedStyle("half-and-half", from: cards, in: reply.id)

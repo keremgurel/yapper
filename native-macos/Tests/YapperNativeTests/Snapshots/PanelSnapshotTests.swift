@@ -41,7 +41,7 @@ import UniformTypeIdentifiers
                         .environment(\.showsPaneTitle, false)
                         .background(Color.panelBackground)
                     let file = "\(tab.rawValue.lowercased().replacingOccurrences(of: " ", with: "-"))-\(name)-\(dark ? "dark" : "light").png"
-                    try ViewSnapshot.write(
+                    try await ViewSnapshot.write(
                         view,
                         size: CGSize(width: width, height: Double(ProcessInfo.processInfo.environment["YAPPER_SNAPSHOT_HEIGHT"] ?? "") ?? 760),
                         dark: dark,
@@ -71,7 +71,7 @@ extension PanelSnapshotTests {
 
         let session = await SnapshotProject.session()
         for dark in [true, false] {
-            try ViewSnapshot.write(
+            try await ViewSnapshot.write(
                 EditorRootView(session: session, embedded: true).background(Color.panelBackground),
                 size: CGSize(width: 1440, height: 860),
                 dark: dark,

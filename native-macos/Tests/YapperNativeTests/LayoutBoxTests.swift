@@ -99,6 +99,34 @@ struct LayoutBoxTests {
         }
     }
 
+    /// The preview's box outlines follow the playback cursor, which has to
+    /// name the layout under the playhead and let go of it once the playhead
+    /// leaves. It used to keep showing the boxes after the layout had ended.
+    @Test func thePlaybackCursorNamesTheLayoutOnlyWhileThePlayheadIsInsideIt() async throws {
+        let (project, _) = try await fixture()
+        let session = await session(project)
+        let span = try await split(at: "Signups flat", in: session)
+        let extent = try #require(session.project.timelineExtent(of: span))
+        #expect(extent.upperBound < session.project.duration, "the layout has to end before the video does")
+
+        session.seekToTimelineTime((extent.lowerBound + extent.upperBound) / 2)
+        #expect(session.playbackCursor.canvasItems.layoutSpanID == span.id)
+
+        session.seekToTimelineTime(min(session.project.duration - 0.05, extent.upperBound + 0.3))
+        #expect(session.playbackCursor.canvasItems.layoutSpanID == nil)
+
+        if extent.lowerBound > 0.2 {
+            session.seekToTimelineTime(extent.lowerBound - 0.15)
+            #expect(session.playbackCursor.canvasItems.layoutSpanID == nil)
+        }
+
+        // Removing the layout with the playhead parked on it lets go as well.
+        session.seekToTimelineTime((extent.lowerBound + extent.upperBound) / 2)
+        #expect(session.playbackCursor.canvasItems.layoutSpanID == span.id)
+        session.updateProject { $0.layoutSpans = [] }
+        #expect(session.playbackCursor.canvasItems.layoutSpanID == nil)
+    }
+
     @Test func fillCropsFitShowsItWholeAndZoomAndFocusPan() {
         let size = CGSize(width: 9, height: 16)
         let box = LayoutBox(frame: OverlayBox(x: 0, y: 0, width: 1, height: 0.5))
@@ -247,6 +275,40 @@ struct LayoutBoxTests {
 
         let missing = try await run(StyleBackgroundInput(spanID: span.id, kind: .gradient, color: nil, mediaID: nil, gradientID: nil), in: session)
         #expect(missing.status != .applied)
+    }
+
+    /// A chart dropped into the top half is wider than the half is tall, and
+    /// filling the box would cut its sides off. It goes in whole unless the
+    /// request says how it should sit. Footage keeps filling.
+    @Test func aPictureThatWouldBeCroppedGoesInWhole() async throws {
+        let (base, root) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        var project = base
+        // A wide chart: three times as wide as it is tall.
+        let chart = ProjectMedia(url: root.appending(path: "chart.png"), name: "chart.png", duration: 4,
+                                 width: 1800, height: 600, hasAudio: false, kind: .image)
+        project.media.append(chart)
+        let session = await session(project)
+        let span = try await split(at: "Signups", in: session, top: nil)
+        let layer = try #require(span.layers.first)
+        #expect(layer.content == .empty)
+
+        var result = try await run(setLayer(span, layer.id, mediaID: chart.id), in: session)
+        #expect(result.status == .applied, "\(result.message)")
+        #expect(result.message.contains("chart.png is in the box, shown whole"))
+        #expect(session.project.layoutSpan(span.id)?.layer(layer.id)?.box.fit == .fit)
+
+        // Asked to fill, it fills.
+        result = try await run(setLayer(span, layer.id, box: .change(fit: .fill)), in: session)
+        #expect(session.project.layoutSpan(span.id)?.layer(layer.id)?.box.fit == .fill)
+        // And swapping the picture later leaves that choice alone.
+        result = try await run(setLayer(span, layer.id, mediaID: chart.id), in: session)
+        #expect(session.project.layoutSpan(span.id)?.layer(layer.id)?.box.fit == .fill)
+
+        // A clip keeps filling its box.
+        _ = try await run(setLayer(span, layer.id, empty: true), in: session)
+        _ = try await run(setLayer(span, layer.id, mediaID: base.media[1].id), in: session)
+        #expect(session.project.layoutSpan(span.id)?.layer(layer.id)?.box.fit == .fill)
     }
 
     /// A face cam: a small take box over a clip that fills the frame behind it.
