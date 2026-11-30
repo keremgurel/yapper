@@ -440,7 +440,7 @@ struct TimelineContent: View, @MainActor Equatable {
                             projectDuration: session.duration,
                             rowY: layout.overlayRowY(track: overlay.lane),
                             layout: layout,
-                            selected: isSelected(.overlay(overlay.id)),
+                            selected: isSelected(.overlay(overlay.id)) || session.isPickedLayoutBox(showing: overlay.id),
                             inStyle: session.project.layoutSpan(owningOverlay: overlay.id) != nil
                         )
                         .opacity(overlay.isVisible ? 1 : 0.45)
@@ -1271,7 +1271,12 @@ private struct TimelineOverlayItem: View {
             OverlayKeyMarkers(session: session, overlay: displayed, cellWidth: width)
         }
         .contentShape(Rectangle())
-        .onTapGesture { selectTimelineItemFromPointer(.overlay(overlay.id), session: session) }
+        .onTapGesture {
+            // A style's picture is picked as its box, so the settings that
+            // open are the ones that apply to it.
+            if inStyle, session.selectLayoutBox(showing: overlay.id) { return }
+            selectTimelineItemFromPointer(.overlay(overlay.id), session: session)
+        }
         // A cutaway is the thing people want to crop, and the cell on the
         // timeline is where they are looking at it.
         .contextMenu {

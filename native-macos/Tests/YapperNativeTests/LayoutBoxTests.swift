@@ -452,6 +452,13 @@ struct LayoutBoxTests {
         #expect(abs(picture.timelineStart - after.lowerBound) < 0.001)
         #expect(abs(picture.duration - (after.upperBound - after.lowerBound)) < 0.001)
 
+        // What moved was the style, so its box is what is left picked, not
+        // the cell as a cutaway.
+        #expect(session.timelineSelection.isEmpty)
+        #expect(session.selectedLayoutSpanID == span.id)
+        #expect(session.isPickedLayoutBox(showing: overlay.id))
+        #expect(session.inspectorRequest?.tool == WorkbenchTab.styles.rawValue)
+
         // Slide the whole thing later.
         var slid = picture
         slid.timelineStart += 0.4
@@ -467,6 +474,24 @@ struct LayoutBoxTests {
         nudged.x += 0.05
         _ = await session.commitOverlayEdit(nudged).value
         #expect(session.project.layoutSpan(span.id).flatMap { session.project.timelineExtent(of: $0) } == after)
+    }
+
+    /// Clicking a style's picture on the overlay lane picks its box in the
+    /// style. A cutaway that belongs to no style is left to the usual pick.
+    @Test func clickingAStylesPictureCellPicksItsBox() async throws {
+        let (project, _) = try await fixture()
+        let session = await session(project)
+        let span = try await split(at: "Signups flat", in: session, top: project.media[1].id)
+        let overlay = try #require(session.project.overlays?.first)
+        let layer = try #require(session.project.layoutSpan(span.id)?.layers.first)
+
+        #expect(!session.isPickedLayoutBox(showing: overlay.id))
+        #expect(session.selectLayoutBox(showing: overlay.id))
+        #expect(session.selectedLayoutSpanID == span.id && session.selectedLayoutLayerID == layer.id)
+        #expect(session.isPickedLayoutBox(showing: overlay.id))
+        #expect(session.project.layoutSpan(atTimeline: session.currentTime)?.id == span.id)
+
+        #expect(!session.selectLayoutBox(showing: UUID()))
     }
 
     @Test func addingAndRemovingBoxes() async throws {

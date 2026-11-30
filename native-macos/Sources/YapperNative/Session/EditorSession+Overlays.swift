@@ -239,7 +239,13 @@ extension EditorSession {
             // the timeline moves the whole style. It used to snap back with
             // nothing said.
             if let timing = styleTiming(of: span, movedWith: updated, from: existing) {
-                return Task { await performAppAction(timing) }
+                return Task {
+                    let result = await performAppAction(timing)
+                    // The drag picked the cell up as a cutaway. What moved
+                    // was the style, so that is what stays picked.
+                    selectLayoutBox(showing: updated.id)
+                    return result
+                }
             }
             let box = OverlayBox(x: updated.x, y: updated.y, width: updated.width, height: updated.height)
             guard box != OverlayBox(x: existing.x, y: existing.y, width: existing.width, height: existing.height) else {
