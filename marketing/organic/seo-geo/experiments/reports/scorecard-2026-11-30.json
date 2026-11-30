@@ -1,0 +1,908 @@
+{
+  "report_date": "2026-11-30",
+  "generated_at": "2026-11-30T09:34:03-07:00",
+  "gsc_latest": "2026-11-28",
+  "windows": {
+    "last_7": {
+      "start": "2026-11-22",
+      "end": "2026-11-28",
+      "days": 7
+    },
+    "prev_7": {
+      "start": "2026-11-15",
+      "end": "2026-11-21",
+      "days": 7
+    },
+    "last_28": {
+      "start": "2026-11-01",
+      "end": "2026-11-28",
+      "days": 28
+    },
+    "prev_28": {
+      "start": "2026-10-04",
+      "end": "2026-10-31",
+      "days": 28
+    }
+  },
+  "sites": {
+    "yapper": {
+      "name": "Yapper",
+      "property": "sc-domain:ypr.app",
+      "headline": "7d clicks 55 (+1.9%, flat) · 28d clicks 173 (+1.8%, flat) · 28d blog share 83.2%",
+      "periods": {
+        "7": {
+          "last": {
+            "clicks": 55.0,
+            "impressions": 5049.0,
+            "ctr": 0.010893246187363835,
+            "position": 11.795603089720737
+          },
+          "prev": {
+            "clicks": 54.0,
+            "impressions": 4764.0,
+            "ctr": 0.011335012594458438,
+            "position": 11.557094878253569
+          },
+          "delta": {
+            "clicks": 1.0,
+            "clicks_pct": 0.018518518518518517,
+            "impressions": 285.0,
+            "impressions_pct": 0.05982367758186398,
+            "ctr": -0.0004417664070946025,
+            "position": 0.2385082114671686
+          },
+          "pages_with_impressions": {
+            "last": 90,
+            "prev": 71
+          },
+          "content_share": {
+            "last": {
+              "content_pages": 73,
+              "content_clicks": 44.0,
+              "all_clicks": 55.0,
+              "share": 0.8
+            },
+            "prev": {
+              "content_pages": 56,
+              "content_clicks": 47.0,
+              "all_clicks": 54.0,
+              "share": 0.8703703703703703
+            }
+          },
+          "top_gaining_pages": [
+            {
+              "page": "https://ypr.app/",
+              "clicks_pre": 2.0,
+              "clicks_post": 6.0,
+              "clicks_delta": 4.0,
+              "impressions_pre": 337.0,
+              "impressions_post": 854.0,
+              "impressions_delta": 517.0,
+              "position_pre": 7.893175074183977,
+              "position_post": 7.995316159250586
+            },
+            {
+              "page": "https://ypr.app/blog/speech-topic-ideas-for-practice",
+              "clicks_pre": 3.0,
+              "clicks_post": 7.0,
+              "clicks_delta": 4.0,
+              "impressions_pre": 319.0,
+              "impressions_post": 237.0,
+              "impressions_delta": -82.0,
+              "position_pre": 12.576802507836991,
+              "position_post": 8.708860759493671
+            },
+            {
+              "page": "https://ypr.app/blog/tiktok-script",
+              "clicks_pre": 0.0,
+              "clicks_post": 3.0,
+              "clicks_delta": 3.0,
+              "impressions_pre": 73.0,
+              "impressions_post": 126.0,
+              "impressions_delta": 53.0,
+              "position_pre": 9.479452054794521,
+              "position_post": 10.079365079365079
+            },
+            {
+              "page": "https://ypr.app/features/ai-script-writer",
+              "clicks_pre": 0.0,
+              "clicks_post": 3.0,
+              "clicks_delta": 3.0,
+              "impressions_pre": 31.0,
+              "impressions_post": 49.0,
+              "impressions_delta": 18.0,
+              "position_pre": 6.645161290322581,
+              "position_post": 5.73469387755102
+            },
+            {
+              "page": "https://ypr.app/blog/public-speaking-practice-exercises",
+              "clicks_pre": 0.0,
+              "clicks_post": 2.0,
+              "clicks_delta": 2.0,
+              "impressions_pre": 28.0,
+              "impressions_post": 31.0,
+              "impressions_delta": 3.0,
+              "position_pre": 12.642857142857142,
+              "position_post": 18.93548387096774
+            },
+            {
+              "page": "https://ypr.app/about",
+              "clicks_pre": 0.0,
+              "clicks_post": 1.0,
+              "clicks_delta": 1.0,
+              "impressions_pre": 0.0,
+              "impressions_post": 52.0,
+              "impressions_delta": 52.0,
+              "position_pre": null,
+              "position_post": 7.5
+            },
+            {
+              "page": "https://ypr.app/blog/best-teleprompter-apps",
+              "clicks_pre": 0.0,
+              "clicks_post": 1.0,
+              "clicks_delta": 1.0,
+              "impressions_pre": 0.0,
+              "impressions_post": 50.0,
+              "impressions_delta": 50.0,
+              "position_pre": null,
+              "position_post": 27.36
+            },
+            {
+              "page": "https://ypr.app/blog/how-to-think-faster-when-speaking",
+              "clicks_pre": 0.0,
+              "clicks_post": 1.0,
+              "clicks_delta": 1.0,
+              "impressions_pre": 10.0,
+              "impressions_post": 39.0,
+              "impressions_delta": 29.0,
+              "position_pre": 10.0,
+              "position_post": 7.3076923076923075
+            }
+          ],
+          "top_losing_pages": [
+            {
+              "page": "https://ypr.app/blog/good-speech-topics",
+              "clicks_pre": 11.0,
+              "clicks_post": 3.0,
+              "clicks_delta": -8.0,
+              "impressions_pre": 883.0,
+              "impressions_post": 750.0,
+              "impressions_delta": -133.0,
+              "position_pre": 14.246885617214042,
+              "position_post": 14.045333333333334
+            },
+            {
+              "page": "https://ypr.app/blog/random-topic-generator",
+              "clicks_pre": 5.0,
+              "clicks_post": 1.0,
+              "clicks_delta": -4.0,
+              "impressions_pre": 107.0,
+              "impressions_post": 98.0,
+              "impressions_delta": -9.0,
+              "position_pre": 9.757009345794392,
+              "position_post": 14.091836734693878
+            },
+            {
+              "page": "https://ypr.app/terms",
+              "clicks_pre": 3.0,
+              "clicks_post": 1.0,
+              "clicks_delta": -2.0,
+              "impressions_pre": 267.0,
+              "impressions_post": 117.0,
+              "impressions_delta": -150.0,
+              "position_pre": 3.397003745318352,
+              "position_post": 4.871794871794871
+            },
+            {
+              "page": "https://ypr.app/blog/1-minute-speech-topics",
+              "clicks_pre": 19.0,
+              "clicks_post": 18.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 1431.0,
+              "impressions_post": 1141.0,
+              "impressions_delta": -290.0,
+              "position_pre": 8.077568134171909,
+              "position_post": 8.272567922874671
+            },
+            {
+              "page": "https://ypr.app/privacy",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 98.0,
+              "impressions_post": 24.0,
+              "impressions_delta": -74.0,
+              "position_pre": 7.122448979591836,
+              "position_post": 6.333333333333333
+            },
+            {
+              "page": "https://ypr.app/blog/practice-public-speaking-online-free",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 2.0,
+              "impressions_post": 1.0,
+              "impressions_delta": -1.0,
+              "position_pre": 2.5,
+              "position_post": 10.0
+            },
+            {
+              "page": "https://ypr.app/pricing",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 65.0,
+              "impressions_post": 88.0,
+              "impressions_delta": 23.0,
+              "position_pre": 5.461538461538462,
+              "position_post": 5.181818181818182
+            },
+            {
+              "page": "https://ypr.app/blog/table-topics-questions",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 70.0,
+              "impressions_post": 100.0,
+              "impressions_delta": 30.0,
+              "position_pre": 13.442857142857143,
+              "position_post": 18.99
+            }
+          ],
+          "top_gaining_queries": [
+            {
+              "query": "yapper website",
+              "clicks_pre": 0.0,
+              "clicks_post": 1.0,
+              "clicks_delta": 1.0,
+              "impressions_pre": 54.0,
+              "impressions_post": 188.0,
+              "impressions_delta": 134.0,
+              "position_pre": 7.851851851851852,
+              "position_post": 7.702127659574468
+            },
+            {
+              "query": "yaps ai script to video",
+              "clicks_pre": 0.0,
+              "clicks_post": 1.0,
+              "clicks_delta": 1.0,
+              "impressions_pre": 1.0,
+              "impressions_post": 5.0,
+              "impressions_delta": 4.0,
+              "position_pre": 5.0,
+              "position_post": 3.8
+            },
+            {
+              "query": "just a minute topics",
+              "clicks_pre": 0.0,
+              "clicks_post": 1.0,
+              "clicks_delta": 1.0,
+              "impressions_pre": 4.0,
+              "impressions_post": 8.0,
+              "impressions_delta": 4.0,
+              "position_pre": 14.75,
+              "position_post": 11.75
+            },
+            {
+              "query": "good topics for a speech",
+              "clicks_pre": 0.0,
+              "clicks_post": 1.0,
+              "clicks_delta": 1.0,
+              "impressions_pre": 2.0,
+              "impressions_post": 4.0,
+              "impressions_delta": 2.0,
+              "position_pre": 9.5,
+              "position_post": 10.25
+            },
+            {
+              "query": "easy topic to speak",
+              "clicks_pre": 0.0,
+              "clicks_post": 1.0,
+              "clicks_delta": 1.0,
+              "impressions_pre": 0.0,
+              "impressions_post": 2.0,
+              "impressions_delta": 2.0,
+              "position_pre": null,
+              "position_post": 6.5
+            },
+            {
+              "query": "1 minute topic",
+              "clicks_pre": 0.0,
+              "clicks_post": 1.0,
+              "clicks_delta": 1.0,
+              "impressions_pre": 2.0,
+              "impressions_post": 3.0,
+              "impressions_delta": 1.0,
+              "position_pre": 6.0,
+              "position_post": 7.333333333333333
+            },
+            {
+              "query": "1 minute impromptu speech topics",
+              "clicks_pre": 0.0,
+              "clicks_post": 1.0,
+              "clicks_delta": 1.0,
+              "impressions_pre": 3.0,
+              "impressions_post": 4.0,
+              "impressions_delta": 1.0,
+              "position_pre": 8.666666666666668,
+              "position_post": 9.25
+            },
+            {
+              "query": "whats yapper",
+              "clicks_pre": 0.0,
+              "clicks_post": 1.0,
+              "clicks_delta": 1.0,
+              "impressions_pre": 0.0,
+              "impressions_post": 1.0,
+              "impressions_delta": 1.0,
+              "position_pre": null,
+              "position_post": 3.0
+            }
+          ],
+          "top_losing_queries": [
+            {
+              "query": "random topic for speaking",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 28.0,
+              "impressions_post": 5.0,
+              "impressions_delta": -23.0,
+              "position_pre": 8.714285714285715,
+              "position_post": 10.4
+            },
+            {
+              "query": "speaking for 1 minute on a random topic",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 13.0,
+              "impressions_post": 4.0,
+              "impressions_delta": -9.0,
+              "position_pre": 7.846153846153846,
+              "position_post": 9.0
+            },
+            {
+              "query": "talk for a minute topics",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 8.0,
+              "impressions_post": 2.0,
+              "impressions_delta": -6.0,
+              "position_pre": 8.75,
+              "position_post": 11.0
+            },
+            {
+              "query": "one minute speech ideas",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 3.0,
+              "impressions_post": 0.0,
+              "impressions_delta": -3.0,
+              "position_pre": 5.666666666666667,
+              "position_post": null
+            },
+            {
+              "query": "speech topic ideas",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 7.0,
+              "impressions_post": 4.0,
+              "impressions_delta": -3.0,
+              "position_pre": 14.142857142857142,
+              "position_post": 29.25
+            },
+            {
+              "query": "best topic for speech",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 5.0,
+              "impressions_post": 2.0,
+              "impressions_delta": -3.0,
+              "position_pre": 19.6,
+              "position_post": 6.0
+            },
+            {
+              "query": "1 minute topics",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 4.0,
+              "impressions_post": 1.0,
+              "impressions_delta": -3.0,
+              "position_pre": 5.0,
+              "position_post": 10.0
+            },
+            {
+              "query": "one minute talk topics",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 6.0,
+              "impressions_post": 3.0,
+              "impressions_delta": -3.0,
+              "position_pre": 7.666666666666667,
+              "position_post": 8.0
+            }
+          ]
+        },
+        "28": {
+          "last": {
+            "clicks": 173.0,
+            "impressions": 15123.0,
+            "ctr": 0.011439529193943001,
+            "position": 12.405937975269458
+          },
+          "prev": {
+            "clicks": 170.0,
+            "impressions": 10387.0,
+            "ctr": 0.016366612111292964,
+            "position": 9.613170309040147
+          },
+          "delta": {
+            "clicks": 3.0,
+            "clicks_pct": 0.01764705882352941,
+            "impressions": 4736.0,
+            "impressions_pct": 0.45595455858284395,
+            "ctr": -0.004927082917349963,
+            "position": 2.7927676662293113
+          },
+          "pages_with_impressions": {
+            "last": 100,
+            "prev": 85
+          },
+          "content_share": {
+            "last": {
+              "content_pages": 79,
+              "content_clicks": 153.0,
+              "all_clicks": 184.0,
+              "share": 0.8315217391304348
+            },
+            "prev": {
+              "content_pages": 58,
+              "content_clicks": 117.0,
+              "all_clicks": 171.0,
+              "share": 0.6842105263157895
+            }
+          },
+          "top_gaining_pages": [
+            {
+              "page": "https://ypr.app/blog/good-speech-topics",
+              "clicks_pre": 1.0,
+              "clicks_post": 21.0,
+              "clicks_delta": 20.0,
+              "impressions_pre": 474.0,
+              "impressions_post": 2156.0,
+              "impressions_delta": 1682.0,
+              "position_pre": 20.031645569620252,
+              "position_post": 18.47773654916512
+            },
+            {
+              "page": "https://ypr.app/blog/topics-to-talk-about-speaking-practice",
+              "clicks_pre": 2.0,
+              "clicks_post": 15.0,
+              "clicks_delta": 13.0,
+              "impressions_pre": 124.0,
+              "impressions_post": 446.0,
+              "impressions_delta": 322.0,
+              "position_pre": 14.088709677419354,
+              "position_post": 10.085201793721973
+            },
+            {
+              "page": "https://ypr.app/blog/1-minute-speech-topics",
+              "clicks_pre": 74.0,
+              "clicks_post": 78.0,
+              "clicks_delta": 4.0,
+              "impressions_pre": 4406.0,
+              "impressions_post": 4800.0,
+              "impressions_delta": 394.0,
+              "position_pre": 8.165910122560145,
+              "position_post": 8.220208333333332
+            },
+            {
+              "page": "https://ypr.app/features/ai-script-writer",
+              "clicks_pre": 0.0,
+              "clicks_post": 4.0,
+              "clicks_delta": 4.0,
+              "impressions_pre": 10.0,
+              "impressions_post": 170.0,
+              "impressions_delta": 160.0,
+              "position_pre": 8.5,
+              "position_post": 6.758823529411765
+            },
+            {
+              "page": "https://ypr.app/blog/speech-topic-ideas-for-practice",
+              "clicks_pre": 9.0,
+              "clicks_post": 13.0,
+              "clicks_delta": 4.0,
+              "impressions_pre": 746.0,
+              "impressions_post": 890.0,
+              "impressions_delta": 144.0,
+              "position_pre": 17.72788203753351,
+              "position_post": 14.158426966292135
+            },
+            {
+              "page": "https://ypr.app/blog/tiktok-script",
+              "clicks_pre": 0.0,
+              "clicks_post": 3.0,
+              "clicks_delta": 3.0,
+              "impressions_pre": 0.0,
+              "impressions_post": 199.0,
+              "impressions_delta": 199.0,
+              "position_pre": null,
+              "position_post": 9.859296482412061
+            },
+            {
+              "page": "https://ypr.app/pricing",
+              "clicks_pre": 0.0,
+              "clicks_post": 2.0,
+              "clicks_delta": 2.0,
+              "impressions_pre": 164.0,
+              "impressions_post": 271.0,
+              "impressions_delta": 107.0,
+              "position_pre": 7.170731707317073,
+              "position_post": 5.405904059040591
+            },
+            {
+              "page": "https://ypr.app/blog/public-speaking-practice-exercises",
+              "clicks_pre": 1.0,
+              "clicks_post": 3.0,
+              "clicks_delta": 2.0,
+              "impressions_pre": 25.0,
+              "impressions_post": 107.0,
+              "impressions_delta": 82.0,
+              "position_pre": 7.56,
+              "position_post": 16.91588785046729
+            }
+          ],
+          "top_losing_pages": [
+            {
+              "page": "https://ypr.app/",
+              "clicks_pre": 26.0,
+              "clicks_post": 10.0,
+              "clicks_delta": -16.0,
+              "impressions_pre": 1969.0,
+              "impressions_post": 1416.0,
+              "impressions_delta": -553.0,
+              "position_pre": 6.614525139664805,
+              "position_post": 8.548022598870055
+            },
+            {
+              "page": "https://ypr.app/blog/random-topic-generator",
+              "clicks_pre": 23.0,
+              "clicks_post": 8.0,
+              "clicks_delta": -15.0,
+              "impressions_pre": 644.0,
+              "impressions_post": 385.0,
+              "impressions_delta": -259.0,
+              "position_pre": 14.821428571428571,
+              "position_post": 11.74025974025974
+            },
+            {
+              "page": "https://ypr.app/terms",
+              "clicks_pre": 16.0,
+              "clicks_post": 9.0,
+              "clicks_delta": -7.0,
+              "impressions_pre": 621.0,
+              "impressions_post": 864.0,
+              "impressions_delta": 243.0,
+              "position_pre": 3.5909822866344605,
+              "position_post": 4.015046296296296
+            },
+            {
+              "page": "https://ypr.app/training",
+              "clicks_pre": 4.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -4.0,
+              "impressions_pre": 37.0,
+              "impressions_post": 0.0,
+              "impressions_delta": -37.0,
+              "position_pre": 5.27027027027027,
+              "position_post": null
+            },
+            {
+              "page": "https://ypr.app/privacy",
+              "clicks_pre": 5.0,
+              "clicks_post": 2.0,
+              "clicks_delta": -3.0,
+              "impressions_pre": 494.0,
+              "impressions_post": 379.0,
+              "impressions_delta": -115.0,
+              "position_pre": 6.65587044534413,
+              "position_post": 7.1688654353562
+            },
+            {
+              "page": "https://ypr.app/products/train/pricing",
+              "clicks_pre": 2.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -2.0,
+              "impressions_pre": 11.0,
+              "impressions_post": 0.0,
+              "impressions_delta": -11.0,
+              "position_pre": 5.545454545454546,
+              "position_post": null
+            },
+            {
+              "page": "https://ypr.app/blog/impromptu-speaking-practice",
+              "clicks_pre": 2.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -2.0,
+              "impressions_pre": 33.0,
+              "impressions_post": 80.0,
+              "impressions_delta": 47.0,
+              "position_pre": 7.909090909090909,
+              "position_post": 8.475
+            },
+            {
+              "page": "https://ypr.app/blog/how-to-write-a-video-script",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 18.0,
+              "impressions_post": 9.0,
+              "impressions_delta": -9.0,
+              "position_pre": 53.44444444444444,
+              "position_post": 6.111111111111111
+            }
+          ],
+          "top_gaining_queries": [
+            {
+              "query": "1 minute topics",
+              "clicks_pre": 0.0,
+              "clicks_post": 2.0,
+              "clicks_delta": 2.0,
+              "impressions_pre": 0.0,
+              "impressions_post": 7.0,
+              "impressions_delta": 7.0,
+              "position_pre": null,
+              "position_post": 5.428571428571429
+            },
+            {
+              "query": "speaking on a random topic for 1 minute",
+              "clicks_pre": 2.0,
+              "clicks_post": 4.0,
+              "clicks_delta": 2.0,
+              "impressions_pre": 204.0,
+              "impressions_post": 165.0,
+              "impressions_delta": -39.0,
+              "position_pre": 8.024509803921568,
+              "position_post": 7.606060606060606
+            },
+            {
+              "query": "speech ideas",
+              "clicks_pre": 0.0,
+              "clicks_post": 1.0,
+              "clicks_delta": 1.0,
+              "impressions_pre": 8.0,
+              "impressions_post": 39.0,
+              "impressions_delta": 31.0,
+              "position_pre": 86.625,
+              "position_post": 23.333333333333332
+            },
+            {
+              "query": "talk1min",
+              "clicks_pre": 0.0,
+              "clicks_post": 1.0,
+              "clicks_delta": 1.0,
+              "impressions_pre": 1.0,
+              "impressions_post": 25.0,
+              "impressions_delta": 24.0,
+              "position_pre": 7.0,
+              "position_post": 9.0
+            },
+            {
+              "query": "yaps ai script to video",
+              "clicks_pre": 0.0,
+              "clicks_post": 1.0,
+              "clicks_delta": 1.0,
+              "impressions_pre": 0.0,
+              "impressions_post": 19.0,
+              "impressions_delta": 19.0,
+              "position_pre": null,
+              "position_post": 4.842105263157895
+            },
+            {
+              "query": "speech topic ideas",
+              "clicks_pre": 0.0,
+              "clicks_post": 1.0,
+              "clicks_delta": 1.0,
+              "impressions_pre": 1.0,
+              "impressions_post": 14.0,
+              "impressions_delta": 13.0,
+              "position_pre": 11.0,
+              "position_post": 25.285714285714285
+            },
+            {
+              "query": "talk for 1 minute topics",
+              "clicks_pre": 0.0,
+              "clicks_post": 1.0,
+              "clicks_delta": 1.0,
+              "impressions_pre": 2.0,
+              "impressions_post": 13.0,
+              "impressions_delta": 11.0,
+              "position_pre": 7.5,
+              "position_post": 8.461538461538462
+            },
+            {
+              "query": "just a minute topics",
+              "clicks_pre": 0.0,
+              "clicks_post": 1.0,
+              "clicks_delta": 1.0,
+              "impressions_pre": 4.0,
+              "impressions_post": 15.0,
+              "impressions_delta": 11.0,
+              "position_pre": 12.75,
+              "position_post": 12.666666666666666
+            }
+          ],
+          "top_losing_queries": [
+            {
+              "query": "random topic for speaking",
+              "clicks_pre": 3.0,
+              "clicks_post": 1.0,
+              "clicks_delta": -2.0,
+              "impressions_pre": 54.0,
+              "impressions_post": 60.0,
+              "impressions_delta": 6.0,
+              "position_pre": 8.851851851851851,
+              "position_post": 9.016666666666667
+            },
+            {
+              "query": "yapper.website",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 473.0,
+              "impressions_post": 41.0,
+              "impressions_delta": -432.0,
+              "position_pre": 6.0951374207188165,
+              "position_post": 9.78048780487805
+            },
+            {
+              "query": "talk about a random topic for 1 minute",
+              "clicks_pre": 2.0,
+              "clicks_post": 1.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 92.0,
+              "impressions_post": 54.0,
+              "impressions_delta": -38.0,
+              "position_pre": 8.0,
+              "position_post": 7.962962962962963
+            },
+            {
+              "query": "speak on a random topic for 1 minute",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 97.0,
+              "impressions_post": 89.0,
+              "impressions_delta": -8.0,
+              "position_pre": 9.494845360824742,
+              "position_post": 9.426966292134832
+            },
+            {
+              "query": "random topic generator for public speaking",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 13.0,
+              "impressions_post": 6.0,
+              "impressions_delta": -7.0,
+              "position_pre": 11.461538461538462,
+              "position_post": 15.666666666666666
+            },
+            {
+              "query": "random topics for 1 minute speech",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 24.0,
+              "impressions_post": 17.0,
+              "impressions_delta": -7.0,
+              "position_pre": 6.916666666666667,
+              "position_post": 8.764705882352942
+            },
+            {
+              "query": "random topics to speak on",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 14.0,
+              "impressions_post": 8.0,
+              "impressions_delta": -6.0,
+              "position_pre": 8.428571428571429,
+              "position_post": 8.0
+            },
+            {
+              "query": "one minute random topic",
+              "clicks_pre": 1.0,
+              "clicks_post": 0.0,
+              "clicks_delta": -1.0,
+              "impressions_pre": 10.0,
+              "impressions_post": 5.0,
+              "impressions_delta": -5.0,
+              "position_pre": 8.5,
+              "position_post": 10.2
+            }
+          ]
+        }
+      },
+      "ai_visibility": {
+        "date": "2026-11-30",
+        "prompts": 30,
+        "any_engine_cited": 8,
+        "engines": {
+          "chatgpt": {
+            "answered": 30,
+            "cited": 1,
+            "visible": 1,
+            "share_of_voice": 0.021
+          },
+          "google": {
+            "answered": 29,
+            "cited": 2,
+            "visible": 2,
+            "share_of_voice": 0.111
+          },
+          "ai_mode": {
+            "answered": 30,
+            "cited": 0,
+            "visible": 1,
+            "share_of_voice": 0.034
+          },
+          "perplexity": {
+            "answered": 30,
+            "cited": 7,
+            "visible": 7,
+            "share_of_voice": 0.175
+          }
+        },
+        "top_our_urls": [
+          ["https://ypr.app/about", 4],
+          ["https://ypr.app/", 3],
+          ["https://ypr.app/terms", 2]
+        ],
+        "previous": {
+          "date": "2026-11-23",
+          "prompts": 30,
+          "any_engine_cited": 6,
+          "engines": {
+            "chatgpt": {
+              "answered": 30,
+              "cited": 1,
+              "visible": 1,
+              "share_of_voice": 0.02
+            },
+            "google": {
+              "answered": 30,
+              "cited": 2,
+              "visible": 2,
+              "share_of_voice": 0.061
+            },
+            "ai_mode": {
+              "answered": 30,
+              "cited": 0,
+              "visible": 1,
+              "share_of_voice": 0.03
+            },
+            "perplexity": {
+              "answered": 30,
+              "cited": 5,
+              "visible": 5,
+              "share_of_voice": 0.089
+            }
+          },
+          "top_our_urls": [
+            ["https://ypr.app/", 4],
+            ["https://ypr.app/terms", 2],
+            ["https://ypr.app/blog/1-minute-speech-topics", 2]
+          ]
+        }
+      }
+    }
+  }
+}
