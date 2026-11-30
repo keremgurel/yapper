@@ -95,9 +95,14 @@ struct LayoutLaneTests {
         #expect(session.project.layoutSpan(atTimeline: session.currentTime)?.id == span.id)
         #expect(session.inspectorRequest?.tool == WorkbenchTab.styles.rawValue)
 
-        // On a full-frame moment the picked one is still the one shown.
+        // Moving the playhead off it lets go, so the Styles tab is about
+        // what the playhead is on.
         session.seekToTimelineTime(3.5)
+        #expect(session.selectedLayoutSpanID == nil && session.focusedLayoutSpan == nil)
+        // Back on it, it is the one shown again without being picked.
+        session.seekToTimelineTime(1.5)
         #expect(session.focusedLayoutSpan?.id == span.id)
+        session.seekToTimelineTime(3.5)
 
         // A drag lands through the timing action.
         await session.retimeSpan(span.id, from: 0.5, to: 2.9)

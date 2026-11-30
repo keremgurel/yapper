@@ -98,7 +98,7 @@ struct TimelineStyleBlockLabel: View {
         case .you: "You, in this style. Click to adjust your box."
         case .picture: "\(part.title). Click to adjust its box."
         case .color: "A colour box. Click to adjust it."
-        case .empty: "An empty box. Click to put a picture or clip in it."
+        case .empty: "An empty box. Click to put a clip or picture in it."
         case .background: "Behind everything: \(part.title)."
         }
     }
@@ -106,9 +106,9 @@ struct TimelineStyleBlockLabel: View {
     private func accessibilityLabel(for part: StyleBlockPart) -> String {
         switch part.kind {
         case .you: "You"
-        case .picture: "Picture: \(part.title)"
+        case .picture: "Clip: \(part.title)"
         case .color: "Colour box"
-        case .empty: "Empty box, add a picture"
+        case .empty: "Empty box, add a clip"
         case .background: "Background: \(part.title)"
         }
     }

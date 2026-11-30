@@ -33,7 +33,7 @@ extension EditorSession {
     /// How many overlay lanes the timeline is drawing. None until something is
     /// laid over the speaker.
     var overlayTrackCount: Int {
-        overlays.isEmpty ? 0 : OverlayTracks.count(overlays)
+        OverlayTracks.laned(overlays).isEmpty ? 0 : OverlayTracks.count(overlays)
     }
 
     /// The timeline shows a track once there is something on it, and not

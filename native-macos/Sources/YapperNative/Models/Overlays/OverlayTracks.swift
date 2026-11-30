@@ -7,6 +7,17 @@ import Foundation
 /// because something is on them — so nothing here stores a track, it only reads
 /// one off the overlays.
 enum OverlayTracks {
+    /// The lane of an overlay that is on none: a picture a style keeps on one
+    /// of its boxes. Lower than every lane, so it draws under all of them and
+    /// no lane ever counts it, finds it in the way or takes it along when the
+    /// lane is hidden or deleted.
+    static let none = -1
+
+    /// The overlays that sit on a lane.
+    static func laned(_ overlays: [ProjectOverlay]) -> [ProjectOverlay] {
+        overlays.filter { !$0.isInLayout }
+    }
+
     /// The highest lane in use, or -1 when there are no overlays.
     static func top(_ overlays: [ProjectOverlay]) -> Int {
         overlays.reduce(-1) { max($0, $1.lane) }
@@ -44,6 +55,7 @@ enum OverlayTracks {
     /// instead of sharing a few microseconds.
     static func butted(_ overlay: ProjectOverlay, against others: [ProjectOverlay]) -> ProjectOverlay {
         var fitted = overlay
+        guard !overlay.isInLayout else { return fitted }
         for other in others where other.id != overlay.id && other.lane == overlay.lane {
             let end = fitted.timelineStart + fitted.duration
             let otherEnd = other.timelineStart + other.duration
@@ -89,19 +101,20 @@ enum OverlayTracks {
     /// hanging above an empty gap. Emptying a lane by moving its last overlay
     /// away deliberately leaves the lane behind.
     static func compacted(_ overlays: [ProjectOverlay]) -> [ProjectOverlay] {
-        let used = Set(overlays.map(\.lane)).sorted()
+        let used = Set(laned(overlays).map(\.lane)).sorted()
         let renumbered = Dictionary(
             uniqueKeysWithValues: used.enumerated().map { ($0.element, $0.offset) }
         )
         return overlays.map { overlay in
+            guard !overlay.isInLayout else { return overlay }
             var moved = overlay
             moved.track = renumbered[overlay.lane] ?? 0
             return moved
         }
     }
 
-    /// Every overlay, back to front: a higher lane draws over a lower one, and
-    /// within a lane the one added later wins.
+    /// Every overlay, back to front: a style's pictures first, then a higher
+    /// lane over a lower one, and within a lane the one added later wins.
     static func backToFront(_ overlays: [ProjectOverlay]) -> [ProjectOverlay] {
         overlays.enumerated()
             .sorted { left, right in

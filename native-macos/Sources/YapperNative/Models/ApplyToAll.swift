@@ -32,11 +32,15 @@ enum ApplyToAll {
         case selection(Set<UUID>)
 
         /// Whether `other` is in reach of a copy from `overlay`.
+        ///
+        /// A picture a style holds is never in reach: its size and place
+        /// belong to its box.
         func covers(_ other: ProjectOverlay, from overlay: ProjectOverlay) -> Bool {
+            guard !other.isInLayout else { return false }
             switch self {
-            case .lane: other.lane == overlay.lane
-            case .project: true
-            case let .selection(ids): ids.contains(other.id)
+            case .lane: return other.lane == overlay.lane
+            case .project: return true
+            case let .selection(ids): return ids.contains(other.id)
             }
         }
     }

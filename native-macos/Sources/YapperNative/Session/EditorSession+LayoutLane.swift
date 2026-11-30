@@ -12,6 +12,27 @@ extension EditorSession {
         return onScreen == nil || onScreen?.id == picked.id ? picked : onScreen
     }
 
+    /// Lets go of the picked style once the playhead has left it, so the
+    /// Styles tab and a click on a look are always about what the playhead
+    /// is on. Without this a style stayed picked after a click elsewhere on
+    /// the ruler, and the next look clicked changed a stretch that was not
+    /// on screen.
+    ///
+    /// - Parameter previous: where the playhead was, or `nil` for a seek the
+    ///   creator made, which lets go wherever it started from. Playback and
+    ///   scrubbing only let go as they cross the style's edge, so dragging a
+    ///   block's edge past a resting playhead does not drop the block.
+    func followLayoutPick(from previous: Double?, to time: Double) {
+        guard let id = selectedLayoutSpanID,
+              let span = project.layoutSpan(id),
+              let extent = project.timelineExtent(of: span)
+        else { return }
+        let reach = extent.lowerBound - 0.02 ... extent.upperBound + 0.02
+        guard !reach.contains(time), previous.map(reach.contains) ?? true else { return }
+        selectedLayoutSpanID = nil
+        selectedLayoutLayerID = nil
+    }
+
     /// A click on a bar: picks its stretch, brings the playhead onto it when
     /// it is elsewhere, and opens the Styles tab on its settings.
     func selectLayoutSpan(_ id: UUID, near time: Double) {
@@ -23,10 +44,10 @@ extension EditorSession {
         requestInspector(WorkbenchTab.styles.rawValue)
     }
 
-    /// A click on a picture a style keeps in one of its boxes: picks that box
-    /// of that style, the same as pressing its chip on the style's block. The
-    /// cutaway settings do not apply to it; its box's settings do. Answers
-    /// whether the overlay was a style's.
+    /// Picks the box of the style that keeps this overlay, the same as
+    /// pressing its chip on the style's block. The cutaway settings do not
+    /// apply to it; its box's settings do. Answers whether the overlay was a
+    /// style's.
     @discardableResult
     func selectLayoutBox(showing overlayID: UUID) -> Bool {
         guard let span = project.layoutSpan(owningOverlay: overlayID),
@@ -36,15 +57,6 @@ extension EditorSession {
         selectLayoutSpan(span.id, near: start)
         selectedLayoutLayerID = layer.id
         return true
-    }
-
-    /// Whether an overlay is the picked box of the picked style.
-    func isPickedLayoutBox(showing overlayID: UUID) -> Bool {
-        guard timelineSelection.isEmpty,
-              let spanID = selectedLayoutSpanID,
-              let layerID = selectedLayoutLayerID
-        else { return false }
-        return project.layoutSpan(spanID)?.layer(layerID)?.overlayID == overlayID
     }
 
     /// Puts another template on the stretch a span covers, keeping its timing.

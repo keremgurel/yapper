@@ -54,6 +54,8 @@ extension EditorProject {
             overlay.rotation = nil
             overlay.keys = nil
             overlay.behindSpeaker = nil
+            overlay.inLayout = true
+            overlay.track = nil
             overlay.timelineStart = extent.lowerBound
             let length = extent.upperBound - extent.lowerBound
             if let media = media.first(where: { $0.id == overlay.mediaID }) {
@@ -70,6 +72,17 @@ extension EditorProject {
             overlay.cornerRadius = rounded ? layer.box.cornerRadius : nil
             overlay.flush = rounded ? nil : true
             overlays![index] = overlay
+        }
+    }
+
+    /// Marks every overlay a style holds as off the lanes. Projects saved
+    /// before December 2026 kept those overlays on a lane like any other.
+    mutating func markLayoutOverlays() {
+        let held = Set(resolvedLayoutSpans.flatMap(\.overlayIDs))
+        guard !held.isEmpty, overlays != nil else { return }
+        for index in overlays!.indices where held.contains(overlays![index].id) && !overlays![index].isInLayout {
+            overlays![index].inLayout = true
+            overlays![index].track = nil
         }
     }
 

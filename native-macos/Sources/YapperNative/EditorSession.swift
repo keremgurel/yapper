@@ -94,7 +94,9 @@ final class EditorSession: ObservableObject {
     private(set) var currentTime: Double {
         get { playbackClock.currentTime }
         set {
+            let previous = playbackClock.currentTime
             playbackClock.set(newValue)
+            followLayoutPick(from: previous, to: newValue)
             syncPlaybackCursor()
         }
     }
@@ -1124,6 +1126,7 @@ final class EditorSession: ObservableObject {
     func seekToTimelineTime(_ time: Double) {
         pausePlayback()
         seek(to: min(max(0, time), duration), exact: true, playAfter: false)
+        followLayoutPick(from: nil, to: currentTime)
     }
 
     func seekToTranscriptWord(_ word: TranscriptWord) {

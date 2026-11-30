@@ -14,8 +14,8 @@ extension EditorProject {
     func contentLabel(_ layer: LayoutLayer) -> String {
         switch layer.content {
         case .media:
-            guard let overlay = overlay(of: layer) else { return "a picture" }
-            return media.first { $0.id == overlay.mediaID }?.name ?? "a picture"
+            guard let overlay = overlay(of: layer) else { return "a clip" }
+            return media.first { $0.id == overlay.mediaID }?.name ?? "a clip"
         case let .color(color):
             return color.hex
         case .empty:

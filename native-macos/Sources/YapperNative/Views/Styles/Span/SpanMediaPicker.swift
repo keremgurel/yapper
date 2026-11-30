@@ -17,7 +17,7 @@ struct SpanMediaPicker: View {
 
     var body: some View {
         if choices.isEmpty {
-            Text(picturesOnly ? "Add a picture in the Media tab to use it here." : "Add a picture or clip in the Media tab to use it here.")
+            Text(picturesOnly ? "Add a picture in the Media tab to use it here." : "Add a clip or picture in the Media tab to use it here.")
                 .font(.studioCaption)
                 .foregroundStyle(Color.studioTextMuted)
                 .fixedSize(horizontal: false, vertical: true)
