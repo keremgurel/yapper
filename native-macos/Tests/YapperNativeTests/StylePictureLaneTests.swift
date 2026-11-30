@@ -155,6 +155,9 @@ struct StylePictureLaneTests {
         #expect(abs(range.lowerBound - 2) < 0.05 && abs(range.upperBound - 6) < 0.05, "\(range)")
         // The new style is the one the next click changes.
         #expect(session.selectedLayoutSpanID == placed.id)
+        // The playhead is on the look's first whole frame, so the preview
+        // shows the look and not the frame before it.
+        #expect(session.currentTime > range.lowerBound && session.currentTime < range.lowerBound + 0.1)
     }
 
     /// The Styles tab is about what the playhead is on. A picked style is

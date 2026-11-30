@@ -48,9 +48,13 @@ extension EditorSession {
         )
         // The new style is what the next click should change, wherever the
         // playhead is by then.
-        if result.status == .applied, let placed = project.layoutSpan(atTimeline: offer.start + 0.01) {
-            selectedLayoutSpanID = placed.id
-            selectedLayoutLayerID = nil
-        }
+        guard result.status == .applied, let placed = project.layoutSpan(atTimeline: offer.start + 0.01) else { return }
+        selectedLayoutSpanID = placed.id
+        selectedLayoutLayerID = nil
+        // A look that starts at the playhead starts between two frames, and
+        // the frame on screen is the one before it: the click looked as if
+        // it had done nothing. Step onto the look's first whole frame.
+        let firstFrame = offer.start + 1.5 * max(frameDuration, 1.0 / 120.0)
+        if currentTime < firstFrame, firstFrame < offer.end { seekToTimelineTime(firstFrame) }
     }
 }
