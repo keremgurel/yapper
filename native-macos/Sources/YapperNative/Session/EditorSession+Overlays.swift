@@ -216,12 +216,31 @@ extension EditorSession {
         return ids
     }
 
+    /// The retime a style needs to follow one of its pictures to where it was
+    /// dragged, or `nil` when the picture did not move in time.
+    func styleTiming(of span: LayoutSpan, movedWith updated: ProjectOverlay, from existing: ProjectOverlay) -> StyleTimingInput? {
+        let startShift = updated.timelineStart - existing.timelineStart
+        let endShift = (updated.timelineStart + updated.duration) - (existing.timelineStart + existing.duration)
+        guard abs(startShift) > 0.0005 || abs(endShift) > 0.0005,
+              let extent = project.timelineExtent(of: span)
+        else { return nil }
+        let start = min(max(0, extent.lowerBound + startShift), max(0, duration - 0.1))
+        let end = min(duration, max(start + 0.1, extent.upperBound + endShift))
+        return StyleTimingInput(spanID: span.id, at: .timeAnchor(start), until: .timeAnchor(end))
+    }
+
     @discardableResult
     func commitOverlayEdit(_ updated: ProjectOverlay, leadingTrim: Bool = false) -> Task<AppActionResult?, Never> {
         guard let existing = overlays.first(where: { $0.id == updated.id }) else { return Task { nil } }
         // A picture in a layout box is moved as its box, or the layout would
         // put it back the next time it fits its pictures.
         if let span = project.layoutSpan(owningOverlay: updated.id), let layer = span.layer(showing: updated.id) {
+            // Its timing is the style's timing, so sliding or trimming it on
+            // the timeline moves the whole style. It used to snap back with
+            // nothing said.
+            if let timing = styleTiming(of: span, movedWith: updated, from: existing) {
+                return Task { await performAppAction(timing) }
+            }
             let box = OverlayBox(x: updated.x, y: updated.y, width: updated.width, height: updated.height)
             guard box != OverlayBox(x: existing.x, y: existing.y, width: existing.width, height: existing.height) else {
                 return Task { nil }

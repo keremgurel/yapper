@@ -47,7 +47,7 @@ struct TimelineTrackRail: View {
             }
 
             if layout.hasLayout {
-                TrackRailRow(glyph: .splitPane, name: "Layouts", height: TimelineRowLayout.layoutRowHeight)
+                TrackRailRow(glyph: .splitPane, name: "Styles", height: TimelineRowLayout.layoutRowHeight)
             }
 
             videoRow

@@ -79,6 +79,10 @@ struct LayoutLaneTests {
         #expect(with.clipRowY - without.clipRowY == TimelineRowLayout.layoutRowHeight)
         #expect(with.layoutRowY > with.captionRowY)
         #expect(with.layoutRowY + TimelineLayoutBar.height <= with.clipRowY)
+        // The head sits on the clip, a sliver above it, so the two read as
+        // one block.
+        #expect(with.clipRowY - (with.layoutRowY + TimelineLayoutBar.height) == TimelineRowLayout.layoutHeadGap)
+        #expect(TimelineStyleBlockReach.height == TimelineRowLayout.layoutHeadGap + TimelineLayoutBar.height + TimelineRowLayout.videoRowHeight)
     }
 
     @Test func clickingRetimingSwappingAndDeletingABar() async throws {

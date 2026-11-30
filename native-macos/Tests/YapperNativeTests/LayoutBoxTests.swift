@@ -219,7 +219,7 @@ struct LayoutBoxTests {
         let result = try await run(LayoutCreateInput(at: phrase("Hello"), until: nil, take: take), in: session)
         #expect(result.status == .applied, "\(result.message)")
         let span = try #require(session.project.resolvedLayoutSpans.first)
-        #expect(span.templateName == "Custom layout" && span.layers.isEmpty)
+        #expect(span.templateName == "Custom style" && span.layers.isEmpty)
         #expect(abs(span.sourceStart - 0.1) < 0.01 && abs(span.sourceEnd - 0.9) < 0.01)
 
         for pixel in try await renders(session.project, root: root) {
@@ -400,6 +400,73 @@ struct LayoutBoxTests {
         #expect(removed.status == .applied)
         #expect(session.project.layoutSpans == nil && (session.project.overlays ?? []).isEmpty)
         #expect(captionY(session.project, 2) == captionY(project, 2))
+    }
+
+    /// The timeline's style block lists what a style is made of: you, every
+    /// box with what it holds, an empty one as the part still to fill, and the
+    /// style's own background.
+    @Test func theStyleBlockListsEveryPartIncludingAnEmptyBox() async throws {
+        let (project, _) = try await fixture()
+        let session = await session(project)
+        var span = try await split(at: "Signups flat", in: session)
+        let layer = try #require(span.layers.first)
+
+        var parts = session.project.styleBlockParts(of: span)
+        #expect(parts.map(\.kind) == [.you, .empty])
+        #expect(parts[1].layerID == layer.id && parts[1].title == "Add picture")
+
+        let clip = project.media[1]
+        let filled = try await run(setLayer(span, layer.id, mediaID: clip.id), in: session)
+        #expect(filled.status == .applied, "\(filled.message)")
+        await session.changeSpanBackground(span.id, .gradient, gradientID: "midnight")
+        span = try #require(session.project.layoutSpan(span.id))
+        parts = session.project.styleBlockParts(of: span)
+        #expect(parts.count == 3)
+        #expect(parts[1].kind == .picture(mediaID: clip.id) && parts[1].title == clip.name)
+        #expect(parts[2].title == "Midnight" && parts[2].layerID == nil)
+        #expect(Set(parts.map(\.id)).count == parts.count)
+    }
+
+    /// A style's picture is part of the style. Sliding or trimming its cell on
+    /// the overlay lane moves the style with it, where it used to snap back.
+    @Test func slidingAStylesPictureOnTheTimelineMovesTheStyle() async throws {
+        let (project, _) = try await fixture()
+        let session = await session(project)
+        let applied = try await run(StyleApplyInput(
+            templateID: "half-and-half", at: .timeAnchor(0.5), until: .timeAnchor(3), topMediaID: project.media[1].id
+        ), in: session)
+        #expect(applied.status == .applied, "\(applied.message)")
+        let span = try #require(session.project.resolvedLayoutSpans.last)
+        let before = try #require(session.project.timelineExtent(of: span))
+        let overlay = try #require(session.project.overlays?.first)
+        #expect(abs(overlay.timelineStart - before.lowerBound) < 0.001)
+
+        // Trim the end in by half a second.
+        var trimmed = overlay
+        trimmed.duration -= 0.5
+        _ = await session.commitOverlayEdit(trimmed).value
+        var after = try #require(session.project.layoutSpan(span.id).flatMap { session.project.timelineExtent(of: $0) })
+        #expect(abs(after.upperBound - (before.upperBound - 0.5)) < 0.05, "\(after)")
+        #expect(abs(after.lowerBound - before.lowerBound) < 0.05)
+        var picture = try #require(session.project.overlays?.first)
+        #expect(abs(picture.timelineStart - after.lowerBound) < 0.001)
+        #expect(abs(picture.duration - (after.upperBound - after.lowerBound)) < 0.001)
+
+        // Slide the whole thing later.
+        var slid = picture
+        slid.timelineStart += 0.4
+        _ = await session.commitOverlayEdit(slid).value
+        let moved = try #require(session.project.layoutSpan(span.id).flatMap { session.project.timelineExtent(of: $0) })
+        #expect(moved.lowerBound > after.lowerBound + 0.2, "\(moved)")
+        picture = try #require(session.project.overlays?.first)
+        #expect(abs(picture.timelineStart - moved.lowerBound) < 0.001)
+        after = moved
+
+        // A picture that did not move in time still moves as its box.
+        var nudged = picture
+        nudged.x += 0.05
+        _ = await session.commitOverlayEdit(nudged).value
+        #expect(session.project.layoutSpan(span.id).flatMap { session.project.timelineExtent(of: $0) } == after)
     }
 
     @Test func addingAndRemovingBoxes() async throws {

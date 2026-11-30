@@ -1,16 +1,19 @@
 import SwiftUI
 
-/// The thin lane above the speaker's row with one bar per laid-out stretch,
-/// named after its template. Click a bar to open its settings, drag its ends
-/// to change when it starts and stops, drag the middle to move it.
+/// The styles on the timeline. Each laid-out stretch is one block that sits on
+/// the take it styles: a head with the style's name and a chip for every part
+/// of it, and a tinted reach down over that stretch of the take, so the two
+/// read as one thing. Click the head to open its settings, drag its ends to
+/// change when it starts and stops, drag the middle to move it.
 ///
-/// While a bar is dragged its stretch is drawn as one bar at the draft
+/// While a block is dragged its stretch is drawn as one block at the draft
 /// timing, even when another clip had split it in two, and is written back only
 /// when the pointer comes up.
 struct TimelineLayoutLane: View {
     let session: EditorSession
     let project: EditorProject
     let selectedSpanID: UUID?
+    let selectedLayerID: UUID?
     let timelineSelection: Set<TimelineSelectionItem>
     let contentWidth: Double
     let projectDuration: Double
@@ -21,11 +24,21 @@ struct TimelineLayoutLane: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             ForEach(bars) { bar in
+                TimelineStyleBlockReach(
+                    range: bar.range,
+                    selected: selectedSpanID == bar.spanID && timelineSelection.isEmpty,
+                    contentWidth: contentWidth,
+                    projectDuration: projectDuration
+                )
+            }
+            ForEach(bars) { bar in
                 TimelineLayoutBar(
                     session: session,
                     bar: bar,
                     title: title(of: bar.spanID),
+                    parts: parts(of: bar.spanID),
                     selected: selectedSpanID == bar.spanID && timelineSelection.isEmpty,
+                    pickedLayerID: selectedLayerID,
                     contentWidth: contentWidth,
                     projectDuration: projectDuration,
                     draft: $draft
@@ -56,7 +69,11 @@ struct TimelineLayoutLane: View {
     }
 
     private func title(of spanID: UUID) -> String {
-        project.layoutSpan(spanID)?.templateName ?? "Layout"
+        project.layoutSpan(spanID)?.templateName ?? "Style"
+    }
+
+    private func parts(of spanID: UUID) -> [StyleBlockPart] {
+        project.layoutSpan(spanID).map { project.styleBlockParts(of: $0) } ?? []
     }
 }
 
