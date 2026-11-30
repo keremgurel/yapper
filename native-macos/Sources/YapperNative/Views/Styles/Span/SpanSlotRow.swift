@@ -15,10 +15,16 @@ struct SpanSlotRow<Thumbnail: View, Trailing: View>: View {
     var body: some View {
         HStack(spacing: 10) {
             thumbnail
+            // The name and its line are one thing to press. The button at the
+            // end stays its own, so pressing it is not read as picking the row:
+            // wrapped together, "Add picture" could not be reached at all.
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).font(.studioBodyStrong).lineLimit(1)
                 Text(detail).font(.studioCaption).foregroundStyle(Color.studioTextMuted).lineLimit(1)
             }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(isPicked ? [.isButton, .isSelected] : .isButton)
+            .accessibilityAction(.default, pick)
             Spacer(minLength: 6)
             trailing
         }
@@ -32,9 +38,6 @@ struct SpanSlotRow<Thumbnail: View, Trailing: View>: View {
         .onTapGesture(perform: pick)
         .onHover { isHovering = $0 }
         .clickableCursor()
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel("\(title). \(detail)")
-        .accessibilityAddTraits(isPicked ? [.isButton, .isSelected] : .isButton)
     }
 
     private var fill: Color {
