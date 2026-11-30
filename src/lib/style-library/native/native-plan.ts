@@ -1,3 +1,5 @@
+import type { TemplateCategory } from "../templates/template";
+
 /**
  * A template said in the Mac editor's own terms. Lengths are fractions of the
  * frame, measured from the top left, as the editor stores them. The caption
@@ -9,6 +11,8 @@ export interface NativeStylePlan {
   id: string;
   name: string;
   summary: string;
+  /** The gallery shelf. See `TemplateCategory`. */
+  category: TemplateCategory;
   layout: NativeLayout;
   backdrop: NativeBackdrop | null;
   captions: NativeCaptions | null;

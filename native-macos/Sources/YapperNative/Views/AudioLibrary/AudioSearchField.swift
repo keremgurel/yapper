@@ -4,6 +4,9 @@ import SwiftUI
 struct AudioSearchField: View {
     @Binding var search: String
     var prompt = "Search sounds"
+    /// Puts the cursor in the field when it appears, for a page whose first
+    /// job is finding something.
+    var focusOnAppear = false
     @FocusState private var isFocused: Bool
 
     var body: some View {
@@ -34,6 +37,7 @@ struct AudioSearchField: View {
         }
         .padding(.horizontal, 9)
         .frame(height: 28)
+        .onAppear { if focusOnAppear { isFocused = true } }
         .background {
             Capsule().fill(Color.studioInputBackground)
                 .overlay {

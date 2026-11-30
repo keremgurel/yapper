@@ -34,6 +34,7 @@ export function compileTemplate(
     id: template.id,
     name: template.name,
     summary: template.summary,
+    category: template.category ?? "you",
     layout: layout.layout,
     backdrop: backdrop.backdrop,
     captions: captions.captions,

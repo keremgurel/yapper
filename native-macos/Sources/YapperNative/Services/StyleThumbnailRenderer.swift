@@ -23,12 +23,15 @@ enum StyleThumbnailRenderer {
     /// What a card shows where the creator's picture will go.
     static let standIn = StudioColor(hex: "#C9D4E8")!
 
-    static func still(
+    /// A copy of the project with the template applied over the offer's
+    /// stretch, for a card or a preview to draw. `nil` when the stretch does
+    /// not resolve.
+    @MainActor static func previewProject(
         of plan: StyleTemplatePlan,
         offer: StyleOffer,
         project: EditorProject,
         playhead: Double
-    ) async -> CGImage? {
+    ) -> EditorProject? {
         var copy = project
         guard let ranges = try? StyleRange.resolve(at: offer.at, until: offer.until, project: copy, playhead: playhead) else {
             return nil
@@ -44,8 +47,22 @@ enum StyleThumbnailRenderer {
                 }
             }
         }
-        // The cards are small; a short render keeps three of them quick.
-        guard let built = try? await CompositionBuilder.build(project: copy, maximumRenderDimension: 360) else { return nil }
+        return copy
+    }
+
+    /// - Parameter size: the longest side of the still in pixels. The
+    ///   Styles tab's cards are small, and a short render keeps a row of
+    ///   them quick; the browser's are about twice as big.
+    @MainActor static func still(
+        of plan: StyleTemplatePlan,
+        offer: StyleOffer,
+        project: EditorProject,
+        playhead: Double,
+        size: Double = 360
+    ) async -> CGImage? {
+        guard let copy = previewProject(of: plan, offer: offer, project: project, playhead: playhead),
+              let built = try? await CompositionBuilder.build(project: copy, maximumRenderDimension: size)
+        else { return nil }
         let generator = AVAssetImageGenerator(asset: built.asset)
         generator.videoComposition = built.playbackVideoComposition
         generator.requestedTimeToleranceBefore = .zero

@@ -27,6 +27,8 @@ struct StyleTemplatePlan: Decodable, Equatable, Sendable {
     let id: String
     let name: String
     let summary: String
+    /// The browser shelf. `nil` in a catalog compiled before shelves existed.
+    let category: StyleCategory?
     let layout: StyleLayoutPlan
     /// Applied through the same rules as `editor.project.setBackdrop`.
     let backdrop: ProjectBackdropInput?

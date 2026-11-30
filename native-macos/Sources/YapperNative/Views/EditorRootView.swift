@@ -73,6 +73,20 @@ struct EditorRootView: View {
             }
         }
         .background(Color.editorBackground)
+        // Under the style browser the editor is out of reach, by mouse and by
+        // accessibility. A click on the browser's shelves was landing on the
+        // Styles tab's cards underneath it and applying a look.
+        .allowsHitTesting(!session.isStyleBrowserOpen)
+        .accessibilityHidden(session.isStyleBrowserOpen)
+        // The style browser covers the whole editor, header included: it is
+        // for looking at looks big, and the Styles tab is the small version.
+        .overlay {
+            if session.isStyleBrowserOpen {
+                StyleBrowser(session: session)
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeOut(duration: 0.15), value: session.isStyleBrowserOpen)
         // Chirpy floats over the whole editor rather than living in a tab: what
         // you want to say is not the property of any one panel, and a thing you
         // can move is a thing that is never in the way.

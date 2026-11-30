@@ -72,7 +72,14 @@ struct StylesWorkbench: View {
         WorkbenchPaneHeader(
             title: "Styles",
             detail: "Click a look to use it. Or ask Chirpy, for example “split screen when I talk about pricing”."
-        )
+        ) {
+            if !session.project.clips.isEmpty {
+                Button { session.isStyleBrowserOpen = true } label: {
+                    Label("Browse all", systemImage: "square.grid.2x2")
+                }
+                .buttonStyle(EditorSecondaryButtonStyle(size: .small))
+            }
+        }
     }
 
     /// The stretch on screen, or the one picked on the timeline's layout lane.
