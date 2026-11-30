@@ -140,6 +140,26 @@ enum SnapshotProject {
                 if added.status != .applied { print("Snapshot overlay not added:", added.message) }
                 if let overlay = session.project.overlays?.last { session.selectTimelineItem(.overlay(overlay.id)) }
             }
+        case "styled":
+            // A style over the middle of the video with its picture in, so
+            // the timeline shows the block, its parts and the picture's cell.
+            let pictureURL = scratch.appending(path: "Chart.png")
+            if let background = GradientCatalog.background(id: "cloud"),
+               let image = GradientBackgroundRenderer.image(background, width: 480, height: 300),
+               let destination = CGImageDestinationCreateWithURL(pictureURL as CFURL, UTType.png.identifier as CFString, 1, nil) {
+                CGImageDestinationAddImage(destination, image, nil)
+                CGImageDestinationFinalize(destination)
+            }
+            if let picture = try? await MediaProbe.inspect(url: pictureURL) {
+                session.updateProject { $0.media.append(picture) }
+                let applied = await session.performAppAction(StyleApplyInput(
+                    templateID: "small-speaker", at: .timeAnchor(2), until: .timeAnchor(8), topMediaID: picture.id
+                ))
+                if applied.status != .applied { print("Snapshot style not applied:", applied.message) }
+                if let span = session.project.resolvedLayoutSpans.first {
+                    session.selectLayoutSpan(span.id, near: 3)
+                }
+            }
         case "layout":
             // The split screen over the whole video, picked, on a gradient.
             let applied = await session.performAppAction(StyleApplyInput(templateID: "half-and-half", at: nil, until: nil, topMediaID: nil))

@@ -104,26 +104,7 @@ struct SpanAddPictureButton: View {
             .buttonStyle(EditorPrimaryButtonStyle(size: .mini))
             .help("Put a picture or a clip in this box")
             .popover(isPresented: $isOpen, arrowEdge: .trailing) {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("Put in this box")
-                        .font(.studioBodyStrong)
-                    SpanMediaPicker(session: session, chosen: nil) { media in
-                        isOpen = false
-                        Task { await session.changeLayoutBox(span.id, layer.id, mediaID: media.id) }
-                    }
-                    Button {
-                        isOpen = false
-                        Task { await session.chooseFileForLayoutBox(spanID: span.id, layerID: layer.id) }
-                    } label: {
-                        Label("Choose a file", systemImage: "folder")
-                    }
-                    .buttonStyle(EditorSecondaryButtonStyle(size: .small))
-                    Text("Or drop a file on the box in the preview.")
-                        .font(.studioCaption)
-                        .foregroundStyle(Color.studioTextMuted)
-                }
-                .padding(14)
-                .frame(width: 280, alignment: .leading)
+                SpanAddPicturePopover(session: session, spanID: span.id, layerID: layer.id, isOpen: $isOpen)
             }
     }
 }

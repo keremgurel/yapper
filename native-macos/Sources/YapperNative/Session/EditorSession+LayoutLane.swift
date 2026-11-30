@@ -23,6 +23,30 @@ extension EditorSession {
         requestInspector(WorkbenchTab.styles.rawValue)
     }
 
+    /// A click on a picture a style keeps in one of its boxes: picks that box
+    /// of that style, the same as pressing its chip on the style's block. The
+    /// cutaway settings do not apply to it; its box's settings do. Answers
+    /// whether the overlay was a style's.
+    @discardableResult
+    func selectLayoutBox(showing overlayID: UUID) -> Bool {
+        guard let span = project.layoutSpan(owningOverlay: overlayID),
+              let layer = span.layer(showing: overlayID)
+        else { return false }
+        let start = project.timelineExtent(of: span)?.lowerBound ?? currentTime
+        selectLayoutSpan(span.id, near: start)
+        selectedLayoutLayerID = layer.id
+        return true
+    }
+
+    /// Whether an overlay is the picked box of the picked style.
+    func isPickedLayoutBox(showing overlayID: UUID) -> Bool {
+        guard timelineSelection.isEmpty,
+              let spanID = selectedLayoutSpanID,
+              let layerID = selectedLayoutLayerID
+        else { return false }
+        return project.layoutSpan(spanID)?.layer(layerID)?.overlayID == overlayID
+    }
+
     /// Puts another template on the stretch a span covers, keeping its timing.
     func replaceLayoutTemplate(_ spanID: UUID, with templateID: String) async {
         guard let span = project.layoutSpan(spanID), let extent = project.timelineExtent(of: span) else { return }

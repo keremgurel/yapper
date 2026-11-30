@@ -26,6 +26,11 @@ struct TimelineRowLayout: Equatable, Sendable {
     static let overlayRowHeight = 60.0
     static let captionRowHeight = 46.0
     static let layoutRowHeight = 30.0
+    /// The head of a style's block, and the sliver between it and the clip.
+    static let layoutHeadHeight = 26.0
+    static let layoutHeadGap = 1.0
+    /// How tall the take's clip is drawn in its row.
+    static let takePictureHeight = videoRowHeight
     static let videoRowHeight = 88.0
     static let audioRowHeight = 58.0
     /// Breathing room between a row's top and the cell drawn in it.
@@ -73,9 +78,11 @@ struct TimelineRowLayout: Equatable, Sendable {
         captionRowTop + (hasCaptions ? Self.captionRowHeight : 0)
     }
 
-    /// The layout lane sits against the speaker's row because a layout is a
-    /// way of showing that footage, not a layer of its own.
-    var layoutRowY: Double { layoutRowTop + 4 }
+    /// A style's head sits right on the speaker's row, a hair above the clip,
+    /// because a style is a way of showing that footage, not a layer of its
+    /// own. The head and the stretch of the take under it are drawn as one
+    /// block.
+    var layoutRowY: Double { clipRowY - Self.layoutHeadGap - Self.layoutHeadHeight }
 
     var clipRowY: Double {
         layoutRowTop + (hasLayout ? Self.layoutRowHeight : 0) + Self.cellInset

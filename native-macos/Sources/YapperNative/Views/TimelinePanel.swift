@@ -383,6 +383,7 @@ struct TimelineContent: View, @MainActor Equatable {
                     session: session,
                     project: session.project,
                     selectedSpanID: session.selectedLayoutSpanID,
+                    selectedLayerID: session.selectedLayoutLayerID,
                     timelineSelection: timelineSelection,
                     contentWidth: contentWidth,
                     projectDuration: session.duration,
@@ -439,7 +440,8 @@ struct TimelineContent: View, @MainActor Equatable {
                             projectDuration: session.duration,
                             rowY: layout.overlayRowY(track: overlay.lane),
                             layout: layout,
-                            selected: isSelected(.overlay(overlay.id))
+                            selected: isSelected(.overlay(overlay.id)) || session.isPickedLayoutBox(showing: overlay.id),
+                            inStyle: session.project.layoutSpan(owningOverlay: overlay.id) != nil
                         )
                         .opacity(overlay.isVisible ? 1 : 0.45)
                         .zIndex(3)
@@ -1205,6 +1207,9 @@ private struct TimelineOverlayItem: View {
     let rowY: Double
     let layout: TimelineRowLayout
     let selected: Bool
+    /// A picture a style keeps in one of its boxes. It wears the style's
+    /// colour, and moving it in time moves the style it belongs to.
+    var inStyle = false
     @State private var trimOrigin: ProjectOverlay?
     @State private var trimDraft: ProjectOverlay?
     @State private var moveOrigin: ProjectOverlay?
@@ -1256,8 +1261,8 @@ private struct TimelineOverlayItem: View {
             waveformProgress: 0,
             height: TimelineContent.overlayRowHeight,
             selected: selected,
-            idleBorder: Color.yapperOrange.opacity(0.62),
-            badgeIcon: "photo.on.rectangle"
+            idleBorder: inStyle ? StyleBlockPalette.line.opacity(0.9) : Color.yapperOrange.opacity(0.62),
+            badgeIcon: inStyle ? "rectangle.split.1x2" : "photo.on.rectangle"
         )
         .padding(.horizontal, 1)
         .frame(width: width, height: TimelineContent.overlayRowHeight)
@@ -1266,7 +1271,12 @@ private struct TimelineOverlayItem: View {
             OverlayKeyMarkers(session: session, overlay: displayed, cellWidth: width)
         }
         .contentShape(Rectangle())
-        .onTapGesture { selectTimelineItemFromPointer(.overlay(overlay.id), session: session) }
+        .onTapGesture {
+            // A style's picture is picked as its box, so the settings that
+            // open are the ones that apply to it.
+            if inStyle, session.selectLayoutBox(showing: overlay.id) { return }
+            selectTimelineItemFromPointer(.overlay(overlay.id), session: session)
+        }
         // A cutaway is the thing people want to crop, and the cell on the
         // timeline is where they are looking at it.
         .contextMenu {

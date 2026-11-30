@@ -1,11 +1,15 @@
 import SwiftUI
 
-/// One bar on the layout lane. See `TimelineLayoutLane`.
+/// A style's block on the timeline: the head of one stretch of the take that
+/// is laid out, with the style's name and a chip for everything it puts on
+/// screen. See `TimelineLayoutLane`.
 struct TimelineLayoutBar: View {
     let session: EditorSession
     let bar: LayoutLaneBar
     let title: String
+    let parts: [StyleBlockPart]
     let selected: Bool
+    let pickedLayerID: UUID?
     let contentWidth: Double
     let projectDuration: Double
     @Binding var draft: LayoutLaneDraft?
@@ -14,27 +18,29 @@ struct TimelineLayoutBar: View {
     @State private var activeHandle: LayoutLaneDrag.Handle?
     @State private var words: [TimelineCueWord] = []
 
-    static let height = 22.0
+    static let height = TimelineRowLayout.layoutHeadHeight
 
     var body: some View {
         let startX = x(bar.range.lowerBound)
         let width = max(2, x(bar.range.upperBound) - startX)
         RoundedRectangle(cornerRadius: StudioRadius.control, style: .continuous)
-            .fill(Color(red: 0.27, green: 0.22, blue: 0.40).opacity(0.92))
+            .fill(StyleBlockPalette.fill.opacity(0.96))
             .overlay(alignment: .leading) {
-                HStack(spacing: 5) {
-                    StudioGlyph(.splitPane, size: 12)
-                    Text(title).lineLimit(1)
-                }
-                .font(.studioCaptionStrong)
-                .foregroundStyle(Color.white.opacity(0.95))
-                .padding(.horizontal, selected ? 11 : 7)
+                TimelineStyleBlockLabel(
+                    session: session,
+                    spanID: bar.spanID,
+                    title: title,
+                    parts: parts,
+                    selected: selected,
+                    pickedLayerID: pickedLayerID,
+                    time: bar.range.lowerBound
+                )
             }
             .overlay {
                 RoundedRectangle(cornerRadius: StudioRadius.control, style: .continuous)
                     .stroke(
-                        selected ? Color.yapperOrange.opacity(0.92) : Color.white.opacity(0.22),
-                        lineWidth: selected ? 1.15 : 0.7
+                        selected ? Color.yapperOrange.opacity(0.92) : StyleBlockPalette.line.opacity(0.55),
+                        lineWidth: selected ? 1.15 : 0.8
                     )
             }
             .contentShape(Rectangle())
@@ -53,9 +59,8 @@ struct TimelineLayoutBar: View {
             .overlay(alignment: .trailing) {
                 if selected, bar.isLast { handle(.end, cellWidth: width) }
             }
-            .help("\(title). Click for its settings, drag to move it.")
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Layout: \(title)")
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel("Style: \(title)")
             .offset(x: startX)
     }
 
@@ -69,7 +74,7 @@ struct TimelineLayoutBar: View {
             readout: activeHandle == handle ? formatTimelineTrimTime(edgeTime) : nil
         )
         .highPriorityGesture(dragGesture(handle))
-        .help(handle == .start ? "Change when this layout starts" : "Change when it ends")
+        .help(handle == .start ? "Change when this style starts" : "Change when it ends")
     }
 
     private func dragGesture(_ handle: LayoutLaneDrag.Handle) -> some Gesture {

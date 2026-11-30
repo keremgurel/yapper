@@ -4,7 +4,7 @@ import Foundation
 /// context and the inspector.
 extension LayoutSpan {
     var templateName: String {
-        guard !templateID.isEmpty else { return "Custom layout" }
+        guard !templateID.isEmpty else { return "Custom style" }
         return StyleTemplateCatalog.bundled.template(templateID)?.name ?? templateID
     }
 }
