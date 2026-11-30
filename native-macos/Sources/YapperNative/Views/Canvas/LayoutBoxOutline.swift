@@ -31,7 +31,7 @@ struct LayoutBoxPlaceholder: View {
             Image(systemName: "photo.badge.plus")
                 .font(.system(size: compact ? 14 : 22, weight: .medium))
             if !compact {
-                Text("Drop a picture or clip here")
+                Text("Drop a clip or picture here")
                     .font(.system(size: 11, weight: .semibold))
                     .multilineTextAlignment(.center)
             }
@@ -41,7 +41,7 @@ struct LayoutBoxPlaceholder: View {
         .frame(width: size.width, height: size.height)
         .background(Color.black.opacity(0.28))
         .allowsHitTesting(false)
-        .accessibilityLabel("Empty box. Drop a picture or clip here.")
+        .accessibilityLabel("Empty box. Drop a clip or picture here.")
     }
 }
 

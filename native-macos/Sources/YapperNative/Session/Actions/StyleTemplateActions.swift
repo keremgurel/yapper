@@ -50,12 +50,19 @@ extension AppActionRegistry {
             let topMedia = try input.topMediaID.map { try session.layoutMedia($0) }
             if let captions = plan.captions { _ = try TextStylePatch(captions.style) }
 
+            // Read before the old styles go: swapping a look keeps the
+            // clips that were put in it.
+            let carried = session.project.layoutMedia(replacedBy: ranges)
             var placed: [LayoutSpan] = []
             session.updateProject { project in
                 placed = project.applyStyleTemplate(plan, over: ranges)
             }
             if let topMedia, let first = placed.first, let box = session.firstPictureBox(of: first.id) {
                 session.placeLayoutMedia(topMedia, in: first.id, layerID: box)
+            } else {
+                for (span, mediaIDs) in zip(placed, carried) {
+                    session.carryLayoutMedia(mediaIDs, into: span.id)
+                }
             }
             let changes = placed.map { AppActionChange(targetID: $0.id, property: "layout", before: "full frame", after: plan.id) }
                 + [AppActionChange(targetID: session.project.id, property: "style", before: "", after: plan.id)]

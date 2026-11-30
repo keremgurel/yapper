@@ -321,6 +321,10 @@ struct ProjectOverlay: Codable, Equatable, Identifiable, Sendable {
     /// Rounding of the corners as a fraction of the frame's width, for a box
     /// in a layout. `nil` uses the standard card corners.
     var cornerRadius: Double?
+    /// True while a style keeps this on one of its boxes. It is then part of
+    /// the style's block on the timeline and on no overlay lane: see `lane`
+    /// and `EditorProject.markLayoutOverlays`. `nil` reads as off.
+    var inLayout: Bool?
 
     init(
         id: UUID = UUID(),
@@ -367,7 +371,10 @@ struct ProjectOverlay: Codable, Equatable, Identifiable, Sendable {
     /// and the inspector's number field can never disagree.
     var resolvedRotation: Double { VideoFraming.wrap(rotation ?? 0) }
     var rotationRadians: Double { resolvedRotation * .pi / 180 }
-    var lane: Int { max(0, track ?? 0) }
+    /// The lane this sits on, or `OverlayTracks.none` for a picture a style
+    /// holds, which is on no lane and draws under every lane.
+    var lane: Int { isInLayout ? OverlayTracks.none : max(0, track ?? 0) }
+    var isInLayout: Bool { inLayout == true }
     var isVisible: Bool { isHidden != true }
     var isBehindSpeaker: Bool { behindSpeaker == true }
 }

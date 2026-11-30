@@ -32,12 +32,12 @@ extension EditorProject {
         for layer in span.layers {
             switch layer.content {
             case .empty:
-                parts.append(StyleBlockPart(id: layer.id.uuidString, layerID: layer.id, kind: .empty, title: "Add picture"))
+                parts.append(StyleBlockPart(id: layer.id.uuidString, layerID: layer.id, kind: .empty, title: "Add clip"))
             case let .color(color):
                 parts.append(StyleBlockPart(id: layer.id.uuidString, layerID: layer.id, kind: .color(color), title: "Colour"))
             case .media:
                 let mediaID = overlay(of: layer)?.mediaID
-                let name = media.first { $0.id == mediaID }?.name ?? "Picture"
+                let name = media.first { $0.id == mediaID }?.name ?? "Clip"
                 parts.append(StyleBlockPart(
                     id: layer.id.uuidString, layerID: layer.id, kind: .picture(mediaID: mediaID), title: name
                 ))

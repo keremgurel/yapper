@@ -9,6 +9,9 @@ enum PackagedMediaLayout {
 
     static func relocated(_ project: EditorProject, to root: URL) -> EditorProject {
         var result = project
+        // Every project that is opened comes through here, so this is where
+        // one saved by an older version gets its styles' pictures marked.
+        result.markLayoutOverlays()
         for index in result.media.indices where result.media[index].packagedSource == true {
             let media = result.media[index]
             // Point into the current package even if missing so recovery never

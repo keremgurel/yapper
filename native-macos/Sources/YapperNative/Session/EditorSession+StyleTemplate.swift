@@ -13,8 +13,44 @@ extension EditorSession {
 }
 
 extension EditorSession {
-    /// A card in the Styles tab: the template over the stretch it shows.
-    func applyStyle(_ templateID: String, to offer: StyleOffer) async {
-        await performAppAction(StyleApplyInput(templateID: templateID, at: offer.at, until: offer.until, topMediaID: nil))
+    /// Where a look clicked in the Styles tab goes. There is nothing to
+    /// choose first: the style the pane is showing gets the new look, and
+    /// with none showing the look starts at the playhead. See
+    /// `EditorProject.openStyleStretch`. `nil` when there is no room.
+    func styleOfferAtPlayhead(templateIDs: [String]) -> StyleOffer? {
+        let stretch: ClosedRange<Double>
+        if let span = focusedLayoutSpan, let extent = project.timelineExtent(of: span) {
+            stretch = extent
+        } else if let open = project.openStyleStretch(from: currentTime) {
+            stretch = open
+        } else {
+            return nil
+        }
+        // The whole video is asked for as that, so a look with captions sets
+        // their height the way it does from Chirpy.
+        let whole = stretch.lowerBound <= 0.001 && stretch.upperBound >= duration - 0.001
+        return StyleOffer(
+            at: whole ? nil : .timeAnchor(stretch.lowerBound),
+            until: whole ? nil : .timeAnchor(stretch.upperBound),
+            start: stretch.lowerBound, end: stretch.upperBound, templateIDs: templateIDs
+        )
+    }
+
+    /// A card in the Styles tab. Worked out at the click, because the pane
+    /// is not redrawn as the playhead moves.
+    func applyStyleAtPlayhead(_ templateID: String) async {
+        guard let offer = styleOfferAtPlayhead(templateIDs: [templateID]) else {
+            setStatus("There is under half a second free here. Move the playhead to where the look should start.")
+            return
+        }
+        let result = await performAppAction(
+            StyleApplyInput(templateID: templateID, at: offer.at, until: offer.until, topMediaID: nil)
+        )
+        // The new style is what the next click should change, wherever the
+        // playhead is by then.
+        if result.status == .applied, let placed = project.layoutSpan(atTimeline: offer.start + 0.01) {
+            selectedLayoutSpanID = placed.id
+            selectedLayoutLayerID = nil
+        }
     }
 }

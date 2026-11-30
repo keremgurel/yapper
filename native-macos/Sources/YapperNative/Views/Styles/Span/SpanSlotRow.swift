@@ -17,7 +17,7 @@ struct SpanSlotRow<Thumbnail: View, Trailing: View>: View {
             thumbnail
             // The name and its line are one thing to press. The button at the
             // end stays its own, so pressing it is not read as picking the row:
-            // wrapped together, "Add picture" could not be reached at all.
+            // wrapped together, "Add clip" could not be reached at all.
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).font(.studioBodyStrong).lineLimit(1)
                 Text(detail).font(.studioCaption).foregroundStyle(Color.studioTextMuted).lineLimit(1)
@@ -100,9 +100,9 @@ struct SpanAddPictureButton: View {
     @State private var isOpen = false
 
     var body: some View {
-        Button("Add picture") { isOpen = true }
+        Button("Add clip") { isOpen = true }
             .buttonStyle(EditorPrimaryButtonStyle(size: .mini))
-            .help("Put a picture or a clip in this box")
+            .help("Put a clip or a picture in this box")
             .popover(isPresented: $isOpen, arrowEdge: .trailing) {
                 SpanAddPicturePopover(session: session, spanID: span.id, layerID: layer.id, isOpen: $isOpen)
             }

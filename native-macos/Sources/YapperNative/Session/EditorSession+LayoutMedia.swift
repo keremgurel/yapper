@@ -74,6 +74,19 @@ extension EditorSession {
         }
     }
 
+    /// Puts the clips a replaced style was holding into the boxes of the one
+    /// that replaced it, first clip in the first box. A clip with no box left
+    /// to go in stays in the Media tab.
+    func carryLayoutMedia(_ mediaIDs: [UUID], into spanID: UUID) {
+        guard let span = project.layoutSpan(spanID) else { return }
+        let boxes = span.layers.filter { $0.content == .empty }
+        for (layer, mediaID) in zip(boxes, mediaIDs) {
+            guard let media = project.media.first(where: { $0.id == mediaID }) else { continue }
+            placeLayoutMedia(media, in: spanID, layerID: layer.id)
+            showWholePictureIfCropped(media, spanID: spanID, layerID: layer.id)
+        }
+    }
+
     /// The first box of a span that can take a picture, for "put my
     /// screenshot on top" with no box named.
     func firstPictureBox(of spanID: UUID) -> UUID? {

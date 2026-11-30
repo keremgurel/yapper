@@ -65,7 +65,7 @@ struct SpanBoxList: View {
     }
 
     private func detail(of layer: LayoutLayer) -> String {
-        if layer.content == .empty { return "Add a picture or a clip" }
+        if layer.content == .empty { return "Add a clip or a picture" }
         return layer.isBehindTake ? "Behind you" : (layer.box.fit == .fit ? "Shown whole" : "Fills its box")
     }
 

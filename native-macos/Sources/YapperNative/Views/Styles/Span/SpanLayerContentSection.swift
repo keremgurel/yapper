@@ -25,10 +25,10 @@ struct SpanLayerContentSection: View {
     }
 
     var body: some View {
-        InspectorFoldSection("What it holds", id: "styles.span.content", summary: "Picture, colour or nothing", openByDefault: false) {
+        InspectorFoldSection("What it holds", id: "styles.span.content", summary: "Clip, colour or nothing", openByDefault: false) {
             VStack(alignment: .leading, spacing: 10) {
                 InspectorSegmentedControl(
-                    options: [.init(value: Fill.media, label: "Picture"), .init(value: .color, label: "Colour"),
+                    options: [.init(value: Fill.media, label: "Clip"), .init(value: .color, label: "Colour"),
                               .init(value: .empty, label: "Empty")],
                     selection: pickingMedia ? .media : fill,
                     onSelect: select
@@ -44,9 +44,13 @@ struct SpanLayerContentSection: View {
                         SpanColorWell(color: color) { await session.changeLayoutBox(span.id, layer.id, color: $0) }
                     }
                 case .empty:
-                    Text("The background shows through. Drop a picture on this box in the preview to fill it.")
+                    Text("The background shows through. Drop a clip or picture on this box in the preview to fill it.")
                         .font(.studioCaption).foregroundStyle(Color.studioTextMuted)
                         .fixedSize(horizontal: false, vertical: true)
+                        // Capped, or this one line asks for more width than
+                        // the pane has beside the cards and the whole tab
+                        // drops to one column while it shows.
+                        .frame(maxWidth: 300, alignment: .leading)
                 }
                 InspectorCheckbox(title: "Behind you", isOn: Binding(
                     get: { layer.isBehindTake },

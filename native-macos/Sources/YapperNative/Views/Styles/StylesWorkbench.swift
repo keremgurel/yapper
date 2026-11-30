@@ -1,15 +1,14 @@
 import SwiftUI
 
-/// The style library's ready-made looks, each drawn on this video. One tap
-/// lays it over the whole video, the sentence under the playhead, or the
-/// stretch already laid out there. Under the cards, the settings of the
-/// stretch on screen. See `LayoutSpanInspector`.
+/// The style library's ready-made looks, each drawn on this video. A click
+/// changes the style the pane is showing, or starts the look at the playhead
+/// when there is none; its block on the timeline sets how long it runs. Under
+/// the cards, the settings of the style on screen. See `LayoutSpanInspector`.
 struct StylesWorkbench: View {
     @ObservedObject var session: EditorSession
     /// Watched so the layout shown here changes as the playhead moves from
     /// one layout to another.
     @ObservedObject private var cursor: PlaybackCursor
-    @State private var scope: StyleScope = .wholeVideo
 
     init(session: EditorSession) {
         self.session = session
@@ -46,7 +45,7 @@ struct StylesWorkbench: View {
         .inspectorPane(maxWidth: 660)
     }
 
-    /// The scope and the template cards.
+    /// The template cards, and one line on where a click puts a look.
     @ViewBuilder private var picker: some View {
         if session.project.clips.isEmpty {
             WorkbenchEmptyState(
@@ -58,21 +57,13 @@ struct StylesWorkbench: View {
             }
         } else {
             VStack(alignment: .leading, spacing: 14) {
-                InspectorSegmentedControl(
-                    options: scopes.map { .init(value: $0, label: $0.label) },
-                    selection: scopes.contains(scope) ? scope : .wholeVideo,
-                    onSelect: { scope = $0 }
-                )
-                if let offer = offer {
-                    Text("For \(StyleOfferLabel.range(offer))")
-                        .font(.studioCaption)
-                        .foregroundStyle(.secondary)
-                    cards(offer)
-                } else if scope == .sentence {
-                    Text("Transcribe the video to put a look on one sentence.")
-                        .font(.studioCaption)
-                        .foregroundStyle(.secondary)
-                }
+                cards(offer)
+                Text(spanOnScreen == nil
+                    ? "A look starts at the playhead. Drag the edges of its block on the timeline to set where it plays."
+                    : "Click another look to change this one. What is in its boxes stays.")
+                    .font(.studioCaption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -89,11 +80,6 @@ struct StylesWorkbench: View {
         session.focusedLayoutSpan
     }
 
-    /// "This layout" only while one is on screen.
-    private var scopes: [StyleScope] {
-        spanOnScreen == nil ? [.wholeVideo, .sentence] : StyleScope.allCases
-    }
-
     /// The layouts on one line that scrolls sideways, each drawn on this
     /// video. One line, so the gallery stays the same height however many
     /// layouts there are and the layout being worked on is never pushed off
@@ -105,7 +91,7 @@ struct StylesWorkbench: View {
                 HStack(alignment: .top, spacing: 12) {
                     ForEach(StyleTemplateCatalog.bundled.templates, id: \.id) { plan in
                         StyleOfferCard(session: session, plan: plan, offer: offer, isChosen: plan.id == onScreen) {
-                            Task { await session.applyStyle(plan.id, to: offer) }
+                            Task { await session.applyStyleAtPlayhead(plan.id) }
                         }
                         .frame(width: Self.cardWidth)
                         .id(plan.id)
@@ -136,39 +122,12 @@ struct StylesWorkbench: View {
 
     private static let cardWidth: CGFloat = 104
 
-    /// The stretch a tap will cover.
-    private var offer: StyleOffer? {
+    /// The stretch the cards are drawn on. A click works its own out, so
+    /// this one going stale while the playhead moves only costs a card its
+    /// picture being of a moment ago.
+    private var offer: StyleOffer {
         let ids = StyleTemplateCatalog.bundled.templates.map(\.id)
-        let anchor = { (time: Double) in
-            TimelineAnchorInput(kind: .time, time: time, phrase: nil, occurrence: nil, eventID: nil, offset: nil)
-        }
-        switch scopes.contains(scope) ? scope : .wholeVideo {
-        case .wholeVideo:
-            return StyleOffer(at: nil, until: nil, start: 0, end: session.duration, templateIDs: ids)
-        case .sentence:
-            guard let sentence = StyleRange.sentence(at: session.currentTime, in: session.project) else { return nil }
-            return StyleOffer(at: anchor(sentence.lowerBound), until: anchor(sentence.upperBound),
-                              start: sentence.lowerBound, end: sentence.upperBound, templateIDs: ids)
-        case .span:
-            guard let span = spanOnScreen, let extent = session.project.timelineExtent(of: span) else { return nil }
-            return StyleOffer(at: anchor(extent.lowerBound), until: anchor(extent.upperBound),
-                              start: extent.lowerBound, end: extent.upperBound, templateIDs: ids)
-        }
-    }
-}
-
-/// How much of the video a tap in the Styles tab covers.
-enum StyleScope: String, CaseIterable, Hashable {
-    case wholeVideo
-    case sentence
-    /// The laid-out stretch under the playhead, to swap its template.
-    case span
-
-    var label: String {
-        switch self {
-        case .wholeVideo: "Whole video"
-        case .sentence: "This sentence"
-        case .span: "This layout"
-        }
+        return session.styleOfferAtPlayhead(templateIDs: ids)
+            ?? StyleOffer(at: nil, until: nil, start: 0, end: session.duration, templateIDs: ids)
     }
 }

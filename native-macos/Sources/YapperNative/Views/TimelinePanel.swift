@@ -313,9 +313,12 @@ struct TimelineContent: View, @MainActor Equatable {
         }
     }
 
+    /// The overlays with a cell on a lane. A picture a style holds has none:
+    /// it is a part of the style's block. See `TimelineLayoutLane`.
     private var visibleOverlays: [ProjectOverlay]? {
         session.project.overlays?.filter { overlay in
-            visibleRange.showsItem(start: overlay.timelineStart, duration: overlay.duration)
+            guard !overlay.isInLayout else { return false }
+            return visibleRange.showsItem(start: overlay.timelineStart, duration: overlay.duration)
                 || isSelected(.overlay(overlay.id))
         }
     }
@@ -440,8 +443,7 @@ struct TimelineContent: View, @MainActor Equatable {
                             projectDuration: session.duration,
                             rowY: layout.overlayRowY(track: overlay.lane),
                             layout: layout,
-                            selected: isSelected(.overlay(overlay.id)) || session.isPickedLayoutBox(showing: overlay.id),
-                            inStyle: session.project.layoutSpan(owningOverlay: overlay.id) != nil
+                            selected: isSelected(.overlay(overlay.id))
                         )
                         .opacity(overlay.isVisible ? 1 : 0.45)
                         .zIndex(3)
@@ -585,7 +587,7 @@ struct TimelineContent: View, @MainActor Equatable {
                 )
             )
         }
-        for overlay in session.project.overlays ?? [] {
+        for overlay in OverlayTracks.laned(session.project.overlays ?? []) {
             frames.append(
                 TimelineItemFrame(
                     item: .overlay(overlay.id),
@@ -1209,7 +1211,6 @@ private struct TimelineOverlayItem: View {
     let selected: Bool
     /// A picture a style keeps in one of its boxes. It wears the style's
     /// colour, and moving it in time moves the style it belongs to.
-    var inStyle = false
     @State private var trimOrigin: ProjectOverlay?
     @State private var trimDraft: ProjectOverlay?
     @State private var moveOrigin: ProjectOverlay?
@@ -1261,8 +1262,8 @@ private struct TimelineOverlayItem: View {
             waveformProgress: 0,
             height: TimelineContent.overlayRowHeight,
             selected: selected,
-            idleBorder: inStyle ? StyleBlockPalette.line.opacity(0.9) : Color.yapperOrange.opacity(0.62),
-            badgeIcon: inStyle ? "rectangle.split.1x2" : "photo.on.rectangle"
+            idleBorder: Color.yapperOrange.opacity(0.62),
+            badgeIcon: "photo.on.rectangle"
         )
         .padding(.horizontal, 1)
         .frame(width: width, height: TimelineContent.overlayRowHeight)
@@ -1272,9 +1273,6 @@ private struct TimelineOverlayItem: View {
         }
         .contentShape(Rectangle())
         .onTapGesture {
-            // A style's picture is picked as its box, so the settings that
-            // open are the ones that apply to it.
-            if inStyle, session.selectLayoutBox(showing: overlay.id) { return }
             selectTimelineItemFromPointer(.overlay(overlay.id), session: session)
         }
         // A cutaway is the thing people want to crop, and the cell on the

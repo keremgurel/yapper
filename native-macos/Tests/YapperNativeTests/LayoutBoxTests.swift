@@ -413,7 +413,7 @@ struct LayoutBoxTests {
 
         var parts = session.project.styleBlockParts(of: span)
         #expect(parts.map(\.kind) == [.you, .empty])
-        #expect(parts[1].layerID == layer.id && parts[1].title == "Add picture")
+        #expect(parts[1].layerID == layer.id && parts[1].title == "Add clip")
 
         let clip = project.media[1]
         let filled = try await run(setLayer(span, layer.id, mediaID: clip.id), in: session)
@@ -427,8 +427,9 @@ struct LayoutBoxTests {
         #expect(Set(parts.map(\.id)).count == parts.count)
     }
 
-    /// A style's picture is part of the style. Sliding or trimming its cell on
-    /// the overlay lane moves the style with it, where it used to snap back.
+    /// A style's clip is part of the style. An edit that slides or trims the
+    /// clip, from Chirpy or a connector, moves the style with it, where it
+    /// used to snap back.
     @Test func slidingAStylesPictureOnTheTimelineMovesTheStyle() async throws {
         let (project, _) = try await fixture()
         let session = await session(project)
@@ -456,7 +457,7 @@ struct LayoutBoxTests {
         // the cell as a cutaway.
         #expect(session.timelineSelection.isEmpty)
         #expect(session.selectedLayoutSpanID == span.id)
-        #expect(session.isPickedLayoutBox(showing: overlay.id))
+        #expect(session.selectedLayoutLayerID == span.layers.first?.id)
         #expect(session.inspectorRequest?.tool == WorkbenchTab.styles.rawValue)
 
         // Slide the whole thing later.
@@ -476,19 +477,17 @@ struct LayoutBoxTests {
         #expect(session.project.layoutSpan(span.id).flatMap { session.project.timelineExtent(of: $0) } == after)
     }
 
-    /// Clicking a style's picture on the overlay lane picks its box in the
-    /// style. A cutaway that belongs to no style is left to the usual pick.
-    @Test func clickingAStylesPictureCellPicksItsBox() async throws {
+    /// Picking a clip a style holds picks its box in the style. A cutaway
+    /// that belongs to no style is left to the usual pick.
+    @Test func pickingAStylesClipPicksItsBox() async throws {
         let (project, _) = try await fixture()
         let session = await session(project)
         let span = try await split(at: "Signups flat", in: session, top: project.media[1].id)
         let overlay = try #require(session.project.overlays?.first)
         let layer = try #require(session.project.layoutSpan(span.id)?.layers.first)
 
-        #expect(!session.isPickedLayoutBox(showing: overlay.id))
         #expect(session.selectLayoutBox(showing: overlay.id))
         #expect(session.selectedLayoutSpanID == span.id && session.selectedLayoutLayerID == layer.id)
-        #expect(session.isPickedLayoutBox(showing: overlay.id))
         #expect(session.project.layoutSpan(atTimeline: session.currentTime)?.id == span.id)
 
         #expect(!session.selectLayoutBox(showing: UUID()))
