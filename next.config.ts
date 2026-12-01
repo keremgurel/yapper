@@ -82,11 +82,29 @@ const nextConfig: NextConfig = {
       },
       // Speaking practice moved to its own site on October 9, 2026. Every
       // old practice URL goes there in one hop; the words per minute tool
-      // keeps its own page.
+      // keeps its own page. Old pages that have a real match on
+      // speakingpractice.ai go to that page (Dec 1, 2026) instead of its
+      // homepage. These specific rules sit before the catch-all rules below.
+      ...Object.entries({
+        "/random-topic-generator": "/random-topic-generator",
+        "/training/random-topic-generator": "/random-topic-generator",
+        "/freestyle": "/random-topic-generator",
+        "/freestyle-speech": "/random-topic-generator",
+        "/training/freestyle-speech": "/random-topic-generator",
+        "/training/read-aloud": "/read-aloud-practice",
+        "/training/interview-prep": "/mock-interview",
+        "/training/explain-after-reading": "/practice/retell",
+        "/training/conflict": "/practice/conversation",
+        "/training/dating": "/practice/conversation",
+        "/training/fluency-on-steroids": "/guides/how-to-be-more-articulate",
+      }).map(([source, path]) => ({
+        source,
+        destination: `https://speakingpractice.ai${path}`,
+        statusCode: 301 as const,
+      })),
+      // Everything else under the old practice paths has no matching page on
+      // the new site, so it goes to the homepage.
       ...[
-        "/freestyle",
-        "/freestyle-speech",
-        "/random-topic-generator",
         "/training",
         "/training/:path*",
         "/products/train",
