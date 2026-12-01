@@ -152,7 +152,7 @@ export const marketingFeatures: MarketingFeature[] = [
     ],
     seoTitle: "Text-based video editing for talking-head videos",
     seoDescription:
-      "Edit video by editing text. Cut retakes, filler words and pauses from talking-head videos with Yapper Studio’s transcript video editor for Mac.",
+      "Edit video by editing text. Cut retakes, filler words and pauses from talking-head videos with Yapper Studio’s transcript video editor on desktop (Mac today). Mobile is coming soon.",
   },
   {
     slug: "automatic-captions",
