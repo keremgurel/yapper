@@ -9,6 +9,7 @@ extension LayoutSpan {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decodeIfPresent(UUID.self, forKey: .id) ?? UUID()
         templateID = try container.decodeIfPresent(String.self, forKey: .templateID) ?? ""
+        templateSettings = try container.decodeIfPresent([String: String].self, forKey: .templateSettings)
         mediaID = try container.decode(UUID.self, forKey: .mediaID)
         sourceStart = try container.decode(Double.self, forKey: .sourceStart)
         sourceEnd = try container.decode(Double.self, forKey: .sourceEnd)

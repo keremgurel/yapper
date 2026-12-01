@@ -7,8 +7,13 @@ import SwiftUI
 /// looking properly.
 struct StyleBrowser: View {
     @ObservedObject var session: EditorSession
+    /// The look to open on when none is under the playhead. For snapshots.
+    var openOn: String?
     @State private var filter = StyleBrowserFilter()
     @State private var pickedID: String?
+    /// Switches changed in the browser, per look, so going back to a look
+    /// finds them as they were left.
+    @State private var changedSettings: [String: [String: String]] = [:]
     @StateObject private var hoverPreview = StylePreviewPlayer()
     @StateObject private var pickedPreview = StylePreviewPlayer()
 
@@ -40,7 +45,11 @@ struct StyleBrowser: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 if let picked {
                     Rectangle().fill(Color.studioLine).frame(width: 1)
-                    StyleBrowserDetail(session: session, plan: picked, offer: offer, preview: pickedPreview) {
+                    StyleBrowserDetail(
+                        session: session, plan: picked, offer: offer, preview: pickedPreview,
+                        settings: picked.defaultSettings.merging(changedSettings[picked.id] ?? [:]) { _, changed in changed },
+                        change: { option, value in changedSettings[picked.id, default: [:]][option] = value }
+                    ) {
                         use(picked.id)
                     }
                 }
@@ -53,7 +62,11 @@ struct StyleBrowser: View {
             opened = session.styleOfferAtPlayhead(templateIDs: plans.map(\.id))
             // Open on the look already on screen, so the first thing seen is
             // where the creator is now.
-            pickedID = session.focusedLayoutSpan?.templateID ?? plans.first?.id
+            pickedID = session.focusedLayoutSpan?.templateID ?? openOn ?? plans.first?.id
+            // With the switches it was put on with.
+            if let span = session.focusedLayoutSpan, let settings = span.templateSettings {
+                changedSettings[span.templateID] = settings
+            }
         }
         .onDisappear {
             hoverPreview.stop()
@@ -67,8 +80,12 @@ struct StyleBrowser: View {
     }
 
     private func use(_ id: String) {
+        // Only what differs from the look as it comes, so the action says
+        // what was changed.
+        let plan = plans.first { $0.id == id }
+        let settings = (changedSettings[id] ?? [:]).filter { plan?.defaultSettings[$0.key] != $0.value }
         Task {
-            await session.applyStyleAtPlayhead(id)
+            await session.applyStyleAtPlayhead(id, settings: settings)
             close()
         }
     }

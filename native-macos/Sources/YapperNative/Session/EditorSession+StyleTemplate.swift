@@ -36,15 +36,21 @@ extension EditorSession {
         )
     }
 
-    /// A card in the Styles tab. Worked out at the click, because the pane
-    /// is not redrawn as the playhead moves.
-    func applyStyleAtPlayhead(_ templateID: String) async {
+    /// A card in the Styles tab, or "Use this look" in the browser with the
+    /// switches set there. Worked out at the click, because the pane is not
+    /// redrawn as the playhead moves.
+    func applyStyleAtPlayhead(_ templateID: String, settings: [String: String] = [:]) async {
         guard let offer = styleOfferAtPlayhead(templateIDs: [templateID]) else {
             setStatus("There is under half a second free here. Move the playhead to where the look should start.")
             return
         }
         let result = await performAppAction(
-            StyleApplyInput(templateID: templateID, at: offer.at, until: offer.until, topMediaID: nil)
+            StyleApplyInput(
+                templateID: templateID, at: offer.at, until: offer.until, topMediaID: nil,
+                settings: settings.isEmpty ? nil : settings.sorted { $0.key < $1.key }.map {
+                    StyleSettingInput(option: $0.key, value: $0.value)
+                }
+            )
         )
         // The new style is what the next click should change, wherever the
         // playhead is by then.

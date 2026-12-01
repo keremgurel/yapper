@@ -76,7 +76,7 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 64,
-          "description": "A template id from the bundled catalog: talking-head, half-and-half, speaker-card, speaker-below, big-picture (picture on the top two thirds), banner (picture across the top third), picture-card (picture as an inset card over the bottom-half camera) or small-speaker (a small speaker card under a big picture)."
+          "description": "A template id from the bundled catalog: talking-head, half-and-half, speaker-card, speaker-below, big-picture (picture on the top two thirds), banner (picture across the top third), picture-card (picture as an inset card over the bottom-half camera), small-speaker (a small speaker card under a big picture), face-cam (a clip on the whole frame, the speaker in a corner card), face-bubble (the same with the speaker in a circle), you-on-top (the speaker above, the clip below), framed (the speaker in a rounded card with a margin), two-up (two clips side by side over the speaker) or side-by-side (the speaker on one side, a clip on the other)."
         },
         "at": {
           "$ref": "#/$defs/TimelineAnchorInput"
@@ -88,7 +88,24 @@
           "type": "string",
           "format": "uuid",
           "description": "Imported media for the first picture box. Ignored by talking-head."
+        },
+        "settings": {
+          "type": "array",
+          "maxItems": 8,
+          "description": "Switches the template offers, such as which corner face-cam puts the speaker in. Each template's switches and their values are in the catalog; a switch it does not have, or a value it does not take, is refused.",
+          "items": {
+            "$ref": "#/$defs/StyleSettingInput"
+          }
         }
+      }
+    },
+    "StyleSettingInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["option", "value"],
+      "properties": {
+        "option": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "value": { "type": "string", "minLength": 1, "maxLength": 40 }
       }
     },
     "StyleBackgroundInput": {

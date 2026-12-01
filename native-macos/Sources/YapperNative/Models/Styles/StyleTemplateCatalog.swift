@@ -34,6 +34,10 @@ struct StyleTemplatePlan: Decodable, Equatable, Sendable {
     let backdrop: ProjectBackdropInput?
     let captions: StyleCaptionPlan?
     let unsupported: [String]
+    /// Switches offered before the look is applied, and the look for every
+    /// combination of them. `nil` on a look with nothing to switch.
+    let options: [StyleChoicePlan]?
+    let variants: [StyleVariantPlan]?
 }
 
 struct StyleCaptionPlan: Decodable, Equatable, Sendable {

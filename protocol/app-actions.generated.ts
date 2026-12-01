@@ -459,6 +459,12 @@ export interface StyleApplyInput {
   at?: TimelineAnchorInput;
   until?: TimelineAnchorInput;
   topMediaID?: string;
+  settings?: Array<StyleSettingInput>;
+}
+
+export interface StyleSettingInput {
+  option: string;
+  value: string;
 }
 
 export interface StyleBackgroundInput {

@@ -13,6 +13,7 @@ struct StyleBrowserCard: View {
     let use: () -> Void
 
     @State private var still: CGImage?
+    @State private var stillCaption: ProjectCaptionCue?
     @State private var isHovering = false
 
     private let shape = RoundedRectangle(cornerRadius: 10, style: .continuous)
@@ -33,7 +34,10 @@ struct StyleBrowserCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            StyleLivePreview(preview: hoverPreview, planID: plan.id, still: still ?? StyleThumbnailRenderer.remembered(stillKey))
+            StyleLivePreview(
+                preview: hoverPreview, planID: plan.id,
+                still: still ?? StyleThumbnailRenderer.remembered(stillKey), stillCaption: stillCaption
+            )
                 .aspectRatio(aspect, contentMode: .fit)
                 .clipShape(shape)
                 .overlay { shape.strokeBorder(Color.studioLineStrong, lineWidth: 1) }
@@ -71,6 +75,9 @@ struct StyleBrowserCard: View {
         .accessibilityAction(named: "Use this look", use)
         .task(id: stillKey) {
             let key = stillKey
+            stillCaption = StyleThumbnailRenderer.caption(
+                of: plan, offer: offer, project: session.project, playhead: session.currentTime
+            )
             if let remembered = StyleThumbnailRenderer.remembered(key) {
                 still = remembered
                 return

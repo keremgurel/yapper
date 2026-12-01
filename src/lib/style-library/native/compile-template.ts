@@ -3,6 +3,7 @@ import type { Template } from "../templates/template";
 import { TEMPLATES } from "../templates/registry";
 import { compileBackdrop } from "./compile-backdrop";
 import { compileCaptions } from "./compile-captions";
+import { compileChoices } from "./compile-choices";
 import { compileLayout } from "./compile-layout";
 import type { NativeStyleCatalog, NativeStylePlan } from "./native-plan";
 
@@ -30,7 +31,7 @@ export function compileTemplate(
     captionHeight(template),
   );
   const overlay = blockAt(template, "overlay");
-  return {
+  const plan: NativeStylePlan = {
     id: template.id,
     name: template.name,
     summary: template.summary,
@@ -47,6 +48,17 @@ export function compileTemplate(
         : []),
     ],
   };
+  return plan;
+}
+
+/** A template with the switches the browser offers on it. */
+function compileWithChoices(
+  template: Template,
+): NativeStylePlan | { skipped: string } {
+  const plan = compileTemplate(template);
+  if ("skipped" in plan) return plan;
+  const choices = compileChoices(template, plan, compileTemplate);
+  return choices ? { ...plan, ...choices } : plan;
 }
 
 /** Every first-party template the editor can apply. Bundled with the Mac app. */
@@ -59,7 +71,7 @@ export function nativeStyleCatalog(
     skipped: [],
   };
   for (const template of templates) {
-    const compiled = compileTemplate(template);
+    const compiled = compileWithChoices(template);
     if ("skipped" in compiled) {
       catalog.skipped.push({ id: template.id, reason: compiled.skipped });
     } else {

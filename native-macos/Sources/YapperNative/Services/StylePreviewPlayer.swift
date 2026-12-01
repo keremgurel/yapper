@@ -6,8 +6,9 @@ import Foundation
 /// and looped over up to six seconds of the stretch the look would cover.
 /// Silent, because a gallery that talks over itself is noise.
 ///
-/// Captions, text and cutaways are drawn by the editor's canvas over its
-/// player, not by the composition, so they are not in this preview.
+/// Captions are drawn by the editor's canvas over its player, not by the
+/// composition, so `clock` says which card is on screen and the browser
+/// draws it over the video. Text and cutaways are not in the preview.
 @MainActor
 final class StylePreviewPlayer: ObservableObject {
     let player = AVPlayer()
@@ -16,6 +17,10 @@ final class StylePreviewPlayer: ObservableObject {
     /// The look being shown or loaded, so a card can tell whether the video
     /// is its own.
     @Published private(set) var shownPlanID: String?
+    /// A new version of the shown look is being built, after a setting
+    /// changed. The last one stays on screen meanwhile.
+    @Published private(set) var isLoading = false
+    let clock = StylePreviewClock()
 
     /// The longest stretch played before it starts again.
     static let loopLength = 6.0
@@ -28,40 +33,57 @@ final class StylePreviewPlayer: ObservableObject {
     init() {
         player.isMuted = true
         player.actionAtItemEnd = .pause
+        player.addPeriodicTimeObserver(forInterval: CMTime(value: 1, timescale: 20), queue: .main) { [weak self] time in
+            MainActor.assumeIsolated { self?.clock.tick(time.seconds) }
+        }
     }
 
-    /// Shows `plan` over the stretch `offer` covers. Asking again for what
-    /// is already shown only starts it playing.
+    /// Shows `plan`, with `settings` switched on it, over the stretch
+    /// `offer` covers. Asking again for what is already shown only starts it
+    /// playing.
     func show(
         _ plan: StyleTemplatePlan,
+        settings: [String: String] = [:],
         offer: StyleOffer,
         project: EditorProject,
         playhead: Double,
         size: Double,
         autoplay: Bool
     ) {
-        let key = "\(plan.id)|\(offer.start)|\(offer.end)|\(project.updatedAt.timeIntervalSinceReferenceDate)|\(size)"
+        let key = "\(plan.id)|\(plan.settingsKey(settings))|\(offer.start)|\(offer.end)|\(project.updatedAt.timeIntervalSinceReferenceDate)|\(size)"
         guard key != shownKey else {
             if autoplay { play() }
             return
         }
         shownKey = key
-        shownPlanID = plan.id
         loadTask?.cancel()
-        pause()
-        isReady = false
+        // Another look starts from its still. The same look with a setting
+        // changed keeps playing the last version until the new one is ready,
+        // so the frame never jumps back to the look as it comes.
+        let sameLook = shownPlanID == plan.id && isReady
+        if !sameLook {
+            pause()
+            isReady = false
+            clock.clear()
+        }
+        shownPlanID = plan.id
+        isLoading = true
+        let drawn = plan.with(settings: settings)
         loadTask = Task { [weak self] in
             guard
-                let copy = StyleThumbnailRenderer.previewProject(of: plan, offer: offer, project: project, playhead: playhead),
+                let copy = StyleThumbnailRenderer.previewProject(of: drawn, offer: offer, project: project, playhead: playhead),
                 let built = try? await CompositionBuilder.build(project: copy, for: .preview, maximumRenderDimension: size),
                 !Task.isCancelled,
                 let self
             else { return }
+            let wasPlaying = self.isPlaying
             self.install(built.playerItem, from: offer.start, to: min(offer.end, offer.start + Self.loopLength))
+            self.clock.load(copy.captionCues, at: offer.start)
             await self.player.seek(to: self.loopStart, toleranceBefore: .zero, toleranceAfter: .zero)
             guard !Task.isCancelled else { return }
             self.isReady = true
-            if autoplay { self.play() }
+            self.isLoading = false
+            if autoplay || wasPlaying { self.play() }
         }
     }
 
@@ -89,6 +111,8 @@ final class StylePreviewPlayer: ObservableObject {
         shownKey = nil
         shownPlanID = nil
         isReady = false
+        isLoading = false
+        clock.clear()
     }
 
     private func install(_ item: AVPlayerItem, from start: Double, to end: Double) {
