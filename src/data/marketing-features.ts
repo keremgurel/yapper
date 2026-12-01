@@ -86,7 +86,7 @@ export const marketingFeatures: MarketingFeature[] = [
   {
     slug: "teleprompter-recorder",
     eyebrow: "Record",
-    title: "A teleprompter for Mac. Still sound like yourself.",
+    title: "A teleprompter for Mac and web. Still sound like yourself.",
     shortTitle: "Teleprompter recorder",
     description:
       "Record a talking-head video with your script in view. Set the teleprompter to your pace, choose your camera and microphone, and keep the take with your project.",
@@ -113,9 +113,9 @@ export const marketingFeatures: MarketingFeature[] = [
         description: "Review it and continue directly into the editor.",
       },
     ],
-    seoTitle: "Teleprompter for Mac with video recording",
+    seoTitle: "Teleprompter for Mac and Web with Video Recording",
     seoDescription:
-      "Record on your Mac with a scrolling teleprompter, adjustable pace and camera controls. Keep your script, take and edit together in Yapper Studio.",
+      "Record video with a scrolling teleprompter, adjustable pace and camera controls. Works on the web and as a desktop app for Mac. Mobile is coming soon.",
   },
   {
     slug: "transcript-video-editor",
