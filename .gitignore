@@ -75,3 +75,6 @@ scripts/chirpy-eval/results/
 
 # Advanced edit benchmark frames and runs (creator footage, never commit)
 /.advanced-edit-benchmark/
+
+# clerk configuration (can include secrets)
+/.clerk/

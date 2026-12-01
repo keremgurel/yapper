@@ -64,7 +64,7 @@ export const featureDetails: Record<string, FeatureDetail> = {
       {
         question: "Is this a free public teleprompter?",
         answer:
-          "The Mac teleprompter recorder is included in every Studio membership and the 7-day free trial. Recording does not use AI credits.",
+          "The Mac teleprompter recorder is included in every Studio membership and the 7-day free trial. Recording does not use AI credits. For a free teleprompter that needs no account, use the free online teleprompter on this site.",
       },
     ],
   },
