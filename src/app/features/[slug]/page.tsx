@@ -11,7 +11,7 @@ import {
   marketingFeatures,
 } from "@/data/marketing-features";
 import { featureDetails } from "@/data/feature-details";
-import { relatedFeatures } from "@/data/marketing-resources";
+import { featureFreeTools, relatedFeatures } from "@/data/marketing-resources";
 import { marketingMetadata } from "@/lib/marketing-metadata";
 import { SITE_URL, safeJsonLdStringify } from "@/lib/json-ld";
 
@@ -43,6 +43,7 @@ export default async function FeaturePage({
   const detail = featureDetails[slug];
   if (!feature || !detail) notFound();
   const related = relatedFeatures[slug] ?? [];
+  const freeTool = featureFreeTools[slug];
   return (
     <MarketingLayout>
       <script
@@ -147,6 +148,11 @@ export default async function FeaturePage({
                 {getMarketingFeature(relatedSlug)!.shortTitle}
               </Link>
             ))}
+            {freeTool ? (
+              <Link href={freeTool.href} className="marketing-text-link">
+                {freeTool.label}
+              </Link>
+            ) : null}
             <Link href="/" className="marketing-text-link">
               Explore the full Studio workflow
             </Link>

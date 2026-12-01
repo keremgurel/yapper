@@ -23,6 +23,7 @@ const columns = [
     title: "Resources",
     links: [
       ["Blog", "/blog"],
+      ["Free online teleprompter", "/teleprompter"],
       ["Content calendar", "/features/content-calendar"],
       ["Social publishing", "/features/social-publishing"],
     ],

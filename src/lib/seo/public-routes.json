@@ -103,5 +103,16 @@
   "/terms": {
     "product": "brand",
     "sources": ["src/app/terms/page.tsx"]
+  },
+  "/teleprompter": {
+    "product": "studio",
+    "sources": [
+      "src/app/teleprompter/page.tsx",
+      "src/components/teleprompter/free-teleprompter.tsx",
+      "src/components/teleprompter/free-teleprompter.module.css",
+      "src/components/teleprompter/use-camera-recorder.ts",
+      "src/data/free-teleprompter-content.ts",
+      "src/lib/teleprompter/free-tool.ts"
+    ]
   }
 }

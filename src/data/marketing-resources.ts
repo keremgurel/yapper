@@ -10,6 +10,15 @@ export const relatedFeatures: Record<string, string[]> = {
   "content-library": ["idea-capture", "content-calendar"],
 };
 
+/** Free tools that continue the same task as a feature page. */
+export const featureFreeTools: Record<string, { href: string; label: string }> =
+  {
+    "teleprompter-recorder": {
+      href: "/teleprompter",
+      label: "Free online teleprompter",
+    },
+  };
+
 export const speakingGuides = [
   {
     href: "/blog/how-to-practice-public-speaking-alone",

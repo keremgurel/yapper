@@ -6,7 +6,7 @@ export const SITEMAP_LASTMOD = {
   "/features": "2026-11-12",
   "/features/idea-capture": "2026-10-09",
   "/features/ai-script-writer": "2026-10-09",
-  "/features/teleprompter-recorder": "2026-10-09",
+  "/features/teleprompter-recorder": "2026-12-01",
   "/features/transcript-video-editor": "2026-10-09",
   "/features/automatic-captions": "2026-10-09",
   "/features/social-publishing": "2026-10-09",
@@ -16,4 +16,5 @@ export const SITEMAP_LASTMOD = {
   "/blog": "2026-10-09",
   "/privacy": "2026-09-07",
   "/terms": "2026-07-19",
+  "/teleprompter": "2026-12-01",
 } as const;
