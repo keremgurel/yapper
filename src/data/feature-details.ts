@@ -75,7 +75,7 @@ export const featureDetails: Record<string, FeatureDetail> = {
     explanation:
       "Start with one-click edit to remove silences and repeated attempts. Review the result, then use text-based video editing to select any words you want to cut. Keep the timeline for precise finishing and add captions before exporting.",
     availability:
-      "Editing uses Yapper Studio’s native Mac editor. A browser-only editor, Windows release, and mobile editor are not being offered here.",
+      "Yapper works on the web and as a desktop app. Editing runs in the Studio desktop app, which is on Mac today. A mobile editor is coming soon. Windows is not available yet.",
     questions: [
       {
         question: "Does deleting transcript text edit the video?",
@@ -95,7 +95,7 @@ export const featureDetails: Record<string, FeatureDetail> = {
     explanation:
       "Use the recording’s word timings to create captions. Choose their appearance and placement, then correct the names and specialist vocabulary that matter to your content with the personal dictionary.",
     availability:
-      "Caption styling and export happen in the native Mac editor. Always review transcription before publishing.",
+      "Caption styling and export happen in the Studio desktop app, which is on Mac today, and mobile is coming soon. Always review transcription before publishing.",
     questions: [
       {
         question: "Can I change how the captions look?",
