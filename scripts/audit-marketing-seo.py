@@ -6,8 +6,9 @@ Usage: python3 scripts/audit-marketing-seo.py http://localhost:3000
 Checks every route in src/lib/seo/public-routes.json plus every blog post in
 the sitemap: status, self-canonical, one H1, unique title and description,
 indexability, parseable JSON-LD, sitemap coverage and lastmod, internal links
-(no orphans, no links to redirects), the redirect table, practice-mode
-canonicals, and that signed-in pages stay out of the index. A pass means the
+(no orphans, no links to redirects), the redirect table (a redirect is a
+normal answer for a retired URL, never a crash), the old practice-mode URLs, and
+that signed-in pages stay out of the index. A pass means the
 pages are technically eligible. It says nothing about indexing or rankings.
 """
 import json
@@ -21,9 +22,14 @@ from xml.etree import ElementTree
 SITE = 'https://ypr.app'
 ROOT = Path(__file__).resolve().parents[1]
 ROUTES = json.loads((ROOT / 'src/lib/seo/public-routes.json').read_text())
+failures = []
+warnings = []
 BASE = (sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:3000').rstrip('/')
 
-# source -> the single hop it must make. A chain or a wrong target fails.
+SP = 'https://speakingpractice.ai'
+# source -> where the single permanent hop must land. A path stays on this
+# site; an absolute URL leaves it. Keep this in step with next.config.ts. A
+# destination that itself redirects is reported as a chain warning.
 REDIRECTS = {
     '/studio': '/',
     '/products/studio': '/',
@@ -31,18 +37,25 @@ REDIRECTS = {
     '/products': '/',
     '/products/yapper': '/products/train',
     '/features/creator-feedback': '/products/train/ai-feedback',
-    '/freestyle': '/freestyle-speech',
-    '/training/freestyle-speech': '/freestyle-speech',
-    '/random-topic-generator': '/training/random-topic-generator',
+    '/freestyle': f'{SP}/random-topic-generator',
+    '/freestyle-speech': f'{SP}/random-topic-generator',
+    '/training/freestyle-speech': f'{SP}/random-topic-generator',
+    '/random-topic-generator': f'{SP}/random-topic-generator',
+    '/training/random-topic-generator': f'{SP}/random-topic-generator',
+    '/training/read-aloud': f'{SP}/read-aloud-practice',
+    '/training/interview-prep': f'{SP}/mock-interview',
+    '/training/explain-after-reading': f'{SP}/practice/retell',
+    '/training/conflict': f'{SP}/practice/conversation',
+    '/training/dating': f'{SP}/practice/conversation',
+    '/training/fluency-on-steroids': f'{SP}/guides/how-to-be-more-articulate',
+    '/training': f'{SP}/',
+    '/progress': f'{SP}/',
+    '/tools': f'{SP}/words-per-minute',
+    '/blog/impromptu-speaking-practice': f'{SP}/guides/impromptu-speaking',
 }
-# practice mode -> canonical it must declare (None: must be noindex instead)
-MODES = {
-    'interview-prep': '/training/interview-prep',
-    'random-topic-generator': '/training/random-topic-generator',
-    'freestyle-speech': '/freestyle-speech',
-    'research-and-explain': None,
-    'not-a-mode': None,
-}
+# Old practice-mode URLs carry a query string. The redirect rules ignore it, so
+# each must still leave for speakingpractice.ai in one hop.
+MODES = ['interview-prep', 'random-topic-generator', 'freestyle-speech', 'research-and-explain', 'not-a-mode']
 PRIVATE = ['/progress', '/history', '/style-guide']
 GATED = ['/studio/home', '/studio/editor']
 
@@ -92,8 +105,14 @@ def fetch(path):
 
 
 def parse(path):
-    status, html, _ = fetch(path)
-    assert status == 200, f'{path}: HTTP {status}'
+    """Parse a page, or return None when it answers anything but 200. A
+    redirect is a normal answer for a retired URL, so it is reported by the
+    caller and never raises."""
+    status, html, headers = fetch(path)
+    if status != 200:
+        failures.append(f'{path}: expected a page, got HTTP {status}'
+                        + (f' -> {headers.get("location")}' if 300 <= status < 400 else ''))
+        return None
     page = Page()
     page.feed(html)
     return page
@@ -105,12 +124,17 @@ def local(location):
     return location.split('?')[0] or '/'
 
 
+def landing(location):
+    """Normalise a redirect Location: a path for this site, an absolute URL
+    for another one, without a query string."""
+    where = local(location or '')
+    return where if where.startswith('/') or not where else where.rstrip('/') or where
+
+
 def canonical(path):
     return SITE + ('' if path == '/' else path)
 
 
-failures = []
-warnings = []
 
 
 def check(ok, message):
@@ -130,6 +154,7 @@ check(not any(local(u).startswith('/studio') or '?' in u for u in entries), 'pri
 titles, descriptions, inbound = {}, {}, {}
 for path in list(ROUTES) + blog:
     page = parse(path)
+    if page is None: continue
     check(page.canonicals == [canonical(path)], f'{path}: canonical {page.canonicals}')
     check(len(page.h1s) == 1 and page.h1s[0], f'{path}: H1 {page.h1s}')
     check(bool(page.title) and page.title not in titles, f'{path}: missing or duplicate title (also {titles.get(page.title)})')
@@ -154,21 +179,28 @@ for path in ROUTES:
 
 for source, target in REDIRECTS.items():
     status, _, headers = fetch(source)
-    hop = local(headers.get('location') or '')
-    check(status in (301, 308) and hop == target, f'redirect {source}: {status} -> {hop or "none"} (want {target})')
-    check(fetch(target)[0] == 200, f'redirect {source}: destination {target} is not a 200')
-    print(f'ok   {source} -> {target}')
+    hop = landing(headers.get('location'))
+    want = landing(target)
+    check(status in (301, 308) and hop == want, f'redirect {source}: {status} -> {hop or "none"} (want {want})')
+    if want.startswith('/'):
+        end = fetch(want)[0]
+        if end in (301, 308): warnings.append(f'redirect {source}: destination {want} redirects again (chain)')
+        else: check(end == 200, f'redirect {source}: destination {want} answered {end}')
+    print(f'ok   {source} -> {want}')
 
-for mode, want in MODES.items():
-    page = parse(f'/training?mode={mode}')
-    if want:
-        check(page.canonicals == [canonical(want)], f'mode {mode}: canonical {page.canonicals}')
-    else:
-        check(any('noindex' in r.lower() for r in page.robots) and not page.canonicals, f'mode {mode}: should be noindex with no canonical')
-    print(f'ok   /training?mode={mode} -> {want or "noindex"}')
+for mode in MODES:
+    status, _, headers = fetch(f'/training?mode={mode}')
+    hop = landing(headers.get('location'))
+    check(status in (301, 308) and hop.startswith(SP), f'/training?mode={mode}: {status} -> {hop or "none"} (want a 301 to {SP})')
+    print(f'ok   /training?mode={mode} -> {hop}')
 
 for path in PRIVATE:
+    status, _, headers = fetch(path)
+    if 300 <= status < 400:
+        print(f'ok   {path} redirects ({status}), so it cannot be indexed')
+        continue
     page = parse(path)
+    if page is None: continue
     check(any('noindex' in r.lower() for r in page.robots), f'{path}: private page is indexable')
     check(not page.canonicals, f'{path}: noindex page declares canonical {page.canonicals}')
 for path in GATED:

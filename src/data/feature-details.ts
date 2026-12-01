@@ -54,17 +54,18 @@ export const featureDetails: Record<string, FeatureDetail> = {
     explanation:
       "Bring the script into the recorder and choose a readable text size and scroll pace. Check the camera and microphone before a take, then keep the recording with the project you are making.",
     availability:
-      "Recording and editing use the native Mac app. Camera and microphone access require your permission. A mobile app with teleprompter recording, scan-to-phone handoff and the full Studio editor is coming soon. Windows is not available yet.",
+      "Yapper works on the web and as a desktop app. The Studio teleprompter recorder runs in the desktop app, which is on Mac today, and the free online teleprompter works in any browser. Camera and microphone access require your permission. A mobile app with teleprompter recording, scan-to-phone handoff and the full Studio editor is coming soon. Windows is not available yet.",
     questions: [
       {
-        question: "How do I read a teleprompter naturally on my Mac?",
+        question:
+          "How do I read a teleprompter naturally on my Mac or in a browser?",
         answer:
           "Write in short sentences you would actually say, or use key talking points. Adjust the scroll speed and text size before recording, then do a short test take. Leave room for pauses instead of trying to keep up with a dense script.",
       },
       {
         question: "Is this a free public teleprompter?",
         answer:
-          "The Mac teleprompter recorder is included in every Studio membership and the 7-day free trial. Recording does not use AI credits. For a free teleprompter that needs no account, use the free online teleprompter on this site.",
+          "The Studio teleprompter recorder, in the desktop app on Mac today, is included in every Studio membership and the 7-day free trial. Recording does not use AI credits. For a free teleprompter that needs no account, use the free online teleprompter on this site.",
       },
     ],
   },
