@@ -86,6 +86,7 @@ describe("styleCatalog", () => {
     const shelves = styleCatalog();
     expect(shelves.map((shelf) => shelf.id)).toEqual([
       "captions",
+      "hooks",
       "layouts",
       "splits",
       "cards",
@@ -93,7 +94,7 @@ describe("styleCatalog", () => {
       "covers",
     ]);
     expect(JSON.parse(JSON.stringify(shelves))).toEqual(shelves);
-    expect(shelves[2].styles[0].poster).toBe(
+    expect(shelves[3].styles[0].poster).toBe(
       "/style-previews/splits.speaker-below.jpg",
     );
   });
