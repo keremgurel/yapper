@@ -38,3 +38,22 @@ export function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
 export const easeOutSettle = cubicBezier(0.22, 1, 0.36, 1);
 
 export const easeInCubic = (t: number): number => clamp01(t) ** 3;
+
+/** Overshoots about 8% and settles: a card lifting into place. */
+export const easeOvershoot = cubicBezier(0.34, 1.45, 0.64, 1);
+
+/** Progress through a window that starts at `start` and lasts `duration`, eased, held at the ends. */
+export const ramp = (
+  at: number,
+  start: number,
+  duration: number,
+  ease: (t: number) => number = easeOutSettle,
+): number => ease(clamp01((at - start) / Math.max(1e-6, duration)));
+
+/** When item `index` of `count` starts inside `span`, spread by an easing curve. */
+export const stagger = (
+  index: number,
+  count: number,
+  span: number,
+  ease: (t: number) => number = clamp01,
+): number => (count <= 1 ? 0 : ease(index / (count - 1)) * span);

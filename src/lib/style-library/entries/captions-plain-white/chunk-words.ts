@@ -6,6 +6,13 @@ export interface CaptionChunk {
   end: number;
 }
 
+/** A caption with its words kept, for looks that animate word by word. */
+export interface TimedCaptionChunk {
+  words: TimedWord[];
+  start: number;
+  end: number;
+}
+
 /** A pause this long ends the caption instead of holding it until the next word. */
 const PAUSE_S = 0.7;
 const SENTENCE_END = /[.!?]["')\]]?$/;
@@ -23,7 +30,19 @@ export function chunkWords(
   words: readonly TimedWord[],
   maxWords: number,
 ): CaptionChunk[] {
-  const chunks: CaptionChunk[] = [];
+  return chunkTimedWords(words, maxWords).map((chunk) => ({
+    text: chunk.words.map((w) => w.text).join(" "),
+    start: chunk.start,
+    end: chunk.end,
+  }));
+}
+
+/** The same grouping as `chunkWords`, keeping each word's timing and dropping its sentence punctuation. */
+export function chunkTimedWords(
+  words: readonly TimedWord[],
+  maxWords: number,
+): TimedCaptionChunk[] {
+  const chunks: TimedCaptionChunk[] = [];
   let open: TimedWord[] = [];
 
   words.forEach((word, index) => {
@@ -39,7 +58,7 @@ export function chunkWords(
       return;
     }
     chunks.push({
-      text: open.map((w) => bare(w.text)).join(" "),
+      words: open.map((w) => ({ ...w, text: bare(w.text) })),
       start: open[0].start,
       end: pauseAfter || !next ? word.end : next.start,
     });

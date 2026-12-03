@@ -26,16 +26,29 @@ The blocks today:
 | Id                     | What it is                                                                                      | Where its defaults come from                   |
 | ---------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------- |
 | `captions.plain-white` | Two or three heavy white words at a time                                                        | Ep. 15                                         |
+| `captions.blur-slide`  | Each word rises out of soft focus the moment it is said                                         | video-shotcraft `blur-slide`                   |
+| `hooks.flying-words`   | The take darkens, the hook holds in the middle, keywords fly past the camera                    | video-shotcraft `flying-words`                 |
 | `layouts.full-frame`   | The take on the whole frame, optional punch-in                                                  | Not measured                                   |
 | `splits.speaker-below` | The speaker as a card at the bottom, aspect kept, a visual above                                | Ep. 15                                         |
 | `splits.half-and-half` | The camera fills the bottom half, cropped to fit, and the top half is one open area             | Kerem's description. No reference measured yet |
 | `cards.smoked-glass`   | A dark glass card with a number on it                                                           | Ep. 15                                         |
+| `cards.card-stack`     | A short list dealt up as cards, stacked, fanned, the middle card lifted                         | video-shotcraft `card-stack`                   |
 | `overlays.media`       | A screenshot, picture or clip. Fills a slot, covers the frame, or floats whole over the speaker | Ep. 15 for the floating case                   |
 | `covers.series`        | The cover every episode of a series shares                                                      | Ep. 15, measured off Ep. 9                     |
 
 Both splits share one set of backdrop options (`shared/backdrop/`): blurred take, dotted grid, flat colour, your image, your video. "Change the background" is the same edit whichever split is on screen.
 
 Lengths are pixels on a 1080 x 1920 frame. `DesignFrame` scales that frame to the real output, so the measured values from a reference stay in the code as they were measured. Colours accept a hex value or a brand token (`brand.primary`), resolved with the palette code the overlay scenes use (`src/lib/studio/scene/scene-colors.ts`).
+
+### Recipes ported from video-shotcraft
+
+Three blocks are ports of motion recipes from [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) (Apache-2.0, read at commit `4f1fa2d`, December 3, 2026). Each recipe there is a card with exact timings and a Remotion demo. The ports keep the card's numbers (frames at 30 fps, spring damping and stiffness, offsets, the shared ease-out, which is the same curve as our `easeOutSettle`) and change what a 16:9 promo needed and a 9:16 talking head does not. Each entry's `rules` say what was kept and what changed. The recipes' code was rewritten against `useStyleClock`; nothing from Remotion is imported, and `runtime/spring.ts` solves Remotion's spring in closed form so the springs feel the same.
+
+What changed for the vertical frame: blur-slide's rise and blur became fractions of the type size and run per caption word as it is spoken. The flying-words tunnel stands upright, sits on a darkened take, and its words dim near the hook. Card-stack fans at most seven cards with a step that shrinks to stay in frame, lifts its middle card, sits on the chest instead of the middle of the frame, and drops the recipe's camera push, which would move the speaker too.
+
+The blur-slide entrance is shared (`shared/blur-rise.ts`, `shared/RisingWords.tsx`), so any title can use it. Other cards in that repository worth porting next are in its `typography` and `ui-entrance` folders.
+
+None of the three is in a template yet, so the Mac editor does not show them. Captions there come from the project caption style, which has no per-word entrance, and drawn cards and hooks wait on the React overlay host described under "Marketplace items".
 
 ## Templates
 
