@@ -12,13 +12,19 @@ struct ProjectsHomeView: View {
     @State private var listings: [ProjectListing] = []
     @State private var loaded = false
     @State private var isDropTargeted = false
+    @State private var isSelecting = false
+    @State private var selectedIDs: Set<UUID> = []
+    @State private var pendingTrash: [ProjectListing] = []
+    @State private var showsTrashConfirmation = false
+    @State private var isTrashing = false
 
     private let columns = [GridItem(.adaptive(minimum: 168, maximum: 220), spacing: 16, alignment: .top)]
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                header
+                header.disabled(isTrashing)
+                if isSelecting { selectionBar }
                 HStack(spacing: 6) {
                     ProjectStorageSummary(listings: listings)
                     ProjectsFolderLink(openStorage: openStorage)
@@ -34,12 +40,16 @@ struct ProjectsHomeView: View {
                             ProjectCard(
                                 listing: listing,
                                 isOpen: navigation.currentPackage == listing.package,
+                                isSelecting: isSelecting,
+                                isSelected: selectedIDs.contains(listing.summary.id),
+                                onToggleSelection: { toggleSelection(listing.summary.id) },
                                 onOpen: { Task { await session.performAppAction(ProjectOpenInput(projectID: listing.summary.id)) } },
                                 onRename: { rename(listing) },
                                 onDuplicate: { Task { await session.performAppAction(ProjectDuplicateInput(projectID: listing.summary.id)) } },
                                 onReveal: { ProjectPanels.revealInFinder(listing.package) },
                                 onTrash: { Task { await session.performAppAction(ProjectTrashInput(projectID: listing.summary.id)) } }
                             )
+                            .disabled(isTrashing)
                         }
                     }
                 }
@@ -58,6 +68,7 @@ struct ProjectsHomeView: View {
             }
         }
         .onDrop(of: [.fileURL], isTargeted: $isDropTargeted) { providers in
+            guard !isTrashing else { return false }
             Task {
                 let urls = await DroppedFiles.urls(from: providers)
                     .filter { UTType(filenameExtension: $0.pathExtension)?.conforms(to: .movie) ?? false }
@@ -66,6 +77,20 @@ struct ProjectsHomeView: View {
             return true
         }
         .task(id: "\(navigation.libraryVersion)|\(monitor.generation)") { await reload() }
+        .alert(trashConfirmation.title, isPresented: $showsTrashConfirmation) {
+            Button(trashConfirmation.confirmLabel, role: .destructive) {
+                let ids = pendingTrash.map(\.summary.id)
+                isTrashing = true
+                Task {
+                    _ = await session.performAppAction(ProjectTrashManyInput(projectIDs: ids))
+                    await reload()
+                    isTrashing = false
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text(trashConfirmation.detail)
+        }
     }
 
     private var header: some View {
@@ -78,6 +103,13 @@ struct ProjectsHomeView: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
+            if !listings.isEmpty {
+                Button(isSelecting ? "Done" : "Select") {
+                    isSelecting.toggle()
+                    selectedIDs.removeAll()
+                }
+                .buttonStyle(EditorSecondaryButtonStyle(size: .small))
+            }
             if navigation.currentPackage != nil {
                 Button("Back to editor") { session.hideProjectsHome() }
                     .buttonStyle(EditorSecondaryButtonStyle(size: .small))
@@ -98,6 +130,39 @@ struct ProjectsHomeView: View {
             .disabled(monitor.status(of: .editorProjects) != .available || navigation.isMovingProjects)
             .help(monitor.status(of: .editorProjects) == .available ? "" : "Plug the drive back in, or choose another folder in Storage, to make a project.")
         }
+    }
+
+    private var selectedProjects: [ProjectListing] {
+        listings.filter { selectedIDs.contains($0.summary.id) }
+    }
+
+    private var trashConfirmation: AppActionConfirmation {
+        .trashProjects(pendingTrash)
+    }
+
+    private var selectionBar: some View {
+        HStack(spacing: 12) {
+            Text("\(selectedIDs.count) selected")
+                .font(.studioBodyStrong)
+            Button(selectedIDs.count == listings.count ? "Deselect all" : "Select all") {
+                selectedIDs = selectedIDs.count == listings.count ? [] : Set(listings.map(\.summary.id))
+            }
+            .buttonStyle(EditorSecondaryButtonStyle(size: .small))
+            Spacer()
+            Button(role: .destructive) {
+                pendingTrash = selectedProjects
+                showsTrashConfirmation = true
+            } label: {
+                Label(isTrashing ? "Moving to Trash…" : "Move to Trash (\(selectedIDs.count))", systemImage: "trash")
+            }
+            .buttonStyle(EditorSecondaryButtonStyle(size: .small))
+            .disabled(selectedIDs.isEmpty)
+        }
+        .disabled(isTrashing || navigation.isMovingProjects || monitor.status(of: .editorProjects) != .available)
+    }
+
+    private func toggleSelection(_ id: UUID) {
+        if !selectedIDs.insert(id).inserted { selectedIDs.remove(id) }
     }
 
     private var emptyState: some View {
@@ -129,7 +194,11 @@ struct ProjectsHomeView: View {
     }
 
     private func reload() async {
-        listings = (try? await session.library.listings()) ?? []
-        loaded = true
+        do {
+            listings = try await session.library.listings()
+            selectedIDs.formIntersection(listings.map(\.summary.id))
+            if listings.isEmpty { isSelecting = false }
+            loaded = true
+        } catch { session.show(error) }
     }
 }

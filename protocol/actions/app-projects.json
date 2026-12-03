@@ -42,6 +42,15 @@
       "effect": "destructive",
       "confirm": true,
       "requiresRebuild": false
+    },
+    {
+      "id": "app.projects.trashMany",
+      "symbol": "projectTrashMany",
+      "input": "ProjectTrashManyInput",
+      "description": "Move selected projects from projectLibrary to the Finder Trash in one request. The creator confirms the full selection first.",
+      "effect": "destructive",
+      "confirm": true,
+      "requiresRebuild": false
     }
   ],
   "$defs": {
@@ -99,6 +108,21 @@
         "projectID": {
           "type": "string",
           "format": "uuid"
+        }
+      }
+    },
+    "ProjectTrashManyInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["projectIDs"],
+      "properties": {
+        "projectIDs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
         }
       }
     }

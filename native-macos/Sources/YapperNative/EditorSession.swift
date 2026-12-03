@@ -218,7 +218,7 @@ final class EditorSession: ObservableObject {
     /// Where the open project is saved. Swapped when another project is opened;
     /// see `EditorSession+Projects`.
     var store: any ProjectPersisting
-    let library = ProjectLibrary.shared
+    let library: ProjectLibrary
     let projectNavigation = ProjectNavigationState()
     let waveformService = WaveformService()
     private let thumbnailService = ThumbnailService()
@@ -291,6 +291,7 @@ final class EditorSession: ObservableObject {
 
     init(
         store: (any ProjectPersisting)? = nil,
+        library: ProjectLibrary = .shared,
         overlayPlacementService: any OverlayPlacementPlanning = OverlayPlacementService(),
         transcriptionRunner: TranscriptionRunner? = nil,
         exportRunner: @escaping NativeExportRunner = { project, url, progress in
@@ -302,6 +303,7 @@ final class EditorSession: ObservableObject {
     ) {
         let restoresProjectLibrary = store == nil
         self.store = store ?? ProjectStore.shared
+        self.library = library
         self.overlayPlacementService = overlayPlacementService
         self.transcriptionRunner = transcriptionRunner
         self.exportRunner = exportRunner

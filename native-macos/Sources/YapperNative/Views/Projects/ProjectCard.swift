@@ -1,10 +1,14 @@
 import SwiftUI
 
 /// One project in the grid: its poster, its name, how long it is and when it
-/// was last touched. The card opens it; everything else is in the context menu.
+/// was last touched. In selection mode the card toggles its checkmark; otherwise
+/// it opens the project and exposes the other actions in its context menu.
 struct ProjectCard: View {
     let listing: ProjectListing
     let isOpen: Bool
+    var isSelecting = false
+    var isSelected = false
+    var onToggleSelection: () -> Void = {}
     let onOpen: () -> Void
     let onRename: () -> Void
     let onDuplicate: () -> Void
@@ -24,14 +28,24 @@ struct ProjectCard: View {
     }
 
     var body: some View {
-        Button(action: onOpen) {
+        Button(action: isSelecting ? onToggleSelection : onOpen) {
             VStack(alignment: .leading, spacing: 8) {
                 ProjectPosterView(listing: listing)
                     .aspectRatio(9 / 16, contentMode: .fit)
                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     .overlay {
                         RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .stroke(isOpen ? Color.yapperOrange : Color.studioLine, lineWidth: isOpen ? 2 : 1)
+                            .stroke(isSelected || (!isSelecting && isOpen) ? Color.yapperOrange : Color.studioLine,
+                                    lineWidth: isSelected || (!isSelecting && isOpen) ? 2 : 1)
+                    }
+                    .overlay(alignment: .topLeading) {
+                        if isSelecting {
+                            Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                                .font(.system(size: 23, weight: .semibold))
+                                .foregroundStyle(isSelected ? Color.yapperOrange : .white)
+                                .background(.black.opacity(0.65), in: Circle())
+                                .padding(10)
+                        }
                     }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(listing.summary.name)
@@ -50,18 +64,24 @@ struct ProjectCard: View {
         .buttonStyle(.studioPlain)
         .clickableCursor()
         .contextMenu {
-            Button("Open") { onOpen() }
-            Button("Rename") { onRename() }
-            Button("Duplicate") { onDuplicate() }
-            Divider()
-            Button("Show in Finder") { onReveal() }
-            Divider()
-            Button("Move to Trash", role: .destructive) { onTrash() }
+            if isSelecting {
+                Button(isSelected ? "Deselect" : "Select") { onToggleSelection() }
+            } else {
+                Button("Open") { onOpen() }
+                Button("Rename") { onRename() }
+                Button("Duplicate") { onDuplicate() }
+                Divider()
+                Button("Show in Finder") { onReveal() }
+                Divider()
+                Button("Move to Trash", role: .destructive) { onTrash() }
+            }
         }
         .task(id: listing) {
             let url = listing.package.url
             storedBytes = await Task.detached(priority: .utility) { ProjectDiskUsage.bytes(in: url) }.value
         }
         .accessibilityLabel("\(listing.summary.name), \(duration)")
+        .accessibilityValue(isSelecting ? (isSelected ? "Selected" : "Not selected") : (isOpen ? "Open" : ""))
+        .accessibilityHint(isSelecting ? "Toggle project selection" : "Open project")
     }
 }

@@ -54,10 +54,56 @@ extension AppActionRegistry {
             return session.projectReceipt("project.trashed", from: listing.summary.name, to: "Trash",
                 message: deferred ? "Moving “\(listing.summary.name)” to the Trash." : "Moved “\(listing.summary.name)” to the Trash.")
         }
+        registerApp(ProjectTrashManyInput.self, confirmation: { session, input in
+            .trashProjects(try await session.libraryProjects(input.projectIDs))
+        }) { session, input in
+            let listings = try await session.libraryProjects(input.projectIDs)
+            try session.validateProjectsForTrash(listings)
+            let deferred = await session.changeProjectsAfterAssistantTurn {
+                do {
+                    // Recheck the full selection after waiting for Chirpy.
+                    try session.validateProjectsForTrash(listings)
+                    for listing in listings {
+                        guard await session.trashProject(listing.package) else {
+                            throw AppActionError(session.errorMessage ?? session.statusMessage)
+                        }
+                    }
+                } catch { session.show(error) }
+            }
+            let count = "\(listings.count) \(listings.count == 1 ? "project" : "projects")"
+            return AppActionMutation(
+                message: deferred ? "Moving \(count) to the Trash." : "Moved \(count) to the Trash.",
+                changes: listings.map { .init(targetID: $0.summary.id, property: "project.trashed", before: $0.summary.name, after: "Trash") })
+        }
     }
 }
 
 extension EditorSession {
+    /// Resolve the entire selection before moving anything. Ignore repeated IDs.
+    func libraryProjects(_ ids: [UUID]) async throws -> [ProjectListing] {
+        guard !ids.isEmpty else { throw AppActionError("Select at least one project.") }
+        var seen: Set<UUID> = []
+        var listings: [ProjectListing] = []
+        for id in ids where seen.insert(id).inserted {
+            listings.append(try await libraryProject(id))
+        }
+        return listings
+    }
+
+    func validateProjectsForTrash(_ listings: [ProjectListing]) throws {
+        guard !projectNavigation.isMovingProjects else {
+            throw AppActionError("Wait for your projects to finish moving.")
+        }
+        for listing in listings {
+            if exportJobs.isReadingSources(projectID: listing.summary.id) {
+                throw AppActionError(Self.trashRefusal)
+            }
+            if PosterProjectSync.shared.isUploading(projectID: listing.summary.id) {
+                throw AppActionError("Wait for “\(listing.summary.name)” to finish uploading before moving it to Trash.")
+            }
+        }
+    }
+
     /// By ID: the same folder can be listed under two spellings of its path.
     func isOpen(_ listing: ProjectListing) -> Bool {
         projectNavigation.currentPackage != nil && listing.summary.id == project.id
@@ -90,5 +136,14 @@ extension EditorSession {
     func projectReceipt(_ property: String, from before: String, to after: String, message: String) -> AppActionMutation {
         AppActionMutation(message: message,
             changes: [.init(targetID: project.id, property: property, before: before, after: after)])
+    }
+}
+
+extension AppActionConfirmation {
+    static func trashProjects(_ listings: [ProjectListing]) -> Self {
+        Self(title: "Move \(listings.count) selected \(listings.count == 1 ? "project" : "projects") to the Trash?",
+             detail: listings.map { "• \($0.summary.name)" }.joined(separator: "\n")
+                + "\n\nYou can put them back from the Trash in Finder.",
+             confirmLabel: "Move to Trash")
     }
 }
