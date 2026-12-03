@@ -180,6 +180,31 @@ struct StyleTemplateActionTests {
         #expect(session.project.overlays?.count == 1)
     }
 
+    /// "Put me on top" after "a red background": Chirpy re-lays the same look
+    /// with one switch changed, and the background the creator chose stays.
+    @Test func flippingASwitchKeepsTheChosenBackground() async throws {
+        let (project, root) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let session = await session(project)
+        _ = try await run(StyleApplyInput(templateID: "half-and-half", at: nil, until: nil, topMediaID: nil), in: session)
+        let span = try #require(session.project.resolvedLayoutSpans.first)
+        let colored = try await run(StyleBackgroundInput(spanID: span.id, kind: .color, color: "#AA2222", mediaID: nil, gradientID: nil), in: session)
+        #expect(colored.status == .applied, "\(colored.message)")
+        let chosen = try #require(session.project.resolvedLayoutSpans.first?.background)
+
+        let flipped = try await run(StyleApplyInput(templateID: "half-and-half", at: nil, until: nil, topMediaID: nil,
+                                                    settings: [StyleSettingInput(option: "cameraSide", value: "top")]), in: session)
+        #expect(flipped.status == .applied, "\(flipped.message)")
+        let after = try #require(session.project.resolvedLayoutSpans.first)
+        #expect(after.background == chosen)
+        #expect(after.templateSettings?["cameraSide"] == "top")
+
+        // Asking for the backdrop switch itself still changes it.
+        _ = try await run(StyleApplyInput(templateID: "half-and-half", at: nil, until: nil, topMediaID: nil,
+                                          settings: [StyleSettingInput(option: "backdrop", value: "dots")]), in: session)
+        #expect(session.project.resolvedLayoutSpans.first?.background != chosen)
+    }
+
     /// "Split screen when I talk about signups": Chirpy offers cards, the
     /// reply carries them, and tapping one lays the split on those words.
     @Test func chirpyOffersCardsAndATapApplies() async throws {
