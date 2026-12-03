@@ -27,7 +27,7 @@ struct AssistantComposer: View {
     /// The example it shows when empty. An overlay one, because overlays are
     /// the hardest thing to ask for in words — but nothing here refuses a
     /// sentence about anything else the editor can do.
-    static let placeholder = "Show @01-hook.png while I say what the video is about"
+    static let placeholder = "/half-and-half with @01-hook.png on top while I say what the video is about"
     static let studioPlaceholder = "Add context, change my Brain, or create an idea…"
 
     private var isEmpty: Bool {

@@ -179,3 +179,21 @@ private actor SnapshotStore: ProjectPersisting {
     func load() async throws -> EditorProject? { nil }
     func save(_: EditorProject) async throws {}
 }
+
+extension PanelSnapshotTests {
+    /// The list a `/` opens in Chirpy's box: every look, the first one picked.
+    @Test func writeTheRecipeList() async throws {
+        guard let folder = Self.folder else { return }
+        let recipes = RecipeSlash.suggestions(StyleTemplateCatalog.bundled.templates, query: "")
+        for dark in [true, false] {
+            try await ViewSnapshot.write(
+                RecipeSuggestionList(recipes: recipes, active: 1, availableHeight: 420, onPick: { _ in }, onHover: { _ in })
+                    .padding(10)
+                    .background(Color.panelBackground),
+                size: CGSize(width: 420, height: 440),
+                dark: dark,
+                to: folder.appending(path: "recipe-list-\(dark ? "dark" : "light").png")
+            )
+        }
+    }
+}

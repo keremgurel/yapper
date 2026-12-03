@@ -50,6 +50,18 @@ The blur-slide entrance is shared (`shared/blur-rise.ts`, `shared/RisingWords.ts
 
 None of the three is in a template yet, so the Mac editor does not show them. Captions there come from the project caption style, which has no per-word entrance, and drawn cards and hooks wait on the React overlay host described under "Marketplace items".
 
+## Recipes in Chirpy
+
+Decided December 3, 2026: a look is a recipe, used and changed through Chirpy, not a panel of settings. Kerem's reasoning: every look grew its own knobs and the Styles tab got confusing, while asking Claude for a look in words had no such limit.
+
+Typing `/` in Chirpy's box opens the looks the way `/` opens skills in Claude (`RecipeSlash`, `RecipeQuery`, `RecipeSuggestionList`). Accepting one writes `/half-and-half ` into the message. A `/` only counts at the start of the text or after a space, and ends at the next space, since ids never contain one. Files keep `@`.
+
+When the message is sent, every look named with `/` anywhere in what the creator has said so far goes to the planner as `context.recipes` (`RecipeContext`): id, name, what it does, its shelf and its switches. With the Styles tab or a timeline block on a stretch, `context.focusedLayoutSpanID` says which one "this part" means. The planner's system prompt applies a named recipe with `editor.styles.apply` instead of offering cards, then makes the changes described on top of it with the layout, background, caption and overlay actions. A later "instead of the grid put @beach.jpg behind it" edits the stretch already laid out.
+
+What went: the Styles tab's settings for the look on screen (box list, box controls, background, timing, colour well) and the style browser's switches and corner picker. What stayed: the line of looks (a click still applies one at the playhead), the browser for looking at them properly, now with an Ask Chirpy button that starts a message with the look named, the timeline block, the Add clip chip, and dragging boxes on the preview. The Styles tab shows the look on screen with what its boxes hold, and a Change with Chirpy button.
+
+Only looks the Mac editor can draw are offered today, which means the templates. The React blocks (the ported blur-slide captions, flying-words hook and card stack) need the web view overlay host described under "Marketplace items" before Chirpy can apply them.
+
 ## Templates
 
 A template (`templates/template.ts`) is plain JSON: an ordered list of layers, each holding one block, and blocks hold more blocks in their slots.

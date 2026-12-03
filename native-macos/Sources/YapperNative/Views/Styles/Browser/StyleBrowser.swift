@@ -11,9 +11,6 @@ struct StyleBrowser: View {
     var openOn: String?
     @State private var filter = StyleBrowserFilter()
     @State private var pickedID: String?
-    /// Switches changed in the browser, per look, so going back to a look
-    /// finds them as they were left.
-    @State private var changedSettings: [String: [String: String]] = [:]
     @StateObject private var hoverPreview = StylePreviewPlayer()
     @StateObject private var pickedPreview = StylePreviewPlayer()
 
@@ -47,15 +44,16 @@ struct StyleBrowser: View {
                     Rectangle().fill(Color.studioLine).frame(width: 1)
                     StyleBrowserDetail(
                         session: session, plan: picked, offer: offer, preview: pickedPreview,
-                        settings: picked.defaultSettings.merging(changedSettings[picked.id] ?? [:]) { _, changed in changed },
-                        change: { option, value in changedSettings[picked.id, default: [:]][option] = value }
-                    ) {
-                        // The picked look as it is at the press, not at this
-                        // draw: Return reaches the button through a shortcut
-                        // SwiftUI keeps from an earlier draw, and that one
-                        // re-applied the look the browser opened on.
-                        if let pickedID { use(pickedID) }
-                    }
+                        settings: settingsOnScreen(for: picked),
+                        use: {
+                            // The picked look as it is at the press, not at this
+                            // draw: Return reaches the button through a shortcut
+                            // SwiftUI keeps from an earlier draw, and that one
+                            // re-applied the look the browser opened on.
+                            if let pickedID { use(pickedID) }
+                        },
+                        mention: { if let pickedID { mention(pickedID) } }
+                    )
                 }
             }
         }
@@ -67,10 +65,6 @@ struct StyleBrowser: View {
             // Open on the look already on screen, so the first thing seen is
             // where the creator is now.
             pickedID = session.focusedLayoutSpan?.templateID ?? openOn ?? plans.first?.id
-            // With the switches it was put on with.
-            if let span = session.focusedLayoutSpan, let settings = span.templateSettings {
-                changedSettings[span.templateID] = settings
-            }
         }
         .onDisappear {
             hoverPreview.stop()
@@ -83,15 +77,27 @@ struct StyleBrowser: View {
         pickedID = id
     }
 
+    /// The look on screen keeps the switches Chirpy put it on with; any other
+    /// look is shown as it comes. Changing a look is a sentence to Chirpy, not
+    /// a control here.
+    private func settingsOnScreen(for plan: StyleTemplatePlan) -> [String: String] {
+        guard let span = session.focusedLayoutSpan, span.templateID == plan.id,
+              let settings = span.templateSettings else { return plan.defaultSettings }
+        return plan.defaultSettings.merging(settings) { _, kept in kept }
+    }
+
     private func use(_ id: String) {
-        // Only what differs from the look as it comes, so the action says
-        // what was changed.
-        let plan = plans.first { $0.id == id }
-        let settings = (changedSettings[id] ?? [:]).filter { plan?.defaultSettings[$0.key] != $0.value }
         Task {
-            await session.applyStyleAtPlayhead(id, settings: settings)
+            await session.applyStyleAtPlayhead(id)
             close()
         }
+    }
+
+    /// Closes the browser and starts a message to Chirpy with the look named,
+    /// so what comes next ("but with my face on the left") is typed, not set.
+    private func mention(_ id: String) {
+        close()
+        StudioWebCommands.shared.openAssistant(prompt: "/\(id) ")
     }
 
     private func close() {

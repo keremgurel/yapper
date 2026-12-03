@@ -131,7 +131,14 @@ extension EditorSession {
         let projectID = project.id, revision = actionRevision, executionID = UUID()
         do {
             try Task.checkCancellation()
-            let context = try await chirpyContext()
+            var context = try await chirpyContext()
+            let recipes = RecipeContext.named(
+                in: conversation.messages.filter { $0.author == .you }.map(\.text),
+                catalog: StyleTemplateCatalog.bundled
+            )
+            if !recipes.isEmpty { context["recipes"] = try .encoding(recipes) }
+            // "This part", said from the Styles tab, is the look on screen.
+            if let span = focusedLayoutSpan { context["focusedLayoutSpanID"] = .string(span.id.uuidString) }
             try Task.checkCancellation()
             guard project.id == projectID, actionRevision == revision else {
                 throw AppActionError("The project changed while I was reading it. Ask again using its current state.")
