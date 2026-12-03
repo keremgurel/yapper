@@ -42,9 +42,13 @@ extension AppActionRegistry {
             session.project.clips.isEmpty ? .init(reason: "Add a clip to the main track before applying a template.") : .available
         }) { session, input in
             let catalog = StyleTemplateCatalog.bundled
-            guard let plan = catalog.template(input.templateID) else {
+            guard let base = catalog.template(input.templateID) else {
                 throw AppActionError("There is no template called \(input.templateID). Choose one of: \(catalog.templates.map(\.id).joined(separator: ", ")).")
             }
+            let asked = Dictionary((input.settings ?? []).map { ($0.option, $0.value) }) { _, last in last }
+            let settings = try base.settings(asked)
+            let plan = base.with(settings: settings)
+            let changed = settings.filter { base.defaultSettings[$0.key] != $0.value }
             let ranges = try StyleRange.resolve(at: input.at, until: input.until, project: session.project, playhead: session.currentTime)
             guard !ranges.isEmpty else { throw AppActionError("There is no recorded take on the main track to lay out.") }
             let topMedia = try input.topMediaID.map { try session.layoutMedia($0) }
@@ -56,6 +60,10 @@ extension AppActionRegistry {
             var placed: [LayoutSpan] = []
             session.updateProject { project in
                 placed = project.applyStyleTemplate(plan, over: ranges)
+                guard !changed.isEmpty else { return }
+                for span in placed {
+                    project.editLayout(span.id) { $0.templateSettings = changed }
+                }
             }
             if let topMedia, let first = placed.first, let box = session.firstPictureBox(of: first.id) {
                 session.placeLayoutMedia(topMedia, in: first.id, layerID: box)
@@ -67,7 +75,12 @@ extension AppActionRegistry {
             let changes = placed.map { AppActionChange(targetID: $0.id, property: "layout", before: "full frame", after: plan.id) }
                 + [AppActionChange(targetID: session.project.id, property: "style", before: "", after: plan.id)]
             let gaps = plan.unsupported.isEmpty ? "" : " · " + plan.unsupported.joined(separator: " ")
-            return AppActionMutation(message: "\(plan.name) applied\(gaps)", changes: changes)
+            let switched = (plan.options ?? []).compactMap { option -> String? in
+                guard let value = changed[option.id] else { return nil }
+                return option.choices.first { $0.value == value }.map { "\(option.label.lowercased()): \($0.label.lowercased())" }
+            }
+            let detail = switched.isEmpty ? "" : " (\(switched.joined(separator: ", ")))"
+            return AppActionMutation(message: "\(plan.name)\(detail) applied\(gaps)", changes: changes)
         }
     }
 }

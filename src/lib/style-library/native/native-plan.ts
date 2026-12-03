@@ -18,6 +18,28 @@ export interface NativeStylePlan {
   captions: NativeCaptions | null;
   /** Parts of the template the editor cannot draw yet, said plainly. */
   unsupported: string[];
+  /** Switches the browser offers before the look is applied. See `compileChoices`. */
+  options?: NativeStyleChoice[];
+  /** The look for every combination of `options`. */
+  variants?: NativeStyleVariant[];
+}
+
+/** One switch of a look, offered before it is applied. Values are text. */
+export interface NativeStyleChoice {
+  id: string;
+  label: string;
+  /** `toggle` is on or off, with the values "true" and "false". */
+  kind: "choice" | "toggle";
+  default: string;
+  choices: { value: string; label: string }[];
+}
+
+/** The look with one value set for each of its switches. */
+export interface NativeStyleVariant {
+  values: Record<string, string>;
+  layout: NativeLayout;
+  backdrop: NativeBackdrop | null;
+  captions: NativeCaptions | null;
 }
 
 export interface NativeBox {

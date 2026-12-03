@@ -17,6 +17,10 @@ struct LayoutSpan: Codable, Equatable, Identifiable, Sendable {
     /// The template it started from, for its name. Empty when it was built
     /// from nothing.
     var templateID: String
+    /// The template's switches that were changed when it was applied, such
+    /// as the face cam's corner, so the style browser opens on them. `nil`
+    /// when it came as it is.
+    var templateSettings: [String: String]? = nil
     /// The take the span sits on, and where in it, in that take's seconds.
     var mediaID: UUID
     var sourceStart: Double
@@ -36,7 +40,7 @@ struct LayoutSpan: Codable, Equatable, Identifiable, Sendable {
     var background: LayoutSpanBackground? = nil
 
     enum CodingKeys: String, CodingKey {
-        case id, templateID, mediaID, sourceStart, sourceEnd, take, layers, popOut, captionY, background
+        case id, templateID, templateSettings, mediaID, sourceStart, sourceEnd, take, layers, popOut, captionY, background
     }
 
     func contains(mediaID: UUID, source time: Double) -> Bool {

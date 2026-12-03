@@ -15,6 +15,8 @@ struct FloatingAssistant: View {
 
     /// Read from the session so ⌘K and Escape can open and close it too.
     private var isOpen: Bool { session.isAssistantOpen }
+    /// Out of the way of a page drawn over the whole editor, unless asked for.
+    private var isStepAside: Bool { session.isStyleBrowserOpen && !isOpen }
     /// Where it was last put, and the size it was that size when it was put
     /// there. Both, because the same corner means a different top-left for a
     /// 62pt bubble and a 560pt panel, and the conversion between them has to
@@ -69,6 +71,10 @@ struct FloatingAssistant: View {
             content(in: proxy.size)
                 .frame(width: size.width, height: size.height, alignment: .topLeading)
                 .offset(x: placed.x, y: placed.y)
+                // The style browser keeps its settings and its button in the
+                // corner the bird rests in. ⌘K still opens it there.
+                .opacity(isStepAside ? 0 : 1)
+                .allowsHitTesting(!isStepAside)
                 .onChange(of: proxy.size) { _, bounds in
                     // A resized window must never leave it stranded off an edge.
                     placement = AssistantPlacement(

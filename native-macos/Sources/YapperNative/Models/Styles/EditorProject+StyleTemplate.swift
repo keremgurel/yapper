@@ -45,10 +45,21 @@ extension EditorProject {
                     templateID: plan.id,
                     take: LayoutBox(frame: camera.box, zoom: zoom, focusY: focusY),
                     layers: [LayoutLayer(box: LayoutBox(frame: top.box))],
+                    captionY: splitCaptionY(plan, takeTop: camera.y),
                     mediaID: range.mediaID, source: range.source
                 )
             }
         }
+    }
+
+    /// Where a split's captions are pinned. Just under the seam is what a
+    /// span does by itself, and it follows the seam when the take is moved,
+    /// so only a look that wants them elsewhere pins them: You on top has
+    /// them above the seam, Banner keeps them low.
+    private func splitCaptionY(_ plan: StyleTemplatePlan, takeTop: Double) -> Double? {
+        guard let y = plan.captions?.style.y else { return nil }
+        let underSeam = takeTop > 0.1 && abs(y - (takeTop + Self.captionGapUnderSeam)) < 0.001
+        return underSeam ? nil : y
     }
 
     /// Where a card shows the take when the template placed it by headroom:

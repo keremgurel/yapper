@@ -67,7 +67,26 @@ enum StyleThumbnailRenderer {
         generator.videoComposition = built.playbackVideoComposition
         generator.requestedTimeToleranceBefore = .zero
         generator.requestedTimeToleranceAfter = .zero
-        let moment = offer.start + min(1, max(0, (offer.end - offer.start) / 2))
-        return try? await generator.image(at: CMTime(seconds: moment, preferredTimescale: 600)).image
+        return try? await generator.image(at: CMTime(seconds: moment(of: offer), preferredTimescale: 600)).image
+    }
+
+    /// Where in the stretch a still is taken: a second in, or the middle of
+    /// a shorter one.
+    static func moment(of offer: StyleOffer) -> Double {
+        offer.start + min(1, max(0, (offer.end - offer.start) / 2))
+    }
+
+    /// The caption card on screen at the still's moment, in the look's
+    /// caption style. Captions are drawn by the editor's canvas rather than
+    /// the composition, so the still does not have them and the browser
+    /// draws this over it.
+    @MainActor static func caption(
+        of plan: StyleTemplatePlan,
+        offer: StyleOffer,
+        project: EditorProject,
+        playhead: Double
+    ) -> ProjectCaptionCue? {
+        previewProject(of: plan, offer: offer, project: project, playhead: playhead)?
+            .captionCue(at: moment(of: offer))
     }
 }

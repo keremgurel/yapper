@@ -66,7 +66,205 @@
         },
         "wordsPerCard": 3
       },
-      "unsupported": []
+      "unsupported": [],
+      "options": [
+        {
+          "id": "backdrop",
+          "label": "Backdrop",
+          "kind": "choice",
+          "default": "dots",
+          "choices": [
+            {
+              "value": "dots",
+              "label": "Dotted grid"
+            },
+            {
+              "value": "color",
+              "label": "Flat colour"
+            }
+          ]
+        },
+        {
+          "id": "cameraSide",
+          "label": "Camera side",
+          "kind": "choice",
+          "default": "bottom",
+          "choices": [
+            {
+              "value": "bottom",
+              "label": "Below the seam"
+            },
+            {
+              "value": "top",
+              "label": "Above the seam"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "values": {
+            "backdrop": "dots",
+            "cameraSide": "bottom"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0.5,
+              "width": 1,
+              "height": 0.5
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.5
+            }
+          },
+          "backdrop": {
+            "preset": "shapeGrid",
+            "presetColors": ["#0A0A0A"]
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.525,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "dots",
+            "cameraSide": "top"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.5
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0,
+              "y": 0.5,
+              "width": 1,
+              "height": 0.5
+            }
+          },
+          "backdrop": {
+            "preset": "shapeGrid",
+            "presetColors": ["#0A0A0A"]
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.45,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "cameraSide": "bottom"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0.5,
+              "width": 1,
+              "height": 0.5
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.5
+            }
+          },
+          "backdrop": {
+            "color": "#0A0A0A"
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.525,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "cameraSide": "top"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.5
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0,
+              "y": 0.5,
+              "width": 1,
+              "height": 0.5
+            }
+          },
+          "backdrop": {
+            "color": "#0A0A0A"
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.45,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        }
+      ]
     },
     {
       "id": "speaker-card",
@@ -157,6 +355,106 @@
         "The thin line inside the speaker card is not in the editor yet.",
         "The top holds cards.smoked-glass, which the editor cannot draw yet. It stays empty for a picture or clip.",
         "The frosted backdrop is a flat colour in the editor for now."
+      ],
+      "options": [
+        {
+          "id": "popOut",
+          "label": "Speaker breaks out of the card",
+          "kind": "toggle",
+          "default": "false",
+          "choices": [
+            {
+              "value": "false",
+              "label": "Off"
+            },
+            {
+              "value": "true",
+              "label": "On"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "values": {
+            "popOut": "false"
+          },
+          "layout": {
+            "kind": "card",
+            "camera": {
+              "x": 0.09,
+              "y": 0.5208,
+              "width": 0.82,
+              "height": 0.4792
+            },
+            "cameraTop": -0.1196,
+            "cornerRadius": 0.0444,
+            "popOut": false,
+            "visual": {
+              "x": 0.037,
+              "y": 0.1094,
+              "width": 0.9259,
+              "height": 0.401
+            }
+          },
+          "backdrop": {
+            "color": "#0A0A0A"
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.5234,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "popOut": "true"
+          },
+          "layout": {
+            "kind": "card",
+            "camera": {
+              "x": 0.09,
+              "y": 0.5208,
+              "width": 0.82,
+              "height": 0.4792
+            },
+            "cameraTop": -0.1196,
+            "cornerRadius": 0.0444,
+            "popOut": true,
+            "visual": {
+              "x": 0.037,
+              "y": 0.1094,
+              "width": 0.9259,
+              "height": 0.401
+            }
+          },
+          "backdrop": {
+            "color": "#0A0A0A"
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.5234,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        }
       ]
     },
     {
@@ -199,7 +497,205 @@
         },
         "wordsPerCard": 3
       },
-      "unsupported": []
+      "unsupported": [],
+      "options": [
+        {
+          "id": "backdrop",
+          "label": "Backdrop",
+          "kind": "choice",
+          "default": "dots",
+          "choices": [
+            {
+              "value": "dots",
+              "label": "Dotted grid"
+            },
+            {
+              "value": "color",
+              "label": "Flat colour"
+            }
+          ]
+        },
+        {
+          "id": "cameraSide",
+          "label": "Camera side",
+          "kind": "choice",
+          "default": "bottom",
+          "choices": [
+            {
+              "value": "bottom",
+              "label": "Below the seam"
+            },
+            {
+              "value": "top",
+              "label": "Above the seam"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "values": {
+            "backdrop": "dots",
+            "cameraSide": "bottom"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0.651,
+              "width": 1,
+              "height": 0.349
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.651
+            }
+          },
+          "backdrop": {
+            "preset": "shapeGrid",
+            "presetColors": ["#0A0A0A"]
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.676,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "dots",
+            "cameraSide": "top"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.651
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0,
+              "y": 0.651,
+              "width": 1,
+              "height": 0.349
+            }
+          },
+          "backdrop": {
+            "preset": "shapeGrid",
+            "presetColors": ["#0A0A0A"]
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.601,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "cameraSide": "bottom"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0.651,
+              "width": 1,
+              "height": 0.349
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.651
+            }
+          },
+          "backdrop": {
+            "color": "#0A0A0A"
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.676,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "cameraSide": "top"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.651
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0,
+              "y": 0.651,
+              "width": 1,
+              "height": 0.349
+            }
+          },
+          "backdrop": {
+            "color": "#0A0A0A"
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.601,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        }
+      ]
     },
     {
       "id": "banner",
@@ -241,7 +737,205 @@
         },
         "wordsPerCard": 3
       },
-      "unsupported": []
+      "unsupported": [],
+      "options": [
+        {
+          "id": "backdrop",
+          "label": "Backdrop",
+          "kind": "choice",
+          "default": "dots",
+          "choices": [
+            {
+              "value": "dots",
+              "label": "Dotted grid"
+            },
+            {
+              "value": "color",
+              "label": "Flat colour"
+            }
+          ]
+        },
+        {
+          "id": "cameraSide",
+          "label": "Camera side",
+          "kind": "choice",
+          "default": "bottom",
+          "choices": [
+            {
+              "value": "bottom",
+              "label": "Below the seam"
+            },
+            {
+              "value": "top",
+              "label": "Above the seam"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "values": {
+            "backdrop": "dots",
+            "cameraSide": "bottom"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0.3333,
+              "width": 1,
+              "height": 0.6667
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.3333
+            }
+          },
+          "backdrop": {
+            "preset": "shapeGrid",
+            "presetColors": ["#0A0A0A"]
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.75,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "dots",
+            "cameraSide": "top"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.3333
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0,
+              "y": 0.3333,
+              "width": 1,
+              "height": 0.6667
+            }
+          },
+          "backdrop": {
+            "preset": "shapeGrid",
+            "presetColors": ["#0A0A0A"]
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.75,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "cameraSide": "bottom"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0.3333,
+              "width": 1,
+              "height": 0.6667
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.3333
+            }
+          },
+          "backdrop": {
+            "color": "#0A0A0A"
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.75,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "cameraSide": "top"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.3333
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0,
+              "y": 0.3333,
+              "width": 1,
+              "height": 0.6667
+            }
+          },
+          "backdrop": {
+            "color": "#0A0A0A"
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.75,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        }
+      ]
     },
     {
       "id": "picture-card",
@@ -283,7 +977,205 @@
         },
         "wordsPerCard": 3
       },
-      "unsupported": []
+      "unsupported": [],
+      "options": [
+        {
+          "id": "backdrop",
+          "label": "Backdrop",
+          "kind": "choice",
+          "default": "dots",
+          "choices": [
+            {
+              "value": "dots",
+              "label": "Dotted grid"
+            },
+            {
+              "value": "color",
+              "label": "Flat colour"
+            }
+          ]
+        },
+        {
+          "id": "cameraSide",
+          "label": "Camera side",
+          "kind": "choice",
+          "default": "bottom",
+          "choices": [
+            {
+              "value": "bottom",
+              "label": "Below the seam"
+            },
+            {
+              "value": "top",
+              "label": "Above the seam"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "values": {
+            "backdrop": "dots",
+            "cameraSide": "bottom"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0.5,
+              "width": 1,
+              "height": 0.5
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0.0556,
+              "y": 0.0313,
+              "width": 0.8889,
+              "height": 0.4375
+            }
+          },
+          "backdrop": {
+            "preset": "shapeGrid",
+            "presetColors": ["#0A0A0A"]
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.525,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "dots",
+            "cameraSide": "top"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.5
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0.0556,
+              "y": 0.5313,
+              "width": 0.8889,
+              "height": 0.4375
+            }
+          },
+          "backdrop": {
+            "preset": "shapeGrid",
+            "presetColors": ["#0A0A0A"]
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.45,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "cameraSide": "bottom"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0.5,
+              "width": 1,
+              "height": 0.5
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0.0556,
+              "y": 0.0313,
+              "width": 0.8889,
+              "height": 0.4375
+            }
+          },
+          "backdrop": {
+            "color": "#0A0A0A"
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.525,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "cameraSide": "top"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.5
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0.0556,
+              "y": 0.5313,
+              "width": 0.8889,
+              "height": 0.4375
+            }
+          },
+          "backdrop": {
+            "color": "#0A0A0A"
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.45,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        }
+      ]
     },
     {
       "id": "small-speaker",
@@ -326,7 +1218,109 @@
         },
         "wordsPerCard": 3
       },
-      "unsupported": []
+      "unsupported": [],
+      "options": [
+        {
+          "id": "popOut",
+          "label": "Speaker breaks out of the card",
+          "kind": "toggle",
+          "default": "false",
+          "choices": [
+            {
+              "value": "false",
+              "label": "Off"
+            },
+            {
+              "value": "true",
+              "label": "On"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "values": {
+            "popOut": "false"
+          },
+          "layout": {
+            "kind": "card",
+            "camera": {
+              "x": 0.2,
+              "y": 0.6458,
+              "width": 0.6,
+              "height": 0.3542
+            },
+            "cameraTop": -0.0875,
+            "cornerRadius": 0.0444,
+            "popOut": false,
+            "visual": {
+              "x": 0.037,
+              "y": 0.0625,
+              "width": 0.9259,
+              "height": 0.5729
+            }
+          },
+          "backdrop": {
+            "preset": "shapeGrid",
+            "presetColors": ["#0A0A0A"]
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.6484,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "popOut": "true"
+          },
+          "layout": {
+            "kind": "card",
+            "camera": {
+              "x": 0.2,
+              "y": 0.6458,
+              "width": 0.6,
+              "height": 0.3542
+            },
+            "cameraTop": -0.0875,
+            "cornerRadius": 0.0444,
+            "popOut": true,
+            "visual": {
+              "x": 0.037,
+              "y": 0.0625,
+              "width": 0.9259,
+              "height": 0.5729
+            }
+          },
+          "backdrop": {
+            "preset": "shapeGrid",
+            "presetColors": ["#0A0A0A"]
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.6484,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        }
+      ]
     },
     {
       "id": "face-cam",
@@ -380,7 +1374,1359 @@
         },
         "wordsPerCard": 3
       },
-      "unsupported": []
+      "unsupported": [],
+      "options": [
+        {
+          "id": "backdrop",
+          "label": "Backdrop",
+          "kind": "choice",
+          "default": "dots",
+          "choices": [
+            {
+              "value": "frosted",
+              "label": "Blurred take"
+            },
+            {
+              "value": "dots",
+              "label": "Dotted grid"
+            },
+            {
+              "value": "color",
+              "label": "Flat colour"
+            }
+          ]
+        },
+        {
+          "id": "corner",
+          "label": "Corner",
+          "kind": "choice",
+          "default": "bottomRight",
+          "choices": [
+            {
+              "value": "bottomRight",
+              "label": "Bottom right"
+            },
+            {
+              "value": "bottomLeft",
+              "label": "Bottom left"
+            },
+            {
+              "value": "topRight",
+              "label": "Top right"
+            },
+            {
+              "value": "topLeft",
+              "label": "Top left"
+            }
+          ]
+        },
+        {
+          "id": "shape",
+          "label": "Shape",
+          "kind": "choice",
+          "default": "card",
+          "choices": [
+            {
+              "value": "card",
+              "label": "Rounded card"
+            },
+            {
+              "value": "circle",
+              "label": "Circle"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "values": {
+            "backdrop": "frosted",
+            "corner": "bottomRight",
+            "shape": "card"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.6037,
+              "y": 0.6172,
+              "width": 0.3519,
+              "height": 0.2474,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.0407
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "blurredTake"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.5547,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "frosted",
+            "corner": "bottomRight",
+            "shape": "circle"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.6037,
+              "y": 0.6667,
+              "width": 0.3519,
+              "height": 0.1979,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.1759
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "blurredTake"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.6042,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "frosted",
+            "corner": "bottomLeft",
+            "shape": "card"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0444,
+              "y": 0.6172,
+              "width": 0.3519,
+              "height": 0.2474,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.0407
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "blurredTake"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.5547,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "frosted",
+            "corner": "bottomLeft",
+            "shape": "circle"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0444,
+              "y": 0.6667,
+              "width": 0.3519,
+              "height": 0.1979,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.1759
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "blurredTake"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.6042,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "frosted",
+            "corner": "topRight",
+            "shape": "card"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.6037,
+              "y": 0.1354,
+              "width": 0.3519,
+              "height": 0.2474,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.0407
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "blurredTake"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.75,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "frosted",
+            "corner": "topRight",
+            "shape": "circle"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.6037,
+              "y": 0.1354,
+              "width": 0.3519,
+              "height": 0.1979,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.1759
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "blurredTake"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.75,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "frosted",
+            "corner": "topLeft",
+            "shape": "card"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0444,
+              "y": 0.1354,
+              "width": 0.3519,
+              "height": 0.2474,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.0407
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "blurredTake"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.75,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "frosted",
+            "corner": "topLeft",
+            "shape": "circle"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0444,
+              "y": 0.1354,
+              "width": 0.3519,
+              "height": 0.1979,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.1759
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "blurredTake"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.75,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "dots",
+            "corner": "bottomRight",
+            "shape": "card"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.6037,
+              "y": 0.6172,
+              "width": 0.3519,
+              "height": 0.2474,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.0407
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "grid",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.5547,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "dots",
+            "corner": "bottomRight",
+            "shape": "circle"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.6037,
+              "y": 0.6667,
+              "width": 0.3519,
+              "height": 0.1979,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.1759
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "grid",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.6042,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "dots",
+            "corner": "bottomLeft",
+            "shape": "card"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0444,
+              "y": 0.6172,
+              "width": 0.3519,
+              "height": 0.2474,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.0407
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "grid",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.5547,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "dots",
+            "corner": "bottomLeft",
+            "shape": "circle"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0444,
+              "y": 0.6667,
+              "width": 0.3519,
+              "height": 0.1979,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.1759
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "grid",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.6042,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "dots",
+            "corner": "topRight",
+            "shape": "card"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.6037,
+              "y": 0.1354,
+              "width": 0.3519,
+              "height": 0.2474,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.0407
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "grid",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.75,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "dots",
+            "corner": "topRight",
+            "shape": "circle"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.6037,
+              "y": 0.1354,
+              "width": 0.3519,
+              "height": 0.1979,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.1759
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "grid",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.75,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "dots",
+            "corner": "topLeft",
+            "shape": "card"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0444,
+              "y": 0.1354,
+              "width": 0.3519,
+              "height": 0.2474,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.0407
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "grid",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.75,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "dots",
+            "corner": "topLeft",
+            "shape": "circle"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0444,
+              "y": 0.1354,
+              "width": 0.3519,
+              "height": 0.1979,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.1759
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "grid",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.75,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "corner": "bottomRight",
+            "shape": "card"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.6037,
+              "y": 0.6172,
+              "width": 0.3519,
+              "height": 0.2474,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.0407
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "color",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.5547,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "corner": "bottomRight",
+            "shape": "circle"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.6037,
+              "y": 0.6667,
+              "width": 0.3519,
+              "height": 0.1979,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.1759
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "color",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.6042,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "corner": "bottomLeft",
+            "shape": "card"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0444,
+              "y": 0.6172,
+              "width": 0.3519,
+              "height": 0.2474,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.0407
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "color",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.5547,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "corner": "bottomLeft",
+            "shape": "circle"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0444,
+              "y": 0.6667,
+              "width": 0.3519,
+              "height": 0.1979,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.1759
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "color",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.6042,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "corner": "topRight",
+            "shape": "card"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.6037,
+              "y": 0.1354,
+              "width": 0.3519,
+              "height": 0.2474,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.0407
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "color",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.75,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "corner": "topRight",
+            "shape": "circle"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.6037,
+              "y": 0.1354,
+              "width": 0.3519,
+              "height": 0.1979,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.1759
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "color",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.75,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "corner": "topLeft",
+            "shape": "card"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0444,
+              "y": 0.1354,
+              "width": 0.3519,
+              "height": 0.2474,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.0407
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "color",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.75,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "corner": "topLeft",
+            "shape": "circle"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0444,
+              "y": 0.1354,
+              "width": 0.3519,
+              "height": 0.1979,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.1759
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "color",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.75,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        }
+      ]
     },
     {
       "id": "face-bubble",
@@ -434,7 +2780,186 @@
         },
         "wordsPerCard": 3
       },
-      "unsupported": []
+      "unsupported": [],
+      "options": [
+        {
+          "id": "backdrop",
+          "label": "Backdrop",
+          "kind": "choice",
+          "default": "dots",
+          "choices": [
+            {
+              "value": "frosted",
+              "label": "Blurred take"
+            },
+            {
+              "value": "dots",
+              "label": "Dotted grid"
+            },
+            {
+              "value": "color",
+              "label": "Flat colour"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "values": {
+            "backdrop": "frosted"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0444,
+              "y": 0.6875,
+              "width": 0.3148,
+              "height": 0.1771,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.1574
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "blurredTake"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.625,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "dots"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0444,
+              "y": 0.6875,
+              "width": 0.3148,
+              "height": 0.1771,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.1574
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "grid",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.625,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0444,
+              "y": 0.6875,
+              "width": 0.3148,
+              "height": 0.1771,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0.1574
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": true
+              }
+            ],
+            "background": {
+              "kind": "color",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.625,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        }
+      ]
     },
     {
       "id": "you-on-top",
@@ -476,7 +3001,106 @@
         },
         "wordsPerCard": 3
       },
-      "unsupported": []
+      "unsupported": [],
+      "options": [
+        {
+          "id": "backdrop",
+          "label": "Backdrop",
+          "kind": "choice",
+          "default": "dots",
+          "choices": [
+            {
+              "value": "dots",
+              "label": "Dotted grid"
+            },
+            {
+              "value": "color",
+              "label": "Flat colour"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "values": {
+            "backdrop": "dots"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.5
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0,
+              "y": 0.5,
+              "width": 1,
+              "height": 0.5
+            }
+          },
+          "backdrop": {
+            "preset": "shapeGrid",
+            "presetColors": ["#0A0A0A"]
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.45,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color"
+          },
+          "layout": {
+            "kind": "split",
+            "camera": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 0.5
+            },
+            "cameraZoom": 1,
+            "cameraFocusY": 0.3,
+            "top": {
+              "x": 0,
+              "y": 0.5,
+              "width": 1,
+              "height": 0.5
+            }
+          },
+          "backdrop": {
+            "color": "#0A0A0A"
+          },
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.45,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        }
+      ]
     },
     {
       "id": "framed",
@@ -516,7 +3140,147 @@
         },
         "wordsPerCard": 3
       },
-      "unsupported": []
+      "unsupported": [],
+      "options": [
+        {
+          "id": "backdrop",
+          "label": "Backdrop",
+          "kind": "choice",
+          "default": "frosted",
+          "choices": [
+            {
+              "value": "frosted",
+              "label": "Blurred take"
+            },
+            {
+              "value": "dots",
+              "label": "Dotted grid"
+            },
+            {
+              "value": "color",
+              "label": "Flat colour"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "values": {
+            "backdrop": "frosted"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0593,
+              "y": 0.0885,
+              "width": 0.8815,
+              "height": 0.7292,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.35,
+              "cornerRadius": 0.0519
+            },
+            "layers": [],
+            "background": {
+              "kind": "blurredTake"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.6615,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "dots"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0593,
+              "y": 0.0885,
+              "width": 0.8815,
+              "height": 0.7292,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.35,
+              "cornerRadius": 0.0519
+            },
+            "layers": [],
+            "background": {
+              "kind": "grid",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.6615,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.0593,
+              "y": 0.0885,
+              "width": 0.8815,
+              "height": 0.7292,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.35,
+              "cornerRadius": 0.0519
+            },
+            "layers": [],
+            "background": {
+              "kind": "color",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.6615,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        }
+      ]
     },
     {
       "id": "two-up",
@@ -582,7 +3346,222 @@
         },
         "wordsPerCard": 3
       },
-      "unsupported": []
+      "unsupported": [],
+      "options": [
+        {
+          "id": "backdrop",
+          "label": "Backdrop",
+          "kind": "choice",
+          "default": "dots",
+          "choices": [
+            {
+              "value": "frosted",
+              "label": "Blurred take"
+            },
+            {
+              "value": "dots",
+              "label": "Dotted grid"
+            },
+            {
+              "value": "color",
+              "label": "Flat colour"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "values": {
+            "backdrop": "frosted"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0,
+              "y": 0.4479,
+              "width": 1,
+              "height": 0.5521,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0
+            },
+            "layers": [
+              {
+                "x": 0.0296,
+                "y": 0.0167,
+                "width": 0.463,
+                "height": 0.4146,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0.0259,
+                "behindTake": false
+              },
+              {
+                "x": 0.5074,
+                "y": 0.0167,
+                "width": 0.463,
+                "height": 0.4146,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0.0259,
+                "behindTake": false
+              }
+            ],
+            "background": {
+              "kind": "blurredTake"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.4729,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "dots"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0,
+              "y": 0.4479,
+              "width": 1,
+              "height": 0.5521,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0
+            },
+            "layers": [
+              {
+                "x": 0.0296,
+                "y": 0.0167,
+                "width": 0.463,
+                "height": 0.4146,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0.0259,
+                "behindTake": false
+              },
+              {
+                "x": 0.5074,
+                "y": 0.0167,
+                "width": 0.463,
+                "height": 0.4146,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0.0259,
+                "behindTake": false
+              }
+            ],
+            "background": {
+              "kind": "grid",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.4729,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0,
+              "y": 0.4479,
+              "width": 1,
+              "height": 0.5521,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.3,
+              "cornerRadius": 0
+            },
+            "layers": [
+              {
+                "x": 0.0296,
+                "y": 0.0167,
+                "width": 0.463,
+                "height": 0.4146,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0.0259,
+                "behindTake": false
+              },
+              {
+                "x": 0.5074,
+                "y": 0.0167,
+                "width": 0.463,
+                "height": 0.4146,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0.0259,
+                "behindTake": false
+              }
+            ],
+            "background": {
+              "kind": "color",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.4729,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        }
+      ]
     },
     {
       "id": "side-by-side",
@@ -636,7 +3615,363 @@
         },
         "wordsPerCard": 3
       },
-      "unsupported": []
+      "unsupported": [],
+      "options": [
+        {
+          "id": "backdrop",
+          "label": "Backdrop",
+          "kind": "choice",
+          "default": "dots",
+          "choices": [
+            {
+              "value": "frosted",
+              "label": "Blurred take"
+            },
+            {
+              "value": "dots",
+              "label": "Dotted grid"
+            },
+            {
+              "value": "color",
+              "label": "Flat colour"
+            }
+          ]
+        },
+        {
+          "id": "speakerSide",
+          "label": "Speaker side",
+          "kind": "choice",
+          "default": "left",
+          "choices": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "values": {
+            "backdrop": "frosted",
+            "speakerSide": "left"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0,
+              "y": 0,
+              "width": 0.5,
+              "height": 1,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.5,
+              "cornerRadius": 0
+            },
+            "layers": [
+              {
+                "x": 0.5,
+                "y": 0,
+                "width": 0.5,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": false
+              }
+            ],
+            "background": {
+              "kind": "blurredTake"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.7448,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "frosted",
+            "speakerSide": "right"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.5,
+              "y": 0,
+              "width": 0.5,
+              "height": 1,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.5,
+              "cornerRadius": 0
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 0.5,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": false
+              }
+            ],
+            "background": {
+              "kind": "blurredTake"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.7448,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "dots",
+            "speakerSide": "left"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0,
+              "y": 0,
+              "width": 0.5,
+              "height": 1,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.5,
+              "cornerRadius": 0
+            },
+            "layers": [
+              {
+                "x": 0.5,
+                "y": 0,
+                "width": 0.5,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": false
+              }
+            ],
+            "background": {
+              "kind": "grid",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.7448,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "dots",
+            "speakerSide": "right"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.5,
+              "y": 0,
+              "width": 0.5,
+              "height": 1,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.5,
+              "cornerRadius": 0
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 0.5,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": false
+              }
+            ],
+            "background": {
+              "kind": "grid",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.7448,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "speakerSide": "left"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0,
+              "y": 0,
+              "width": 0.5,
+              "height": 1,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.5,
+              "cornerRadius": 0
+            },
+            "layers": [
+              {
+                "x": 0.5,
+                "y": 0,
+                "width": 0.5,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": false
+              }
+            ],
+            "background": {
+              "kind": "color",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.7448,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        },
+        {
+          "values": {
+            "backdrop": "color",
+            "speakerSide": "right"
+          },
+          "layout": {
+            "kind": "boxes",
+            "take": {
+              "x": 0.5,
+              "y": 0,
+              "width": 0.5,
+              "height": 1,
+              "fit": "fill",
+              "zoom": 1,
+              "focusX": 0.5,
+              "focusY": 0.5,
+              "cornerRadius": 0
+            },
+            "layers": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 0.5,
+                "height": 1,
+                "fit": "fill",
+                "zoom": 1,
+                "focusX": 0.5,
+                "focusY": 0.5,
+                "cornerRadius": 0,
+                "behindTake": false
+              }
+            ],
+            "background": {
+              "kind": "color",
+              "color": "#0A0A0A"
+            }
+          },
+          "backdrop": null,
+          "captions": {
+            "style": {
+              "x": 0.5,
+              "y": 0.7448,
+              "width": 0.8333,
+              "fontScale": 0.026,
+              "font": "modern",
+              "color": "#FFFFFF",
+              "strokeEnabled": false,
+              "backgroundEnabled": false,
+              "shadowEnabled": true
+            },
+            "wordsPerCard": 3
+          }
+        }
+      ]
     }
   ],
   "skipped": []

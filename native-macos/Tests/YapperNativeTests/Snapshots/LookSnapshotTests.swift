@@ -54,5 +54,13 @@ struct LookSnapshotTests {
                 to: folder.appending(path: "browser-\(dark ? "dark" : "light").png")
             )
         }
+        // A look with switches, so the corner tiles and the segmented
+        // backdrop show.
+        try await ViewSnapshot.write(
+            StyleBrowser(session: session, openOn: "face-cam"),
+            size: CGSize(width: 1388, height: 780),
+            dark: true,
+            to: folder.appending(path: "browser-face-cam.png")
+        )
     }
 }
