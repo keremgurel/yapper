@@ -50,7 +50,11 @@ struct StyleBrowser: View {
                         settings: picked.defaultSettings.merging(changedSettings[picked.id] ?? [:]) { _, changed in changed },
                         change: { option, value in changedSettings[picked.id, default: [:]][option] = value }
                     ) {
-                        use(picked.id)
+                        // The picked look as it is at the press, not at this
+                        // draw: Return reaches the button through a shortcut
+                        // SwiftUI keeps from an earlier draw, and that one
+                        // re-applied the look the browser opened on.
+                        if let pickedID { use(pickedID) }
                     }
                 }
             }
