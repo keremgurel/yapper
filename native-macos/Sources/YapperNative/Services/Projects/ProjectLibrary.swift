@@ -13,12 +13,17 @@ actor ProjectLibrary {
     /// so changing it takes effect on the next read without a new library.
     private nonisolated let pinnedDirectory: URL?
     private nonisolated let folders: StorageFolders
+    private let moveToTrash: @Sendable (URL) throws -> Void
 
     nonisolated var directory: URL { pinnedDirectory ?? folders.folder(for: .editorProjects) }
 
-    init(directory: URL? = nil, folders: StorageFolders = .standard) {
+    init(directory: URL? = nil, folders: StorageFolders = .standard,
+         moveToTrash: @escaping @Sendable (URL) throws -> Void = {
+             try FileManager.default.trashItem(at: $0, resultingItemURL: nil)
+         }) {
         self.pinnedDirectory = directory
         self.folders = folders
+        self.moveToTrash = moveToTrash
     }
 
     /// Newest edited first. A package whose summary can't be read isn't
@@ -133,7 +138,7 @@ actor ProjectLibrary {
     /// To the Trash, never gone.
     func trash(_ package: ProjectPackage) throws {
         let projectID = summary(for: package)?.id
-        try FileManager.default.trashItem(at: package.url, resultingItemURL: nil)
+        try moveToTrash(package.url)
         if let projectID {
             try? FileManager.default.removeItem(at: PosterRenderCache.folder(for: projectID))
         }

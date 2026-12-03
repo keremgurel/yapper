@@ -20,6 +20,25 @@ When the DJI reference media is mounted, the test suite also builds a 50-cut
 continuous AVFoundation composition and exports a short cut whose audio track is
 verified before the test passes.
 
+### Project selection and deletion
+
+Dev regression checks: `swift test --filter 'AppScopeActionTests|BackgroundExportTests|everyDeclaredNativeActionHasAnExecutor'`.
+The bulk-trash test uses a temporary trash folder and disposable projects.
+
+The manual checks below passed on the signed-in native build with three
+disposable local projects: individual selection, Select all, Deselect all,
+Cancel, bulk deletion including the open project, normal navigation afterward,
+and deletion of the last project. Repeat after distributing the packaged app
+(release checks not yet run):
+
+1. Create three disposable local projects. Open **Projects → Select**. Click two
+   cards; both show checkmarks, the count reads **2 selected**, and neither opens.
+2. Click **Move to Trash (2)**. Check both names in the confirmation, then cancel.
+   Both remain selected. **Select all**, **Deselect all**, and **Done** work.
+3. Select the same two, including the open project, and confirm **Move to Trash**.
+   They disappear, the third stays, and Projects remains visible. Restore them
+   from Finder Trash if needed. Open the remaining project to check normal navigation.
+
 ## Package
 
 ```bash

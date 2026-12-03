@@ -257,6 +257,18 @@ struct BackgroundExportTests {
         #expect(session.projectNavigation.currentPackage == package)
         #expect(FileManager.default.fileExists(atPath: package.url.path))
 
+        // A blocked project later in a multi-selection must also protect the
+        // earlier, otherwise eligible projects from a partial deletion.
+        let other = try await session.library.create(named: "Keep during export \(UUID())")
+        defer { try? FileManager.default.removeItem(at: other.url) }
+        let otherProject = EditorProject(name: other.displayName)
+        try await ProjectPackageStore(package: other).save(otherProject)
+        let result = await session.performAppAction(ProjectTrashManyInput(projectIDs: [otherProject.id, session.project.id]))
+        #expect(result.status == .rejected)
+        #expect(result.message == EditorSession.trashRefusal)
+        #expect(FileManager.default.fileExists(atPath: other.projectFileURL.path))
+        #expect(session.projectNavigation.currentPackage == package)
+
         await runner.release()
         _ = await session.exportJobs.completion(of: id)
         // A rename moves the package into the library folder, which a test run

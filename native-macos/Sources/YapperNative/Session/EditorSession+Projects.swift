@@ -127,18 +127,22 @@ extension EditorSession {
     }
 
     /// Into the Trash. Trashing the open project leaves the grid showing.
-    func trashProject(_ package: ProjectPackage) async {
-        guard !projectsAreMoving() else { return }
+    @discardableResult
+    func trashProject(_ package: ProjectPackage) async -> Bool {
+        guard !projectsAreMoving() else { return false }
         let projectID = await projectID(in: package)
-        if refusesWhileExportReadsFootage(of: projectID, Self.trashRefusal) { return }
+        if refusesWhileExportReadsFootage(of: projectID, Self.trashRefusal) { return false }
         do {
             if let listing = try await library.listings().first(where: { $0.package == package }),
                PosterProjectSync.shared.isUploading(projectID: listing.summary.id) {
                 showMessage("Wait for this project’s upload to finish before moving it to Trash.")
-                return
+                return false
             }
             await stopManagedMedia(for: package)
-            if projectNavigation.currentPackage == package {
+            // Directory URLs can differ by a trailing slash between creation
+            // and listing. Use the stable ID so trashing the open project
+            // always detaches its store and returns to the grid.
+            if projectNavigation.currentPackage != nil, projectID == project.id {
                 await closeCurrentProject()
             }
             if let listing = try await library.listings().first(where: { $0.package == package }) {
@@ -146,13 +150,15 @@ extension EditorSession {
             }
             // Checked again: everything above awaited, and an export of this
             // project may have started copying in the meantime.
-            if refusesWhileExportReadsFootage(of: projectID, Self.trashRefusal) { return }
+            if refusesWhileExportReadsFootage(of: projectID, Self.trashRefusal) { return false }
             try await library.trash(package)
             await ProjectPosterLoader.shared.invalidate(package)
             projectNavigation.noteLibraryChanged()
             saveMediaInBackground()
+            return true
         } catch {
             show(error)
+            return false
         }
     }
 

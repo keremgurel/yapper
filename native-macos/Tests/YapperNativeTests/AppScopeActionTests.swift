@@ -27,9 +27,9 @@ private actor MemoryDictionary: DictionaryStoring {
 /// project change waits for the Chirpy turn that asked for it to finish.
 @MainActor
 struct AppScopeActionTests {
-    private func session(plan: @escaping @Sendable () throws -> ChirpyPlanReply) async -> EditorSession {
+    private func session(library: ProjectLibrary = .shared, plan: @escaping @Sendable () throws -> ChirpyPlanReply) async -> EditorSession {
         let session = EditorSession(store: ProjectStore(directory: FileManager.default.temporaryDirectory
-            .appending(path: "app-scope-\(UUID().uuidString)", directoryHint: .isDirectory)))
+            .appending(path: "app-scope-\(UUID().uuidString)", directoryHint: .isDirectory)), library: library)
         await Task.yield()
         session.dictionaryStore = MemoryDictionary()
         session.chirpyPlanner = { _ in try plan() }
@@ -116,6 +116,83 @@ struct AppScopeActionTests {
         await chat.runAssistant(instruction: "add Yapper and hide captions")
         #expect(chat.appActions.recentResults.suffix(2).allSatisfy { $0.status == .rejected })
         #expect(chat.dictionaryEntries.isEmpty)
+    }
+
+    @Test func bulkTrashRemovesOnlySelectedProjectsIncludingTheOpenOne() async throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "bulk-trash-\(UUID())")
+        let trash = root.appending(path: "Trash")
+        try FileManager.default.createDirectory(at: trash, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let library = ProjectLibrary(directory: root.appending(path: "Projects"), moveToTrash: { url in
+            try FileManager.default.moveItem(at: url, to: trash.appending(path: url.lastPathComponent))
+        })
+        let ui = await session(library: library) { throw AppActionError("unused") }
+        let suffix = UUID().uuidString
+        await ui.createProject(named: "Keep \(suffix)")
+        let keep = try #require(ui.projectNavigation.currentPackage)
+        defer { try? FileManager.default.removeItem(at: keep.url) }
+        let keepID = ui.project.id
+        await ui.createProject(named: "Trash first \(suffix)")
+        let firstID = ui.project.id
+        await ui.createProject(named: "Trash open \(suffix)")
+        let openID = ui.project.id
+
+        let result = await ui.performAppAction(ProjectTrashManyInput(projectIDs: [firstID, openID, firstID]))
+
+        #expect(result.status == .applied, "\(result.message)")
+        #expect(result.changes.map(\.targetID) == [firstID, openID])
+        let remaining = try await ui.library.listings().map(\.summary.id)
+        #expect(remaining.contains(keepID))
+        #expect(!remaining.contains(firstID) && !remaining.contains(openID))
+        #expect(try FileManager.default.contentsOfDirectory(atPath: trash.path).count == 2)
+        #expect(ui.projectNavigation.currentPackage == nil)
+        #expect(ui.projectNavigation.showsProjectsHome)
+        #expect(!ui.canUndo)
+    }
+
+    @Test func bulkTrashResolvesEveryIDBeforeMovingAnyProject() async throws {
+        let ui = await session { throw AppActionError("unused") }
+        await ui.createProject(named: "Keep on invalid selection \(UUID())")
+        let package = try #require(ui.projectNavigation.currentPackage)
+        defer { try? FileManager.default.removeItem(at: package.url) }
+        let id = ui.project.id
+
+        let invalid = await ui.performAppAction(ProjectTrashManyInput(projectIDs: [id, UUID()]))
+        let empty = await ui.performAppAction(ProjectTrashManyInput(projectIDs: []))
+
+        #expect(invalid.status == .rejected && empty.status == .rejected)
+        #expect(FileManager.default.fileExists(atPath: package.projectFileURL.path))
+        #expect(ui.projectNavigation.currentPackage == package)
+        #expect(ui.project.id == id)
+    }
+
+    @Test func bulkTrashAsksOnceWithEveryNameAndCancelKeepsTheSelection() async throws {
+        let chat = await session { throw AppActionError("unused") }
+        let suffix = UUID().uuidString
+        await chat.createProject(named: "First \(suffix)")
+        let first = try #require(chat.projectNavigation.currentPackage)
+        let firstID = chat.project.id
+        await chat.createProject(named: "Second \(suffix)")
+        let second = try #require(chat.projectNavigation.currentPackage)
+        let secondID = chat.project.id
+        defer {
+            try? FileManager.default.removeItem(at: first.url)
+            try? FileManager.default.removeItem(at: second.url)
+        }
+        var asked: [AppActionConfirmation] = []
+        chat.chirpyPlanner = { _ in try Self.reply([ProjectTrashManyInput(projectIDs: [firstID, secondID])]) }
+        chat.confirmAssistantAction = { asked.append($0); return false }
+
+        await chat.runAssistant(instruction: "trash both projects")
+
+        #expect(asked.count == 1)
+        #expect(asked.first?.title == "Move 2 selected projects to the Trash?")
+        #expect(asked.first?.detail.contains("First \(suffix)") == true)
+        #expect(asked.first?.detail.contains("Second \(suffix)") == true)
+        #expect(chat.appActions.recentResults.last?.status == .canceled)
+        #expect(FileManager.default.fileExists(atPath: first.projectFileURL.path))
+        #expect(FileManager.default.fileExists(atPath: second.projectFileURL.path))
+        #expect(chat.project.id == secondID)
     }
 
     @Test func openingTheOpenProjectFromTheGridReturnsToIt() async throws {
