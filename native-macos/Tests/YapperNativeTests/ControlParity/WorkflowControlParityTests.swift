@@ -40,11 +40,27 @@ struct WorkflowControlParityTests {
         let h = try await ControlParityHarness.make()
         let (ui, chat) = try await sessions(h, heard: [])
         defer { h.cleanUp(ui, chat) }
-        await ui.autoTrimSilences(clipIDs: [h.project.clips[0].id])
+        ui.selectTimelineItem(.clip(h.project.clips[0].id))
+        await ui.autoTrimSelectedClips()
         try await chat.chirpy(SilenceWorkflowInput(instruction: "Auto-trim silent gaps", clipIDs: [h.project.clips[0].id]))
         #expect(ui.lastReceipt?.action == "editor.trimSilences")
         #expect(ui.lastReceipt?.status == chat.lastReceipt?.status)
         #expect(parity(ui.project) == parity(chat.project))
+        // Nothing heard, so nothing to cut, and the button says so instead of
+        // reporting a trim that did not happen.
+        #expect(ui.statusMessage == "No silent gaps found in the selected clips")
+    }
+
+    @Test func autoTrimButtonDoesNothingWithoutASelection() async throws {
+        let h = try await ControlParityHarness.make()
+        let (ui, chat) = try await sessions(h, heard: [])
+        defer { h.cleanUp(ui, chat) }
+        #expect(ui.selectedClipIDs.isEmpty)
+        #expect(!ui.canAutoTrimSelection)
+        let before = ui.project
+        await ui.autoTrimSelectedClips()
+        #expect(ui.lastReceipt == nil)
+        #expect(ui.project == before)
     }
 
     @Test func oneClickButtonMatchesTheCleanupWorkflow() async throws {

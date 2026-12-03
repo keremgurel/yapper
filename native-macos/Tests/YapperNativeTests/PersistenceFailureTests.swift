@@ -794,7 +794,7 @@ struct PersistenceFailureTests {
         #expect(session.canUndo)
     }
 
-    @Test("A failed auto-trim restores both the project and the live composition")
+    @Test("An auto-trim that finds nothing leaves the project, the player and the disk alone")
     func failedAutoTrimRestoresPlayer() async throws {
         let directory = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
@@ -833,8 +833,11 @@ struct PersistenceFailureTests {
         #expect(session.timelineSelection == [.clip(selected)])
         #expect(abs(session.currentTime - 3.0) < 0.05)
         #expect(abs(try await playerDuration(session) - before.duration) < 0.05)
-        #expect(session.statusMessage == "Needs attention")
-        #expect(session.errorMessage == "The test disk is full.")
+        // The synthetic take has no audio, so there is no measured silence to
+        // cut. A trim that removes nothing does not save, so the full disk is
+        // never touched and nothing is reported as failed or as trimmed.
+        #expect(session.statusMessage == "No silent gaps found")
+        #expect(session.errorMessage == nil)
         #expect(session.canUndo)
     }
 

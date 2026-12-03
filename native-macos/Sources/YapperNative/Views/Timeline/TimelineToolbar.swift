@@ -48,14 +48,16 @@ struct TimelineToolbar: View {
                 Task { await session.deleteTimelineSelection() }
             }
             .disabled(!session.hasTimelineSelection)
-            TimelineIconButton(title: "Remove silent gaps", glyph: .autoTrim, shortcut: "⇧⌘T") {
-                Task {
-                    await session.autoTrimSilences(
-                        clipIDs: session.selectedClipIDs.isEmpty ? nil : session.selectedClipIDs
-                    )
-                }
+            TimelineIconButton(
+                title: session.selectedClipIDs.isEmpty
+                    ? "Select clips to remove their silent gaps"
+                    : "Remove silent gaps from selected clips",
+                glyph: .autoTrim,
+                shortcut: "⇧⌘T"
+            ) {
+                Task { await session.autoTrimSelectedClips() }
             }
-            .disabled(session.project.clips.isEmpty || session.isBusy)
+            .disabled(!session.canAutoTrimSelection)
 
             divider
             TimelineSettingsButton(session: session)

@@ -114,6 +114,39 @@ struct EditorProjectTests {
         #expect(project.isWordKept(word))
     }
 
+    @Test func scopedSilenceCleanupKeepsOverlappingUnselectedAndLockedClips() {
+        let mediaID = UUID()
+        let selected = TimelineClip(mediaID: mediaID, sourceStart: 0, sourceEnd: 4)
+        let duplicate = TimelineClip(mediaID: mediaID, sourceStart: 0, sourceEnd: 4)
+        var locked = TimelineClip(mediaID: mediaID, sourceStart: 0, sourceEnd: 4)
+        locked.isLocked = true
+        let outsideCut = TimelineClip(mediaID: mediaID, sourceStart: 5, sourceEnd: 6)
+        var project = EditorProject(clips: [selected, duplicate, locked, outsideCut])
+
+        project.removeSourceRanges(
+            [(1, 2)],
+            for: mediaID,
+            clipIDs: [selected.id, locked.id, outsideCut.id]
+        )
+
+        #expect(project.clips.count == 5)
+        #expect(Array(project.clips.suffix(3)) == [duplicate, locked, outsideCut])
+        #expect(Array(project.clips.prefix(2)).map(\.sourceStart) == [0, 2])
+        #expect(Array(project.clips.prefix(2)).map(\.sourceEnd) == [1, 4])
+    }
+
+    @Test func scopedSilenceCleanupWithNoIntersectingCutPreservesProject() {
+        let mediaID = UUID()
+        let selected = TimelineClip(mediaID: mediaID, sourceStart: 2, sourceEnd: 3)
+        let unselected = TimelineClip(mediaID: mediaID, sourceStart: 0, sourceEnd: 2)
+        let original = EditorProject(clips: [selected, unselected])
+        var project = original
+
+        project.removeSourceRanges([(0.5, 1)], for: mediaID, clipIDs: [selected.id])
+
+        #expect(project == original)
+    }
+
     @Test func resettingOneMediaPreservesOtherMediaAndEveryLayer() {
         let firstID = UUID()
         let secondID = UUID()
