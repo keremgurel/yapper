@@ -1,7 +1,9 @@
 import SwiftUI
 
 /// The picked look, large and playing on the creator's own video, with what
-/// it is, its switches, where it will go and the button that uses it.
+/// it is, where it will go, the button that uses it as it comes and the one
+/// that names it to Chirpy. A look has no switches here: "/face-cam on the
+/// left" is how a variant is asked for.
 struct StyleBrowserDetail: View {
     @ObservedObject var session: EditorSession
     let plan: StyleTemplatePlan
@@ -9,8 +11,8 @@ struct StyleBrowserDetail: View {
     @ObservedObject var preview: StylePreviewPlayer
     /// Every switch's value, defaults included.
     let settings: [String: String]
-    let change: (_ option: String, _ value: String) -> Void
     let use: () -> Void
+    let mention: () -> Void
 
     @State private var stillCaption: ProjectCaptionCue?
 
@@ -49,14 +51,20 @@ struct StyleBrowserDetail: View {
                     .foregroundStyle(Color.studioTextMuted)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            if let options = plan.options, !options.isEmpty {
-                StyleBrowserSettings(options: options, settings: settings, change: change)
-            }
-            HStack(spacing: 12) {
+            HStack(spacing: 10) {
                 Button("Use this look", action: use)
                     .buttonStyle(EditorPrimaryButtonStyle())
                     .keyboardShortcut(.defaultAction)
+                Button("Ask Chirpy", action: mention)
+                    .buttonStyle(EditorSecondaryButtonStyle())
+                    .studioHoverTip("Starts a message with /\(plan.id) so you can say what to change")
+            }
+            VStack(alignment: .leading, spacing: 4) {
                 Text(whereItGoes)
+                    .font(.studioCaption)
+                    .foregroundStyle(Color.studioTextMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("Type /\(plan.id) in Chirpy to use it and say what to change.")
                     .font(.studioCaption)
                     .foregroundStyle(Color.studioTextMuted)
                     .fixedSize(horizontal: false, vertical: true)

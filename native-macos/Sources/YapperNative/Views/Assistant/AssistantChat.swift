@@ -25,6 +25,18 @@ struct AssistantChat: View {
     /// that is already typed.
     @State private var mentionDismissed = false
     @State private var mentionActive = 0
+    @State private var recipeDismissed = false
+    @State private var recipeActive = 0
+
+    /// The style library's looks, named in a message with `/`.
+    private var recipe: RecipeQuery {
+        RecipeQuery(
+            text: draft,
+            caret: caret,
+            in: session.assistantUsesStudioBrain ? [] : StyleTemplateCatalog.bundled.templates,
+            isDismissed: recipeDismissed
+        )
+    }
 
     private var mention: MentionQuery {
         MentionQuery(
@@ -73,7 +85,18 @@ struct AssistantChat: View {
                 transcript
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
 
-                if mention.isActive {
+                if recipe.isActive {
+                    RecipeSuggestionList(
+                        recipes: recipe.recipes,
+                        active: min(recipeActive, recipe.recipes.count - 1),
+                        availableHeight: proxy.size.height - 12,
+                        onPick: acceptRecipe,
+                        onHover: { recipeActive = $0 }
+                    )
+                    .padding(.horizontal, 10)
+                    .padding(.bottom, 6)
+                    .transition(.opacity.combined(with: .offset(y: 8)))
+                } else if mention.isActive {
                     MentionSuggestionList(
                         files: mention.files,
                         active: min(mentionActive, mention.files.count - 1),
@@ -92,9 +115,12 @@ struct AssistantChat: View {
         // Whatever happens, nothing in here leaves the panel.
         .clipped()
         .animation(.easeOut(duration: 0.12), value: mention.isActive)
+        .animation(.easeOut(duration: 0.12), value: recipe.isActive)
         .onChange(of: draft) { _, _ in
             mentionDismissed = false
             mentionActive = 0
+            recipeDismissed = false
+            recipeActive = 0
         }
     }
 
@@ -118,6 +144,20 @@ struct AssistantChat: View {
 
     /// Returns true when the key belonged to the list rather than to the text.
     private func handleListKey(_ key: MentionTextView.ListKey) -> Bool {
+        let recipes = recipe.recipes
+        if !recipes.isEmpty {
+            switch key {
+            case .up:
+                recipeActive = (recipeActive - 1 + recipes.count) % recipes.count
+            case .down:
+                recipeActive = (recipeActive + 1) % recipes.count
+            case .accept:
+                acceptRecipe(recipes[min(recipeActive, recipes.count - 1)])
+            case .dismiss:
+                recipeDismissed = true
+            }
+            return true
+        }
         let files = mention.files
         guard !files.isEmpty else { return false }
         switch key {
@@ -138,6 +178,14 @@ struct AssistantChat: View {
         draft = result.text
         caret = result.caret
         mentionActive = 0
+        focusRequest += 1
+    }
+
+    private func acceptRecipe(_ look: StyleTemplatePlan) {
+        guard let result = recipe.accepting(look, in: draft) else { return }
+        draft = result.text
+        caret = result.caret
+        recipeActive = 0
         focusRequest += 1
     }
 

@@ -3,7 +3,9 @@ import SwiftUI
 /// The style library's ready-made looks, each drawn on this video. A click
 /// changes the style the pane is showing, or starts the look at the playhead
 /// when there is none; its block on the timeline sets how long it runs. Under
-/// the cards, the settings of the style on screen. See `LayoutSpanInspector`.
+/// the cards, the look on screen and a way to tell Chirpy what to change
+/// (`StyleSpanChatPrompt`). Looks have no settings panel: they are recipes,
+/// named in Chirpy with `/`, and changed in words.
 struct StylesWorkbench: View {
     @ObservedObject var session: EditorSession
     /// Watched so the layout shown here changes as the playhead moves from
@@ -19,23 +21,10 @@ struct StylesWorkbench: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 header
+                picker
                 if let span = spanOnScreen {
-                    // Side by side when the pane is wide enough, so the
-                    // settings are in view without scrolling past the cards.
-                    ViewThatFits(in: .horizontal) {
-                        HStack(alignment: .top, spacing: 20) {
-                            picker.frame(width: 400, alignment: .topLeading)
-                            Divider()
-                            LayoutSpanInspector(session: session, span: span)
-                                .frame(minWidth: 300, maxWidth: 460, alignment: .topLeading)
-                        }
-                        VStack(alignment: .leading, spacing: 20) {
-                            picker
-                            LayoutSpanInspector(session: session, span: span)
-                        }
-                    }
-                } else {
-                    picker
+                    Divider()
+                    StyleSpanChatPrompt(session: session, span: span)
                 }
                 Spacer(minLength: 0)
             }
@@ -71,7 +60,7 @@ struct StylesWorkbench: View {
     private var header: some View {
         WorkbenchPaneHeader(
             title: "Styles",
-            detail: "Click a look to use it. Or ask Chirpy, for example “split screen when I talk about pricing”."
+            detail: "Click a look to use it, or type / in Chirpy to name one, like “/half-and-half when I talk about pricing”."
         ) {
             if !session.project.clips.isEmpty {
                 Button { session.isStyleBrowserOpen = true } label: {
