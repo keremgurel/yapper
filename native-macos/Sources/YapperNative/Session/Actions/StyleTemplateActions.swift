@@ -57,9 +57,17 @@ extension AppActionRegistry {
             // Read before the old styles go: swapping a look keeps the
             // clips that were put in it.
             let carried = session.project.layoutMedia(replacedBy: ranges)
+            // Re-laying the same look to flip a switch keeps the background
+            // the creator chose for it, unless the switch is the backdrop.
+            let keptBackgrounds = asked["backdrop"] == nil
+                ? session.project.backgrounds(keptBy: plan.id, over: ranges)
+                : ranges.map { _ in nil }
             var placed: [LayoutSpan] = []
             session.updateProject { project in
                 placed = project.applyStyleTemplate(plan, over: ranges)
+                for (span, kept) in zip(placed, keptBackgrounds) {
+                    if let kept { project.setSpanBackground(span.id, kept) }
+                }
                 guard !changed.isEmpty else { return }
                 for span in placed {
                     project.editLayout(span.id) { $0.templateSettings = changed }

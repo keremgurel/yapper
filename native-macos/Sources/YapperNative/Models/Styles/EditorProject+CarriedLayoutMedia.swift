@@ -23,3 +23,23 @@ extension EditorProject {
         }
     }
 }
+
+extension EditorProject {
+    /// The background of each range's look when that look is `templateID`
+    /// again: what "put me on top" keeps when the look is re-laid with one
+    /// switch changed. `.some(nil)` is a kept project backdrop; `nil` means
+    /// the range had a different look or none, so the new look's own
+    /// background stands.
+    func backgrounds(keptBy templateID: String, over ranges: [StyleRange]) -> [LayoutSpanBackground??] {
+        ranges.map { range in
+            resolvedLayoutSpans
+                .first { span in
+                    span.templateID == templateID
+                        && span.mediaID == range.mediaID
+                        && span.sourceStart >= range.source.lowerBound - 0.001
+                        && span.sourceEnd <= range.source.upperBound + 0.001
+                }
+                .map { $0.background }
+        }
+    }
+}
