@@ -30,6 +30,8 @@ struct HostedBlockRenderKey: Encodable, Equatable, Sendable {
         encoder.outputFormatting = .sortedKeys
         let data = (try? encoder.encode(self)) ?? Data()
         let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
-        return "\(record.styleID)-\(digest.prefix(24)).mov"
+        // The hash alone: a style id comes from the project file and must
+        // never steer where the movie is written.
+        return "block-\(digest.prefix(32)).mov"
     }
 }

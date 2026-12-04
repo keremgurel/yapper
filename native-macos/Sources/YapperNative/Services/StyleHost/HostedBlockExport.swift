@@ -19,7 +19,9 @@ enum HostedBlockExport {
         var result = project
         for index in result.overlays?.indices ?? 0 ..< 0 {
             guard let overlay = result.overlays?[index], overlay.isVisible, overlay.duration > 0,
-                  let media = blocks[overlay.mediaID], let record = media.hostedBlock else { continue }
+                  let media = blocks[overlay.mediaID], let record = media.hostedBlock,
+                  // Only blocks this build hosts; anything else in a project file is left undrawn.
+                  HostedBlockCatalog.bundled.block(record.styleID) != nil else { continue }
             let size = pixelSize(of: overlay, media: media, in: frame)
             let key = HostedBlockRenderKey(record: record, width: Int(size.width), height: Int(size.height),
                                            fps: fps, duration: overlay.duration, page: StyleHostPage.fingerprint)
