@@ -59,6 +59,12 @@ struct RecipeSuggestionList: View {
                     Text(recipe.name)
                         .font(.studioCaption)
                         .foregroundStyle(Color.studioTextMuted)
+                    if RecipeFavorites.shared.contains(recipe.id) {
+                        Image(systemName: "heart.fill")
+                            .font(.studioCaption)
+                            .foregroundStyle(Color(red: 1, green: 0.36, blue: 0.42))
+                            .accessibilityLabel("Favorite")
+                    }
                     Spacer(minLength: 8)
                     if let shelf = recipe.shelf {
                         Text(shelf)

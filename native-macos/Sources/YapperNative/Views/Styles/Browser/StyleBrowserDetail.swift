@@ -26,7 +26,7 @@ struct StyleBrowserDetail: View {
             // never shows the last one's frame.
             StyleLivePreview(
                 preview: preview, planID: plan.id,
-                still: StyleThumbnailRenderer.remembered(StyleBrowserCard.stillKey(plan, offer: offer, project: session.project)),
+                still: StyleThumbnailRenderer.remembered(Self.stillKey(plan, offer: offer, project: session.project)),
                 stillCaption: stillCaption
             )
             .id(plan.id)
@@ -34,9 +34,11 @@ struct StyleBrowserDetail: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .overlay(alignment: .bottomLeading) { playButton.padding(10) }
                 .overlay(alignment: .topTrailing) {
-                    if preview.isLoading && preview.isReady {
-                        ProgressView().controlSize(.small).padding(10)
+                    HStack(spacing: 8) {
+                        if preview.isLoading && preview.isReady { ProgressView().controlSize(.small) }
+                        RecipeHeartButton(id: plan.id, size: 34)
                     }
+                    .padding(10)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .layoutPriority(1)
@@ -46,6 +48,9 @@ struct StyleBrowserDetail: View {
                     .tracking(0.6)
                     .foregroundStyle(Color.studioTextMuted)
                 Text(plan.name).font(.system(size: 20, weight: .semibold))
+                Text("/" + plan.id)
+                    .font(.studioLabelStrong)
+                    .foregroundStyle(Color.studioTextMuted)
                 Text(plan.summary)
                     .font(.studioBody)
                     .foregroundStyle(Color.studioTextMuted)
@@ -64,10 +69,6 @@ struct StyleBrowserDetail: View {
                     .font(.studioCaption)
                     .foregroundStyle(Color.studioTextMuted)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("Type /\(plan.id) in Chirpy to use it and say what to change.")
-                    .font(.studioCaption)
-                    .foregroundStyle(Color.studioTextMuted)
-                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(24)
@@ -76,6 +77,13 @@ struct StyleBrowserDetail: View {
         .onAppear(perform: load)
         .onChange(of: plan.id) { _, _ in load() }
         .onChange(of: settings) { _, _ in load() }
+    }
+
+    /// The key the look's still on this video is remembered by, so the
+    /// preview shows a still while its video loads.
+    static func stillKey(_ plan: StyleTemplatePlan, offer: StyleOffer, project: EditorProject) -> String {
+        let aspect = min(16.0 / 9.0, max(9.0 / 16.0, project.resolvedAspectRatio))
+        return "browser-\(plan.id)-\(offer.start)-\(offer.end)-\(aspect)-\(project.clips.map(\.id.uuidString).joined())"
     }
 
     private var playButton: some View {

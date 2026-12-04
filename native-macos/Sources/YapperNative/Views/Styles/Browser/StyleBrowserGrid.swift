@@ -1,31 +1,28 @@
 import SwiftUI
 
-/// The looks the search and shelf leave, as a grid that fills the room it
-/// is given, or a line saying the search found none.
+/// The looks the search and shelf leave, as a grid of playing cards that
+/// fills the room it is given, or a line saying there are none.
 struct StyleBrowserGrid: View {
-    @ObservedObject var session: EditorSession
-    let plans: [StyleTemplatePlan]
-    let offer: StyleOffer
+    let recipes: [StyleRecipe]
     let pickedID: String?
-    let hoverPreview: StylePreviewPlayer
+    let selection: RecipeBrowse
     let query: String
     let clearSearch: () -> Void
     let pick: (String) -> Void
     let use: (String) -> Void
 
-    private let columns = [GridItem(.adaptive(minimum: 176, maximum: 260), spacing: 24, alignment: .top)]
+    private let columns = [GridItem(.adaptive(minimum: 176, maximum: 240), spacing: 24, alignment: .top)]
 
     var body: some View {
-        if plans.isEmpty {
+        if recipes.isEmpty {
             empty
         } else {
             ScrollView {
                 LazyVGrid(columns: columns, alignment: .leading, spacing: 28) {
-                    ForEach(plans, id: \.id) { plan in
+                    ForEach(recipes) { recipe in
                         StyleBrowserCard(
-                            session: session, plan: plan, offer: offer, isPicked: plan.id == pickedID,
-                            hoverPreview: hoverPreview,
-                            pick: { pick(plan.id) }, use: { use(plan.id) }
+                            recipe: recipe, isPicked: recipe.id == pickedID,
+                            pick: { pick(recipe.id) }, use: { use(recipe.id) }
                         )
                     }
                 }
@@ -36,7 +33,7 @@ struct StyleBrowserGrid: View {
 
     private var empty: some View {
         VStack(spacing: 10) {
-            Text(query.isEmpty ? "No looks on this shelf yet." : "No look matches \u{201C}\(query)\u{201D}.")
+            Text(emptyLine)
                 .font(.studioBody)
                 .foregroundStyle(Color.studioTextMuted)
             if !query.isEmpty {
@@ -45,5 +42,11 @@ struct StyleBrowserGrid: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var emptyLine: String {
+        if !query.isEmpty { return "No look matches \u{201C}\(query)\u{201D}." }
+        if selection == .favorites { return "Heart a look and it shows up here, and first when you type / in Chirpy." }
+        return "No looks on this shelf yet."
     }
 }

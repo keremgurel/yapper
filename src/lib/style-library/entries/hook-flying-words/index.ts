@@ -19,6 +19,7 @@ export const flyingWordsHook = defineStyle({
   options: flyingWordsOptions,
   content: flyingWordsContent,
   rules: flyingWordsRules,
+  gallery: "hooks",
   preview: {
     durationS: 4,
     posterS: 1.6,

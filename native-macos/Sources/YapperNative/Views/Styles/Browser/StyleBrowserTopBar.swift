@@ -11,7 +11,7 @@ struct StyleBrowserTopBar: View {
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Styles").font(.studioSectionTitle)
-                Text(count == 1 ? "1 look, on your own video" : "\(count) looks, on your own video")
+                Text(count == 1 ? "1 look. Type its / name in Chirpy to use it" : "\(count) looks. Type a / name in Chirpy to use one")
                     .font(.studioCaption)
                     .foregroundStyle(Color.studioTextMuted)
             }

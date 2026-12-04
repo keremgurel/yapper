@@ -24,6 +24,19 @@ export interface SlotSpec {
   accepts: readonly StyleCategoryId[];
 }
 
+/**
+ * The gallery shelf a block is browsed on as a recipe, by what it is for
+ * rather than how it is built. A block without one (plain captions, a
+ * picture) is a part templates use, not a recipe on its own.
+ */
+export type GalleryShelf =
+  | "captions"
+  | "hooks"
+  | "cards"
+  | "numbers"
+  | "transitions"
+  | "emphasis";
+
 /** `frame` when the block draws on the whole picture, `slot` when it sits inside another block's area. */
 export type BlockPlacement = "frame" | "slot";
 
@@ -84,6 +97,8 @@ export interface StyleDefinition<
    */
   captionY?: (options: OptionValues<O>) => number;
   rules: readonly StyleRule[];
+  /** Set when the block is a recipe in the gallery and can be named with `/`. */
+  gallery?: GalleryShelf;
   preview: StylePreview<O, C>;
   Component: ComponentType<StyleProps<O, C>>;
 }

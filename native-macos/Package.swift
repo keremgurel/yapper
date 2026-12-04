@@ -19,7 +19,7 @@ let package = Package(
                 .product(name: "Sparkle", package: "Sparkle"),
             ],
             path: "Sources/YapperNative",
-            resources: [.copy("Resources/SoundEffects"), .copy("Resources/SceneIcons"), .copy("Resources/Backdrops"), .copy("Resources/StyleTemplates"), .copy("Resources/StyleHost")],
+            resources: [.copy("Resources/SoundEffects"), .copy("Resources/SceneIcons"), .copy("Resources/Backdrops"), .copy("Resources/StyleTemplates"), .copy("Resources/StyleHost"), .copy("Resources/StyleLoops")],
             swiftSettings: [
                 .unsafeFlags(["-Xfrontend", "-strict-concurrency=minimal"]),
             ],

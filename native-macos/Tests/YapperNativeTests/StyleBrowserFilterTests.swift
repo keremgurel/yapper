@@ -2,37 +2,56 @@ import Foundation
 import Testing
 @testable import YapperNative
 
-/// What the style browser's search and shelves leave on screen.
+/// What the style browser's search, shelves and favorites leave on screen.
 struct StyleBrowserFilterTests {
-    private let plans = StyleTemplateCatalog.bundled.templates
+    private let recipes = StyleRecipe.all()
+    private var layouts: [StyleRecipe] { recipes.filter(\.isPlaceable) }
 
     @Test func everyBundledLookSitsOnAShelf() {
-        #expect(plans.count == 14)
-        #expect(plans.allSatisfy { $0.category != nil })
-        let counts = StyleBrowserFilter().counts(in: plans)
-        #expect(counts == [.you: 2, .split: 5, .card: 3, .overClip: 2, .sideBySide: 2])
+        #expect(layouts.count == 14)
+        let counts = StyleBrowserFilter().counts(in: layouts, favorites: [])
+        #expect(counts[.shelf(.justYou)] == 2)
+        #expect(counts[.shelf(.split)] == 5)
+        #expect(counts[.shelf(.speakerCard)] == 3)
+        #expect(counts[.shelf(.overClip)] == 2)
+        #expect(counts[.shelf(.sideBySide)] == 2)
+        #expect(counts[.all] == 14)
+    }
+
+    @Test func animatedRecipesSitOnTheirOwnShelves() {
+        let blocks = recipes.filter { !$0.isPlaceable }
+        #expect(!blocks.isEmpty)
+        #expect(blocks.contains { $0.id == "cards.card-stack" && $0.shelf == .cards })
+        #expect(blocks.allSatisfy { $0.loopURL != nil })
     }
 
     @Test func aShelfShowsOnlyItsLooks() {
-        let filter = StyleBrowserFilter(category: .overClip)
-        #expect(filter.apply(to: plans).map(\.id) == ["face-cam", "face-bubble"])
-        #expect(StyleBrowserFilter().apply(to: plans).count == plans.count)
+        let filter = StyleBrowserFilter(selection: .shelf(.overClip))
+        #expect(filter.apply(to: recipes, favorites: []).map(\.id) == ["face-cam", "face-bubble"])
+        #expect(StyleBrowserFilter().apply(to: recipes, favorites: []).count == recipes.count)
+    }
+
+    @Test func favoritesShowNewestHeartFirst() {
+        let filter = StyleBrowserFilter(selection: .favorites)
+        let shown = filter.apply(to: recipes, favorites: ["face-cam", "cards.card-stack", "gone"])
+        #expect(shown.map(\.id) == ["face-cam", "cards.card-stack"])
+        #expect(filter.counts(in: recipes, favorites: ["face-cam", "gone"])[.favorites] == 1)
     }
 
     @Test func everyWordHasToMatchSomewhereInAnyOrderAndCase() {
-        #expect(StyleBrowserFilter(query: "CORNER clip").apply(to: plans).map(\.id).contains("face-cam"))
-        // The shelf's name counts too.
-        #expect(StyleBrowserFilter(query: "split screen").apply(to: plans).count >= 5)
-        #expect(StyleBrowserFilter(query: "circle").apply(to: plans).map(\.id) == ["face-bubble"])
-        #expect(StyleBrowserFilter(query: "zebra").apply(to: plans).isEmpty)
-        #expect(StyleBrowserFilter(query: "   ").apply(to: plans).count == plans.count)
+        #expect(StyleBrowserFilter(query: "CORNER clip").apply(to: recipes, favorites: []).map(\.id).contains("face-cam"))
+        #expect(StyleBrowserFilter(query: "split screen").apply(to: recipes, favorites: []).count >= 5)
+        #expect(StyleBrowserFilter(query: "circle").apply(to: layouts, favorites: []).map(\.id) == ["face-bubble"])
+        #expect(StyleBrowserFilter(query: "zebra").apply(to: recipes, favorites: []).isEmpty)
+        #expect(StyleBrowserFilter(query: "   ").apply(to: recipes, favorites: []).count == recipes.count)
+        // The id counts, so the name typed after a slash finds it.
+        #expect(StyleBrowserFilter(query: "card-stack").apply(to: recipes, favorites: []).map(\.id) == ["cards.card-stack"])
     }
 
     @Test func countsFollowTheSearchSoAnEmptiedShelfSaysZero() {
-        let counts = StyleBrowserFilter(query: "circle").counts(in: plans)
-        #expect(counts[.overClip] == 1)
-        #expect(counts[.split] == nil)
-        // A search and a shelf together.
-        #expect(StyleBrowserFilter(query: "circle", category: .split).apply(to: plans).isEmpty)
+        let counts = StyleBrowserFilter(query: "circle").counts(in: layouts, favorites: [])
+        #expect(counts[.shelf(.overClip)] == 1)
+        #expect(counts[.shelf(.split)] == nil)
+        #expect(StyleBrowserFilter(query: "circle", selection: .shelf(.split)).apply(to: layouts, favorites: []).isEmpty)
     }
 }

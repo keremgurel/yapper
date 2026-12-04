@@ -62,6 +62,22 @@ What went: the Styles tab's settings for the look on screen (box list, box contr
 
 Only looks the Mac editor can draw are offered: the templates, and the blocks the overlay host draws (`/card-stack`, `/flying-words`). A block is typed without its shelf. Its entry in `context.recipes` names `editor.styles.placeBlock` as its action and lists the fields it shows, so Chirpy places it on the words it belongs to and writes its content from what the creator said. The list is `RecipeEntry.library()`.
 
+## The gallery: every look plays
+
+Decided December 3, 2026, after Kerem pointed at the video-shotcraft gallery: every look in the Mac style browser plays at once with placeholder content a creator can picture their own material in, the way a shot gallery plays every sample. The loops are rendered by `style-runner/scripts/render-loops.ts` (`npm run loops` in `style-runner/`, or pass ids) at a third of the design frame, about 30 KB each, into `native-macos/Sources/YapperNative/Resources/StyleLoops/`, and bundled. A card plays its loop while it is on screen (`RecipeLoopView`). The picked layout still plays large on the creator's own video.
+
+The browser lists `StyleRecipe`s: the templates the editor lays out, plus the animated recipes, which are React blocks with a `gallery` shelf. `src/lib/style-library/native/block-catalog.ts` compiles those into `StyleTemplates/blocks.json` (id, name, summary, shelf, and each content slot and option by label, so Chirpy can be told what "make the cards gold" sets). `UPDATE_NATIVE_STYLES=1 npx vitest run src/lib/style-library/native` regenerates it with `templates.json`.
+
+Shelves (`RecipeShelf`), by what a look is for: Favorites, All looks, then Just you, Split screen, Speaker card, Over a clip, Side by side, Captions, Text hooks, Cards and lists, Numbers, Transitions, Light and emphasis. Empty shelves stay hidden. Search matches name, summary, shelf and the `/` id.
+
+Favorites (`RecipeFavorites`, kept in this Mac's defaults) are a heart on every card and in the detail; they have their own shelf, newest heart first, and come first in Chirpy's `/` list with a heart beside them.
+
+Animated recipes cannot be placed on a project until the overlay host lands (a separate piece of work). Until then their card plays, their detail says what you fill in and what can be changed by saying it, and they can be hearted.
+
+### Picking what to port
+
+Taken from video-shotcraft so far because each earns a place in a talking-head edit: blur-slide, flying-words, card-stack, glass-pill-dictation-typing, flyline-arc, integration-hub-map, line-carry-transition, list-reveal, karaoke-fill-sync, marker-underline-title, pill-slot-cycle, before-after-slider-scrub, needle-sweep gauge, score slam, chip single select, draw-svg-trace and typewriter error-retype. Left out on purpose: camera moves and 3D intros (the editor's own zooms cover the take), brand openers and outros (creators do not need logo lockups), and effects that only read on a full-screen product demo.
+
 ## Templates
 
 A template (`templates/template.ts`) is plain JSON: an ordered list of layers, each holding one block, and blocks hold more blocks in their slots.

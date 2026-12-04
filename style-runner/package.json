@@ -7,6 +7,7 @@
   "scripts": {
     "studio": "remotion studio",
     "previews": "node scripts/render-previews.ts",
+    "loops": "node scripts/render-loops.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

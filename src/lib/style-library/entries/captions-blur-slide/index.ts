@@ -20,6 +20,7 @@ export const blurSlideCaptions = defineStyle({
   options: blurSlideOptions,
   content: captionContent,
   rules: blurSlideRules,
+  gallery: "captions",
   preview: {
     durationS: 6,
     posterS: 0.66,
