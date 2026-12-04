@@ -33,7 +33,7 @@ enum GeneratedAssetLayout {
     /// inside them; external camera footage keeps its original location.
     static func relocated(_ project: EditorProject, to root: URL) -> EditorProject {
         var result = project
-        for index in result.media.indices where result.media[index].isScene {
+        for index in result.media.indices where result.media[index].isScene || result.media[index].isHostedBlock {
             let media = result.media[index]
             let parts = media.url.pathComponents
             guard let marker = parts.lastIndex(of: folderName), parts.count > marker + 2,
@@ -45,7 +45,7 @@ enum GeneratedAssetLayout {
     }
 
     static func copyAssets(in project: EditorProject, to root: URL) throws {
-        for media in project.media where media.isScene {
+        for media in project.media where media.isScene || media.isHostedBlock {
             let parts = media.url.pathComponents
             guard let marker = parts.lastIndex(of: folderName), parts.count > marker + 2,
                   parts[marker + 1] == media.id.uuidString else { continue }

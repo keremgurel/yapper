@@ -4,11 +4,11 @@ import Foundation
 /// twin of `MentionQuery`.
 struct RecipeQuery {
     let span: RecipeSlash.Span?
-    let recipes: [StyleTemplatePlan]
+    let recipes: [RecipeEntry]
 
     var isActive: Bool { !recipes.isEmpty }
 
-    init(text: String, caret: Int, in library: [StyleTemplatePlan], isDismissed: Bool) {
+    init(text: String, caret: Int, in library: [RecipeEntry], isDismissed: Bool) {
         guard !isDismissed, let span = RecipeSlash.slash(in: text, caret: caret) else {
             self.span = nil
             recipes = []
@@ -19,7 +19,7 @@ struct RecipeQuery {
     }
 
     /// The text and caret after taking `recipe`, or nothing when there is no slash to replace.
-    func accepting(_ recipe: StyleTemplatePlan, in text: String) -> (text: String, caret: Int)? {
+    func accepting(_ recipe: RecipeEntry, in text: String) -> (text: String, caret: Int)? {
         guard let span else { return nil }
         let result = RecipeSlash.applying(recipe.id, to: text, span: span)
         return (result.value, result.caret)

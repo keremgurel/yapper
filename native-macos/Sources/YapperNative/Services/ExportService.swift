@@ -41,6 +41,9 @@ enum ExportService {
         progress: ExportProgressHandler? = nil
     ) async throws {
         let progress = progress.map { MonotonicExportProgress($0).handler }
+        // Hosted style blocks become alpha movies first, so the snapshot
+        // copies them and the composition draws them like any video overlay.
+        let project = try await HostedBlockExport.prepared(project)
         let snapshot = try await ExportSourceSnapshot.create(project: project, root: scratchRoot)
         defer {
             // The build below caches an open asset for every snapshot file.

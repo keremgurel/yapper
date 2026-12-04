@@ -41,6 +41,14 @@
       "input": "StyleRemoveInput",
       "effect": "reversibleEdit",
       "requiresRebuild": true
+    },
+    {
+      "id": "editor.styles.placeBlock",
+      "symbol": "styleBlockPlace",
+      "description": "Put a drawn block from the style library over the video while some words are said: card-stack (cards.card-stack) deals a short list up as cards that fan out, flying-words (hooks.flying-words) darkens the take and holds a hook line while keywords fly past. styleID is the block's id (context.recipes lists each one named with /, with its fields and switches). at is where it starts, as the phrase anchors editor.overlays.add takes; until is where it ends, or leave it out for the block's own length. content fills what it shows, written from what the creator said: for card-stack, cards is one card per line with an optional detail after a vertical bar (\"Script | one page\") and title is the line above; for flying-words, title is the hook and keywords is a comma-separated list. options sets its switches. The block keeps its words and settings, not pixels, so it can be changed later.",
+      "input": "StyleBlockPlaceInput",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true
     }
   ],
   "$defs": {
@@ -104,8 +112,16 @@
       "additionalProperties": false,
       "required": ["option", "value"],
       "properties": {
-        "option": { "type": "string", "minLength": 1, "maxLength": 40 },
-        "value": { "type": "string", "minLength": 1, "maxLength": 40 }
+        "option": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
       }
     },
     "StyleBackgroundInput": {
@@ -199,6 +215,57 @@
     "StyleBackgroundKind": {
       "type": "string",
       "enum": ["project", "grid", "color", "blurredTake", "image", "gradient"]
+    },
+    "StyleBlockFieldInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "value"],
+      "properties": {
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 400
+        }
+      }
+    },
+    "StyleBlockPlaceInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["styleID", "at"],
+      "properties": {
+        "styleID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "A block id from the style library that the editor hosts: cards.card-stack or hooks.flying-words. The short form after / (card-stack) is accepted too."
+        },
+        "at": {
+          "$ref": "#/$defs/TimelineAnchorInput"
+        },
+        "until": {
+          "$ref": "#/$defs/TimelineAnchorInput"
+        },
+        "content": {
+          "type": "array",
+          "maxItems": 8,
+          "description": "What the block shows, one entry per field. Fields it does not have are refused with the ones it does.",
+          "items": {
+            "$ref": "#/$defs/StyleBlockFieldInput"
+          }
+        },
+        "options": {
+          "type": "array",
+          "maxItems": 12,
+          "description": "Settings that differ from the block's defaults. Numbers and colours are sent as text (\"1200\", \"#3D63FF\"); switches as true or false.",
+          "items": {
+            "$ref": "#/$defs/StyleBlockFieldInput"
+          }
+        }
+      }
     }
   }
 }

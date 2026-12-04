@@ -48,7 +48,7 @@ What changed for the vertical frame: blur-slide's rise and blur became fractions
 
 The blur-slide entrance is shared (`shared/blur-rise.ts`, `shared/RisingWords.tsx`), so any title can use it. Other cards in that repository worth porting next are in its `typography` and `ui-entrance` folders.
 
-None of the three is in a template yet, so the Mac editor does not show them. Captions there come from the project caption style, which has no per-word entrance, and drawn cards and hooks wait on the React overlay host described under "Marketplace items".
+The card stack and the flying-words hook are drawn in the Mac editor by the web view overlay host ("The overlay host" below), placed on words by Chirpy. Blur-slide is not: captions there come from the project caption style, which has no per-word entrance.
 
 ## Recipes in Chirpy
 
@@ -60,7 +60,7 @@ When the message is sent, every look named with `/` anywhere in what the creator
 
 What went: the Styles tab's settings for the look on screen (box list, box controls, background, timing, colour well) and the style browser's switches and corner picker. What stayed: the line of looks (a click still applies one at the playhead), the browser for looking at them properly, now with an Ask Chirpy button that starts a message with the look named, the timeline block, the Add clip chip, and dragging boxes on the preview. The Styles tab shows the look on screen with what its boxes hold, and a Change with Chirpy button.
 
-Only looks the Mac editor can draw are offered today, which means the templates. The React blocks (the ported blur-slide captions, flying-words hook and card stack) need the web view overlay host described under "Marketplace items" before Chirpy can apply them.
+Only looks the Mac editor can draw are offered: the templates, and the blocks the overlay host draws (`/card-stack`, `/flying-words`). A block is typed without its shelf. Its entry in `context.recipes` names `editor.styles.placeBlock` as its action and lists the fields it shows, so Chirpy places it on the words it belongs to and writes its content from what the creator said. The list is `RecipeEntry.library()`.
 
 ## Templates
 
@@ -276,6 +276,24 @@ Decision: overlays in the library and the marketplace are React items. The Mac e
 What stays native, because it is not a picture laid on top: the layout (the camera region moves the take itself), captions (timed to words, with their own style system and actions), the grade (a LUT on the main track, which the editor's filter path would need to learn), the person matte, and sound. A sound effect or music marketplace is audio files with metadata on the editor's existing audio layers, not code. Overlay scene JSON stays the format Chirpy designs new graphics in; it can later be drawn by the same web view host so that every overlay shares one renderer.
 
 Remotion is not part of this. Blocks reach time and media through `runtime/style-runtime.tsx`, so the web view host supplies its own clock and media, and Remotion's rule against rendering user-submitted Remotion code on our service does not come up.
+
+### The overlay host
+
+First slice built December 3, 2026. A block from the library with `layer: "overlay"` sits on the timeline as an ordinary overlay whose media has the kind `hostedBlock`. That media holds a `HostedBlockRecord`: the block's id, version, the options that differ from its defaults, and its content. No pixels are stored. Its file is the record written into the package under `generated/<mediaID>/`, the way generated scenes are kept, so it travels with the package and is never reported offline. The overlay covers the whole frame, draws without a card, and never takes the backdrop new cutaways inherit, which would cover the take.
+
+The page that draws blocks is `src/lib/style-library/native-host/`, bundled by esbuild into one HTML file with its script inline (`Resources/StyleHost/style-host.html`), beside `blocks.json`, the list of hosted blocks with their fields that the editor validates against. `native-host.test.ts` fails when either file is stale; `UPDATE_NATIVE_STYLES=1 npx vitest run src/lib/style-library/native-host` rewrites both. The page provides `StyleRuntimeProvider` with a clock the editor sets and media elements that never play by themselves, and draws each block through `StyleBlockView`, the same path as the gallery. The editor calls `yapperStyleHost.render(frame)` with the blocks on screen and each one's time, and the call returns once React has committed the frame.
+
+The page gets no network. The script is inline, a content security policy in the page allows only inline script and style and `data:` pictures, a content rule list blocks every URL with a scheme, navigation away from the page is cancelled, and the data store is not persistent.
+
+In the preview, `HostedBlockCanvasPreview` puts a transparent `WKWebView` in the overlay's box on the canvas and sends it a frame whenever the player's clock moves, as `SceneCanvasPreview` does for scenes. On export, `HostedBlockExport.prepared` runs before the source snapshot: for each visible block it steps the same page frame by frame at 30 fps in an off-screen window (`StyleHostCapture`), reads each frame back with its alpha, and writes a ProRes 4444 movie (`AlphaMovieWriter`). The overlay is pointed at that movie, the project then needs the editor's own compositor, and `StudioVideoCompositor` lays it over the take like any video overlay. Movies are cached in the user's caches folder by the block, version, options, content, size, frame rate, length and a fingerprint of the page (`HostedBlockRenderKey`), so an unchanged block renders once.
+
+`StyleBlockPreview(styleID:options:content:)` plays any hosted block on a loop away from the timeline, through the same web view, for cards in the style browser and the `/` list. `RecipeEntry.isPlaceable` says whether the editor can put a look on a project.
+
+`editor.styles.placeBlock` places one. It takes the block's id (or the short form after `/`), where it starts and ends as phrase anchors, and content and options as field and value pairs sent as text. Values are checked against `blocks.json`: a choice by value or label, a switch as on or off, a number clamped to its range, a colour as hex, and text to its length. An unknown block, field or value is refused with the ones that would work. Content left empty draws the block's sample, so a placed block never shows nothing.
+
+`HostedBlockTests` places both blocks through the action, checks the refusals, the `/` list and what Chirpy is told, captures a frame off screen and checks its alpha, and exports a project with both blocks over a green take: the cards cover the take where the stack sits, the take shows untouched above it, and the flying-words scrim darkens it without covering it.
+
+Not done yet. Inter is not bundled, so the page draws with the system font. The block is drawn at the 1080 x 1920 design frame, so on a project that is not 9:16 it is scaled to the width and may run off the frame. Blocks are timed in timeline seconds, not anchored to words, so a cut before one does not carry it along. A block cannot be edited after it is placed except by deleting it and placing it again; there is no `editor.styles.editBlock` and no inspector. Each block on screen has its own web view, which loads the 250 KB page when the block comes on screen. Blocks that need media or the transcript (blur-slide, `overlays.media`) are not hosted, because the page cannot load project files yet. The export renders blocks before it reports progress, so a long block shows no progress while it renders.
 
 ### An edit is a timeline of beats
 

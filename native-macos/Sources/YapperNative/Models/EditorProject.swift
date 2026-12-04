@@ -5,7 +5,12 @@ struct ProjectMedia: Codable, Equatable, Identifiable, Sendable {
     /// stored inside the project package, drawn by `SceneLayerBuilder`. It
     /// behaves like an image everywhere an image is "a still the canvas
     /// draws" and differs only where pixels are read from a file.
-    enum Kind: String, Codable, Sendable { case video, image, scene }
+    ///
+    /// `hostedBlock` is a style library block drawn by the web view overlay
+    /// host: the project keeps which block, its options and its content in
+    /// `hostedBlock`, never its pixels. It behaves like a scene in the editor
+    /// and is rendered to an alpha movie for export. See `HostedBlockRecord`.
+    enum Kind: String, Codable, Sendable { case video, image, scene, hostedBlock }
 
     var id: UUID
     var url: URL
@@ -27,6 +32,10 @@ struct ProjectMedia: Codable, Equatable, Identifiable, Sendable {
     /// The picture on disk is a copy for thumbnails; the frame is painted
     /// from this at whatever size is being rendered.
     var backgroundID: String?
+    /// Present on a hosted style block (`kind == .hostedBlock`), and kept on
+    /// the video an export renders it to, so the compositor knows it carries
+    /// alpha.
+    var hostedBlock: HostedBlockRecord?
 
     init(
         id: UUID = UUID(),
@@ -58,11 +67,13 @@ struct ProjectMedia: Codable, Equatable, Identifiable, Sendable {
     /// count, because every one of those rules is about not being footage.
     /// Read `isPicture` where the question is "can pixels be loaded from the
     /// file", and `isScene` where a scene needs its own path.
-    var isImage: Bool { kind == .image || kind == .scene }
+    var isImage: Bool { kind == .image || kind == .scene || kind == .hostedBlock }
     /// A picture file `NSImage` can open.
     var isPicture: Bool { kind == .image }
     /// A generated overlay in the scene format.
     var isScene: Bool { kind == .scene }
+    /// A style library block the web view host draws. See `HostedBlockRecord`.
+    var isHostedBlock: Bool { kind == .hostedBlock }
     /// A background from the library, rather than something imported.
     var isBackground: Bool { backgroundID != nil }
 }
@@ -827,6 +838,15 @@ struct EditorProject: Codable, Equatable, Sendable {
                     && OverlayKeyTrack.hasAnimatedCrop(overlay)
             }
             || !keyframedPictureIDs.isEmpty
+            // A rendered style block carries alpha, which only the editor's
+            // own compositor is relied on to keep.
+            || hasRenderedHostedBlocks
+    }
+
+    /// True when an export has turned a hosted style block into its movie.
+    var hasRenderedHostedBlocks: Bool {
+        let rendered = Set(media.filter { $0.hostedBlock != nil && !$0.isHostedBlock }.map(\.id))
+        return !rendered.isEmpty && (overlays ?? []).contains { $0.isVisible && rendered.contains($0.mediaID) }
     }
 
     /// True when the main track holds a still. AVFoundation's own compositor
