@@ -34,6 +34,11 @@ enum StyleHostPage {
         configuration.websiteDataStore = .nonPersistent()
         configuration.suppressesIncrementalRendering = false
         configuration.mediaTypesRequiringUserActionForPlayback = []
+        // The editor drives the page from the player's clock, often while the
+        // window is not key or is partly covered. WebKit's default throttles a
+        // page then, and a throttled page kept moving the cards' layers while
+        // the frame painted earlier stayed up behind them: two card stacks.
+        configuration.preferences.inactiveSchedulingPolicy = .none
         configuration.userContentController.add(try await rules())
         return configuration
     }

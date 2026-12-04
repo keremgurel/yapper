@@ -227,6 +227,68 @@ struct HostedBlockTests {
         #expect(try await stackAlpha(at: 0.5) == 0, "scrubbing back clears it again")
     }
 
+    /// The editor's canvas with a placed card stack, played and scrubbed back
+    /// the way Kerem saw two stacks: one web view, one stack on its page, the
+    /// page kept rendering while the window is not key, a fresh drawing after
+    /// the scrub back, and no clicks taken from the canvas.
+    @Test func theCanvasDrawsOneStackAfterAScrubBack() async throws {
+        let (project, root) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let session = await session(project, root: root)
+        _ = try await run(StyleBlockPlaceInput(styleID: "cards.card-stack", at: phrase("Hello"), until: nil,
+                                               content: nil, options: nil), in: session)
+        session.scrub(to: 1.0)
+        let size = CGSize(width: 270, height: 480)
+        let window = NSWindow(contentRect: CGRect(origin: CGPoint(x: -20_000, y: -20_000), size: size),
+                              styleMask: [.borderless], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = NSHostingView(rootView: OverlayCanvasLayer(session: session, clock: session.playbackClock,
+                                                                        cursor: session.playbackCursor)
+            .frame(width: size.width, height: size.height))
+        window.orderBack(nil)
+        defer { window.orderOut(nil) }
+
+        func hosts() -> [StyleHostWebView] {
+            var found: [StyleHostWebView] = []
+            var queue: [NSView] = window.contentView.map { [$0] } ?? []
+            while !queue.isEmpty {
+                let view = queue.removeFirst()
+                if let host = view as? StyleHostWebView { found.append(host) }
+                queue += view.subviews
+            }
+            return found
+        }
+        func settle() async throws {
+            for _ in 0 ..< 15 {
+                window.contentView?.layoutSubtreeIfNeeded()
+                try await Task.sleep(nanoseconds: 30_000_000)
+            }
+        }
+        try await settle()
+        let host = try #require(hosts().first)
+        try await host.loaded()
+        let web = try #require(host.webView)
+        #expect(web.configuration.preferences.inactiveSchedulingPolicy == .none)
+        #expect(host.hitTest(CGPoint(x: 100, y: 100)) == nil, "clicks go through to the overlay's handles")
+
+        // Mark the drawing on screen, play on to the settled fan, then scrub back.
+        _ = try await web.evaluateJavaScript("document.querySelector('#stage > div > div').dataset.seen = '1'; true")
+        for time in [2.0, 3.9] {
+            session.scrub(to: time)
+            try await settle()
+        }
+        let stillSame = try await web.evaluateJavaScript("document.querySelector('#stage > div > div').dataset.seen === '1'")
+        #expect((stillSame as? Bool) == true, "playing forward keeps the same drawing")
+        session.scrub(to: 0.9)
+        try await settle()
+
+        #expect(hosts().count == 1)
+        let layers = try await web.evaluateJavaScript("document.querySelectorAll('#stage > div > div').length")
+        #expect((layers as? Int) == 1, "one stack on the page")
+        let fresh = try await web.evaluateJavaScript("document.querySelector('#stage > div > div').dataset.seen === undefined")
+        #expect((fresh as? Bool) == true, "the scrub back drew the stack again from nothing")
+    }
+
     /// The whole path: placed by the action, rendered off screen to ProRes
     /// 4444, composited by the editor's compositor over the take.
     @Test func exportCompositesTheBlockWithItsAlpha() async throws {
