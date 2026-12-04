@@ -134,7 +134,11 @@ describe("editTemplate", () => {
     ).toMatchObject({
       ok: false,
       reason: "not_accepted",
-      valid: ["captions.plain-white", "captions.blur-slide"],
+      valid: [
+        "captions.plain-white",
+        "captions.blur-slide",
+        "captions.karaoke",
+      ],
     });
   });
 

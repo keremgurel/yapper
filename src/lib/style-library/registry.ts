@@ -1,13 +1,27 @@
 import { eraseStyle, type AnyStyleDefinition } from "./format/style-definition";
 import { blurSlideCaptions } from "./entries/captions-blur-slide";
+import { karaokeCaptions } from "./entries/captions-karaoke";
 import { plainWhiteCaptions } from "./entries/captions-plain-white";
+import { beforeAfter } from "./entries/card-before-after";
+import { cardFlyline } from "./entries/card-flyline";
+import { hubMap } from "./entries/card-hub-map";
 import { cardStack } from "./entries/card-stack";
+import { cardGauge } from "./entries/card-gauge";
+import { chipSelect } from "./entries/card-chip-select";
+import { listReveal } from "./entries/card-list-reveal";
+import { scoreSlam } from "./entries/card-score-slam";
 import { smokedGlassCard } from "./entries/card-smoked-glass";
 import { seriesCover } from "./entries/cover-series";
+import { dictationPillHook } from "./entries/hook-dictation-pill";
 import { flyingWordsHook } from "./entries/hook-flying-words";
+import { pillSlotHook } from "./entries/hook-pill-slot";
+import { markerUnderlineHook } from "./entries/hook-marker-underline";
+import { retypeHook } from "./entries/hook-retype";
 import { framedTake } from "./entries/layout-framed";
 import { fullFrame } from "./entries/layout-full-frame";
+import { lineCarry } from "./entries/overlay-line-carry";
 import { mediaBlock } from "./entries/overlay-media";
+import { traceCircle } from "./entries/overlay-trace-circle";
 import { splitFaceCam } from "./entries/split-face-cam";
 import { splitHalfAndHalf } from "./entries/split-half-and-half";
 import { splitSideBySide } from "./entries/split-side-by-side";
@@ -18,7 +32,12 @@ import { splitTwoUp } from "./entries/split-two-up";
 export const STYLES: readonly AnyStyleDefinition[] = [
   eraseStyle(plainWhiteCaptions),
   eraseStyle(blurSlideCaptions),
+  eraseStyle(karaokeCaptions),
   eraseStyle(flyingWordsHook),
+  eraseStyle(dictationPillHook),
+  eraseStyle(pillSlotHook),
+  eraseStyle(markerUnderlineHook),
+  eraseStyle(retypeHook),
   eraseStyle(fullFrame),
   eraseStyle(splitSpeakerBelow),
   eraseStyle(splitHalfAndHalf),
@@ -28,7 +47,16 @@ export const STYLES: readonly AnyStyleDefinition[] = [
   eraseStyle(framedTake),
   eraseStyle(smokedGlassCard),
   eraseStyle(cardStack),
+  eraseStyle(cardFlyline),
+  eraseStyle(listReveal),
+  eraseStyle(beforeAfter),
+  eraseStyle(hubMap),
+  eraseStyle(cardGauge),
+  eraseStyle(chipSelect),
+  eraseStyle(scoreSlam),
   eraseStyle(mediaBlock),
+  eraseStyle(lineCarry),
+  eraseStyle(traceCircle),
   eraseStyle(seriesCover),
 ];
 

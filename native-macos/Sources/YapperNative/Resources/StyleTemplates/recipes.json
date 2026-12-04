@@ -1,0 +1,812 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "id": "captions.blur-slide",
+      "version": 1,
+      "name": "Blur slide",
+      "summary": "Each word rises out of soft focus the moment it is said, two or three words at a time.",
+      "shelf": "captions",
+      "content": [
+        {
+          "id": "words",
+          "label": "Transcript words",
+          "kind": "words"
+        }
+      ],
+      "options": [
+        {
+          "id": "maxWords",
+          "label": "Words at a time",
+          "kind": "number"
+        },
+        {
+          "id": "fontSize",
+          "label": "Size",
+          "kind": "number"
+        },
+        {
+          "id": "weight",
+          "label": "Weight",
+          "kind": "enum",
+          "choices": ["600", "700", "800"]
+        },
+        {
+          "id": "color",
+          "label": "Colour",
+          "kind": "color"
+        },
+        {
+          "id": "shadow",
+          "label": "Faint shadow",
+          "kind": "boolean"
+        },
+        {
+          "id": "y",
+          "label": "Height",
+          "kind": "number"
+        },
+        {
+          "id": "sideMargin",
+          "label": "Side margin",
+          "kind": "number"
+        },
+        {
+          "id": "rise",
+          "label": "Rise",
+          "kind": "number"
+        },
+        {
+          "id": "blur",
+          "label": "Blur",
+          "kind": "number"
+        },
+        {
+          "id": "wordFrames",
+          "label": "Word entrance",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "captions.karaoke",
+      "version": 1,
+      "name": "Karaoke",
+      "summary": "Captions where each word fills with colour from left to right exactly as you say it, for talking clips where the viewer should read along with your voice.",
+      "shelf": "captions",
+      "content": [
+        {
+          "id": "words",
+          "label": "Transcript words",
+          "kind": "words"
+        }
+      ],
+      "options": [
+        {
+          "id": "maxWords",
+          "label": "Words at a time",
+          "kind": "number"
+        },
+        {
+          "id": "fontSize",
+          "label": "Size",
+          "kind": "number"
+        },
+        {
+          "id": "weight",
+          "label": "Weight",
+          "kind": "enum",
+          "choices": ["600", "700", "800"]
+        },
+        {
+          "id": "shadow",
+          "label": "Faint shadow",
+          "kind": "boolean"
+        },
+        {
+          "id": "y",
+          "label": "Height",
+          "kind": "number"
+        },
+        {
+          "id": "sideMargin",
+          "label": "Side margin",
+          "kind": "number"
+        },
+        {
+          "id": "unlitColor",
+          "label": "Unlit colour",
+          "kind": "color"
+        },
+        {
+          "id": "litColor",
+          "label": "Lit colour",
+          "kind": "color"
+        },
+        {
+          "id": "spokenColor",
+          "label": "Spoken colour",
+          "kind": "color"
+        },
+        {
+          "id": "readingLine",
+          "label": "Reading line",
+          "kind": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "hooks.flying-words",
+      "version": 1,
+      "name": "Flying words",
+      "summary": "The take darkens and the hook holds in the middle while a tunnel of keywords flies past the camera.",
+      "shelf": "hooks",
+      "content": [
+        {
+          "id": "title",
+          "label": "Hook",
+          "kind": "text"
+        },
+        {
+          "id": "keywords",
+          "label": "Words that fly past",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "scrim",
+          "label": "Darken the take",
+          "kind": "number"
+        },
+        {
+          "id": "accent",
+          "label": "Accent",
+          "kind": "color"
+        },
+        {
+          "id": "passS",
+          "label": "Time for one pass",
+          "kind": "number"
+        },
+        {
+          "id": "titleSize",
+          "label": "Hook size",
+          "kind": "number"
+        },
+        {
+          "id": "titleY",
+          "label": "Hook height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "hooks.dictation-pill",
+      "version": 1,
+      "name": "Dictation pill",
+      "summary": "For a quiet opening line: a frosted voice box lands above the face and the hook types into it while its warm glow fades.",
+      "shelf": "hooks",
+      "content": [
+        {
+          "id": "line",
+          "label": "Line",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "glow",
+          "label": "Glow colour",
+          "kind": "color"
+        },
+        {
+          "id": "glowHighlight",
+          "label": "Glow highlight",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "hooks.pill-slot",
+      "version": 1,
+      "name": "Pill slot",
+      "summary": "For a hook like I make videos about or Edit faster with: the sentence holds still while the word in a pill rolls like a slot machine, then lands on the last word.",
+      "shelf": "hooks",
+      "content": [
+        {
+          "id": "stem",
+          "label": "Sentence start",
+          "kind": "text"
+        },
+        {
+          "id": "words",
+          "label": "Words",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "pillColor",
+          "label": "Pill colour",
+          "kind": "color"
+        },
+        {
+          "id": "pillTextColor",
+          "label": "Pill text colour",
+          "kind": "color"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "hooks.marker-underline",
+      "version": 1,
+      "name": "Marker underline",
+      "summary": "For your main point on screen: a big title settles above your face, then a marker stroke draws fast under the one word that matters.",
+      "shelf": "emphasis",
+      "content": [
+        {
+          "id": "title",
+          "label": "Title",
+          "kind": "text"
+        },
+        {
+          "id": "mark",
+          "label": "Underlined words",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "markerColor",
+          "label": "Marker colour",
+          "kind": "color"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "hooks.retype",
+      "version": 1,
+      "name": "Retype",
+      "summary": "For a hook that corrects itself: the line types out with a plain word, hesitates, deletes it and types the real word faster above your face.",
+      "shelf": "hooks",
+      "content": [
+        {
+          "id": "stem",
+          "label": "Start of the line",
+          "kind": "text"
+        },
+        {
+          "id": "wrong",
+          "label": "Word that gets deleted",
+          "kind": "text"
+        },
+        {
+          "id": "right",
+          "label": "Word that replaces it",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "kind": "color"
+        },
+        {
+          "id": "accent",
+          "label": "Caret and highlight colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.card-stack",
+      "version": 1,
+      "name": "Card stack",
+      "summary": "A short list dealt up as cards into a stack that fans out, with the middle card lifted at the end.",
+      "shelf": "cards",
+      "content": [
+        {
+          "id": "cards",
+          "label": "Cards",
+          "kind": "text"
+        },
+        {
+          "id": "title",
+          "label": "Line above",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "surface",
+          "label": "Cards",
+          "kind": "enum",
+          "choices": ["light", "dark"]
+        },
+        {
+          "id": "accent",
+          "label": "Accent",
+          "kind": "color"
+        },
+        {
+          "id": "pick",
+          "label": "Pick the middle card",
+          "kind": "boolean"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.flyline",
+      "version": 1,
+      "name": "Flyline",
+      "summary": "Two dark glass stat cards joined by a glowing line that flies from one to the other and lights it up, for when one number led to another, like views to followers or ad spend to revenue.",
+      "shelf": "numbers",
+      "content": [
+        {
+          "id": "fromLabel",
+          "label": "From label",
+          "kind": "text"
+        },
+        {
+          "id": "fromValue",
+          "label": "From number",
+          "kind": "text"
+        },
+        {
+          "id": "toLabel",
+          "label": "To label",
+          "kind": "text"
+        },
+        {
+          "id": "toValue",
+          "label": "To number",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "cardColor",
+          "label": "Card colour",
+          "kind": "color"
+        },
+        {
+          "id": "glowColor",
+          "label": "Glow colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.list-reveal",
+      "version": 1,
+      "name": "List reveal",
+      "summary": "For three to seven steps or tools said out loud, a list under the face whose rows come into focus one by one, with the one you mean highlighted.",
+      "shelf": "cards",
+      "content": [
+        {
+          "id": "items",
+          "label": "Items",
+          "kind": "text"
+        },
+        {
+          "id": "highlight",
+          "label": "Highlighted item",
+          "kind": "number"
+        }
+      ],
+      "options": [
+        {
+          "id": "rowColor",
+          "label": "Row colour",
+          "kind": "color"
+        },
+        {
+          "id": "highlightColor",
+          "label": "Highlight colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.before-after",
+      "version": 1,
+      "name": "Before and after",
+      "summary": "Two versions of the same picture or clip in one framed card, with a divider flung across and scrubbed back to reveal the after, for a thumbnail, a room or an edit before and after.",
+      "shelf": "cards",
+      "content": [
+        {
+          "id": "before",
+          "label": "Before",
+          "kind": "media"
+        },
+        {
+          "id": "after",
+          "label": "After",
+          "kind": "media"
+        },
+        {
+          "id": "beforeLabel",
+          "label": "Before label",
+          "kind": "text"
+        },
+        {
+          "id": "afterLabel",
+          "label": "After label",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "handleColor",
+          "label": "Handle colour",
+          "kind": "color"
+        },
+        {
+          "id": "frameColor",
+          "label": "Frame colour",
+          "kind": "color"
+        },
+        {
+          "id": "height",
+          "label": "Card height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.hub-map",
+      "version": 1,
+      "name": "Hub map",
+      "summary": "For everything connecting to one thing, like your tool stack or where your audience comes from: a page flips into a hub and up to five apps pipe into it.",
+      "shelf": "cards",
+      "content": [
+        {
+          "id": "hub",
+          "label": "Hub",
+          "kind": "text"
+        },
+        {
+          "id": "nodes",
+          "label": "Apps",
+          "kind": "text"
+        },
+        {
+          "id": "oldPage",
+          "label": "Old page",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "pipes",
+          "label": "Pipes",
+          "kind": "enum",
+          "choices": ["rainbow", "accent"]
+        },
+        {
+          "id": "accent",
+          "label": "Pipe colour",
+          "kind": "color"
+        },
+        {
+          "id": "card",
+          "label": "Card colour",
+          "kind": "color"
+        },
+        {
+          "id": "panel",
+          "label": "Panel colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.gauge",
+      "version": 1,
+      "name": "Gauge",
+      "summary": "A dark glass gauge whose needle sweeps the full dial and falls back onto your number while the readout counts up, for one score or rate said out loud, like a 62% retention or an 8.4 out of 10.",
+      "shelf": "numbers",
+      "content": [
+        {
+          "id": "value",
+          "label": "Value",
+          "kind": "text"
+        },
+        {
+          "id": "max",
+          "label": "Out of",
+          "kind": "text"
+        },
+        {
+          "id": "suffix",
+          "label": "After the number",
+          "kind": "text"
+        },
+        {
+          "id": "label",
+          "label": "Label",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "dialColor",
+          "label": "Dial colour",
+          "kind": "color"
+        },
+        {
+          "id": "needleColor",
+          "label": "Needle colour",
+          "kind": "color"
+        },
+        {
+          "id": "zoneColor",
+          "label": "Top zone colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.chip-select",
+      "version": 1,
+      "name": "Chip select",
+      "summary": "For two to six choices said out loud, option chips appear, one gets pressed and turns dark while the rest dim, then it moves up with the result, such as a price or an answer, rising below it.",
+      "shelf": "cards",
+      "content": [
+        {
+          "id": "question",
+          "label": "Question",
+          "kind": "text"
+        },
+        {
+          "id": "choices",
+          "label": "Options",
+          "kind": "text"
+        },
+        {
+          "id": "picked",
+          "label": "Picked option",
+          "kind": "number"
+        },
+        {
+          "id": "result",
+          "label": "Result",
+          "kind": "text"
+        },
+        {
+          "id": "note",
+          "label": "Note",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "chipColor",
+          "label": "Chip colour",
+          "kind": "color"
+        },
+        {
+          "id": "pickedColor",
+          "label": "Picked colour",
+          "kind": "color"
+        },
+        {
+          "id": "accent",
+          "label": "Glow colour",
+          "kind": "color"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "kind": "color"
+        },
+        {
+          "id": "top",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.score-slam",
+      "version": 1,
+      "name": "Score slam",
+      "summary": "One big number slams down from in front of the camera with a shock ring and shards, then settles with a short label, for the single number you say with emphasis, like $12,400 in one month.",
+      "shelf": "numbers",
+      "content": [
+        {
+          "id": "number",
+          "label": "Number",
+          "kind": "text"
+        },
+        {
+          "id": "label",
+          "label": "Label",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "numberColor",
+          "label": "Number colour",
+          "kind": "color"
+        },
+        {
+          "id": "burstColor",
+          "label": "Burst colour",
+          "kind": "color"
+        },
+        {
+          "id": "cardColor",
+          "label": "Card colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "overlays.line-carry",
+      "version": 1,
+      "name": "Line carry",
+      "summary": "For a step that is done: a progress bar fills, its line runs on and draws a frame, and your picture or clip appears inside with a title.",
+      "shelf": "transitions",
+      "content": [
+        {
+          "id": "label",
+          "label": "Step",
+          "kind": "text"
+        },
+        {
+          "id": "media",
+          "label": "Result",
+          "kind": "media"
+        },
+        {
+          "id": "title",
+          "label": "Title",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "lineColor",
+          "label": "Line colour",
+          "kind": "color"
+        },
+        {
+          "id": "cardColor",
+          "label": "Card colour",
+          "kind": "color"
+        },
+        {
+          "id": "penColor",
+          "label": "Pen colour",
+          "kind": "color"
+        },
+        {
+          "id": "lineY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "overlays.trace-circle",
+      "version": 1,
+      "name": "Trace circle",
+      "summary": "For pointing at one thing on screen, like part of a screenshot, a product you hold up or a word on a slide: an ink line draws a circle around it and a short label pops up beside it.",
+      "shelf": "emphasis",
+      "content": [
+        {
+          "id": "label",
+          "label": "Label",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "centerX",
+          "label": "Across",
+          "kind": "number"
+        },
+        {
+          "id": "centerY",
+          "label": "Down",
+          "kind": "number"
+        },
+        {
+          "id": "width",
+          "label": "Width",
+          "kind": "number"
+        },
+        {
+          "id": "height",
+          "label": "Height",
+          "kind": "number"
+        },
+        {
+          "id": "shape",
+          "label": "Shape",
+          "kind": "enum",
+          "choices": ["round", "rounded"]
+        },
+        {
+          "id": "ink",
+          "label": "Ink colour",
+          "kind": "color"
+        },
+        {
+          "id": "labelColor",
+          "label": "Label text colour",
+          "kind": "color"
+        },
+        {
+          "id": "weight",
+          "label": "Line weight",
+          "kind": "number"
+        }
+      ]
+    }
+  ]
+}

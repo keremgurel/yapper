@@ -147,6 +147,797 @@
         "title": "Stop editing like it is 2019",
         "keywords": "Hooks, Cuts, Captions, B-roll, Retakes, Pacing, Zooms, Silence, Sound, Thumbnails, Retention, Loops, Scripts, Timing, Overlays, Splits, Music, Exports, Reels, Shorts, Stories, Covers"
       }
+    },
+    {
+      "id": "hooks.dictation-pill",
+      "version": 1,
+      "name": "Dictation pill",
+      "summary": "For a quiet opening line: a frosted voice box lands above the face and the hook types into it while its warm glow fades.",
+      "category": "hooks",
+      "categoryLabel": "Text hooks",
+      "durationS": 4.5,
+      "options": [
+        {
+          "id": "glow",
+          "label": "Glow colour",
+          "help": "The warm light inside the pill, behind it and on the voice button while it waits. It fades out as the line types.",
+          "kind": "color",
+          "default": "#D9643A"
+        },
+        {
+          "id": "glowHighlight",
+          "label": "Glow highlight",
+          "help": "The brightest end of the glow, at the right of the pill. A lighter tint of the glow colour reads best.",
+          "kind": "color",
+          "default": "#FFB070"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the pill on the full frame. The default sits above the face.",
+          "kind": "number",
+          "default": 300,
+          "min": 160,
+          "max": 1700
+        }
+      ],
+      "content": [
+        {
+          "id": "line",
+          "label": "Line",
+          "help": "What types into the pill, as if spoken into a voice box. Up to about 50 characters stays on one or two lines.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 60
+        }
+      ],
+      "sampleContent": {
+        "line": "Nobody tells you this about posting every day"
+      }
+    },
+    {
+      "id": "hooks.marker-underline",
+      "version": 1,
+      "name": "Marker underline",
+      "summary": "For your main point on screen: a big title settles above your face, then a marker stroke draws fast under the one word that matters.",
+      "category": "hooks",
+      "categoryLabel": "Text hooks",
+      "durationS": 3,
+      "options": [
+        {
+          "id": "markerColor",
+          "label": "Marker colour",
+          "help": "The ink of the stroke under the key word. A bright colour carries over video; the recipe's near black only works on a light frame.",
+          "kind": "color",
+          "default": "#FFC93C"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "help": "The title, the underlined word included.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the title on the full frame. The default sits above the face.",
+          "kind": "number",
+          "default": 290,
+          "min": 200,
+          "max": 1700
+        }
+      ],
+      "content": [
+        {
+          "id": "title",
+          "label": "Title",
+          "help": "Your main point in one line. Up to about eight words reads best; it wraps on its own.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 80
+        },
+        {
+          "id": "mark",
+          "label": "Underlined words",
+          "help": "The word or short phrase from the title that gets the marker. If it is not in the title, the last word is underlined.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        }
+      ],
+      "sampleContent": {
+        "title": "This one habit doubled my views",
+        "mark": "doubled"
+      }
+    },
+    {
+      "id": "hooks.pill-slot",
+      "version": 1,
+      "name": "Pill slot",
+      "summary": "For a hook like I make videos about or Edit faster with: the sentence holds still while the word in a pill rolls like a slot machine, then lands on the last word.",
+      "category": "hooks",
+      "categoryLabel": "Text hooks",
+      "durationS": 5.6,
+      "options": [
+        {
+          "id": "pillColor",
+          "label": "Pill colour",
+          "help": "The badge each word rolls through. A light pill with dark words reads best over a take.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "pillTextColor",
+          "label": "Pill text colour",
+          "help": "The words inside the pill.",
+          "kind": "color",
+          "default": "#15171D"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "help": "The fixed start of the sentence and the word it lands on.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the pill on the full frame. The sentence sits above it, so the default keeps both above the face.",
+          "kind": "number",
+          "default": 340,
+          "min": 260,
+          "max": 1700
+        }
+      ],
+      "content": [
+        {
+          "id": "stem",
+          "label": "Sentence start",
+          "help": "The part that holds still, like: I make videos about. Up to about 30 characters stays on two lines.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 50
+        },
+        {
+          "id": "words",
+          "label": "Words",
+          "help": "One per line. Each rolls through the pill for 0.7 seconds; the last line is where the sentence lands. Three to seven of similar length read best.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 240
+        }
+      ],
+      "sampleContent": {
+        "stem": "I make videos about",
+        "words": "Writing hooks\nCutting retakes\nCheap lighting\nPosting daily\nmaking videos."
+      }
+    },
+    {
+      "id": "hooks.retype",
+      "version": 1,
+      "name": "Retype",
+      "summary": "For a hook that corrects itself: the line types out with a plain word, hesitates, deletes it and types the real word faster above your face.",
+      "category": "hooks",
+      "categoryLabel": "Text hooks",
+      "durationS": 5,
+      "options": [
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "help": "The typed line.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "accent",
+          "label": "Caret and highlight colour",
+          "help": "The blinking caret and the highlight that sweeps under the word that replaces the deleted one.",
+          "kind": "color",
+          "default": "#FFD43B"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the line on the full frame. The default sits above the face.",
+          "kind": "number",
+          "default": 290,
+          "min": 200,
+          "max": 1700
+        }
+      ],
+      "content": [
+        {
+          "id": "stem",
+          "label": "Start of the line",
+          "help": "The words that stay, typed first. Leave it empty to correct the whole line.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        },
+        {
+          "id": "wrong",
+          "label": "Word that gets deleted",
+          "help": "The plain or wrong ending, typed slowly and then backspaced. One to three words read best.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 30
+        },
+        {
+          "id": "right",
+          "label": "Word that replaces it",
+          "help": "The real ending, typed fast with no hesitation and highlighted once it lands.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        }
+      ],
+      "sampleContent": {
+        "stem": "Editing is",
+        "wrong": "hard",
+        "right": "a 10 minute job"
+      }
+    },
+    {
+      "id": "cards.flyline",
+      "version": 1,
+      "name": "Flyline",
+      "summary": "Two dark glass stat cards joined by a glowing line that flies from one to the other and lights it up, for when one number led to another, like views to followers or ad spend to revenue.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 4,
+      "options": [
+        {
+          "id": "cardColor",
+          "label": "Card colour",
+          "help": "The glass both cards are made of. Keep it dark so the line's glow shows.",
+          "kind": "color",
+          "default": "#12141C"
+        },
+        {
+          "id": "glowColor",
+          "label": "Glow colour",
+          "help": "The light around the line, the landing card's outline and the glow behind it.",
+          "kind": "color",
+          "default": "#808AFF"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the two cards on the full frame. Around 1380 sits on the chest, around 420 above the head.",
+          "kind": "number",
+          "default": 1380,
+          "min": 400,
+          "max": 1560
+        }
+      ],
+      "content": [
+        {
+          "id": "fromLabel",
+          "label": "From label",
+          "help": "What the first card counts, upper left. The line starts here.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 24
+        },
+        {
+          "id": "fromValue",
+          "label": "From number",
+          "help": "The number on the first card.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 12
+        },
+        {
+          "id": "toLabel",
+          "label": "To label",
+          "help": "What it led to, on the second card lower right. The line lands here.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 24
+        },
+        {
+          "id": "toValue",
+          "label": "To number",
+          "help": "The number on the second card, the one that lights up.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 12
+        }
+      ],
+      "sampleContent": {
+        "fromLabel": "Views",
+        "fromValue": "1.2M",
+        "toLabel": "Followers",
+        "toValue": "+8.4K"
+      }
+    },
+    {
+      "id": "cards.hub-map",
+      "version": 1,
+      "name": "Hub map",
+      "summary": "For everything connecting to one thing, like your tool stack or where your audience comes from: a page flips into a hub and up to five apps pipe into it.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 5,
+      "options": [
+        {
+          "id": "pipes",
+          "label": "Pipes",
+          "help": "Rainbow runs each pipe from warm at the app to cool at the hub. One colour paints every pipe and glow in the accent.",
+          "kind": "enum",
+          "default": "rainbow",
+          "choices": [
+            {
+              "value": "rainbow",
+              "label": "Rainbow"
+            },
+            {
+              "value": "accent",
+              "label": "One colour"
+            }
+          ]
+        },
+        {
+          "id": "accent",
+          "label": "Pipe colour",
+          "help": "The pipes and the glow on each app once it is connected.",
+          "kind": "color",
+          "default": "#B46BFF"
+        },
+        {
+          "id": "card",
+          "label": "Card colour",
+          "help": "Both faces of the card that flips. The text turns dark or white to stay readable on it.",
+          "kind": "color",
+          "default": "#FDFDFC"
+        },
+        {
+          "id": "panel",
+          "label": "Panel colour",
+          "help": "The dark rounded panel everything sits on. Keep it dark so the pipes glow.",
+          "kind": "color",
+          "default": "#0C0A14"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the panel on the full frame. Below the face by default; about 400 puts it above the face.",
+          "kind": "number",
+          "default": 1440,
+          "min": 340,
+          "max": 1580
+        }
+      ],
+      "content": [
+        {
+          "id": "hub",
+          "label": "Hub",
+          "help": "The one thing everything connects to. It is the title on the new side of the card.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        },
+        {
+          "id": "nodes",
+          "label": "Apps",
+          "help": "One per line, up to five, short names. Each becomes a tile with its initials and the name under it.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 120
+        },
+        {
+          "id": "oldPage",
+          "label": "Old page",
+          "help": "The title on the page that flips away. Leave it empty for a plain page.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        }
+      ],
+      "sampleContent": {
+        "hub": "My content stack",
+        "nodes": "Notion\nCapCut\nYapper\nCanva\nGoogle Drive",
+        "oldPage": "Tools I used to juggle"
+      }
+    },
+    {
+      "id": "cards.list-reveal",
+      "version": 1,
+      "name": "List reveal",
+      "summary": "For three to seven steps or tools said out loud, a list under the face whose rows come into focus one by one, with the one you mean highlighted.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 4,
+      "options": [
+        {
+          "id": "rowColor",
+          "label": "Row colour",
+          "help": "The surface of every row except the highlighted one. Text turns dark on light colours.",
+          "kind": "color",
+          "default": "#1C1D21"
+        },
+        {
+          "id": "highlightColor",
+          "label": "Highlight colour",
+          "help": "The surface and glow of the highlighted row. Text turns dark on light colours.",
+          "kind": "color",
+          "default": "#F7F6F2"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the list on the full frame. Keep it below the face.",
+          "kind": "number",
+          "default": 1420,
+          "min": 600,
+          "max": 1500
+        }
+      ],
+      "content": [
+        {
+          "id": "items",
+          "label": "Items",
+          "help": "One per line, up to seven. Add a short detail on the right after a vertical bar: Script | 10 min.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 320
+        },
+        {
+          "id": "highlight",
+          "label": "Highlighted item",
+          "help": "Which item gets the light surface and the sweep of light, counting from 1. Use 0 for none.",
+          "kind": "number",
+          "default": 1,
+          "min": 0,
+          "max": 7
+        }
+      ],
+      "sampleContent": {
+        "items": "Script | 10 min\nRecord | 3 takes\nCut | 15 min\nCaptions | auto\nPost | 6 pm"
+      }
+    },
+    {
+      "id": "cards.gauge",
+      "version": 1,
+      "name": "Gauge",
+      "summary": "A dark glass gauge whose needle sweeps the full dial and falls back onto your number while the readout counts up, for one score or rate said out loud, like a 62% retention or an 8.4 out of 10.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 4.7,
+      "options": [
+        {
+          "id": "dialColor",
+          "label": "Dial colour",
+          "help": "The glass card the gauge sits on. Keep it dark so the needle and the lit ticks show.",
+          "kind": "color",
+          "default": "#16181E"
+        },
+        {
+          "id": "needleColor",
+          "label": "Needle colour",
+          "help": "The needle, the arc that follows it and the hub.",
+          "kind": "color",
+          "default": "#F59E0B"
+        },
+        {
+          "id": "zoneColor",
+          "label": "Top zone colour",
+          "help": "The last sixth of the dial, like a redline.",
+          "kind": "color",
+          "default": "#EF4444"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the card on the full frame. Around 1420 sits on the chest, around 300 above the head.",
+          "kind": "number",
+          "default": 1420,
+          "min": 300,
+          "max": 1600
+        }
+      ],
+      "content": [
+        {
+          "id": "value",
+          "label": "Value",
+          "help": "The number the needle settles on, like 62 or 8.4.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 12
+        },
+        {
+          "id": "max",
+          "label": "Out of",
+          "help": "The top of the dial, like 100 or 10. Empty means 100.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 12
+        },
+        {
+          "id": "suffix",
+          "label": "After the number",
+          "help": "A unit or a short tail, like % or /10. Leave it empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 8
+        },
+        {
+          "id": "label",
+          "label": "Label",
+          "help": "What the number measures, under the readout.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 28
+        }
+      ],
+      "sampleContent": {
+        "value": "62",
+        "max": "100",
+        "suffix": "%",
+        "label": "Retention"
+      }
+    },
+    {
+      "id": "cards.score-slam",
+      "version": 1,
+      "name": "Score slam",
+      "summary": "One big number slams down from in front of the camera with a shock ring and shards, then settles with a short label, for the single number you say with emphasis, like $12,400 in one month.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 4.5,
+      "options": [
+        {
+          "id": "numberColor",
+          "label": "Number colour",
+          "help": "The big number. The label under it takes the same colour, softer.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "burstColor",
+          "label": "Burst colour",
+          "help": "The glow of the shock ring, the gold shards and sparks, the line under the number and the card's top edge.",
+          "kind": "color",
+          "default": "#E3C27A"
+        },
+        {
+          "id": "cardColor",
+          "label": "Card colour",
+          "help": "The card the number sits on. Keep it dark so a white number reads over any take.",
+          "kind": "color",
+          "default": "#16171B"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the card on the full frame. Around 300 sits above the head, around 1400 on the chest.",
+          "kind": "number",
+          "default": 300,
+          "min": 260,
+          "max": 1560
+        }
+      ],
+      "content": [
+        {
+          "id": "number",
+          "label": "Number",
+          "help": "The one number you say with weight, like $12,400 or 300%. Long numbers get smaller to fit.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 12
+        },
+        {
+          "id": "label",
+          "label": "Label",
+          "help": "A few words under the number that say what it counts. Leave it empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 36
+        }
+      ],
+      "sampleContent": {
+        "number": "$12,400",
+        "label": "in one month"
+      }
+    },
+    {
+      "id": "cards.chip-select",
+      "version": 1,
+      "name": "Chip select",
+      "summary": "For two to six choices said out loud, option chips appear, one gets pressed and turns dark while the rest dim, then it moves up with the result, such as a price or an answer, rising below it.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 5.5,
+      "options": [
+        {
+          "id": "chipColor",
+          "label": "Chip colour",
+          "help": "The surface of every chip before the pick. Text on it turns dark on light colours and white on dark ones.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "pickedColor",
+          "label": "Picked colour",
+          "help": "The colour the picked chip turns when it is pressed, also used for the note under the result.",
+          "kind": "color",
+          "default": "#0B1020"
+        },
+        {
+          "id": "accent",
+          "label": "Glow colour",
+          "help": "The faint light under the picked chip.",
+          "kind": "color",
+          "default": "#2F5BFF"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "help": "The question above the chips and the result that rises at the end, drawn over the take.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "top",
+          "label": "Height",
+          "help": "The top of the block on the full frame. The default sits in the upper third, above the face. Around 1150 puts it on the chest.",
+          "kind": "number",
+          "default": 150,
+          "min": 80,
+          "max": 1300
+        }
+      ],
+      "content": [
+        {
+          "id": "question",
+          "label": "Question",
+          "help": "One short line above the chips. It moves out of the way when the pick is made. Leave it empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 48
+        },
+        {
+          "id": "choices",
+          "label": "Options",
+          "help": "One option per line, two to six of them. Short names read best: a word or three each.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 200
+        },
+        {
+          "id": "picked",
+          "label": "Picked option",
+          "help": "Which option gets pressed, counting from 1.",
+          "kind": "number",
+          "default": 1,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "result",
+          "label": "Result",
+          "help": "The big line that rises under the picked chip, for example a price or the answer: $12 a month.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 24
+        },
+        {
+          "id": "note",
+          "label": "Note",
+          "help": "A small pill that pops in under the result. Leave it empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        }
+      ],
+      "sampleContent": {
+        "question": "Which plan would I buy?",
+        "choices": "Starter\nCreator\nPro studio\nTeam\nAgency",
+        "result": "$12 a month",
+        "note": "Two months free yearly"
+      }
+    },
+    {
+      "id": "overlays.trace-circle",
+      "version": 1,
+      "name": "Trace circle",
+      "summary": "For pointing at one thing on screen, like part of a screenshot, a product you hold up or a word on a slide: an ink line draws a circle around it and a short label pops up beside it.",
+      "category": "overlays",
+      "categoryLabel": "Overlays",
+      "durationS": 4.4,
+      "options": [
+        {
+          "id": "centerX",
+          "label": "Across",
+          "help": "The middle of the circle from the left edge of the full frame.",
+          "kind": "number",
+          "default": 540,
+          "min": 0,
+          "max": 1080
+        },
+        {
+          "id": "centerY",
+          "label": "Down",
+          "help": "The middle of the circle from the top of the full frame. The default sits low, where a product held up to the camera usually is.",
+          "kind": "number",
+          "default": 1380,
+          "min": 0,
+          "max": 1920
+        },
+        {
+          "id": "width",
+          "label": "Width",
+          "help": "How wide the circle is. Make it a little bigger than the thing it goes around.",
+          "kind": "number",
+          "default": 440,
+          "min": 80,
+          "max": 1000
+        },
+        {
+          "id": "height",
+          "label": "Height",
+          "help": "How tall the circle is.",
+          "kind": "number",
+          "default": 320,
+          "min": 80,
+          "max": 1400
+        },
+        {
+          "id": "shape",
+          "label": "Shape",
+          "help": "A hand drawn ring, or a box with round corners for a screenshot panel or a slide.",
+          "kind": "enum",
+          "default": "round",
+          "choices": [
+            {
+              "value": "round",
+              "label": "Round"
+            },
+            {
+              "value": "rounded",
+              "label": "Rounded box"
+            }
+          ]
+        },
+        {
+          "id": "ink",
+          "label": "Ink colour",
+          "help": "The line, the pen tip and the label behind your words.",
+          "kind": "color",
+          "default": "#E5432D"
+        },
+        {
+          "id": "labelColor",
+          "label": "Label text colour",
+          "help": "The words on the label.",
+          "kind": "color",
+          "default": "#FFFAF3"
+        },
+        {
+          "id": "weight",
+          "label": "Line weight",
+          "help": "How thick the drawn line is.",
+          "kind": "number",
+          "default": 9,
+          "min": 4,
+          "max": 18
+        }
+      ],
+      "content": [
+        {
+          "id": "label",
+          "label": "Label",
+          "help": "A few words that pop up next to the circle once it closes, like \"this one\" or \"$29\". Leave it empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 28
+        }
+      ],
+      "sampleContent": {
+        "label": "this one"
+      }
     }
   ]
 }

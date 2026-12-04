@@ -19,6 +19,7 @@ export const cardStack = defineStyle({
   options: cardStackOptions,
   content: cardStackContent,
   rules: cardStackRules,
+  gallery: "cards",
   preview: {
     durationS: 4.5,
     posterS: 3.9,

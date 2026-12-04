@@ -1,27 +1,39 @@
 import SwiftUI
 
-/// The browser's shelves down the left, each with how many looks the search
-/// leaves on it.
+/// The browser's shelves down the left with how many looks the search
+/// leaves on each: favorites, everything, then a shelf per kind of look.
+/// A shelf with nothing on it is left out until something is.
 struct StyleBrowserRail: View {
-    @Binding var selection: StyleCategory?
-    let counts: [StyleCategory: Int]
+    @Binding var selection: RecipeBrowse
+    let counts: [RecipeBrowse: Int]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            row(nil, title: "All looks", count: counts.values.reduce(0, +))
-            ForEach(StyleCategory.allCases, id: \.self) { category in
-                row(category, title: category.label, count: counts[category] ?? 0)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 2) {
+                row(.favorites, title: "Favorites", glyph: "heart")
+                row(.all, title: "All looks", glyph: nil)
+                Divider().padding(.vertical, 8)
+                ForEach(RecipeShelf.allCases, id: \.self) { shelf in
+                    if (counts[.shelf(shelf)] ?? 0) > 0 || selection == .shelf(shelf) {
+                        row(.shelf(shelf), title: shelf.label, glyph: nil)
+                    }
+                }
             }
-            Spacer(minLength: 0)
+            .padding(12)
         }
-        .padding(12)
         .frame(width: 208, alignment: .topLeading)
     }
 
-    private func row(_ category: StyleCategory?, title: String, count: Int) -> some View {
-        let isChosen = selection == category
-        return Button { selection = category } label: {
+    private func row(_ browse: RecipeBrowse, title: String, glyph: String?) -> some View {
+        let isChosen = selection == browse
+        let count = counts[browse] ?? 0
+        return Button { selection = browse } label: {
             HStack(spacing: 8) {
+                if let glyph {
+                    Image(systemName: isChosen ? glyph + ".fill" : glyph)
+                        .font(.studioCaptionStrong)
+                        .foregroundStyle(Color.studioTextMuted)
+                }
                 Text(title)
                     .font(isChosen ? .studioBodyStrong : .studioBody)
                     .foregroundStyle(isChosen ? Color.primary : Color.studioTextMuted)
