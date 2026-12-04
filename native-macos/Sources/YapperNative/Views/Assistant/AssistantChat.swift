@@ -33,7 +33,7 @@ struct AssistantChat: View {
         RecipeQuery(
             text: draft,
             caret: caret,
-            in: session.assistantUsesStudioBrain ? [] : StyleTemplateCatalog.bundled.templates,
+            in: session.assistantUsesStudioBrain ? [] : RecipeEntry.library(),
             isDismissed: recipeDismissed
         )
     }
@@ -181,7 +181,7 @@ struct AssistantChat: View {
         focusRequest += 1
     }
 
-    private func acceptRecipe(_ look: StyleTemplatePlan) {
+    private func acceptRecipe(_ look: RecipeEntry) {
         guard let result = recipe.accepting(look, in: draft) else { return }
         draft = result.text
         caret = result.caret

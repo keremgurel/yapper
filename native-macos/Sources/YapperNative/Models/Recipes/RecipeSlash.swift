@@ -30,7 +30,7 @@ enum RecipeSlash {
     }
 
     /// Looks whose id or name holds the query, ids that start with it first.
-    static func suggestions(_ recipes: [StyleTemplatePlan], query: String) -> [StyleTemplatePlan] {
+    static func suggestions(_ recipes: [RecipeEntry], query: String) -> [RecipeEntry] {
         let wanted = query.lowercased()
         guard !wanted.isEmpty else { return recipes }
         let matching = recipes.filter {
@@ -49,9 +49,9 @@ enum RecipeSlash {
     }
 
     /// Every look the text names with a slash, in the order first named.
-    static func named(in text: String, recipes: [StyleTemplatePlan]) -> [StyleTemplatePlan] {
+    static func named(in text: String, recipes: [RecipeEntry]) -> [RecipeEntry] {
         let characters = Array(text)
-        var found: [StyleTemplatePlan] = []
+        var found: [RecipeEntry] = []
         for index in characters.indices where characters[index] == "/" {
             if index > 0, !characters[index - 1].isWhitespace { continue }
             let word = String(characters[(index + 1)...].prefix { !$0.isWhitespace })

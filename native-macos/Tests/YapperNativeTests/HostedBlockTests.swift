@@ -1,0 +1,236 @@
+@preconcurrency import AVFoundation
+import AppKit
+import Foundation
+import Testing
+@testable import YapperNative
+
+private actor HostedBlockTestStore: ProjectPersisting {
+    func load() async throws -> EditorProject? { nil }
+    func save(_ project: EditorProject) async throws {}
+}
+
+/// Style library blocks drawn by the web view overlay host: placed on words
+/// by Chirpy's action, offered after `/`, and rendered with their alpha into
+/// an export.
+@MainActor
+@Suite(.serialized)
+struct HostedBlockTests {
+    /// A 4 s green 9:16 take with one sentence a second.
+    private func fixture() async throws -> (EditorProject, URL) {
+        let root = FileManager.default.temporaryDirectory.appending(path: "hosted-blocks-\(UUID())")
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        let takeURL = root.appending(path: "take.mov")
+        try await SyntheticVideo.write(color: NSColor.green.cgColor, size: CGSize(width: 360, height: 640), seconds: 4, to: takeURL)
+        let take = try await MediaProbe.inspect(url: takeURL)
+        let lines = [("Hello", "there."), ("My", "workflow."), ("Then", "growth."), ("Bye", "now.")]
+        var words: [TranscriptWord] = []
+        for (index, line) in lines.enumerated() {
+            let t = Double(index)
+            words.append(TranscriptWord(mediaID: take.id, text: line.0, start: t + 0.1, end: t + 0.4))
+            words.append(TranscriptWord(mediaID: take.id, text: line.1, start: t + 0.5, end: t + 0.9))
+        }
+        let project = EditorProject(
+            media: [take],
+            clips: [TimelineClip(mediaID: take.id, sourceStart: 0, sourceEnd: 4)],
+            transcript: words,
+            aspectRatio: .source
+        )
+        HostedBlockRenderCache.directory = root.appending(path: "cache", directoryHint: .isDirectory)
+        return (project, root)
+    }
+
+    private func session(_ project: EditorProject, root: URL) async -> EditorSession {
+        let session = EditorSession(store: HostedBlockTestStore(), generatedAssetRoot: root)
+        await Task.yield()
+        session.updateProject { $0 = project }
+        return session
+    }
+
+    private func run(_ input: some AppActionInput, in session: EditorSession) async throws -> AppActionResult {
+        await session.appActions.execute(try session.actionRequest(input), in: session)
+    }
+
+    private func phrase(_ text: String) -> TimelineAnchorInput {
+        TimelineAnchorInput(kind: .phrase, time: nil, phrase: text, occurrence: nil, eventID: nil, offset: nil)
+    }
+
+    private func field(_ field: String, _ value: String) -> StyleBlockFieldInput {
+        StyleBlockFieldInput(field: field, value: value)
+    }
+
+    private func blockMedia(_ session: EditorSession) throws -> (ProjectOverlay, ProjectMedia) {
+        let overlay = try #require(session.project.overlays?.last)
+        let media = try #require(session.project.media.first { $0.id == overlay.mediaID })
+        return (overlay, media)
+    }
+
+    @Test func theAppBundlesTheHostPageAndItsBlocks() throws {
+        #expect(StyleHostPage.html?.contains("yapperStyleHost") == true)
+        #expect(StyleHostPage.html?.contains("default-src 'none'") == true)
+        let catalog = HostedBlockCatalog.bundled
+        #expect(catalog.blocks.map(\.id) == ["cards.card-stack", "hooks.flying-words"])
+        let stack = try #require(catalog.block("cards.card-stack"))
+        #expect(stack.content.map(\.id) == ["cards", "title"])
+        #expect(stack.shortID == "card-stack")
+    }
+
+    @Test func chirpyPlacesACardStackOnTheWordsWithItsContent() async throws {
+        let (project, root) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let session = await session(project, root: root)
+
+        let result = try await run(StyleBlockPlaceInput(
+            styleID: "cards.card-stack", at: phrase("My"), until: phrase("Bye"),
+            content: [field("cards", "Script | one page\nRecord | three takes\nPost | daily"), field("title", "My workflow")],
+            options: [field("surface", "Dark"), field("pick", "off"), field("centerY", "9000")]
+        ), in: session)
+        #expect(result.status == .applied, "\(result.message)")
+
+        let (overlay, media) = try blockMedia(session)
+        #expect(media.isHostedBlock && media.isImage && !media.isPicture)
+        // From "My" until "Bye" is said.
+        #expect(abs(overlay.timelineStart - 1.1) < 0.01 && abs(overlay.timelineStart + overlay.duration - 3.1) < 0.01,
+                "\(overlay.timelineStart) + \(overlay.duration)")
+        #expect(overlay.x == 0 && overlay.y == 0 && overlay.width == 1 && overlay.height == 1)
+        #expect(!OverlayFrame.drawsAsCard(overlay) && overlay.backdrop == nil)
+        let record = try #require(media.hostedBlock)
+        #expect(record.styleID == "cards.card-stack" && record.version == 1)
+        #expect(record.content["title"] == .text("My workflow"))
+        // Choices are matched by label, switches read as words, numbers clamped.
+        #expect(record.options["surface"] == .text("dark"))
+        #expect(record.options["pick"] == .flag(false))
+        #expect(record.options["centerY"] == .number(1500))
+        // The block lives in the package like a generated scene, so it is never offline.
+        #expect(MediaAvailability.isRegularReadableFile(media.url))
+        #expect(media.url.path.hasPrefix(root.path))
+
+        // Undo takes it away in one step.
+        await session.undo()
+        #expect(session.project.overlays?.isEmpty != false)
+    }
+
+    @Test func theShortIdAndTheBlocksOwnLengthWork() async throws {
+        let (project, root) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let session = await session(project, root: root)
+        let result = try await run(StyleBlockPlaceInput(styleID: "flying-words", at: phrase("Hello"), until: nil,
+                                                        content: [field("title", "Stop editing like 2019")], options: nil), in: session)
+        #expect(result.status == .applied, "\(result.message)")
+        let (overlay, media) = try blockMedia(session)
+        #expect(media.hostedBlock?.styleID == "hooks.flying-words")
+        #expect(abs(overlay.duration - 3.9) < 0.01, "runs from Hello to the end of the video, short of its own 4 s")
+    }
+
+    @Test func refusalsSayWhatWouldHaveWorked() async throws {
+        let (project, root) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let session = await session(project, root: root)
+
+        let unknown = try await run(StyleBlockPlaceInput(styleID: "cards.nope", at: phrase("My"), until: nil, content: nil, options: nil), in: session)
+        #expect(unknown.status != .applied && unknown.message.contains("cards.card-stack"))
+
+        let badField = try await run(StyleBlockPlaceInput(styleID: "cards.card-stack", at: phrase("My"), until: nil,
+                                                          content: [field("headline", "Hi")], options: nil), in: session)
+        #expect(badField.status != .applied && badField.message.contains("cards, title"))
+
+        let badChoice = try await run(StyleBlockPlaceInput(styleID: "cards.card-stack", at: phrase("My"), until: nil,
+                                                           content: nil, options: [field("surface", "glass")]), in: session)
+        #expect(badChoice.status != .applied && badChoice.message.contains("light, dark"))
+        #expect(session.project.overlays?.isEmpty != false)
+    }
+
+    @Test func slashOffersTheBlocksAndChirpyIsToldHowToPlaceThem() throws {
+        let library = RecipeEntry.library()
+        #expect(library.contains { $0.id == "card-stack" && $0.kind == .block(styleID: "cards.card-stack") })
+        #expect(library.contains { $0.id == "half-and-half" && $0.kind == .template })
+        #expect(RecipeSlash.suggestions(library, query: "card").first?.id == "card-stack")
+
+        let context = RecipeContext.named(in: ["put a /card-stack on my workflow", "/half-and-half after"],
+                                          catalog: StyleTemplateCatalog.bundled)
+        #expect(context.map(\.id) == ["card-stack", "half-and-half"])
+        let stack = try #require(context.first)
+        #expect(stack.action == "editor.styles.placeBlock" && stack.styleID == "cards.card-stack")
+        #expect(stack.fields?.map(\.id) == ["cards", "title"])
+        #expect(stack.switches.map(\.id) == ["surface", "pick"])
+        #expect(context.last?.action == "editor.styles.apply")
+    }
+
+    @Test func theHostDrawsOnATransparentPage() async throws {
+        let capture = StyleHostCapture(pixelSize: CGSize(width: 180, height: 320))
+        defer { capture.close() }
+        let record = HostedBlockRecord(styleID: "cards.card-stack", version: 1, options: [:], content: [:])
+        let frame = StyleHostFrame(width: 180, height: 320, fps: 30,
+                                   blocks: [.init(record: record, key: "a", time: 3.5, duration: 4.5)])
+        let image = try await capture.capture(frame)
+        #expect(image.width == 180 && image.height == 320)
+        let alpha = try #require(image.alphaAt(x: 90, y: 20))
+        #expect(alpha == 0, "nothing is drawn high above the stack")
+        let card = try #require(image.alphaAt(x: 90, y: Int(320 * 1390.0 / 1920.0)))
+        #expect(card > 240, "the sample cards are drawn where the stack sits")
+    }
+
+    /// The whole path: placed by the action, rendered off screen to ProRes
+    /// 4444, composited by the editor's compositor over the take.
+    @Test func exportCompositesTheBlockWithItsAlpha() async throws {
+        let (project, root) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let session = await session(project, root: root)
+        let stack = try await run(StyleBlockPlaceInput(styleID: "cards.card-stack", at: phrase("Hello"), until: phrase("Bye"),
+                                                       content: nil, options: nil), in: session)
+        #expect(stack.status == .applied, "\(stack.message)")
+        let hook = try await run(StyleBlockPlaceInput(styleID: "hooks.flying-words", at: phrase("Bye"), until: nil,
+                                                      content: [field("title", "Stop editing")], options: nil), in: session)
+        #expect(hook.status == .applied, "\(hook.message)")
+
+        let prepared = try await HostedBlockExport.prepared(session.project)
+        #expect(prepared.needsStudioCompositor)
+        let rendered = prepared.media.filter { $0.hostedBlock != nil && !$0.isHostedBlock }
+        #expect(rendered.count == 2)
+        for movie in rendered {
+            let track = try #require(try await AVURLAsset(url: movie.url).loadTracks(withMediaType: .video).first)
+            let formats = try await track.load(.formatDescriptions)
+            #expect(formats.first.map(CMFormatDescriptionGetMediaSubType) == kCMVideoCodecType_AppleProRes4444)
+        }
+        // A second export finds both in the cache.
+        let again = try await HostedBlockExport.prepared(session.project)
+        #expect(Set(again.media.filter { $0.hostedBlock != nil && !$0.isHostedBlock }.map(\.url)) == Set(rendered.map(\.url)))
+
+        let outputURL = root.appending(path: "blocks.mp4")
+        try await ExportService.export(project: session.project, to: outputURL)
+        let generator = AVAssetImageGenerator(asset: AVURLAsset(url: outputURL))
+        generator.requestedTimeToleranceBefore = .zero
+        generator.requestedTimeToleranceAfter = .zero
+        func pixel(_ seconds: Double, _ u: Double, _ v: Double) throws -> SampledPixel {
+            let frame = try generator.copyCGImage(at: CMTime(seconds: seconds, preferredTimescale: 600), actualTime: nil)
+            return try #require(frame.sample(x: Int(u * Double(frame.width)), y: Int(v * Double(frame.height))))
+        }
+
+        // Card stack: the cards are drawn where the stack sits, and the take
+        // shows untouched through the transparent rest of the frame.
+        let card = try pixel(2.4, 0.5, 1390.0 / 1920.0)
+        // Fully covered: no green comes through a card, as it would if the
+        // movie's alpha were lost or halved.
+        #expect(!(card.green > card.red + 40 && card.green > card.blue + 40), "a card covers the take: \(card)")
+        let clear = try pixel(2.4, 0.5, 0.12)
+        #expect(clear.green > 200 && clear.red < 60 && clear.blue < 60, "transparent above the stack: \(clear)")
+
+        // Flying words: its scrim is partly transparent, so the take shows
+        // through darkened rather than covered or untouched.
+        let dimmed = try pixel(3.6, 0.04, 0.97)
+        #expect(dimmed.green > 15 && dimmed.green < 150 && dimmed.red < 60, "darkened take: \(dimmed)")
+
+        // Before the stack starts, the take alone where the cards will be.
+        let between = try pixel(0.04, 0.5, 1390.0 / 1920.0)
+        #expect(between.green > 200 && between.red < 60, "before the stack: \(between)")
+    }
+}
+
+private extension CGImage {
+    func alphaAt(x: Int, y: Int) -> UInt8? {
+        guard let data = dataProvider?.data, let bytes = CFDataGetBytePtr(data),
+              x >= 0, y >= 0, x < width, y < height else { return nil }
+        let offset = y * bytesPerRow + x * (bitsPerPixel / 8)
+        // Premultiplied BGRA, little-endian: alpha is the last byte.
+        return bytes[offset + 3]
+    }
+}

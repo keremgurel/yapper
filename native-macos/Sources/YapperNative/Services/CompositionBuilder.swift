@@ -1091,6 +1091,10 @@ enum CompositionBuilder {
                 throw NativeEditorError.missingMedia(overlay.mediaID)
             }
             guard media.isImage else { continue }
+            // A hosted block is drawn by rendering it to a movie first
+            // (`HostedBlockExport`). A build that did not, such as a style
+            // thumbnail, leaves it out rather than failing.
+            if media.isHostedBlock { continue }
             if media.isScene {
                 imageOverlays.append((overlay, media, nil))
                 continue

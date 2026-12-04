@@ -70,6 +70,8 @@ struct OverlayCanvasItem: View {
     private func content(box frame: CGRect) -> some View {
         if let media, media.isScene {
             SceneCanvasPreview(media: media, overlay: displayed, size: frame.size, clock: session.playbackClock)
+        } else if let record = media?.hostedBlock, media?.isHostedBlock == true {
+            HostedBlockCanvasPreview(record: record, overlay: displayed, size: frame.size, clock: session.playbackClock)
         } else if drawsItsOwnPicture, let image = session.thumbnailsByMedia[overlay.mediaID]?.first {
             let full = !OverlayFrame.drawsAsCard(displayed)
             CroppedOverlayImage(

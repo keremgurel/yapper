@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "id": "cards.card-stack",
+      "version": 1,
+      "name": "Card stack",
+      "summary": "A short list dealt up as cards into a stack that fans out, with the middle card lifted at the end.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 4.5,
+      "options": [
+        {
+          "id": "surface",
+          "label": "Cards",
+          "kind": "enum",
+          "default": "light",
+          "choices": [
+            {
+              "value": "light",
+              "label": "Light"
+            },
+            {
+              "value": "dark",
+              "label": "Dark"
+            }
+          ]
+        },
+        {
+          "id": "accent",
+          "label": "Accent",
+          "help": "The picked card's face and outline.",
+          "kind": "color",
+          "default": "#3D63FF"
+        },
+        {
+          "id": "pick",
+          "label": "Pick the middle card",
+          "help": "After the fan opens, the middle card lifts out with an outline and a sheen. With an even number of cards the one right of centre is picked.",
+          "kind": "boolean",
+          "default": true
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the stack on the full frame.",
+          "kind": "number",
+          "default": 1390,
+          "min": 500,
+          "max": 1500
+        }
+      ],
+      "content": [
+        {
+          "id": "cards",
+          "label": "Cards",
+          "help": "One card per line, three to seven of them. Add a short detail after a vertical bar: Notion | where scripts live.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 280
+        },
+        {
+          "id": "title",
+          "label": "Line above",
+          "help": "Rises above the fan once the middle card is picked. Leave it empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 50
+        }
+      ],
+      "sampleContent": {
+        "cards": "Script | one page, out loud\nRecord | three takes max\nCut | drop the retakes\nCaption | two words at a time\nPost | same time daily",
+        "title": "My whole workflow"
+      }
+    },
+    {
+      "id": "hooks.flying-words",
+      "version": 1,
+      "name": "Flying words",
+      "summary": "The take darkens and the hook holds in the middle while a tunnel of keywords flies past the camera.",
+      "category": "hooks",
+      "categoryLabel": "Text hooks",
+      "durationS": 4,
+      "options": [
+        {
+          "id": "scrim",
+          "label": "Darken the take",
+          "help": "The words glow on a dark frame. Below about 0.5 they turn into dirty specks on a bright take.",
+          "kind": "number",
+          "default": 0.72,
+          "min": 0.3,
+          "max": 0.95
+        },
+        {
+          "id": "accent",
+          "label": "Accent",
+          "help": "The glow at the end of the tunnel and every fifth word.",
+          "kind": "color",
+          "default": "#86A8FF"
+        },
+        {
+          "id": "passS",
+          "label": "Time for one pass",
+          "help": "Seconds for a word to travel from the far end past the camera.",
+          "kind": "number",
+          "default": 3,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "id": "titleSize",
+          "label": "Hook size",
+          "kind": "number",
+          "default": 96,
+          "min": 56,
+          "max": 140
+        },
+        {
+          "id": "titleY",
+          "label": "Hook height",
+          "help": "The middle of the hook. The tunnel is centred on it.",
+          "kind": "number",
+          "default": 860,
+          "min": 400,
+          "max": 1400
+        }
+      ],
+      "content": [
+        {
+          "id": "title",
+          "label": "Hook",
+          "help": "The line that holds still in the middle while the words fly past.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "keywords",
+          "label": "Words that fly past",
+          "help": "Separated by commas. Twelve to twenty-five short words read best; fewer are repeated.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 400
+        }
+      ],
+      "sampleContent": {
+        "title": "Stop editing like it is 2019",
+        "keywords": "Hooks, Cuts, Captions, B-roll, Retakes, Pacing, Zooms, Silence, Sound, Thumbnails, Retention, Loops, Scripts, Timing, Overlays, Splits, Music, Exports, Reels, Shorts, Stories, Covers"
+      }
+    }
+  ]
+}

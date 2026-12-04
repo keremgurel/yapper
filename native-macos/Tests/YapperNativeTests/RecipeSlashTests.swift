@@ -6,7 +6,7 @@ import Testing
 /// Typing `/` to name a look from the style library, the way a slash command
 /// names a skill.
 @Suite struct RecipeSlashTests {
-    private var recipes: [StyleTemplatePlan] { StyleTemplateCatalog.bundled.templates }
+    private var recipes: [RecipeEntry] { RecipeEntry.library() }
 
     @Test func theQueryIsWhateverFollowsTheSlash() {
         let span = RecipeSlash.slash(in: "make it /half", caret: 13)

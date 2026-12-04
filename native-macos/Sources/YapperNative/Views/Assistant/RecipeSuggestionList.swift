@@ -4,10 +4,10 @@ import SwiftUI
 /// Each row says what the look does, so the list can be read without opening
 /// the style browser.
 struct RecipeSuggestionList: View {
-    let recipes: [StyleTemplatePlan]
+    let recipes: [RecipeEntry]
     let active: Int
     let availableHeight: CGFloat
-    let onPick: (StyleTemplatePlan) -> Void
+    let onPick: (RecipeEntry) -> Void
     let onHover: (Int) -> Void
 
     static let rowHeight: CGFloat = 44
@@ -46,7 +46,7 @@ struct RecipeSuggestionList: View {
         .shadow(color: .black.opacity(0.42), radius: 18, y: 8)
     }
 
-    private func row(_ recipe: StyleTemplatePlan, index: Int) -> some View {
+    private func row(_ recipe: RecipeEntry, index: Int) -> some View {
         let isActive = index == active
         return Button {
             onPick(recipe)
@@ -60,7 +60,7 @@ struct RecipeSuggestionList: View {
                         .font(.studioCaption)
                         .foregroundStyle(Color.studioTextMuted)
                     Spacer(minLength: 8)
-                    if let shelf = recipe.category?.label {
+                    if let shelf = recipe.shelf {
                         Text(shelf)
                             .font(.studioCaption)
                             .foregroundStyle(Color.studioTextMuted)

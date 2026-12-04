@@ -19,7 +19,7 @@ enum ManagedProjectMedia {
     }
 
     static func sources(in project: EditorProject, package: ProjectPackage) -> [Source] {
-        let media = project.media.filter { $0.packagedSource != true && $0.generated == nil }
+        let media = project.media.filter { $0.packagedSource != true && $0.generated == nil && !$0.isHostedBlock }
             .map { Source(id: $0.id, url: $0.url, fingerprint: $0.sourceFingerprint) }
         let audio = (project.audioLayers ?? []).filter { $0.builtInID == nil && $0.packagedMediaID == nil }
             .map { Source(id: $0.id, url: $0.url, fingerprint: $0.sourceFingerprint) }
