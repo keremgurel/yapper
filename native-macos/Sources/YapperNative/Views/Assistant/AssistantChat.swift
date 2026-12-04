@@ -33,7 +33,7 @@ struct AssistantChat: View {
         RecipeQuery(
             text: draft,
             caret: caret,
-            in: session.assistantUsesStudioBrain ? [] : RecipeFavorites.shared.favoritesFirst(RecipeEntry.library(), id: \.id),
+            in: session.assistantUsesStudioBrain ? [] : RecipeFavorites.shared.favoritesFirst(RecipeEntry.library()),
             isDismissed: recipeDismissed
         )
     }

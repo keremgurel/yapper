@@ -1,7 +1,7 @@
 import Foundation
 
 /// An animated recipe from the style library (a React block with a gallery
-/// shelf), as compiled into `StyleTemplates/blocks.json` by
+/// shelf), as compiled into `StyleTemplates/recipes.json` by
 /// `src/lib/style-library/native/block-catalog.ts`. The browser lists it and
 /// plays its loop; drawing it on a project is the overlay host's job.
 struct BlockRecipe: Decodable, Equatable, Sendable {
@@ -27,7 +27,7 @@ struct BlockRecipeCatalog: Decodable, Sendable {
 
     static let bundled: BlockRecipeCatalog = {
         guard
-            let url = AppResources.url(forResource: "blocks", withExtension: "json", subdirectory: "StyleTemplates"),
+            let url = AppResources.url(forResource: "recipes", withExtension: "json", subdirectory: "StyleTemplates"),
             let data = try? Data(contentsOf: url),
             let catalog = try? JSONDecoder().decode(BlockRecipeCatalog.self, from: data)
         else { return BlockRecipeCatalog(version: 1, blocks: []) }

@@ -42,6 +42,10 @@ struct RecipeLoopView: NSViewRepresentable {
         @available(*, unavailable)
         required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
 
+        /// The card around it takes the clicks: a click on the playing video
+        /// picks the look, and a double click uses it.
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
         override func layout() {
             super.layout()
             CATransaction.begin()

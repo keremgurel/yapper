@@ -13,6 +13,17 @@ import { getStyle } from "../registry";
 export const HOSTED_BLOCK_IDS = [
   "cards.card-stack",
   "hooks.flying-words",
+  "hooks.dictation-pill",
+  "hooks.marker-underline",
+  "hooks.pill-slot",
+  "hooks.retype",
+  "cards.flyline",
+  "cards.hub-map",
+  "cards.list-reveal",
+  "cards.gauge",
+  "cards.score-slam",
+  "cards.chip-select",
+  "overlays.trace-circle",
 ] as const;
 
 /** One switch or field of a hosted block, as the editor validates it. */

@@ -56,6 +56,11 @@ struct StyleBrowser: View {
             pickedID = session.focusedLayoutSpan?.templateID ?? openOn ?? recipes.first?.id
         }
         .onDisappear { pickedPreview.stop() }
+        // A shelf or search that hides the picked look picks its first one,
+        // so the large preview on the right never goes blank.
+        .onChange(of: filter) { _, _ in
+            if picked == nil { pickedID = shown.first?.id }
+        }
     }
 
     @ViewBuilder
@@ -74,7 +79,11 @@ struct StyleBrowser: View {
                 mention: { if let pickedID { mention(pickedID) } }
             )
         case let .block(block):
-            BlockRecipeDetail(recipe: recipe, block: block)
+            BlockRecipeDetail(
+                recipe: recipe, block: block,
+                use: { if let pickedID { use(pickedID) } },
+                mention: { if let pickedID { mention(pickedID) } }
+            )
         }
     }
 
@@ -87,17 +96,28 @@ struct StyleBrowser: View {
     }
 
     private func use(_ id: String) {
-        guard recipes.first(where: { $0.id == id })?.isPlaceable == true else { return }
+        guard let recipe = recipes.first(where: { $0.id == id }), recipe.isPlaceable else { return }
         Task {
-            await session.applyStyleAtPlayhead(id)
+            switch recipe.kind {
+            case .layout:
+                await session.applyStyleAtPlayhead(id)
+            case .block:
+                // As it comes, at the playhead, with the sample words; the
+                // creator changes the words by saying so in Chirpy.
+                let placed = await session.performAppAction(StyleBlockPlaceInput(
+                    styleID: id, at: .playhead, until: nil, content: nil, options: nil
+                ))
+                if placed.status != .applied { session.setStatus(placed.message) }
+            }
             close()
         }
     }
 
     /// Closes the browser and starts a message to Chirpy with the look named.
     private func mention(_ id: String) {
+        let name = recipes.first { $0.id == id }?.slashName ?? id
         close()
-        StudioWebCommands.shared.openAssistant(prompt: "/\(id) ")
+        StudioWebCommands.shared.openAssistant(prompt: "/\(name) ")
     }
 
     private func close() {

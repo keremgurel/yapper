@@ -5,7 +5,7 @@ import Testing
 /// What the style browser's search, shelves and favorites leave on screen.
 struct StyleBrowserFilterTests {
     private let recipes = StyleRecipe.all()
-    private var layouts: [StyleRecipe] { recipes.filter(\.isPlaceable) }
+    private var layouts: [StyleRecipe] { recipes.filter { $0.plan != nil } }
 
     @Test func everyBundledLookSitsOnAShelf() {
         #expect(layouts.count == 14)
@@ -19,10 +19,22 @@ struct StyleBrowserFilterTests {
     }
 
     @Test func animatedRecipesSitOnTheirOwnShelves() {
-        let blocks = recipes.filter { !$0.isPlaceable }
+        let blocks = recipes.filter { $0.plan == nil }
         #expect(!blocks.isEmpty)
         #expect(blocks.contains { $0.id == "cards.card-stack" && $0.shelf == .cards })
         #expect(blocks.allSatisfy { $0.loopURL != nil })
+    }
+
+    @Test func hostedBlocksArePlaceableAndTypedByTheirShortName() throws {
+        let stack = try #require(recipes.first { $0.id == "cards.card-stack" })
+        #expect(stack.isPlaceable)
+        #expect(stack.slashName == "card-stack")
+        // Captions need the transcript, which the host does not get yet.
+        let karaoke = try #require(recipes.first { $0.id == "captions.karaoke" })
+        #expect(!karaoke.isPlaceable)
+        // The / list hearts a block under the same key the browser does.
+        let entry = try #require(RecipeEntry.library().first { $0.id == "card-stack" })
+        #expect(entry.favoriteKey == "cards.card-stack")
     }
 
     @Test func aShelfShowsOnlyItsLooks() {

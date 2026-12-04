@@ -43,9 +43,17 @@ struct StyleRecipe: Identifiable, Equatable, Sendable {
         return nil
     }
 
-    /// The editor can put it on a project today. Animated recipes wait for
-    /// the overlay host.
-    var isPlaceable: Bool { plan != nil }
+    /// The editor can put it on a project: every layout, and the animated
+    /// recipes the web view host draws (`HOSTED_BLOCK_IDS`). Captions and
+    /// blocks that need the take or a picture are browse-only for now.
+    var isPlaceable: Bool { plan != nil || RecipeEntry.isPlaceable(id) }
+
+    /// What is typed after `/` in Chirpy: a layout's id, or a block's id
+    /// without its shelf (`card-stack`), the way the `/` list writes it.
+    var slashName: String {
+        guard plan == nil else { return id }
+        return id.split(separator: ".").last.map(String.init) ?? id
+    }
 
     /// The short silent loop the style runner renders on the stand-in
     /// presenter (`style-runner/scripts/render-loops.ts`).

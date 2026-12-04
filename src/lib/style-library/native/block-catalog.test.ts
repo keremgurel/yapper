@@ -11,7 +11,7 @@ import { nativeBlockCatalog } from "./block-catalog";
  */
 const BUNDLED = join(
   process.cwd(),
-  "native-macos/Sources/YapperNative/Resources/StyleTemplates/blocks.json",
+  "native-macos/Sources/YapperNative/Resources/StyleTemplates/recipes.json",
 );
 
 describe("native block catalog", () => {

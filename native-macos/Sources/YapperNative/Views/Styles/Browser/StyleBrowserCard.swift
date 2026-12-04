@@ -34,7 +34,7 @@ struct StyleBrowserCard: View {
                 Text(recipe.name)
                     .font(.studioBodyStrong)
                     .foregroundStyle(isPicked || isHovering ? Color.primary : Color.primary.opacity(0.85))
-                Text("/" + recipe.id)
+                Text("/" + recipe.slashName)
                     .font(.studioCaption)
                     .foregroundStyle(Color.studioTextMuted)
                 Text(recipe.summary)

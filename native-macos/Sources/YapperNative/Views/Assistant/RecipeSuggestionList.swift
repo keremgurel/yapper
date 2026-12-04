@@ -59,7 +59,7 @@ struct RecipeSuggestionList: View {
                     Text(recipe.name)
                         .font(.studioCaption)
                         .foregroundStyle(Color.studioTextMuted)
-                    if RecipeFavorites.shared.contains(recipe.id) {
+                    if RecipeFavorites.shared.contains(recipe.favoriteKey) {
                         Image(systemName: "heart.fill")
                             .font(.studioCaption)
                             .foregroundStyle(Color(red: 1, green: 0.36, blue: 0.42))

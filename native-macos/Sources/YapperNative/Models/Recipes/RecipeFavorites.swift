@@ -28,10 +28,25 @@ final class RecipeFavorites: ObservableObject {
         defaults.set(ids, forKey: Self.defaultsKey)
     }
 
+    /// The `/` list with the hearted looks first. A block is hearted by its
+    /// full style id, which the list keeps in its kind.
+    func favoritesFirst(_ entries: [RecipeEntry]) -> [RecipeEntry] {
+        favoritesFirst(entries, id: \.favoriteKey)
+    }
+
     /// `items` with the hearted ones first, in the order they were hearted,
     /// and the rest in their own order.
     func favoritesFirst<Item>(_ items: [Item], id: (Item) -> String) -> [Item] {
         let hearted = ids.compactMap { favorite in items.first { id($0) == favorite } }
         return hearted + items.filter { !ids.contains(id($0)) }
+    }
+}
+
+extension RecipeEntry {
+    /// The id a heart is kept under: the template id, or a block's full
+    /// style id, the same key the style browser uses.
+    var favoriteKey: String {
+        if case let .block(styleID) = kind { return styleID }
+        return id
     }
 }
