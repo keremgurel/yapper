@@ -1,7 +1,9 @@
 @preconcurrency import AVFoundation
 import AppKit
 import Foundation
+import SwiftUI
 import Testing
+import WebKit
 @testable import YapperNative
 
 private actor HostedBlockTestStore: ProjectPersisting {
@@ -167,6 +169,62 @@ struct HostedBlockTests {
         #expect(alpha == 0, "nothing is drawn high above the stack")
         let card = try #require(image.alphaAt(x: 90, y: Int(320 * 1390.0 / 1920.0)))
         #expect(card > 240, "the sample cards are drawn where the stack sits")
+    }
+
+    /// The preview path the canvas uses: the overlay's view follows the
+    /// player's clock, drawing nothing before the block starts and the
+    /// fanned cards once the clock reaches them.
+    @Test func thePreviewFollowsThePlayerClock() async throws {
+        let clock = PlaybackClock()
+        let record = HostedBlockRecord(styleID: "cards.card-stack", version: 1, options: [:], content: [:])
+        let overlay = ProjectOverlay(mediaID: UUID(), timelineStart: 2, duration: 4.5, x: 0, y: 0, width: 1, height: 1)
+        let size = CGSize(width: 180, height: 320)
+        let window = NSWindow(contentRect: CGRect(origin: CGPoint(x: -20_000, y: -20_000), size: size),
+                              styleMask: [.borderless], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = NSHostingView(rootView: HostedBlockCanvasPreview(record: record, overlay: overlay, size: size, clock: clock))
+        window.orderBack(nil)
+        defer { window.orderOut(nil) }
+
+        func host() -> StyleHostWebView? {
+            var queue: [NSView] = window.contentView.map { [$0] } ?? []
+            while !queue.isEmpty {
+                let view = queue.removeFirst()
+                if let host = view as? StyleHostWebView { return host }
+                queue += view.subviews
+            }
+            return nil
+        }
+        var found: StyleHostWebView?
+        for _ in 0 ..< 50 where found == nil {
+            window.contentView?.layoutSubtreeIfNeeded()
+            found = host()
+            if found == nil { try await Task.sleep(nanoseconds: 20_000_000) }
+        }
+        let view = try #require(found)
+        try await view.loaded()
+
+        func stackAlpha(at time: Double) async throws -> UInt8 {
+            clock.set(time)
+            // SwiftUI hands the new frame to the view on its next update.
+            for _ in 0 ..< 20 { try await Task.sleep(nanoseconds: 20_000_000) }
+            let web = try #require(view.webView)
+            let configuration = WKSnapshotConfiguration()
+            configuration.afterScreenUpdates = true
+            let snapshot = try await web.takeSnapshot(configuration: configuration)
+            var rect = CGRect(origin: .zero, size: snapshot.size)
+            let image = try #require(snapshot.cgImage(forProposedRect: &rect, context: nil, hints: nil))
+            let context = try #require(CGContext(data: nil, width: 180, height: 320, bitsPerComponent: 8, bytesPerRow: 720,
+                space: CGColorSpaceCreateDeviceRGB(),
+                bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue))
+            context.draw(image, in: CGRect(origin: .zero, size: size))
+            let normalized = try #require(context.makeImage())
+            return try #require(normalized.alphaAt(x: 90, y: Int(320 * 1390.0 / 1920.0)))
+        }
+
+        #expect(try await stackAlpha(at: 1) == 0, "nothing before the block starts")
+        #expect(try await stackAlpha(at: 5.5) > 240, "the fanned cards 3.5 s in")
+        #expect(try await stackAlpha(at: 0.5) == 0, "scrubbing back clears it again")
     }
 
     /// The whole path: placed by the action, rendered off screen to ProRes
