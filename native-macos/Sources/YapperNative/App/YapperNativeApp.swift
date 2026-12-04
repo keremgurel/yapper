@@ -15,6 +15,10 @@ final class YapperNativeAppDelegate: NSObject, NSApplicationDelegate {
         NativeAnalytics.shared.start()
         AppUpdater.shared.start()
         Task.detached(priority: .utility) { await PosterProjectRender.shared.removeStaleRenders() }
+        Task.detached(priority: .utility) {
+            let blocks = await HostedBlockRenderCache.directory
+            HostedBlockCachePruning.prune(blocks)
+        }
         Task.detached(priority: .utility) { StaleExportScratchSweeper.sweep() }
         // Taken now, before any export can start and record a file of its own.
         let leftovers = StagedExportLedger.shared.takeLeftovers()

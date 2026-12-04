@@ -1,9 +1,12 @@
 @preconcurrency import AVFoundation
+import VideoToolbox
 import CoreGraphics
 import CoreVideo
 
-/// Writes frames with transparency to a ProRes 4444 movie, which keeps the
-/// alpha channel and which AVFoundation decodes back into BGRA with it.
+/// Writes frames with transparency to an HEVC movie with alpha, which
+/// AVFoundation decodes back into BGRA with the alpha kept. ProRes 4444 did
+/// the same at roughly 250 MB for a 4.5 s card stack at 1080 x 1920, and
+/// these are cache files a save can produce, so the smaller codec wins.
 final class AlphaMovieWriter {
     private let writer: AVAssetWriter
     private let input: AVAssetWriterInput
@@ -16,9 +19,15 @@ final class AlphaMovieWriter {
         try? FileManager.default.removeItem(at: url)
         writer = try AVAssetWriter(outputURL: url, fileType: .mov)
         input = AVAssetWriterInput(mediaType: .video, outputSettings: [
-            AVVideoCodecKey: AVVideoCodecType.proRes4444,
+            AVVideoCodecKey: AVVideoCodecType.hevcWithAlpha,
             AVVideoWidthKey: Int(size.width),
             AVVideoHeightKey: Int(size.height),
+            AVVideoCompressionPropertiesKey: [
+                // Graphics with hard edges and flat colour: high quality is
+                // still small, and the alpha edge is what shows a bad encode.
+                AVVideoQualityKey: 0.9,
+                kVTCompressionPropertyKey_TargetQualityForAlpha as String: 0.9,
+            ],
         ])
         input.expectsMediaDataInRealTime = false
         adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: [

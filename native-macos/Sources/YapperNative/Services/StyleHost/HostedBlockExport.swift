@@ -17,6 +17,8 @@ enum HostedBlockExport {
         let frame = CompositionBuilder.renderSize(sourceWidth: footage.width, sourceHeight: footage.height,
                                                   aspectRatio: project.selectedAspectRatio)
         var result = project
+        var used: Set<URL> = []
+        defer { HostedBlockRenderCache.prune(keeping: used) }
         for index in result.overlays?.indices ?? 0 ..< 0 {
             guard let overlay = result.overlays?[index], overlay.isVisible, overlay.duration > 0,
                   let media = blocks[overlay.mediaID], let record = media.hostedBlock,
@@ -26,6 +28,7 @@ enum HostedBlockExport {
             let key = HostedBlockRenderKey(record: record, width: Int(size.width), height: Int(size.height),
                                            fps: fps, duration: overlay.duration, page: StyleHostPage.fingerprint)
             let movie = try await HostedBlockRenderCache.movie(for: key)
+            used.insert(movie)
             var rendered = ProjectMedia(id: UUID(), url: movie, name: media.name, duration: key.duration,
                                         width: key.width, height: key.height, hasAudio: false, kind: .video)
             rendered.hostedBlock = record

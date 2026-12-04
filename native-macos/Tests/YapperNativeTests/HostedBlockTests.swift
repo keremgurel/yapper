@@ -297,8 +297,8 @@ struct HostedBlockTests {
         #expect((fresh as? Bool) == true, "the scrub back drew the stack again from nothing")
     }
 
-    /// The whole path: placed by the action, rendered off screen to ProRes
-    /// 4444, composited by the editor's compositor over the take.
+    /// The whole path: placed by the action, rendered off screen to HEVC
+    /// with alpha, composited by the editor's compositor over the take.
     @Test func exportCompositesTheBlockWithItsAlpha() async throws {
         let (project, root) = try await fixture()
         defer { try? FileManager.default.removeItem(at: root) }
@@ -317,7 +317,10 @@ struct HostedBlockTests {
         for movie in rendered {
             let track = try #require(try await AVURLAsset(url: movie.url).loadTracks(withMediaType: .video).first)
             let formats = try await track.load(.formatDescriptions)
-            #expect(formats.first.map(CMFormatDescriptionGetMediaSubType) == kCMVideoCodecType_AppleProRes4444)
+            let format = try #require(formats.first)
+            #expect(CMFormatDescriptionGetMediaSubType(format) == kCMVideoCodecType_HEVC)
+            let alpha = CMFormatDescriptionGetExtension(format, extensionKey: kCMFormatDescriptionExtension_ContainsAlphaChannel)
+            #expect((alpha as? Bool) == true, "HEVC with its alpha channel")
         }
         // A second export finds both in the cache.
         let again = try await HostedBlockExport.prepared(session.project)
