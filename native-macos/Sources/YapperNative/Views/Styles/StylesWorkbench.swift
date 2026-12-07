@@ -11,6 +11,7 @@ struct StylesWorkbench: View {
     /// Watched so the layout shown here changes as the playhead moves from
     /// one layout to another.
     @ObservedObject private var cursor: PlaybackCursor
+    @ObservedObject private var favorites = RecipeFavorites.shared
 
     init(session: EditorSession) {
         self.session = session
@@ -64,7 +65,7 @@ struct StylesWorkbench: View {
         ) {
             if !session.project.clips.isEmpty {
                 Button { session.isStyleBrowserOpen = true } label: {
-                    Label("Browse all", systemImage: "square.grid.2x2")
+                    Label("All recipes", systemImage: "square.grid.2x2")
                 }
                 .buttonStyle(EditorSecondaryButtonStyle(size: .small))
             }
@@ -76,47 +77,53 @@ struct StylesWorkbench: View {
         session.focusedLayoutSpan
     }
 
-    /// The layouts on one line that scrolls sideways, each drawn on this
-    /// video. One line, so the gallery stays the same height however many
-    /// layouts there are and the layout being worked on is never pushed off
-    /// the bottom of the pane.
+    /// The featured layouts and the creator's favorites, each playing, on a
+    /// line that scrolls sideways. A click uses the look at the playhead;
+    /// every other look is in the recipe browser or named with / in Chirpy.
     private func cards(_ offer: StyleOffer) -> some View {
         let onScreen = spanOnScreen?.templateID ?? "talking-head"
-        return ScrollViewReader { proxy in
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .top, spacing: 12) {
-                    ForEach(StyleTemplateCatalog.bundled.templates, id: \.id) { plan in
-                        StyleOfferCard(session: session, plan: plan, offer: offer, isChosen: plan.id == onScreen) {
-                            Task { await session.applyStyleAtPlayhead(plan.id) }
-                        }
+        let layouts = StyleTemplateCatalog.bundled.featured.map { StyleRecipe(kind: .layout($0)) }
+        let all = StyleRecipe.all()
+        let hearted = favorites.ids.compactMap { id in all.first { $0.id == id && $0.isPlaceable } }
+            .filter { recipe in !layouts.contains { $0.id == recipe.id } }
+        return ScrollView(.horizontal, showsIndicators: false) {
+            HStack(alignment: .top, spacing: 12) {
+                ForEach(layouts + hearted) { recipe in
+                    StyleTabRecipeCard(recipe: recipe, isChosen: recipe.id == onScreen) { use(recipe) }
                         .frame(width: Self.cardWidth)
-                        .id(plan.id)
-                    }
-                }
-                // Room for the selection ring, and for the last card to
-                // clear the fade.
-                .padding(.vertical, 4)
-                .padding(.leading, 4)
-                .padding(.trailing, 32)
-            }
-            .padding(.leading, -4)
-            .mask {
-                HStack(spacing: 0) {
-                    Rectangle()
-                    LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing)
-                        .frame(width: 32)
                 }
             }
-            .onAppear { proxy.scrollTo(onScreen, anchor: .center) }
-            .onChange(of: onScreen) { _, id in
-                withAnimation(.easeOut(duration: 0.15)) { proxy.scrollTo(id, anchor: .center) }
+            .padding(.vertical, 4)
+            .padding(.leading, 4)
+            .padding(.trailing, 32)
+        }
+        .padding(.leading, -4)
+        .mask {
+            HStack(spacing: 0) {
+                Rectangle()
+                LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing)
+                    .frame(width: 32)
             }
         }
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Layouts")
+        .accessibilityLabel("Layouts and favorites")
     }
 
-    private static let cardWidth: CGFloat = 104
+    private func use(_ recipe: StyleRecipe) {
+        Task {
+            switch recipe.kind {
+            case .layout:
+                await session.applyStyleAtPlayhead(recipe.id)
+            case .block:
+                let placed = await session.performAppAction(StyleBlockPlaceInput(
+                    styleID: recipe.id, at: .playhead, until: nil, content: nil, options: nil
+                ))
+                if placed.status != .applied { session.setStatus(placed.message) }
+            }
+        }
+    }
+
+    private static let cardWidth: CGFloat = 116
 
     /// The stretch the cards are drawn on. A click works its own out, so
     /// this one going stale while the playhead moves only costs a card its

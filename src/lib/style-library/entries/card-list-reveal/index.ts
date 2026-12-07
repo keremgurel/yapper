@@ -6,9 +6,9 @@ import { listRevealOptions } from "./options";
 import { listRevealRules } from "./rules";
 
 export const listReveal = defineStyle({
-  id: "cards.list-reveal",
+  id: "cards.step-list",
   version: 1,
-  name: "List reveal",
+  name: "Step list",
   category: "cards",
   weight: "produced",
   summary:

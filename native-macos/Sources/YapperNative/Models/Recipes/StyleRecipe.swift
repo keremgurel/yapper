@@ -67,7 +67,7 @@ struct StyleRecipe: Identifiable, Equatable, Sendable {
         templates: StyleTemplateCatalog = .bundled,
         blocks: BlockRecipeCatalog = .bundled
     ) -> [StyleRecipe] {
-        templates.templates.map { StyleRecipe(kind: .layout($0)) }
+        templates.featured.map { StyleRecipe(kind: .layout($0)) }
             + blocks.blocks.map { StyleRecipe(kind: .block($0)) }
     }
 }

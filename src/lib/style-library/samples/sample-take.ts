@@ -6,12 +6,21 @@ import { STAND_IN_SCREEN } from "./stand-in-screen";
  * generated still of a presenter who does not exist, a drawn screen and a
  * made-up line. No creator's footage or numbers.
  *
- * The still stands in for a take. A path is relative to the host's public
+ * The take is the still with a slow, handheld-like push (speaker.mp4, made
+ * from speaker.jpg with ffmpeg zoompan) so previews are never frozen. A path is relative to the host's public
  * folder (`public/style-samples/` in the web app, linked into the runner).
  */
-export const SAMPLE_TAKE = "style-samples/speaker.jpg";
-export const SAMPLE_FRAME = SAMPLE_TAKE;
-export const SAMPLE_CLIP = STAND_IN_SCREEN;
+export const SAMPLE_TAKE = "style-samples/speaker.mp4";
+/** A still of the same presenter, for places that need one frame. */
+export const SAMPLE_FRAME = "style-samples/speaker.jpg";
+/**
+ * What fills a layout's picture box: a made-up dashboard whose numbers count
+ * up and whose line draws in, so a layout preview has motion in its box.
+ * Rendered from `style-runner/src/SampleScreen.tsx`.
+ */
+export const SAMPLE_CLIP = "style-samples/stand-in-screen.mp4";
+/** The same dashboard tall and dark, for layouts where the clip fills the frame and captions sit on it. */
+export const SAMPLE_CLIP_TALL = "style-samples/stand-in-screen-tall.mp4";
 export const SAMPLE_SCREENSHOT = STAND_IN_SCREEN;
 
 const LINE =

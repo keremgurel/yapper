@@ -44,13 +44,19 @@ struct RecipeEntry: Equatable, Identifiable, Sendable {
         }
     }
 
-    /// Every look the editor can apply, templates first.
+    /// Every look offered by name, the featured layouts first.
     static func library(
         templates: StyleTemplateCatalog = .bundled,
         blocks: HostedBlockCatalog = .bundled
     ) -> [RecipeEntry] {
-        let laidOut = templates.templates.map(RecipeEntry.init(template:))
+        let laidOut = templates.featured.map(RecipeEntry.init(template:))
         let taken = Set(laidOut.map(\.id))
-        return laidOut + blocks.blocks.map(RecipeEntry.init(block:)).filter { !taken.contains($0.id) }
+        // Only blocks that are recipes in the gallery are offered by name; a
+        // retired one still draws on projects that use it.
+        let offered = Set(BlockRecipeCatalog.bundled.blocks.map(\.id))
+        return laidOut + blocks.blocks
+            .filter { offered.isEmpty || offered.contains($0.id) }
+            .map(RecipeEntry.init(block:))
+            .filter { !taken.contains($0.id) }
     }
 }

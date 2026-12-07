@@ -13,7 +13,7 @@ struct TimelineLayoutBarMenu: View {
             session.selectLayoutSpan(spanID, near: startTime)
         }
         Menu("Template") {
-            ForEach(StyleTemplateCatalog.bundled.templates, id: \.id) { plan in
+            ForEach(StyleTemplateCatalog.bundled.featured, id: \.id) { plan in
                 Button {
                     Task { await session.replaceLayoutTemplate(spanID, with: plan.id) }
                 } label: {

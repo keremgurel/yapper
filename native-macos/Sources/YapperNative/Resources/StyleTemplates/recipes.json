@@ -182,6 +182,73 @@
       ]
     },
     {
+      "id": "hooks.ring-words",
+      "version": 1,
+      "name": "Ring words",
+      "summary": "For three quick benefit words like Faster, Cheaper, Yours: each one takes its turn above your face with its own rings, and the last gets a metal shine.",
+      "shelf": "hooks",
+      "content": [
+        {
+          "id": "words",
+          "label": "Three words",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "wordColor",
+          "label": "Word colour",
+          "kind": "color"
+        },
+        {
+          "id": "ringColor",
+          "label": "Ring colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "hooks.big-first-word",
+      "version": 1,
+      "name": "Big first word",
+      "summary": "For an opening line: its first word fills the screen above your face, then shrinks into place as the rest of the hook slides in around it and a sub line rises below.",
+      "shelf": "hooks",
+      "content": [
+        {
+          "id": "hook",
+          "label": "Hook line",
+          "kind": "text"
+        },
+        {
+          "id": "subline",
+          "label": "Sub line",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "kind": "color"
+        },
+        {
+          "id": "accent",
+          "label": "First word colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
       "id": "hooks.dictation-pill",
       "version": 1,
       "name": "Dictation pill",
@@ -213,20 +280,25 @@
       ]
     },
     {
-      "id": "hooks.pill-slot",
+      "id": "hooks.pill-swap",
       "version": 1,
-      "name": "Pill slot",
-      "summary": "For a hook like I make videos about or Edit faster with: the sentence holds still while the word in a pill rolls like a slot machine, then lands on the last word.",
+      "name": "Pill swap",
+      "summary": "For a one line hook with a blank in the middle, like Plan your ___ on Sunday: the word in the pill rolls through your list and the pill stretches to fit each one, pushing the sentence apart.",
       "shelf": "hooks",
       "content": [
         {
-          "id": "stem",
-          "label": "Sentence start",
+          "id": "before",
+          "label": "Text before the pill",
           "kind": "text"
         },
         {
           "id": "words",
-          "label": "Words",
+          "label": "Pill words",
+          "kind": "text"
+        },
+        {
+          "id": "after",
+          "label": "Text after the pill",
           "kind": "text"
         }
       ],
@@ -331,6 +403,79 @@
       ]
     },
     {
+      "id": "hooks.beat-words",
+      "version": 1,
+      "name": "Beat words",
+      "summary": "For a quick run of words like fast, cheap, yours: a full-screen beat where a column of words steps up into a pill and the pill and background change colour on every beat.",
+      "shelf": "hooks",
+      "content": [
+        {
+          "id": "lead",
+          "label": "Lead line",
+          "kind": "text"
+        },
+        {
+          "id": "words",
+          "label": "Words",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "beatS",
+          "label": "Beat length",
+          "kind": "number"
+        },
+        {
+          "id": "palette",
+          "label": "Colours",
+          "kind": "enum",
+          "choices": ["bright", "pastel", "neon"]
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "kind": "color"
+        }
+      ]
+    },
+    {
+      "id": "hooks.word-roll",
+      "version": 1,
+      "name": "Word roll",
+      "summary": "For a hook that lists who or what a video is for: the last word of a short sentence rolls up through your options like a drum and lands in the accent colour.",
+      "shelf": "hooks",
+      "content": [
+        {
+          "id": "stem",
+          "label": "Sentence start",
+          "kind": "text"
+        },
+        {
+          "id": "words",
+          "label": "Words",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "kind": "color"
+        },
+        {
+          "id": "accentColor",
+          "label": "Accent colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
       "id": "cards.card-stack",
       "version": 1,
       "name": "Card stack",
@@ -419,9 +564,9 @@
       ]
     },
     {
-      "id": "cards.list-reveal",
+      "id": "cards.step-list",
       "version": 1,
-      "name": "List reveal",
+      "name": "Step list",
       "summary": "For three to seven steps or tools said out loud, a list under the face whose rows come into focus one by one, with the one you mean highlighted.",
       "shelf": "cards",
       "content": [
@@ -543,6 +688,52 @@
         {
           "id": "panel",
           "label": "Panel colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.funnel-merge",
+      "version": 1,
+      "name": "Funnel merge",
+      "summary": "For two to four things that added up to one result, like three apps adding up to 1M views: each source slides down a curve and merges into one big number.",
+      "shelf": "numbers",
+      "content": [
+        {
+          "id": "sources",
+          "label": "Sources",
+          "kind": "text"
+        },
+        {
+          "id": "result",
+          "label": "Result",
+          "kind": "text"
+        },
+        {
+          "id": "label",
+          "label": "Result label",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "panel",
+          "label": "Panel colour",
+          "kind": "color"
+        },
+        {
+          "id": "chip",
+          "label": "Chip colour",
+          "kind": "color"
+        },
+        {
+          "id": "accent",
+          "label": "Accent colour",
           "kind": "color"
         },
         {
@@ -706,6 +897,160 @@
       ]
     },
     {
+      "id": "cards.dial-countdown",
+      "version": 1,
+      "name": "Dial countdown",
+      "summary": "Numbers sweep past on a big dial and brake on the one you say, which drops into the start of your line, for a number like 5 launches or day 30.",
+      "shelf": "numbers",
+      "content": [
+        {
+          "id": "number",
+          "label": "Number",
+          "kind": "text"
+        },
+        {
+          "id": "line",
+          "label": "Line",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "digitColor",
+          "label": "Digit colour",
+          "kind": "color"
+        },
+        {
+          "id": "accentColor",
+          "label": "Accent colour",
+          "kind": "color"
+        },
+        {
+          "id": "dialColor",
+          "label": "Dial colour",
+          "kind": "color"
+        },
+        {
+          "id": "height",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.flip-reveal",
+      "version": 1,
+      "name": "Flip reveal",
+      "summary": "Two to four cards on the chest turn over one after another, each showing what you did on the front and the result it got on the back, for three things and their numbers.",
+      "shelf": "cards",
+      "content": [
+        {
+          "id": "cards",
+          "label": "Cards",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "cardColor",
+          "label": "Card colour",
+          "kind": "color"
+        },
+        {
+          "id": "backColor",
+          "label": "Back colour",
+          "kind": "color"
+        },
+        {
+          "id": "resultColor",
+          "label": "Result colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.live-line",
+      "version": 1,
+      "name": "Live line",
+      "summary": "A dark glass live chart whose line is written at its right edge, bursts into a spike, then breaks the axis and lands on your final value with a tag, for a number that took off, like views this week or revenue this month.",
+      "shelf": "numbers",
+      "content": [
+        {
+          "id": "label",
+          "label": "Label",
+          "kind": "text"
+        },
+        {
+          "id": "value",
+          "label": "Final value",
+          "kind": "text"
+        },
+        {
+          "id": "series",
+          "label": "Series",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "cardColor",
+          "label": "Card colour",
+          "kind": "color"
+        },
+        {
+          "id": "lineColor",
+          "label": "Line colour",
+          "kind": "color"
+        },
+        {
+          "id": "spikeColor",
+          "label": "Spike colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.orbit-carousel",
+      "version": 1,
+      "name": "Orbit carousel",
+      "summary": "A ring of three to eight cards on the chest turns once, stopping on each one as it lights up and its name rolls in underneath, for walking through your tools or the products you tried.",
+      "shelf": "cards",
+      "content": [
+        {
+          "id": "cards",
+          "label": "Cards",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "cardColor",
+          "label": "Card colour",
+          "kind": "color"
+        },
+        {
+          "id": "highlightColor",
+          "label": "Highlight colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
       "id": "overlays.line-carry",
       "version": 1,
       "name": "Line carry",
@@ -805,6 +1150,362 @@
           "id": "weight",
           "label": "Line weight",
           "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "overlays.cursor-tour",
+      "version": 1,
+      "name": "Cursor tour",
+      "summary": "For walking through your app or a screenshot of a page: the whole page first, then a pointer clicks through up to four spots with a label at each, and it pulls back to the whole page.",
+      "shelf": "product",
+      "content": [
+        {
+          "id": "page",
+          "label": "Page",
+          "kind": "media"
+        },
+        {
+          "id": "callouts",
+          "label": "Stops",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "pointer",
+          "label": "Pointer colour",
+          "kind": "color"
+        },
+        {
+          "id": "callout",
+          "label": "Callout colour",
+          "kind": "color"
+        },
+        {
+          "id": "background",
+          "label": "Background colour",
+          "kind": "color"
+        }
+      ]
+    },
+    {
+      "id": "overlays.cursor-crowd",
+      "version": 1,
+      "name": "Cursor crowd",
+      "summary": "For moments like everyone talking about it or your team jumping on it: five named cursors fly in, one types a short line onto a card, and the rest gather round to look.",
+      "shelf": "product",
+      "content": [
+        {
+          "id": "names",
+          "label": "Names",
+          "kind": "text"
+        },
+        {
+          "id": "cameo",
+          "label": "Typed line",
+          "kind": "text"
+        },
+        {
+          "id": "spot",
+          "label": "Gather spot",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "palette",
+          "label": "Cursor colours",
+          "kind": "enum",
+          "choices": ["bright", "warm", "cool"]
+        },
+        {
+          "id": "card",
+          "label": "Card colour",
+          "kind": "color"
+        },
+        {
+          "id": "heightBias",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "overlays.explode-view",
+      "version": 1,
+      "name": "Exploded view",
+      "summary": "A full-screen cutaway where a phone app comes apart into labelled layers and snaps back together, for showing what is inside your setup or system.",
+      "shelf": "scenes",
+      "content": [
+        {
+          "id": "layers",
+          "label": "Layers",
+          "kind": "text"
+        },
+        {
+          "id": "title",
+          "label": "Closing line",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "background",
+          "label": "Background colour",
+          "kind": "color"
+        },
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "kind": "color"
+        }
+      ]
+    },
+    {
+      "id": "overlays.toggle-hero",
+      "version": 1,
+      "name": "Toggle",
+      "summary": "For a switch between two or three options, like before and now, monthly or yearly, or off and on: a big toggle floats up, a pointer clicks it and the thumb slides to the option you land on.",
+      "shelf": "product",
+      "content": [
+        {
+          "id": "segments",
+          "label": "Options",
+          "kind": "text"
+        },
+        {
+          "id": "endsOn",
+          "label": "Ends on",
+          "kind": "number"
+        }
+      ],
+      "options": [
+        {
+          "id": "controlColor",
+          "label": "Control colour",
+          "kind": "color"
+        },
+        {
+          "id": "thumbColor",
+          "label": "Thumb colour",
+          "kind": "color"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "kind": "color"
+        },
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "overlays.gap-dial",
+      "version": 1,
+      "name": "Dial it up",
+      "summary": "For a moment you turned something up, like posting from 3 to 7 a week: a big number ticks up while a row of blocks with your words is pushed apart by it, then it all springs into place on the new value.",
+      "shelf": "product",
+      "content": [
+        {
+          "id": "label",
+          "label": "Dial label",
+          "kind": "text"
+        },
+        {
+          "id": "from",
+          "label": "Start value",
+          "kind": "number"
+        },
+        {
+          "id": "to",
+          "label": "End value",
+          "kind": "number"
+        },
+        {
+          "id": "unit",
+          "label": "Unit",
+          "kind": "text"
+        },
+        {
+          "id": "blocks",
+          "label": "Blocks",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "blockColor",
+          "label": "Block colour",
+          "kind": "color"
+        },
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "overlays.table-to-cards",
+      "version": 1,
+      "name": "Checklist to cards",
+      "summary": "For a plan that turned into content, like a to-do list that became your week: three to five checklist rows tick off one by one, then each flies up out of the list and lands as a card on a board.",
+      "shelf": "product",
+      "content": [
+        {
+          "id": "rows",
+          "label": "Rows",
+          "kind": "text"
+        },
+        {
+          "id": "boardTitle",
+          "label": "Board title",
+          "kind": "text"
+        },
+        {
+          "id": "listTitle",
+          "label": "List title",
+          "kind": "text"
+        },
+        {
+          "id": "countLabel",
+          "label": "Count label",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "panelColor",
+          "label": "Panel colour",
+          "kind": "color"
+        },
+        {
+          "id": "cardColor",
+          "label": "Card colour",
+          "kind": "color"
+        },
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "kind": "color"
+        },
+        {
+          "id": "top",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "overlays.blinds",
+      "version": 1,
+      "name": "Blinds",
+      "summary": "Put it over a cut: coloured slats flip shut across the take in a wave, hold on an optional chapter title, then flip open onto the next shot.",
+      "shelf": "transitions",
+      "content": [
+        {
+          "id": "title",
+          "label": "Title",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "slatColor",
+          "label": "Slat colour",
+          "kind": "color"
+        },
+        {
+          "id": "titleColor",
+          "label": "Title colour",
+          "kind": "color"
+        },
+        {
+          "id": "slats",
+          "label": "Slat count",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "overlays.gradient-shift",
+      "version": 1,
+      "name": "Gradient shift",
+      "summary": "For a chapter card or a pause between talking parts: a full-screen background that drifts through moving gradients while up to three title lines take turns, then drops to dark for the last line.",
+      "shelf": "transitions",
+      "content": [
+        {
+          "id": "lines",
+          "label": "Title lines",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "palette",
+          "label": "Palette",
+          "kind": "enum",
+          "choices": ["ember", "lagoon", "orchid", "film"]
+        },
+        {
+          "id": "titleColor",
+          "label": "Title colour",
+          "kind": "color"
+        }
+      ]
+    },
+    {
+      "id": "overlays.space-tour",
+      "version": 1,
+      "name": "Space tour",
+      "summary": "For three to five steps or parts: cards float in space, the camera flies to each one in turn, then pulls back until all of them are in frame and lit.",
+      "shelf": "scenes",
+      "content": [
+        {
+          "id": "cards",
+          "label": "Cards",
+          "kind": "text"
+        },
+        {
+          "id": "title",
+          "label": "Closing line",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "background",
+          "label": "Background colour",
+          "kind": "color"
+        },
+        {
+          "id": "cardColor",
+          "label": "Card colour",
+          "kind": "color"
+        },
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "kind": "color"
+        },
+        {
+          "id": "skim",
+          "label": "Skim in low",
+          "kind": "boolean"
         }
       ]
     }

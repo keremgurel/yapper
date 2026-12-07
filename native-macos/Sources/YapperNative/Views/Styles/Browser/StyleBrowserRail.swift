@@ -1,27 +1,33 @@
 import SwiftUI
 
-/// The browser's shelves down the left with how many looks the search
-/// leaves on each: favorites, everything, then a shelf per kind of look.
-/// A shelf with nothing on it is left out until something is.
+/// The browser's categories down the left with how many looks the search
+/// leaves in each: everything, the hearted ones, then a shelf per kind of
+/// look. A shelf with nothing on it is left out until something is.
 struct StyleBrowserRail: View {
     @Binding var selection: RecipeBrowse
     let counts: [RecipeBrowse: Int]
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 2) {
-                row(.favorites, title: "Favorites", glyph: "heart")
+            VStack(alignment: .leading, spacing: 4) {
+                Text("CATEGORIES")
+                    .font(.studioMicro)
+                    .tracking(1.2)
+                    .foregroundStyle(Color.studioTextMuted)
+                    .padding(.horizontal, 14)
+                    .padding(.bottom, 8)
                 row(.all, title: "All looks", glyph: nil)
-                Divider().padding(.vertical, 8)
+                row(.favorites, title: "Favorites", glyph: "heart")
                 ForEach(RecipeShelf.allCases, id: \.self) { shelf in
                     if (counts[.shelf(shelf)] ?? 0) > 0 || selection == .shelf(shelf) {
                         row(.shelf(shelf), title: shelf.label, glyph: nil)
                     }
                 }
             }
-            .padding(12)
+            .padding(.vertical, 28)
+            .padding(.horizontal, 16)
         }
-        .frame(width: 208, alignment: .topLeading)
+        .frame(width: 248, alignment: .topLeading)
     }
 
     private func row(_ browse: RecipeBrowse, title: String, glyph: String?) -> some View {
@@ -32,23 +38,21 @@ struct StyleBrowserRail: View {
                 if let glyph {
                     Image(systemName: isChosen ? glyph + ".fill" : glyph)
                         .font(.studioCaptionStrong)
-                        .foregroundStyle(Color.studioTextMuted)
                 }
                 Text(title)
                     .font(isChosen ? .studioBodyStrong : .studioBody)
-                    .foregroundStyle(isChosen ? Color.primary : Color.studioTextMuted)
                 Spacer(minLength: 8)
                 Text("\(count)")
                     .font(.studioTimecodeMicro)
-                    .foregroundStyle(Color.studioTextMuted)
+                    .opacity(0.7)
             }
-            .padding(.horizontal, 10)
-            .frame(height: 30)
+            .foregroundStyle(isChosen ? Color.black : Color.studioTextMuted)
+            .padding(.horizontal, 14)
+            .frame(height: 38)
             .background {
-                RoundedRectangle(cornerRadius: StudioRadius.field, style: .continuous)
-                    .fill(isChosen ? Color.studioFaintFill : Color.clear)
+                Capsule().fill(isChosen ? Color.white.opacity(0.92) : Color.clear)
             }
-            .contentShape(Rectangle())
+            .contentShape(Capsule())
         }
         .buttonStyle(.studioPlain)
         .clickableCursor()
