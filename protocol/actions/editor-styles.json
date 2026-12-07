@@ -45,8 +45,16 @@
     {
       "id": "editor.styles.placeBlock",
       "symbol": "styleBlockPlace",
-      "description": "Put a drawn block from the style library over the video while some words are said: card-stack (cards.card-stack) deals a short list up as cards that fan out, flying-words (hooks.flying-words) darkens the take and holds a hook line while keywords fly past. styleID is the block's id (context.recipes lists each one named with /, with its fields and switches). at is where it starts, as the phrase anchors editor.overlays.add takes; until is where it ends, or leave it out for the block's own length. content fills what it shows, written from what the creator said: for card-stack, cards is one card per line with an optional detail after a vertical bar (\"Script | one page\") and title is the line above; for flying-words, title is the hook and keywords is a comma-separated list. options sets its switches. The block keeps its words and settings, not pixels, so it can be changed later.",
+      "description": "Put a drawn block from the style library over the video while some words are said: a card stack, a list, a number that slams in, a gauge, a hook line and more. styleID is the block's id; context.recipes lists each block named with /, with its fields (what it shows), its switches and its colours. at is where it starts, as the phrase anchors editor.overlays.add takes; until is where it ends, or leave it out for the block's own length (to the end of the video, until is a time anchor at context.duration). content fills what it shows, written from what the creator said and following each field's help (a list is one item per line, an optional detail goes after a vertical bar). options sets switches, colours and sizes the creator asked for: \"make the cards gold\" is the card colour option as a hex colour. The block keeps its words and settings, not pixels, so editor.styles.setBlock can change it later.",
       "input": "StyleBlockPlaceInput",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true
+    },
+    {
+      "id": "editor.styles.setBlock",
+      "symbol": "styleBlockSet",
+      "description": "Change a drawn block already on the timeline in place: its words (content) or its look (options), by overlayID from context.hostedBlocks, which lists each placed block with what it shows, its settings and every setting it has. Send only the fields that change; the rest stay. Use it for \"make the cards gold\", \"change the second step to Edit\" or \"put it lower\" about a block that is there, instead of placing another. Colours are hex strings; numbers and switches are sent as text.",
+      "input": "StyleBlockSetInput",
       "effect": "reversibleEdit",
       "requiresRebuild": true
     }
@@ -241,7 +249,7 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 64,
-          "description": "A block id from the style library that the editor hosts: cards.card-stack or hooks.flying-words. The short form after / (card-stack) is accepted too."
+          "description": "A block id from the style library that the editor hosts, such as cards.card-stack or cards.list-reveal (context.recipes names them). The short form after / (card-stack) is accepted too."
         },
         "at": {
           "$ref": "#/$defs/TimelineAnchorInput"
@@ -261,6 +269,34 @@
           "type": "array",
           "maxItems": 12,
           "description": "Settings that differ from the block's defaults. Numbers and colours are sent as text (\"1200\", \"#3D63FF\"); switches as true or false.",
+          "items": {
+            "$ref": "#/$defs/StyleBlockFieldInput"
+          }
+        }
+      }
+    },
+    "StyleBlockSetInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overlayID"],
+      "properties": {
+        "overlayID": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The placed block's overlay id from context.hostedBlocks."
+        },
+        "content": {
+          "type": "array",
+          "maxItems": 8,
+          "description": "What the block shows, only the fields that change.",
+          "items": {
+            "$ref": "#/$defs/StyleBlockFieldInput"
+          }
+        },
+        "options": {
+          "type": "array",
+          "maxItems": 12,
+          "description": "Settings that change: colours as hex, numbers and switches as text.",
           "items": {
             "$ref": "#/$defs/StyleBlockFieldInput"
           }

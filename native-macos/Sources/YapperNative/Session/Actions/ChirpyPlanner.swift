@@ -51,6 +51,7 @@ extension EditorSession {
                 "libraryBackground": media.backgroundID.map(ActionJSON.string) ?? .null]) }),
             "selectedOverlayImage": await overlayVisualReference(),
             "overlays": try .encoding(overlays), "masks": .array(maskOverlays),
+            "hostedBlocks": try .encoding(project.placedHostedBlocks.map(PlacedHostedBlockContext.init)),
             "animationEvents": try .encoding(try await animationEvents()),
             "sounds": .array((project.audioLayers ?? []).map { .object(["id": .string($0.id.uuidString),
                 "name": .string($0.name), "time": .number($0.timelineStart), "volume": .number($0.volume),

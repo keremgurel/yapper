@@ -6,6 +6,7 @@ import Foundation
 /// view host draws it in the preview and renders it for export.
 extension AppActionRegistry {
     func registerStyleBlockActions() {
+        registerStyleBlockSet()
         register(StyleBlockPlaceInput.self, availability: { session in
             session.project.clips.isEmpty ? .init(reason: "Add a clip to the main track first.") : .available
         }) { session, input in
@@ -32,6 +33,58 @@ extension AppActionRegistry {
             return AppActionMutation(
                 message: "\(spec.name) placed\(note) · ⌘Z to undo",
                 changes: [AppActionChange(targetID: overlay.id, property: "block", before: "none", after: spec.id)],
+                afterCommit: { session.selectTimelineItem(.overlay(overlay.id)) }
+            )
+        }
+    }
+
+    /// `editor.styles.setBlock`: "make the cards gold" or "change the second
+    /// step" about a block already placed. Only the fields sent change; the
+    /// block keeps its place, timing and everything else it shows.
+    private func registerStyleBlockSet() {
+        register(StyleBlockSetInput.self, availability: { session in
+            session.project.placedHostedBlocks.isEmpty ? .init(reason: "There is no drawn block on the timeline to change.") : .available
+        }) { session, input in
+            guard
+                let overlay = (session.project.overlays ?? []).first(where: { $0.id == input.overlayID }),
+                let media = session.project.media.first(where: { $0.id == overlay.mediaID }),
+                media.isHostedBlock, let record = media.hostedBlock
+            else {
+                let placed = session.project.placedHostedBlocks.map { "\($0.name) (\($0.overlay.id.uuidString))" }
+                throw AppActionError(placed.isEmpty
+                    ? "There is no drawn block on the timeline to change. Place one with editor.styles.placeBlock."
+                    : "That is not a drawn block. These are: \(placed.joined(separator: ", ")).")
+            }
+            guard let spec = HostedBlockCatalog.bundled.block(record.styleID) else {
+                throw AppActionError("This build cannot draw \(record.styleID), so it cannot change it.")
+            }
+            guard !(input.content ?? []).isEmpty || !(input.options ?? []).isEmpty else {
+                throw AppActionError("Say what should change: content for what it shows, options for how it looks.")
+            }
+            let content = try HostedBlockFieldValue.coerce((input.content ?? []).map { ($0.field, $0.value) },
+                                                           against: spec.content, what: "field")
+            let options = try HostedBlockFieldValue.coerce((input.options ?? []).map { ($0.field, $0.value) },
+                                                           against: spec.options, what: "setting")
+            var changed = record
+            changed.content.merge(content) { _, new in new }
+            changed.options.merge(options) { _, new in new }
+            guard changed != record else {
+                return AppActionMutation(message: "\(spec.name) already looks like that", changes: [])
+            }
+            // A new file per edit, so undo, which restores the document, never
+            // reads one that was overwritten (see `HostedBlockFile`).
+            let url = try HostedBlockFile.write(changed, mediaID: media.id, root: session.hostedBlockRoot)
+            session.updateProject { project in
+                guard let index = project.media.firstIndex(where: { $0.id == media.id }) else { return }
+                project.media[index].url = url
+                project.media[index].hostedBlock = changed
+            }
+            let fields = (Array(content.keys) + Array(options.keys)).compactMap { id in
+                (spec.content + spec.options).first { $0.id == id }?.label.lowercased()
+            }
+            return AppActionMutation(
+                message: "\(spec.name): changed \(fields.joined(separator: ", ")) · ⌘Z to undo",
+                changes: [AppActionChange(targetID: overlay.id, property: "block", before: record.styleID, after: changed.styleID)],
                 afterCommit: { session.selectTimelineItem(.overlay(overlay.id)) }
             )
         }

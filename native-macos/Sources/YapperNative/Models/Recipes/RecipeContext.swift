@@ -32,6 +32,9 @@ struct RecipeContext: Encodable, Equatable {
     let styleID: String?
     let switches: [Switch]
     let fields: [Field]?
+    /// For a block, every setting it has, colours and sizes included, so
+    /// "/card-stack but gold" is one call.
+    let settings: [HostedBlockSettingContext]?
 
     init(_ recipe: StyleTemplatePlan) {
         id = recipe.id
@@ -44,6 +47,7 @@ struct RecipeContext: Encodable, Equatable {
             Switch(id: $0.id, label: $0.label, values: $0.choices.map(\.value), default: $0.default)
         }
         fields = nil
+        settings = nil
     }
 
     init(_ block: HostedBlockSpec) {
@@ -68,6 +72,7 @@ struct RecipeContext: Encodable, Equatable {
             }
         }
         fields = block.content.map { Field(id: $0.id, label: $0.label, help: $0.help, maxLength: $0.maxLength) }
+        settings = block.options.map(HostedBlockSettingContext.init)
     }
 
     /// The looks named anywhere in what the creator has said so far, first named first.
