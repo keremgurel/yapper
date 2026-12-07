@@ -13,6 +13,8 @@ struct HostedBlockRenderKey: Encodable, Equatable, Sendable {
     /// Milliseconds, so floating point noise does not miss the cache.
     let durationMS: Int
     let page: String
+    /// Raised when the movie format changes, so older files are never reused.
+    let format = "hevc-alpha-1"
 
     init(record: HostedBlockRecord, width: Int, height: Int, fps: Int, duration: Double, page: String) {
         self.record = record

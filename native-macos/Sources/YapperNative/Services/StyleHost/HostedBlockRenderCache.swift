@@ -17,7 +17,11 @@ enum HostedBlockRenderCache {
     static func movie(for key: HostedBlockRenderKey) async throws -> URL {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let url = directory.appending(path: key.fileName)
-        if MediaAvailability.isRegularReadableFile(url) { return url }
+        if MediaAvailability.isRegularReadableFile(url) {
+            // Its date is when it was last used; see `HostedBlockCachePruning`.
+            try? FileManager.default.setAttributes([.modificationDate: Date()], ofItemAtPath: url.path)
+            return url
+        }
         let partial = directory.appending(path: "partial-\(UUID().uuidString).mov")
         do {
             try await render(key, to: partial)
@@ -29,6 +33,13 @@ enum HostedBlockRenderCache {
             throw error
         }
         return url
+    }
+
+    /// Deletes renders unused for two weeks, then the least recently used past
+    /// 2 GB, sparing `keeping`.
+    @discardableResult
+    static func prune(keeping: Set<URL> = []) -> [URL] {
+        HostedBlockCachePruning.prune(directory, keeping: keeping)
     }
 
     /// Steps the block's clock frame by frame, captures each with its alpha
