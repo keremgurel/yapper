@@ -70,11 +70,14 @@ struct HostedBlockTests {
         #expect(StyleHostPage.html?.contains("yapperStyleHost") == true)
         #expect(StyleHostPage.html?.contains("default-src 'none'") == true)
         let catalog = HostedBlockCatalog.bundled
-        #expect(catalog.blocks.count == 13)
+        #expect(catalog.blocks.count >= 30)
         #expect(Array(catalog.blocks.map(\.id).prefix(2)) == ["cards.card-stack", "hooks.flying-words"])
-        // Every hosted block is also a recipe in the browser, with a loop to play.
+        // Every hosted block offered as a recipe is placeable from the browser
+        // and has a loop to play. A retired one (pill slot) only keeps drawing.
         let recipes = StyleRecipe.all()
-        for block in catalog.blocks {
+        let offered = Set(BlockRecipeCatalog.bundled.blocks.map(\.id))
+        #expect(!offered.contains("hooks.pill-slot") && catalog.block("hooks.pill-slot") != nil)
+        for block in catalog.blocks where offered.contains(block.id) {
             let recipe = recipes.first { $0.id == block.id }
             #expect(recipe?.isPlaceable == true, "\(block.id) is not in the browser")
             #expect(recipe?.loopURL != nil, "\(block.id) has no loop")
@@ -127,14 +130,14 @@ struct HostedBlockTests {
         defer { try? FileManager.default.removeItem(at: root) }
         let session = await session(project, root: root)
         _ = try await run(StyleBlockPlaceInput(
-            styleID: "cards.list-reveal", at: phrase("My"), until: nil,
+            styleID: "cards.step-list", at: phrase("My"), until: nil,
             content: [field("items", "Script\nRecord\nCut\nPost")], options: nil
         ), in: session)
         let (overlay, before) = try blockMedia(session)
 
         // Chirpy is told what is on the timeline and every setting it has.
         let context = try #require(session.project.placedHostedBlocks.first.map(PlacedHostedBlockContext.init))
-        #expect(context.overlayID == overlay.id.uuidString && context.styleID == "cards.list-reveal")
+        #expect(context.overlayID == overlay.id.uuidString && context.styleID == "cards.step-list")
         #expect(context.settings.contains { $0.id == "rowColor" && $0.kind == "color" })
 
         let changed = try await run(StyleBlockSetInput(
