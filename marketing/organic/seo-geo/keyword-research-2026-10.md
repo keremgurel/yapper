@@ -701,6 +701,38 @@ Total 390, mean KD 0. The structure phrases themselves ("talking head video stru
 
 **Community sources:** reddit.com/r/smallbusiness/comments/1vhozm7/, reddit.com/r/NewTubers/comments/1vlujb3/, reddit.com/r/content_marketing/comments/1ooylsb/, reddit.com/r/socialmedia/comments/1o3c7d9/. No public replies posted.
 
+## December 7, 2026 update: how to talk to the camera naturally
+
+Research date: December 7, 2026, Pacific (catch-up for the failed Dec 6 Sunday run). GSC 28 days (Nov 6–Dec 4) and 90 days (Sep 6–Dec 4, 2026); DataForSEO Google Ads volumes and keyword difficulty for 30 camera-delivery terms (US), plus live SERPs for "how to talk to the camera" and "camera shy" (about $0.15).
+
+**Post:** [How to talk to the camera naturally (and sound like yourself)](https://ypr.app/blog/how-to-talk-to-the-camera), published 2026-12-07. Week 2 of the [topical authority plan](./topical-authority-plan-2026-11.md).
+
+**Keywords covered:**
+
+| Keyword                              | Vol |  KD |
+| ------------------------------------ | --: | --: |
+| talking to camera                    |  90 |   0 |
+| how to talk to the camera            |  50 |   7 |
+| how to talk to a camera (same group) |  50 |   6 |
+| how to talk on camera (same group)   |  50 |   0 |
+| how to speak on camera               |  50 |   0 |
+| fear of being on camera              |  40 |   0 |
+| camera confidence                    |  30 |   0 |
+| how to look at the camera            |  20 |   0 |
+| how to get over camera shyness       |  20 |   0 |
+| on camera presence                   |  20 |   9 |
+| how to be natural on camera          |  10 |   7 |
+| how to be confident on camera        |  10 |   0 |
+| how to talk in front of camera       |  10 |   0 |
+
+Total 350 counting the "talk to the camera" group once, mean KD 2.1. Not targeted: "camera shy" (1,900, KD 9; SERP is photography studios and a novel), "how to look natural on camera" (10, KD 39), "how to speak confidently on camera" (10, KD 45) and "how to make eye contact with camera" (10, KD 54), which are covered in the body but not counted. The matching JSON rows are marked `covered`.
+
+**GSC:** no camera-delivery query has impressions yet. Creator pages in 28 days: /blog/what-is-a-teleprompter 863 impressions (position 25.4, 2 clicks), /blog/how-to-memorize-a-script 659 (7.1, 0 clicks), /blog/tiktok-script 438 (9.8, 3 clicks), /blog/best-teleprompter-apps 429 (24.2), /blog/talking-head-video 355 (11.9). Legacy speech-topic posts still carry most clicks (/blog/1-minute-speech-topics 72 clicks / 4,750 impressions).
+
+**SERP:** "how to talk to the camera" is an AI overview ("treating the lens like a person, slowing your pace, and practicing low-pressure reps"), a short-video pack and 12 YouTube or Instagram results; text results are LibreTexts (public speaking textbook chapter on eye contact), Sennen Creative, s4digital and a Quora thread. PAA: how to get rid of camera anxiety, is it normal to be camera shy, how do I talk over my video.
+
+**Community sources:** reddit.com/r/NewTubers/comments/1rsqx06/ ("Talking to the camera is harder than I realise", 49 comments), reddit.com/r/SpeakBetter/comments/1uopon9/, reddit.com/r/contentcreation/comments/1so2z15/. No public replies posted.
+
 ## Related docs
 
 - [docs/seo/page-keyword-matrix-2026-10-01.md](../../docs/seo/page-keyword-matrix-2026-10-01.md)
