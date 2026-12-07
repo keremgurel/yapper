@@ -62,21 +62,38 @@ What went: the Styles tab's settings for the look on screen (box list, box contr
 
 Only looks the Mac editor can draw are offered: the templates, and the blocks the overlay host draws (`/card-stack`, `/flying-words`). A block is typed without its shelf. Its entry in `context.recipes` names `editor.styles.placeBlock` as its action and lists the fields it shows, so Chirpy places it on the words it belongs to and writes its content from what the creator said. The list is `RecipeEntry.library()`.
 
-## The gallery: every look plays
+## The gallery: recipes
 
-Decided December 3, 2026, after Kerem pointed at the video-shotcraft gallery: every look in the Mac style browser plays at once with placeholder content a creator can picture their own material in, the way a shot gallery plays every sample. The loops are rendered by `style-runner/scripts/render-loops.ts` (`npm run loops` in `style-runner/`, or pass ids) at a third of the design frame, about 30 KB each, into `native-macos/Sources/YapperNative/Resources/StyleLoops/`, and bundled. A card plays its loop while it is on screen (`RecipeLoopView`). The picked layout still plays large on the creator's own video.
+Decided December 3 to 7, 2026, after Kerem pointed at the video-shotcraft gallery. Every look Yapper can make is a recipe: a named look with placeholder content a creator can picture their own material in, browsed in a gallery where every card plays at once, hearted, copied or selected as `/names`, and used by naming it in Chirpy. Changing a recipe is a sentence to Chirpy ("make the cards gold", "my face in the bottom right", "start it when I say the price"), never a control.
 
-The browser lists `StyleRecipe`s: the templates the editor lays out, plus the animated recipes, which are React blocks with a `gallery` shelf. `src/lib/style-library/native/block-catalog.ts` compiles those into `StyleTemplates/recipes.json` (id, name, summary, shelf, and each content slot and option by label, so Chirpy can be told what "make the cards gold" sets). `UPDATE_NATIVE_STYLES=1 npx vitest run src/lib/style-library/native` regenerates it with `templates.json`.
+**The Mac gallery** (`Views/Styles/Browser/`) is laid out like a shot gallery: a category rail with counts (All looks, Favorites, then a shelf per kind of look), a header with the title, counts and search, and a grid of cards. Each card plays its loop and shows its `/name`, one line on what it is for, Select, Copy (puts `/name` on the clipboard) and a heart; Expand opens it large, where a layout plays on the creator's own video and a block plays its sample, each with Use and Ask Chirpy. Selecting several brings up a floating bar: Copy selected, or Use in Chirpy, which opens Chirpy with `/a /b ` typed. The Styles tab shows the featured layouts and the creator's favorites as small playing cards (a click uses one at the playhead) and opens the gallery with All recipes.
 
-Shelves (`RecipeShelf`), by what a look is for: Favorites, All looks, then Just you, Split screen, Speaker card, Over a clip, Side by side, Captions, Text hooks, Cards and lists, Numbers, Transitions, Light and emphasis. Empty shelves stay hidden. Search matches name, summary, shelf and the `/` id.
+**Shelves** (`RecipeShelf`, from a block's `gallery` field): Talking head, Captions, Text and hooks, Cards and lists, Numbers and data, Product and UI, Scenes (full-screen moments that cover the take, like a cutaway), Transitions and backgrounds, Light and emphasis. Empty shelves stay hidden.
 
-Favorites (`RecipeFavorites`, kept in this Mac's defaults) are a heart on every card and in the detail; they have their own shelf, newest heart first, and come first in Chirpy's `/` list with a heart beside them.
+**Talking head is three layouts.** Kerem, December 7: recipes have to differ enough that the list does not fill up with near copies. The gallery and the `/` list offer half and half, the speaker card (the Kallaway look) and face cam (`StyleTemplateCatalog.featuredIDs`). Every other layout stays in `templates.json` so Chirpy can still reach it by id when a creator describes it, but it is not offered by name. For the same reason `/pill-slot` left the gallery for `/pill-swap` and `/word-roll`, and near duplicates among the picks (an avatar word bracket, a filmstrip word relay, a deck deal, a picker carousel, a surface glide, an aurora bloom) were folded into one recipe each or left out.
 
-Animated recipes cannot be placed on a project until the overlay host lands (a separate piece of work). Until then their card plays, their detail says what you fill in and what can be changed by saying it, and they can be hearted.
+**No properties panel for style items.** A selected style block shows its name, its `/name`, when it plays, what it shows, and Change with Chirpy (`StyleBlockInspector`); a laid-out stretch shows the same kind of summary (`StyleSpanChatPrompt`). Backdrop, depth, crop, position and keyframe controls stay only on pictures and clips the creator imported. A block's length is set by dragging its edges on the timeline or by saying it.
 
-### Picking what to port
+**Loops** are rendered by `style-runner/scripts/render-loops.ts` (`npm run loops`, or pass ids) at a third of the design frame into `native-macos/Sources/YapperNative/Resources/StyleLoops/` and bundled. Previews never sit still: the stand-in take is `public/style-samples/speaker.mp4`, the stand-in presenter still with a slow handheld-like push (ffmpeg zoompan), and a layout's picture box plays `stand-in-screen.mp4` (a made-up dashboard counting up and drawing its line, from `style-runner/src/SampleScreen.tsx`; the tall dark version is for full-frame layouts so captions stay readable). A layout's loop starts on the plain talking head and cuts to the layout at 0.9 s, because the cut is what shows what the look changes.
 
-Taken from video-shotcraft so far because each earns a place in a talking-head edit: blur-slide, flying-words, card-stack, glass-pill-dictation-typing, flyline-arc, integration-hub-map, line-carry-transition, list-reveal, karaoke-fill-sync, marker-underline-title, pill-slot-cycle, before-after-slider-scrub, needle-sweep gauge, score slam, chip single select, draw-svg-trace and typewriter error-retype. Left out on purpose: camera moves and 3D intros (the editor's own zooms cover the take), brand openers and outros (creators do not need logo lockups), and effects that only read on a full-screen product demo.
+**Catalogs.** `native/block-catalog.ts` writes `StyleTemplates/recipes.json`: every gallery recipe with its slots and settings by label. The overlay host's `StyleHost/blocks.json` lists the blocks the editor can draw (`HOSTED_BLOCK_IDS`). `UPDATE_NATIVE_STYLES=1 npx vitest run src/lib/style-library/native src/lib/style-library/native-host` regenerates both and the host page.
+
+**Chirpy** is told every setting of a block named with `/` (colours and sizes included), and `context.hostedBlocks` lists the blocks already on the timeline with what they show and how they look. `editor.styles.placeBlock` puts one on; `editor.styles.setBlock` changes one in place.
+
+### The recipes
+
+Rebuilt as Yapper's own looks (our names, copy, colours and 9:16 composition) from motion techniques studied in video-shotcraft (Apache-2.0); each entry's `rules.ts` credits the card it learned from. Recipes that need the transcript (captions) or the creator's media (line carry, before and after) are in the gallery but cannot be placed until the overlay host hands them that material.
+
+| Shelf                       | Recipes                                                                                                    |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Captions                    | blur-slide, karaoke                                                                                        |
+| Text and hooks              | flying-words, big-first-word, word-roll, pill-swap, ring-words, beat-words (scene), dictation-pill, retype |
+| Cards and lists             | card-stack, step-list, flip-reveal, orbit-carousel, hub-map, chip-select, before-after                     |
+| Numbers and data            | dial-countdown, live-line, funnel-merge, flyline, gauge, score-slam                                        |
+| Product and UI              | cursor-tour (scene), cursor-crowd, toggle-hero, gap-dial, table-to-cards                                   |
+| Scenes                      | space-tour, explode-view                                                                                   |
+| Transitions and backgrounds | blinds, gradient-shift (scene), line-carry                                                                 |
+| Light and emphasis          | trace-circle, marker-underline                                                                             |
 
 ## Templates
 

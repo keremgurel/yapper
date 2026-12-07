@@ -1,4 +1,4 @@
-import { SAMPLE_CLIP } from "../samples/sample-take";
+import { SAMPLE_CLIP, SAMPLE_CLIP_TALL } from "../samples/sample-take";
 import type { Template, TemplateLayer } from "./template";
 
 const layout = (block: TemplateLayer["block"]): TemplateLayer => ({
@@ -181,7 +181,10 @@ export const TEMPLATES: readonly Template[] = [
       layout({
         styleId: "splits.face-cam",
         slots: {
-          screen: { styleId: "overlays.media", content: { src: SAMPLE_CLIP } },
+          screen: {
+            styleId: "overlays.media",
+            content: { src: SAMPLE_CLIP_TALL },
+          },
         },
       }),
       overlay(),
@@ -199,7 +202,10 @@ export const TEMPLATES: readonly Template[] = [
         styleId: "splits.face-cam",
         options: { shape: "circle", corner: "bottomLeft", speakerWidth: 340 },
         slots: {
-          screen: { styleId: "overlays.media", content: { src: SAMPLE_CLIP } },
+          screen: {
+            styleId: "overlays.media",
+            content: { src: SAMPLE_CLIP_TALL },
+          },
         },
       }),
       overlay(),

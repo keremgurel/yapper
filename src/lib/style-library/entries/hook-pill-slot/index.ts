@@ -19,7 +19,6 @@ export const pillSlotHook = defineStyle({
   options: pillSlotOptions,
   content: pillSlotContent,
   rules: pillSlotRules,
-  gallery: "hooks",
   preview: {
     durationS: 5.6,
     posterS: 1.6,

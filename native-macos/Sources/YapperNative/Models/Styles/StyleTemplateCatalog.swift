@@ -12,6 +12,17 @@ struct StyleTemplateCatalog: Decodable, Sendable {
         templates.first { $0.id == id }
     }
 
+    /// The layouts offered by name: three that differ in kind (a split, a
+    /// speaker card, a face cam). Every other layout is reached by saying how
+    /// to change one of these ("more padding on the top", "my face in the
+    /// bottom right"), so the gallery and the `/` list stay short. Chirpy can
+    /// still apply the others by id.
+    static let featuredIDs = ["half-and-half", "speaker-card", "face-cam"]
+
+    var featured: [StyleTemplatePlan] {
+        Self.featuredIDs.compactMap(template)
+    }
+
     /// The bundled catalog, or an empty one when the app was built without it.
     static let bundled: StyleTemplateCatalog = {
         guard

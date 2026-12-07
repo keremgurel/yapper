@@ -35,7 +35,9 @@ export type GalleryShelf =
   | "cards"
   | "numbers"
   | "transitions"
-  | "emphasis";
+  | "emphasis"
+  | "product"
+  | "scenes";
 
 /** `frame` when the block draws on the whole picture, `slot` when it sits inside another block's area. */
 export type BlockPlacement = "frame" | "slot";

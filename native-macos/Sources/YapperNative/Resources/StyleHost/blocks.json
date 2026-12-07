@@ -149,6 +149,109 @@
       }
     },
     {
+      "id": "hooks.ring-words",
+      "version": 1,
+      "name": "Ring words",
+      "summary": "For three quick benefit words like Faster, Cheaper, Yours: each one takes its turn above your face with its own rings, and the last gets a metal shine.",
+      "category": "hooks",
+      "categoryLabel": "Text hooks",
+      "durationS": 6.3,
+      "options": [
+        {
+          "id": "wordColor",
+          "label": "Word colour",
+          "help": "The three words once they fill in, their outline, and the line of light under the last one.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "ringColor",
+          "label": "Ring colour",
+          "help": "The spinning ring, the comet, the three linked rings, the glow behind the words and the warm shine across the last word.",
+          "kind": "color",
+          "default": "#FF8A3D"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the words and rings on the full frame. The default keeps the rings above the face.",
+          "kind": "number",
+          "default": 280,
+          "min": 220,
+          "max": 1700
+        }
+      ],
+      "content": [
+        {
+          "id": "words",
+          "label": "Three words",
+          "help": "One per line, in order, like Faster, Cheaper, Yours. Exactly three: anything past the third is ignored. Short words of a similar length look best; the last one gets the shine.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 60
+        }
+      ],
+      "sampleContent": {
+        "words": "Shorter.\nSharper.\nYours."
+      }
+    },
+    {
+      "id": "hooks.big-first-word",
+      "version": 1,
+      "name": "Big first word",
+      "summary": "For an opening line: its first word fills the screen above your face, then shrinks into place as the rest of the hook slides in around it and a sub line rises below.",
+      "category": "hooks",
+      "categoryLabel": "Text hooks",
+      "durationS": 3,
+      "options": [
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "help": "The hook line once it has assembled. The sub line uses a softer shade of it.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "accent",
+          "label": "First word colour",
+          "help": "The big first word, the one that fills the frame before the line grows around it.",
+          "kind": "color",
+          "default": "#FFD24A"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the settled hook and sub line on the full frame. The default sits above the face.",
+          "kind": "number",
+          "default": 290,
+          "min": 220,
+          "max": 1650
+        }
+      ],
+      "content": [
+        {
+          "id": "hook",
+          "label": "Hook line",
+          "help": "The opening line. Its first word fills the frame first, so make it short and strong, like Nobody, Stop or Three.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "subline",
+          "label": "Sub line",
+          "help": "A smaller line that rises under the hook once it has settled. Leave empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 70
+        }
+      ],
+      "sampleContent": {
+        "hook": "Nobody watches past second three",
+        "subline": "So open on the payoff, explain it after"
+      }
+    },
+    {
       "id": "hooks.dictation-pill",
       "version": 1,
       "name": "Dictation pill",
@@ -315,6 +418,78 @@
       }
     },
     {
+      "id": "hooks.pill-swap",
+      "version": 1,
+      "name": "Pill swap",
+      "summary": "For a one line hook with a blank in the middle, like Plan your ___ on Sunday: the word in the pill rolls through your list and the pill stretches to fit each one, pushing the sentence apart.",
+      "category": "hooks",
+      "categoryLabel": "Text hooks",
+      "durationS": 5,
+      "options": [
+        {
+          "id": "pillColor",
+          "label": "Pill colour",
+          "help": "The rounded badge in the middle of the sentence that the words roll through.",
+          "kind": "color",
+          "default": "#FF6B2C"
+        },
+        {
+          "id": "pillTextColor",
+          "label": "Pill text colour",
+          "help": "The words rolling inside the pill.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "help": "The words before and after the pill, and the faint next and previous words above and below it.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the sentence on the full frame. The default keeps it and the faint words above the face.",
+          "kind": "number",
+          "default": 300,
+          "min": 200,
+          "max": 1720
+        }
+      ],
+      "content": [
+        {
+          "id": "before",
+          "label": "Text before the pill",
+          "help": "The words that sit to the left of the pill, like: Plan your. Keep it to two or three words so the line stays big.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 24
+        },
+        {
+          "id": "words",
+          "label": "Pill words",
+          "help": "One per line, in order. Each rolls up into the pill and the pill stretches to fit it. Three to five words, the longest no more than twice the shortest.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 160
+        },
+        {
+          "id": "after",
+          "label": "Text after the pill",
+          "help": "The words to the right of the pill, like: on Sunday. Can be left empty.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 24
+        }
+      ],
+      "sampleContent": {
+        "before": "Plan your",
+        "words": "hooks\nscripts\ncaptions\nb-roll",
+        "after": "on Sunday"
+      }
+    },
+    {
       "id": "hooks.retype",
       "version": 1,
       "name": "Retype",
@@ -377,6 +552,132 @@
         "stem": "Editing is",
         "wrong": "hard",
         "right": "a 10 minute job"
+      }
+    },
+    {
+      "id": "hooks.word-roll",
+      "version": 1,
+      "name": "Word roll",
+      "summary": "For a hook that lists who or what a video is for: the last word of a short sentence rolls up through your options like a drum and lands in the accent colour.",
+      "category": "hooks",
+      "categoryLabel": "Text hooks",
+      "durationS": 5.1,
+      "options": [
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "help": "The start of the sentence. The rolling words are a grey made from it.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "accentColor",
+          "label": "Accent colour",
+          "help": "The colour the middle word turns as it lands.",
+          "kind": "color",
+          "default": "#FFB23F"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the word that lands, on the full frame. The default keeps the reel above the face.",
+          "kind": "number",
+          "default": 300,
+          "min": 200,
+          "max": 1700
+        }
+      ],
+      "content": [
+        {
+          "id": "stem",
+          "label": "Sentence start",
+          "help": "The part that holds still, like: Speak to. Up to about 12 characters stays on one line with the words.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        },
+        {
+          "id": "words",
+          "label": "Words",
+          "help": "One per line, three to six. Each rolls up into place about a second apart; the last line is where it lands. Words of similar length read best.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 160
+        }
+      ],
+      "sampleContent": {
+        "stem": "Speak to",
+        "words": "Founders\nParents\nRunners\nOne person"
+      }
+    },
+    {
+      "id": "hooks.beat-words",
+      "version": 1,
+      "name": "Beat words",
+      "summary": "For a quick run of words like fast, cheap, yours: a full-screen beat where a column of words steps up into a pill and the pill and background change colour on every beat.",
+      "category": "hooks",
+      "categoryLabel": "Text hooks",
+      "durationS": 4.666666666666667,
+      "options": [
+        {
+          "id": "beatS",
+          "label": "Beat length",
+          "help": "Seconds per word. 0.6 is about 100 beats a minute; set it to the music. Under 0.4 the words flash by unread.",
+          "kind": "number",
+          "default": 0.6,
+          "min": 0.4,
+          "max": 1.2
+        },
+        {
+          "id": "palette",
+          "label": "Colours",
+          "help": "The set of pill and background pairs it steps through, one pair per word.",
+          "kind": "enum",
+          "default": "bright",
+          "choices": [
+            {
+              "value": "bright",
+              "label": "Bright"
+            },
+            {
+              "value": "pastel",
+              "label": "Pastel"
+            },
+            {
+              "value": "neon",
+              "label": "Neon"
+            }
+          ]
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "help": "The lead line and the words waiting in the column. Every background is dark, so a light colour reads best.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        }
+      ],
+      "content": [
+        {
+          "id": "lead",
+          "label": "Lead line",
+          "help": "Optional. Holds still above the pill, like: Your next post is. Leave it empty for the words alone.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        },
+        {
+          "id": "words",
+          "label": "Words",
+          "help": "One per line, three to seven. The first sits in the pill and each beat steps to the next; it stops on the last.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 160
+        }
+      ],
+      "sampleContent": {
+        "lead": "Your next post is",
+        "words": "scripted\nfilmed\ncut\ncaptioned\nlive."
       }
     },
     {
@@ -543,9 +844,81 @@
       }
     },
     {
-      "id": "cards.list-reveal",
+      "id": "cards.funnel-merge",
       "version": 1,
-      "name": "List reveal",
+      "name": "Funnel merge",
+      "summary": "For two to four things that added up to one result, like three apps adding up to 1M views: each source slides down a curve and merges into one big number.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 6.4,
+      "options": [
+        {
+          "id": "panel",
+          "label": "Panel colour",
+          "help": "The rounded panel the funnel sits on over the take. Keep it dark so the curves and packets show.",
+          "kind": "color",
+          "default": "#101116"
+        },
+        {
+          "id": "chip",
+          "label": "Chip colour",
+          "help": "The source chips and the result card. The text turns dark or white to stay readable on it.",
+          "kind": "color",
+          "default": "#F6F4F0"
+        },
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "help": "The packets gliding down the curves and the ring sent out when the sources merge.",
+          "kind": "color",
+          "default": "#FF7A3D"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the panel on the full frame. On the chest by default; about 330 puts it above the head.",
+          "kind": "number",
+          "default": 1420,
+          "min": 320,
+          "max": 1600
+        }
+      ],
+      "content": [
+        {
+          "id": "sources",
+          "label": "Sources",
+          "help": "One per line, two to four short names. Each rides its own curve down into the result.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 80
+        },
+        {
+          "id": "result",
+          "label": "Result",
+          "help": "The one big thing they added up to, like 1M views. Keep it short.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 14
+        },
+        {
+          "id": "label",
+          "label": "Result label",
+          "help": "A short line under the result that inks in word by word. Leave it empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        }
+      ],
+      "sampleContent": {
+        "sources": "TikTok\nReels\nShorts\nLinkedIn",
+        "result": "1M views",
+        "label": "from one 30 second clip"
+      }
+    },
+    {
+      "id": "cards.step-list",
+      "version": 1,
+      "name": "Step list",
       "summary": "For three to seven steps or tools said out loud, a list under the face whose rows come into focus one by one, with the one you mean highlighted.",
       "category": "cards",
       "categoryLabel": "Cards",
@@ -743,6 +1116,69 @@
       }
     },
     {
+      "id": "cards.dial-countdown",
+      "version": 1,
+      "name": "Dial countdown",
+      "summary": "Numbers sweep past on a big dial and brake on the one you say, which drops into the start of your line, for a number like 5 launches or day 30.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 4,
+      "options": [
+        {
+          "id": "digitColor",
+          "label": "Digit colour",
+          "help": "The numbers on the dial, your number and the line it lands in.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "accentColor",
+          "label": "Accent colour",
+          "help": "The pointer, the marker over the dial and the last word of the line.",
+          "kind": "color",
+          "default": "#FF8A3D"
+        },
+        {
+          "id": "dialColor",
+          "label": "Dial colour",
+          "help": "The tick marks that turn with the numbers and the thin arc around them.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "height",
+          "label": "Height",
+          "help": "The top of the dial on the full frame, where your number stops. The line lands just under it. Around 1240 keeps the face clear.",
+          "kind": "number",
+          "default": 1240,
+          "min": 1120,
+          "max": 1400
+        }
+      ],
+      "content": [
+        {
+          "id": "number",
+          "label": "Number",
+          "help": "The number the dial stops on, as you say it: 5, 30, 1k or $9. The dial counts down to it.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 4
+        },
+        {
+          "id": "line",
+          "label": "Line",
+          "help": "The words after the number, which fade in one by one. The last word takes the accent colour.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        }
+      ],
+      "sampleContent": {
+        "number": "5",
+        "line": "minutes a day on camera"
+      }
+    },
+    {
       "id": "cards.chip-select",
       "version": 1,
       "name": "Chip select",
@@ -837,6 +1273,179 @@
         "choices": "Starter\nCreator\nPro studio\nTeam\nAgency",
         "result": "$12 a month",
         "note": "Two months free yearly"
+      }
+    },
+    {
+      "id": "cards.flip-reveal",
+      "version": 1,
+      "name": "Flip reveal",
+      "summary": "Two to four cards on the chest turn over one after another, each showing what you did on the front and the result it got on the back, for three things and their numbers.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 5,
+      "options": [
+        {
+          "id": "cardColor",
+          "label": "Card colour",
+          "help": "The front of each card, where the label sits. Keep it dark so the flip reads as a turn from dark to light.",
+          "kind": "color",
+          "default": "#151A24"
+        },
+        {
+          "id": "backColor",
+          "label": "Back colour",
+          "help": "The back of each card, where the result lands. Keep it light.",
+          "kind": "color",
+          "default": "#FBF7F0"
+        },
+        {
+          "id": "resultColor",
+          "label": "Result colour",
+          "help": "The big result number on the back and the dot beside its label.",
+          "kind": "color",
+          "default": "#FF5A2E"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the row on the full frame. Around 1420 sits on the chest, below the face.",
+          "kind": "number",
+          "default": 1420,
+          "min": 1200,
+          "max": 1640
+        }
+      ],
+      "content": [
+        {
+          "id": "cards",
+          "label": "Cards",
+          "help": "One card per line, two to four of them, as label | result: Shorter hooks | 2.4x. The label shows first, the result after the flip.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 200
+        }
+      ],
+      "sampleContent": {
+        "cards": "Shorter hooks | 2.4x\nCaptions on | +38%\nPosting daily | 12k"
+      }
+    },
+    {
+      "id": "cards.live-line",
+      "version": 1,
+      "name": "Live line",
+      "summary": "A dark glass live chart whose line is written at its right edge, bursts into a spike, then breaks the axis and lands on your final value with a tag, for a number that took off, like views this week or revenue this month.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 6.4,
+      "options": [
+        {
+          "id": "cardColor",
+          "label": "Card colour",
+          "help": "The glass card the chart sits on. Keep it dark so the glowing line shows.",
+          "kind": "color",
+          "default": "#0B1118"
+        },
+        {
+          "id": "lineColor",
+          "label": "Line colour",
+          "help": "The live line, its glow, the write head and the final value tag.",
+          "kind": "color",
+          "default": "#2DD4BF"
+        },
+        {
+          "id": "spikeColor",
+          "label": "Spike colour",
+          "help": "The burst in the middle, the readout while it jumps, and the axis top when the line breaks through it.",
+          "kind": "color",
+          "default": "#FBBF24"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the card on the full frame. Around 1440 sits on the chest, around 300 above the head.",
+          "kind": "number",
+          "default": 1440,
+          "min": 300,
+          "max": 1600
+        }
+      ],
+      "content": [
+        {
+          "id": "label",
+          "label": "Label",
+          "help": "What the line measures, over the readout, like Views this week.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 32
+        },
+        {
+          "id": "value",
+          "label": "Final value",
+          "help": "Where the line ends, like 48.2K views or $12,480. Words after the number print smaller.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 20
+        },
+        {
+          "id": "series",
+          "label": "Series",
+          "help": "The shape of the line as numbers separated by commas, oldest first. Only the shape is used: the last one becomes the final value. Empty draws a steady climb that takes off at the end.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 200
+        }
+      ],
+      "sampleContent": {
+        "label": "Views this week",
+        "value": "48.2K",
+        "series": "12, 15, 14, 18, 17, 21, 20, 24, 23, 27, 31, 90"
+      }
+    },
+    {
+      "id": "cards.orbit-carousel",
+      "version": 1,
+      "name": "Orbit carousel",
+      "summary": "A ring of three to eight cards on the chest turns once, stopping on each one as it lights up and its name rolls in underneath, for walking through your tools or the products you tried.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 6.4,
+      "options": [
+        {
+          "id": "cardColor",
+          "label": "Card colour",
+          "help": "The face of every card on the ring. Dark reads best over a take; light cards get dark text.",
+          "kind": "color",
+          "default": "#1A1D26"
+        },
+        {
+          "id": "highlightColor",
+          "label": "Highlight colour",
+          "help": "The outline, number and glow of the card at the front, and the counter under the ring.",
+          "kind": "color",
+          "default": "#FFA43A"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the ring on the full frame. Around 1360 sits on the chest, below the face.",
+          "kind": "number",
+          "default": 1360,
+          "min": 1240,
+          "max": 1480
+        }
+      ],
+      "content": [
+        {
+          "id": "cards",
+          "label": "Cards",
+          "help": "One card per line, three to eight of them, as title | caption: Ring light | soft light from the front. The title sits on the card; the caption shows under the ring while that card is at the front.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 480
+        }
+      ],
+      "sampleContent": {
+        "cards": "Script doc | one page, read out loud first\nTeleprompter | eyes stay on the lens\nLav mic | clips on, kills the room echo\nRing light | soft light straight from the front\nPhone tripod | eye level, every single take\nAuto captions | two words at a time\nB-roll folder | clips sorted by topic\nCover board | every thumbnail side by side"
       }
     },
     {
@@ -937,6 +1546,575 @@
       ],
       "sampleContent": {
         "label": "this one"
+      }
+    },
+    {
+      "id": "overlays.cursor-tour",
+      "version": 1,
+      "name": "Cursor tour",
+      "summary": "For walking through your app or a screenshot of a page: the whole page first, then a pointer clicks through up to four spots with a label at each, and it pulls back to the whole page.",
+      "category": "overlays",
+      "categoryLabel": "Overlays",
+      "durationS": 8,
+      "options": [
+        {
+          "id": "pointer",
+          "label": "Pointer colour",
+          "help": "The arrow that walks the page. It keeps a white edge so it shows on any page.",
+          "kind": "color",
+          "default": "#11141B"
+        },
+        {
+          "id": "callout",
+          "label": "Callout colour",
+          "help": "The label at each stop, the click ripple and the numbered pins left on the page.",
+          "kind": "color",
+          "default": "#FF5B2E"
+        },
+        {
+          "id": "background",
+          "label": "Background colour",
+          "help": "Fills the screen around the page while the tour plays.",
+          "kind": "color",
+          "default": "#14161C"
+        }
+      ],
+      "content": [
+        {
+          "id": "callouts",
+          "label": "Stops",
+          "help": "One short label per line, up to four, shown at each stop in turn. To aim a stop at a spot on your page, add where it is in percent across and down after a bar: Turn on captions | 85 58.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 200
+        }
+      ],
+      "sampleContent": {
+        "callouts": "Pick your range\nTap a day to see why\nTurn on auto captions\nPublish when it's ready"
+      }
+    },
+    {
+      "id": "overlays.gradient-shift",
+      "version": 1,
+      "name": "Gradient shift",
+      "summary": "For a chapter card or a pause between talking parts: a full-screen background that drifts through moving gradients while up to three title lines take turns, then drops to dark for the last line.",
+      "category": "overlays",
+      "categoryLabel": "Overlays",
+      "durationS": 8.4,
+      "options": [
+        {
+          "id": "palette",
+          "label": "Palette",
+          "help": "The colours the background moves through. Ember is coral and plum, Lagoon is teal and deep blue, Orchid is pink and violet, Film is warm amber with a soft film grain.",
+          "kind": "enum",
+          "default": "orchid",
+          "choices": [
+            {
+              "value": "ember",
+              "label": "Ember"
+            },
+            {
+              "value": "lagoon",
+              "label": "Lagoon"
+            },
+            {
+              "value": "orchid",
+              "label": "Orchid"
+            },
+            {
+              "value": "film",
+              "label": "Film"
+            }
+          ]
+        },
+        {
+          "id": "titleColor",
+          "label": "Title colour",
+          "help": "The colour every title line settles to. The last line glows in the palette's colour first.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        }
+      ],
+      "content": [
+        {
+          "id": "lines",
+          "label": "Title lines",
+          "help": "Up to three short lines, one per line. They take turns in the same spot, and the last one lands after the screen goes dark. Leave it empty for the moving background alone.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 120
+        }
+      ],
+      "sampleContent": {
+        "lines": "My first video\nran twelve minutes\nNow I cut it to sixty"
+      }
+    },
+    {
+      "id": "overlays.explode-view",
+      "version": 1,
+      "name": "Exploded view",
+      "summary": "A full-screen cutaway where a phone app comes apart into labelled layers and snaps back together, for showing what is inside your setup or system.",
+      "category": "overlays",
+      "categoryLabel": "Overlays",
+      "durationS": 6,
+      "options": [
+        {
+          "id": "background",
+          "label": "Background colour",
+          "help": "Fills the whole frame behind the phone while the scene plays. Text switches between light and dark to stay readable on it.",
+          "kind": "color",
+          "default": "#101218"
+        },
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "help": "The guide lines, the numbers, the dashed slots under each layer and the highlights in the drawn app.",
+          "kind": "color",
+          "default": "#FF7A45"
+        }
+      ],
+      "content": [
+        {
+          "id": "layers",
+          "label": "Layers",
+          "help": "One label per line, up to four, top layer first. Add a short note after a vertical bar: Script | one page, read out loud.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 200
+        },
+        {
+          "id": "title",
+          "label": "Closing line",
+          "help": "Rises above the phone once the layers snap back together. Leave it empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 50
+        }
+      ],
+      "sampleContent": {
+        "layers": "Hook | the first line, written first\nScript | one page, read out loud\nEdit | cut on every breath\nIdeas | a note for each one",
+        "title": "My whole setup"
+      }
+    },
+    {
+      "id": "overlays.toggle-hero",
+      "version": 1,
+      "name": "Toggle",
+      "summary": "For a switch between two or three options, like before and now, monthly or yearly, or off and on: a big toggle floats up, a pointer clicks it and the thumb slides to the option you land on.",
+      "category": "overlays",
+      "categoryLabel": "Overlays",
+      "durationS": 5,
+      "options": [
+        {
+          "id": "controlColor",
+          "label": "Control colour",
+          "help": "The pill the thumb slides along, and the words that are not picked.",
+          "kind": "color",
+          "default": "#16181F"
+        },
+        {
+          "id": "thumbColor",
+          "label": "Thumb colour",
+          "help": "The raised piece that slides to the picked option.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "help": "The picked word, drawn on the thumb.",
+          "kind": "color",
+          "default": "#0E1116"
+        },
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "help": "The tick that pops up beside the picked word and the ring the click leaves.",
+          "kind": "color",
+          "default": "#FF5B2E"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the control on the full frame. The default sits above the face. Around 1400 puts it on the chest.",
+          "kind": "number",
+          "default": 300,
+          "min": 160,
+          "max": 1700
+        }
+      ],
+      "content": [
+        {
+          "id": "segments",
+          "label": "Options",
+          "help": "One option per line, two or three of them. A short word each reads best: Monthly, Yearly.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 60
+        },
+        {
+          "id": "endsOn",
+          "label": "Ends on",
+          "help": "Which option the thumb lands on, counting from 1. With three options it steps through the middle one on the way.",
+          "kind": "number",
+          "default": 2,
+          "min": 1,
+          "max": 3
+        }
+      ],
+      "sampleContent": {
+        "segments": "Draft\nFilm\nPost"
+      }
+    },
+    {
+      "id": "overlays.gap-dial",
+      "version": 1,
+      "name": "Dial it up",
+      "summary": "For a moment you turned something up, like posting from 3 to 7 a week: a big number ticks up while a row of blocks with your words is pushed apart by it, then it all springs into place on the new value.",
+      "category": "overlays",
+      "categoryLabel": "Overlays",
+      "durationS": 5,
+      "options": [
+        {
+          "id": "blockColor",
+          "label": "Block colour",
+          "help": "The blocks behind your words. The first block stays light as the picked one.",
+          "kind": "color",
+          "default": "#23252D"
+        },
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "help": "The spacing marks, the value badges, the ruler needle and the number while it turns.",
+          "kind": "color",
+          "default": "#FF8A3D"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the dial on the full frame. The default sits below the face. Around 260 puts it above the head.",
+          "kind": "number",
+          "default": 1320,
+          "min": 230,
+          "max": 1690
+        }
+      ],
+      "content": [
+        {
+          "id": "label",
+          "label": "Dial label",
+          "help": "What you turned up, in a few words above the number: Posts a week, Hooks per video.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 32
+        },
+        {
+          "id": "from",
+          "label": "Start value",
+          "help": "Where the dial starts.",
+          "kind": "number",
+          "default": 3,
+          "min": -9999,
+          "max": 99999
+        },
+        {
+          "id": "to",
+          "label": "End value",
+          "help": "Where you turn it to. The number ticks up and settles here while the blocks are pushed apart.",
+          "kind": "number",
+          "default": 7,
+          "min": -9999,
+          "max": 99999
+        },
+        {
+          "id": "unit",
+          "label": "Unit",
+          "help": "A short word after the number, like a week or %. Leave it empty for a bare number.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 10
+        },
+        {
+          "id": "blocks",
+          "label": "Blocks",
+          "help": "Three to five short words, one per line, one block each. The first is drawn as the picked one.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 80
+        }
+      ],
+      "sampleContent": {
+        "label": "Videos a month",
+        "unit": "",
+        "blocks": "Script\nFilm\nEdit\nPost"
+      }
+    },
+    {
+      "id": "overlays.table-to-cards",
+      "version": 1,
+      "name": "Checklist to cards",
+      "summary": "For a plan that turned into content, like a to-do list that became your week: three to five checklist rows tick off one by one, then each flies up out of the list and lands as a card on a board.",
+      "category": "overlays",
+      "categoryLabel": "Overlays",
+      "durationS": 5,
+      "options": [
+        {
+          "id": "panelColor",
+          "label": "Panel colour",
+          "help": "The panel behind the board and the list. Rows are drawn a shade lighter on it.",
+          "kind": "color",
+          "default": "#15171D"
+        },
+        {
+          "id": "cardColor",
+          "label": "Card colour",
+          "help": "The face of each card once it lands. The text on it turns dark or light to stay readable.",
+          "kind": "color",
+          "default": "#FBF6EE"
+        },
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "help": "The ticks, the outline of a ticked row, the strip on top of each card and the count.",
+          "kind": "color",
+          "default": "#FF6A3D"
+        },
+        {
+          "id": "top",
+          "label": "Height",
+          "help": "The top edge of the panel on the full frame. The default sits just under the chin; move it only if the face sits higher or lower in your shot.",
+          "kind": "number",
+          "default": 1076,
+          "min": 700,
+          "max": 1240
+        }
+      ],
+      "content": [
+        {
+          "id": "rows",
+          "label": "Rows",
+          "help": "One row per line, three to five of them. Add a short tag after a vertical bar, like a day: Film the hook | Tue.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 240
+        },
+        {
+          "id": "boardTitle",
+          "label": "Board title",
+          "help": "Over the board the cards land on. Leave it empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 32
+        },
+        {
+          "id": "listTitle",
+          "label": "List title",
+          "help": "The small label over the checklist. Leave it empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 32
+        },
+        {
+          "id": "countLabel",
+          "label": "Count label",
+          "help": "Follows the number of landed cards beside the board title, like 4 planned. Leave it empty to hide the count.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 20
+        }
+      ],
+      "sampleContent": {
+        "rows": "Write three hooks | Mon\nFilm the talking part | Tue\nCut the retakes | Wed\nCaption and post | Thu",
+        "boardTitle": "This week",
+        "listTitle": "Sunday plan",
+        "countLabel": "planned"
+      }
+    },
+    {
+      "id": "overlays.blinds",
+      "version": 1,
+      "name": "Blinds",
+      "summary": "Put it over a cut: coloured slats flip shut across the take in a wave, hold on an optional chapter title, then flip open onto the next shot.",
+      "category": "overlays",
+      "categoryLabel": "Overlays",
+      "durationS": 3.6,
+      "options": [
+        {
+          "id": "slatColor",
+          "label": "Slat colour",
+          "help": "The face of the slats that cover the take while they are closed.",
+          "kind": "color",
+          "default": "#3B3AE8"
+        },
+        {
+          "id": "titleColor",
+          "label": "Title colour",
+          "help": "The title written across the closed slats.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "slats",
+          "label": "Slat count",
+          "help": "How many slats share the frame, top to bottom. More slats make a finer, faster looking wave.",
+          "kind": "number",
+          "default": 12,
+          "min": 8,
+          "max": 16
+        }
+      ],
+      "content": [
+        {
+          "id": "title",
+          "label": "Title",
+          "help": "Written across the slats while they are closed, like a chapter title. Leave it empty for plain slats.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        }
+      ],
+      "sampleContent": {
+        "title": "Part two"
+      }
+    },
+    {
+      "id": "overlays.cursor-crowd",
+      "version": 1,
+      "name": "Cursor crowd",
+      "summary": "For moments like everyone talking about it or your team jumping on it: five named cursors fly in, one types a short line onto a card, and the rest gather round to look.",
+      "category": "overlays",
+      "categoryLabel": "Overlays",
+      "durationS": 5.2,
+      "options": [
+        {
+          "id": "palette",
+          "label": "Cursor colours",
+          "help": "The set of five colours the cursors wear, one per person. Each person keeps their colour on the arrow, the name tag and the card.",
+          "kind": "enum",
+          "default": "bright",
+          "choices": [
+            {
+              "value": "bright",
+              "label": "Bright"
+            },
+            {
+              "value": "warm",
+              "label": "Warm"
+            },
+            {
+              "value": "cool",
+              "label": "Cool"
+            }
+          ]
+        },
+        {
+          "id": "card",
+          "label": "Card colour",
+          "help": "The card the typed line appears on. The text turns dark or light to stay readable.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "heightBias",
+          "label": "Height",
+          "help": "Moves the card and the whole crowd up or down from the spot they gather on.",
+          "kind": "number",
+          "default": 0,
+          "min": -400,
+          "max": 400
+        }
+      ],
+      "content": [
+        {
+          "id": "names",
+          "label": "Names",
+          "help": "Up to five names, one per line. The last one types the line on the card. Leave it empty for five stand-in names.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 80
+        },
+        {
+          "id": "cameo",
+          "label": "Typed line",
+          "help": "The short line one cursor types onto the card while the others watch. Up to about forty letters.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        },
+        {
+          "id": "spot",
+          "label": "Gather spot",
+          "help": "Where the card sits and the cursors gather, as percent across and down: 50 72 is under the chin. Keep it off the face.",
+          "kind": "text",
+          "default": "50 72",
+          "maxLength": 12
+        }
+      ],
+      "sampleContent": {
+        "names": "Maya\nJonah\nPriya\nLeo\nSam",
+        "cameo": "Okay, this hook is the one",
+        "spot": "50 72"
+      }
+    },
+    {
+      "id": "overlays.space-tour",
+      "version": 1,
+      "name": "Space tour",
+      "summary": "For three to five steps or parts: cards float in space, the camera flies to each one in turn, then pulls back until all of them are in frame and lit.",
+      "category": "overlays",
+      "categoryLabel": "Overlays",
+      "durationS": 7.5,
+      "options": [
+        {
+          "id": "background",
+          "label": "Background colour",
+          "help": "The space the cards float in. It covers the whole frame while the tour plays.",
+          "kind": "color",
+          "default": "#0A0D14"
+        },
+        {
+          "id": "cardColor",
+          "label": "Card colour",
+          "help": "The face of every card. The text turns dark on a light card and white on a dark one.",
+          "kind": "color",
+          "default": "#171C27"
+        },
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "help": "The step numbers, the progress bar on each card, the glow behind them and the outline every card lights up with at the end.",
+          "kind": "color",
+          "default": "#FF8A3D"
+        },
+        {
+          "id": "skim",
+          "label": "Skim in low",
+          "help": "The camera comes in low across each card, and its words hang above it with their shadows and drop into place as the camera rises.",
+          "kind": "boolean",
+          "default": false
+        }
+      ],
+      "content": [
+        {
+          "id": "cards",
+          "label": "Cards",
+          "help": "One card per line, three to five of them, in the order the camera visits them. Add a short detail after a vertical bar: Write it out loud | one page, read aloud twice.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 320
+        },
+        {
+          "id": "title",
+          "label": "Closing line",
+          "help": "Rises under the cards once the camera pulls back to show them all. Leave it empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 60
+        }
+      ],
+      "sampleContent": {
+        "cards": "Write it out loud | one page, read aloud twice\nRecord in one sitting | three takes, best one wins\nCut the dead air | then add captions last",
+        "title": "My whole edit in three steps"
       }
     }
   ]

@@ -8,6 +8,11 @@ import { DESIGN_FRAME } from "../../src/lib/style-library/runtime/design-frame";
 import { STYLES } from "../../src/lib/style-library/registry";
 import { TEMPLATES } from "../../src/lib/style-library/templates/registry";
 import { loadStyleFonts } from "./load-fonts";
+import {
+  SAMPLE_SCREEN,
+  SAMPLE_SCREEN_TALL,
+  SampleScreen,
+} from "./SampleScreen";
 import { StylePreview } from "./StylePreview";
 import { TemplatePreview } from "./TemplatePreview";
 import { zodFromSpecs } from "./zod-from-specs";
@@ -28,6 +33,24 @@ export const compositionId = (id: string) => id.replace(/\./g, "-");
 /** One composition per template and per building block, with its settings as editable props. */
 export const Root: React.FC = () => (
   <>
+    <Composition
+      id="sample-screen"
+      component={SampleScreen}
+      width={SAMPLE_SCREEN.width}
+      height={SAMPLE_SCREEN.height}
+      fps={SAMPLE_SCREEN.fps}
+      durationInFrames={SAMPLE_SCREEN.frames}
+      defaultProps={{ previewId: "sample-screen", posterS: 0, tall: false }}
+    />
+    <Composition
+      id="sample-screen-tall"
+      component={SampleScreen}
+      width={SAMPLE_SCREEN_TALL.width}
+      height={SAMPLE_SCREEN_TALL.height}
+      fps={SAMPLE_SCREEN_TALL.fps}
+      durationInFrames={SAMPLE_SCREEN_TALL.frames}
+      defaultProps={{ previewId: "sample-screen-tall", posterS: 0, tall: true }}
+    />
     {TEMPLATES.map((template) => (
       <Composition
         key={template.id}

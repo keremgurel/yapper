@@ -1,25 +1,25 @@
 import SwiftUI
 
-/// Every look in the style library over the whole editor: shelves on the
-/// left, a grid where every look plays at once, and the picked one large on
-/// the right. Layouts play on the creator's own video there and can be used
-/// straight away; animated recipes play their sample and can be hearted.
-/// Every look's `/` name is on its card, because Chirpy is where looks are
-/// used and changed.
+/// Every look Yapper can make, over the whole editor, laid out like a shot
+/// gallery: categories on the left, a header with search, and a grid where
+/// every look plays at once. Looks are selected and copied as `/names` for
+/// Chirpy, hearted, or opened large to use one straight away. Changing a look
+/// is a sentence to Chirpy, never a control here.
 struct StyleBrowser: View {
     @ObservedObject var session: EditorSession
-    /// The look to open on when none is under the playhead. For snapshots.
+    /// The look to open large when the browser appears. For snapshots.
     var openOn: String?
     @State private var filter = StyleBrowserFilter()
-    @State private var pickedID: String?
-    @StateObject private var pickedPreview = StylePreviewPlayer()
+    @State private var selected: [String] = []
+    @State private var expandedID: String?
+    @StateObject private var expandedPreview = StylePreviewPlayer()
     @ObservedObject private var favorites = RecipeFavorites.shared
 
     private let recipes = StyleRecipe.all()
     private var shown: [StyleRecipe] { filter.apply(to: recipes, favorites: favorites.ids) }
-    private var picked: StyleRecipe? { shown.first { $0.id == pickedID } }
+    private var expanded: StyleRecipe? { recipes.first { $0.id == expandedID } }
 
-    /// Where a look would go, worked out once when the browser opens: the
+    /// Where a layout would go, worked out once when the browser opens: the
     /// playhead does not move while it is up.
     @State private var opened: StyleOffer?
 
@@ -28,39 +28,53 @@ struct StyleBrowser: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            StyleBrowserTopBar(query: $filter.query, count: shown.count, close: close)
-            Divider().overlay(Color.studioLine)
+        ZStack(alignment: .bottom) {
             HStack(spacing: 0) {
                 StyleBrowserRail(selection: $filter.selection, counts: filter.counts(in: recipes, favorites: favorites.ids))
                 Rectangle().fill(Color.studioLine).frame(width: 1)
                 StyleBrowserGrid(
-                    recipes: shown, pickedID: pickedID, selection: filter.selection, query: filter.query,
-                    clearSearch: { filter.query = "" },
-                    pick: { pickedID = $0 }, use: use
-                )
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                if let picked {
-                    Rectangle().fill(Color.studioLine).frame(width: 1)
-                    detail(picked)
+                    recipes: shown, selected: Set(selected), selection: filter.selection, query: filter.query,
+                    clearSearch: { filter.query = "" }, toggleSelect: toggleSelect, expand: { expandedID = $0 }
+                ) {
+                    StyleBrowserHeader(query: $filter.query, lookCount: recipes.count,
+                                       favoriteCount: favorites.ids.count, close: close)
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            if !selected.isEmpty {
+                RecipeSelectionBar(
+                    count: selected.count,
+                    copy: { RecipeClipboard.copy(selectedRecipes) },
+                    useInChirpy: { mention(selectedRecipes) },
+                    clear: { selected = [] }
+                )
+                .padding(.bottom, 28)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+            if let expanded {
+                RecipeExpandedView(close: { expandedID = nil }) { detail(expanded) }
             }
         }
+        .animation(.easeOut(duration: 0.16), value: selected.isEmpty)
+        .animation(.easeOut(duration: 0.16), value: expandedID)
         .background(Color.editorBackground)
         .contentShape(Rectangle())
         .onAppear {
             session.pausePlayback()
             opened = session.styleOfferAtPlayhead(templateIDs: StyleTemplateCatalog.bundled.templates.map(\.id))
-            // Open on the look already on screen, so the first thing seen is
-            // where the creator is now.
-            pickedID = session.focusedLayoutSpan?.templateID ?? openOn ?? recipes.first?.id
+            expandedID = openOn
         }
-        .onDisappear { pickedPreview.stop() }
-        // A shelf or search that hides the picked look picks its first one,
-        // so the large preview on the right never goes blank.
-        .onChange(of: filter) { _, _ in
-            if picked == nil { pickedID = shown.first?.id }
-        }
+        .onDisappear { expandedPreview.stop() }
+    }
+
+    /// Selected looks in the order they were picked, so "/a /b" reads the way
+    /// the creator chose them.
+    private var selectedRecipes: [StyleRecipe] {
+        selected.compactMap { id in recipes.first { $0.id == id } }
+    }
+
+    private func toggleSelect(_ id: String) {
+        if let index = selected.firstIndex(of: id) { selected.remove(at: index) } else { selected.append(id) }
     }
 
     @ViewBuilder
@@ -68,22 +82,13 @@ struct StyleBrowser: View {
         switch recipe.kind {
         case let .layout(plan):
             StyleBrowserDetail(
-                session: session, plan: plan, offer: offer, preview: pickedPreview,
+                session: session, plan: plan, offer: offer, preview: expandedPreview,
                 settings: settingsOnScreen(for: plan),
-                use: {
-                    // The picked look as it is at the press, not at this
-                    // draw: Return reaches the button through a shortcut
-                    // SwiftUI keeps from an earlier draw.
-                    if let pickedID { use(pickedID) }
-                },
-                mention: { if let pickedID { mention(pickedID) } }
+                use: { use(recipe) },
+                mention: { mention([recipe]) }
             )
         case let .block(block):
-            BlockRecipeDetail(
-                recipe: recipe, block: block,
-                use: { if let pickedID { use(pickedID) } },
-                mention: { if let pickedID { mention(pickedID) } }
-            )
+            BlockRecipeDetail(recipe: recipe, block: block, use: { use(recipe) }, mention: { mention([recipe]) })
         }
     }
 
@@ -95,17 +100,17 @@ struct StyleBrowser: View {
         return plan.defaultSettings.merging(settings) { _, kept in kept }
     }
 
-    private func use(_ id: String) {
-        guard let recipe = recipes.first(where: { $0.id == id }), recipe.isPlaceable else { return }
+    private func use(_ recipe: StyleRecipe) {
+        guard recipe.isPlaceable else { return }
         Task {
             switch recipe.kind {
             case .layout:
-                await session.applyStyleAtPlayhead(id)
+                await session.applyStyleAtPlayhead(recipe.id)
             case .block:
                 // As it comes, at the playhead, with the sample words; the
                 // creator changes the words by saying so in Chirpy.
                 let placed = await session.performAppAction(StyleBlockPlaceInput(
-                    styleID: id, at: .playhead, until: nil, content: nil, options: nil
+                    styleID: recipe.id, at: .playhead, until: nil, content: nil, options: nil
                 ))
                 if placed.status != .applied { session.setStatus(placed.message) }
             }
@@ -113,11 +118,11 @@ struct StyleBrowser: View {
         }
     }
 
-    /// Closes the browser and starts a message to Chirpy with the look named.
-    private func mention(_ id: String) {
-        let name = recipes.first { $0.id == id }?.slashName ?? id
+    /// Closes the browser and starts a message to Chirpy with the looks named.
+    private func mention(_ recipes: [StyleRecipe]) {
+        let names = RecipeClipboard.text(recipes)
         close()
-        StudioWebCommands.shared.openAssistant(prompt: "/\(name) ")
+        StudioWebCommands.shared.openAssistant(prompt: names + " ")
     }
 
     private func close() {

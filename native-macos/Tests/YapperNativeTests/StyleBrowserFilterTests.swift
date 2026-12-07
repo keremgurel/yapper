@@ -2,20 +2,19 @@ import Foundation
 import Testing
 @testable import YapperNative
 
-/// What the style browser's search, shelves and favorites leave on screen.
+/// What the style browser's search, categories and favorites leave on screen.
 struct StyleBrowserFilterTests {
     private let recipes = StyleRecipe.all()
     private var layouts: [StyleRecipe] { recipes.filter { $0.plan != nil } }
 
-    @Test func everyBundledLookSitsOnAShelf() {
-        #expect(layouts.count == 14)
-        let counts = StyleBrowserFilter().counts(in: layouts, favorites: [])
-        #expect(counts[.shelf(.justYou)] == 2)
-        #expect(counts[.shelf(.split)] == 5)
-        #expect(counts[.shelf(.speakerCard)] == 3)
-        #expect(counts[.shelf(.overClip)] == 2)
-        #expect(counts[.shelf(.sideBySide)] == 2)
-        #expect(counts[.all] == 14)
+    @Test func threeLayoutsThatDifferInKindAreOfferedOnTalkingHead() {
+        #expect(layouts.map(\.id) == ["half-and-half", "speaker-card", "face-cam"])
+        #expect(layouts.allSatisfy { $0.shelf == .talkingHead })
+        let counts = StyleBrowserFilter().counts(in: recipes, favorites: [])
+        #expect(counts[.shelf(.talkingHead)] == 3)
+        #expect(counts[.all] == recipes.count)
+        // The rest stay reachable for Chirpy by id.
+        #expect(StyleTemplateCatalog.bundled.template("banner") != nil)
     }
 
     @Test func animatedRecipesSitOnTheirOwnShelves() {
@@ -29,17 +28,15 @@ struct StyleBrowserFilterTests {
         let stack = try #require(recipes.first { $0.id == "cards.card-stack" })
         #expect(stack.isPlaceable)
         #expect(stack.slashName == "card-stack")
-        // Captions need the transcript, which the host does not get yet.
         let karaoke = try #require(recipes.first { $0.id == "captions.karaoke" })
         #expect(!karaoke.isPlaceable)
-        // The / list hearts a block under the same key the browser does.
         let entry = try #require(RecipeEntry.library().first { $0.id == "card-stack" })
         #expect(entry.favoriteKey == "cards.card-stack")
     }
 
     @Test func aShelfShowsOnlyItsLooks() {
-        let filter = StyleBrowserFilter(selection: .shelf(.overClip))
-        #expect(filter.apply(to: recipes, favorites: []).map(\.id) == ["face-cam", "face-bubble"])
+        let filter = StyleBrowserFilter(selection: .shelf(.talkingHead))
+        #expect(filter.apply(to: recipes, favorites: []).map(\.id) == ["half-and-half", "speaker-card", "face-cam"])
         #expect(StyleBrowserFilter().apply(to: recipes, favorites: []).count == recipes.count)
     }
 
@@ -52,18 +49,14 @@ struct StyleBrowserFilterTests {
 
     @Test func everyWordHasToMatchSomewhereInAnyOrderAndCase() {
         #expect(StyleBrowserFilter(query: "CORNER clip").apply(to: recipes, favorites: []).map(\.id).contains("face-cam"))
-        #expect(StyleBrowserFilter(query: "split screen").apply(to: recipes, favorites: []).count >= 5)
-        #expect(StyleBrowserFilter(query: "circle").apply(to: layouts, favorites: []).map(\.id) == ["face-bubble"])
         #expect(StyleBrowserFilter(query: "zebra").apply(to: recipes, favorites: []).isEmpty)
         #expect(StyleBrowserFilter(query: "   ").apply(to: recipes, favorites: []).count == recipes.count)
-        // The id counts, so the name typed after a slash finds it.
         #expect(StyleBrowserFilter(query: "card-stack").apply(to: recipes, favorites: []).map(\.id) == ["cards.card-stack"])
     }
 
-    @Test func countsFollowTheSearchSoAnEmptiedShelfSaysZero() {
-        let counts = StyleBrowserFilter(query: "circle").counts(in: layouts, favorites: [])
-        #expect(counts[.shelf(.overClip)] == 1)
-        #expect(counts[.shelf(.split)] == nil)
-        #expect(StyleBrowserFilter(query: "circle", selection: .shelf(.split)).apply(to: layouts, favorites: []).isEmpty)
+    @Test func selectedLooksCopyAsSlashNamesInTheOrderPicked() throws {
+        let face = try #require(recipes.first { $0.id == "face-cam" })
+        let stack = try #require(recipes.first { $0.id == "cards.card-stack" })
+        #expect(RecipeClipboard.text([stack, face]) == "/card-stack /face-cam")
     }
 }

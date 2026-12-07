@@ -7,6 +7,8 @@ struct AudioSearchField: View {
     /// Puts the cursor in the field when it appears, for a page whose first
     /// job is finding something.
     var focusOnAppear = false
+    /// Taller where search is the page's main control, as on the recipes page.
+    var height: CGFloat = 28
     @FocusState private var isFocused: Bool
 
     var body: some View {
@@ -35,8 +37,8 @@ struct AudioSearchField: View {
                 .help("Clear search")
             }
         }
-        .padding(.horizontal, 9)
-        .frame(height: 28)
+        .padding(.horizontal, height > 28 ? 16 : 9)
+        .frame(height: height)
         .onAppear { if focusOnAppear { isFocused = true } }
         .background {
             Capsule().fill(Color.studioInputBackground)

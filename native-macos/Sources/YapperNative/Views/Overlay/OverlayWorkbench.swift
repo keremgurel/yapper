@@ -23,7 +23,13 @@ struct OverlayWorkbench: View {
                     OverlayStrip(session: session)
                     if let overlay = session.selectedOverlay {
                         Divider()
-                        OverlayInspectorView(session: session, overlay: overlay)
+                        // A style block is changed by talking to Chirpy; only
+                        // pictures and clips the creator brought have controls.
+                        if let media = session.media(for: overlay), media.isHostedBlock, let record = media.hostedBlock {
+                            StyleBlockInspector(session: session, overlay: overlay, record: record)
+                        } else {
+                            OverlayInspectorView(session: session, overlay: overlay)
+                        }
                     }
                 }
             }

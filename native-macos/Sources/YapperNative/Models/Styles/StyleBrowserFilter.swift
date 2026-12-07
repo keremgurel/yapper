@@ -12,7 +12,7 @@ enum RecipeBrowse: Hashable, Sendable {
 ///
 /// Every word typed has to be found in the look's name, its summary, its id
 /// or its shelf's name, in any order and any case, so "clip corner" finds
-/// Face cam and "list" finds /list-reveal.
+/// Face cam and "list" finds /step-list.
 struct StyleBrowserFilter: Equatable, Sendable {
     var query = ""
     var selection: RecipeBrowse = .all
