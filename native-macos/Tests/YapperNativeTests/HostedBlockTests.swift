@@ -119,6 +119,47 @@ struct HostedBlockTests {
         #expect(session.project.overlays?.isEmpty != false)
     }
 
+    /// "Make the cards gold" after the block is on: Chirpy changes it in
+    /// place, keeping everything it was not told to change, and undo brings
+    /// the old look back.
+    @Test func aPlacedBlockChangesInPlace() async throws {
+        let (project, root) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let session = await session(project, root: root)
+        _ = try await run(StyleBlockPlaceInput(
+            styleID: "cards.list-reveal", at: phrase("My"), until: nil,
+            content: [field("items", "Script\nRecord\nCut\nPost")], options: nil
+        ), in: session)
+        let (overlay, before) = try blockMedia(session)
+
+        // Chirpy is told what is on the timeline and every setting it has.
+        let context = try #require(session.project.placedHostedBlocks.first.map(PlacedHostedBlockContext.init))
+        #expect(context.overlayID == overlay.id.uuidString && context.styleID == "cards.list-reveal")
+        #expect(context.settings.contains { $0.id == "rowColor" && $0.kind == "color" })
+
+        let changed = try await run(StyleBlockSetInput(
+            overlayID: overlay.id, content: [field("items", "Script\nRecord\nEdit\nPost")],
+            options: [field("rowColor", "#1E3A8A")]
+        ), in: session)
+        #expect(changed.status == .applied, "\(changed.message)")
+        let (_, after) = try blockMedia(session)
+        let record = try #require(after.hostedBlock)
+        #expect(record.options["rowColor"] == .text("#1E3A8A"))
+        #expect(record.content["items"] == .text("Script\nRecord\nEdit\nPost"))
+        #expect(after.url != before.url && MediaAvailability.isRegularReadableFile(after.url))
+        // The overlay and its timing are untouched.
+        #expect(session.project.overlays?.count == 1 && session.project.overlays?.first?.timelineStart == overlay.timelineStart)
+
+        // A setting the block does not have is refused with the ones it has.
+        let refused = try await run(StyleBlockSetInput(
+            overlayID: overlay.id, content: nil, options: [field("cardColor", "#FFD700")]
+        ), in: session)
+        #expect(refused.status != .applied && refused.message.contains("rowColor"))
+
+        await session.undo()
+        #expect(try blockMedia(session).1.hostedBlock == before.hostedBlock)
+    }
+
     @Test func theShortIdAndTheBlocksOwnLengthWork() async throws {
         let (project, root) = try await fixture()
         defer { try? FileManager.default.removeItem(at: root) }
