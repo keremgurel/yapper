@@ -40,11 +40,7 @@ struct StyleBrowserHeader: View {
                 .studioHoverTip("Close", shortcut: "Esc")
                 .accessibilityLabel("Close the recipes")
             }
-            AudioSearchField(search: $query, prompt: "Search names, uses and looks", focusOnAppear: true)
-                .padding(.horizontal, 14)
-                .frame(height: 44)
-                .background(RoundedRectangle(cornerRadius: 12).fill(Color.studioInputBackground))
-                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.studioLineStrong, lineWidth: 1))
+            AudioSearchField(search: $query, prompt: "Search names, uses and looks", focusOnAppear: true, height: 46)
         }
     }
 

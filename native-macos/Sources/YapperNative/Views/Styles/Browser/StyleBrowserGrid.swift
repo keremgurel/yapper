@@ -12,7 +12,7 @@ struct StyleBrowserGrid<Header: View>: View {
     let expand: (String) -> Void
     @ViewBuilder let header: () -> Header
 
-    private let columns = [GridItem(.adaptive(minimum: 230, maximum: 300), spacing: 22, alignment: .top)]
+    private let columns = [GridItem(.adaptive(minimum: 196, maximum: 250), spacing: 20, alignment: .top)]
 
     var body: some View {
         ScrollView {

@@ -27,7 +27,7 @@ struct StyleBrowserRail: View {
             .padding(.vertical, 28)
             .padding(.horizontal, 16)
         }
-        .frame(width: 248, alignment: .topLeading)
+        .frame(width: 284, alignment: .topLeading)
     }
 
     private func row(_ browse: RecipeBrowse, title: String, glyph: String?) -> some View {
