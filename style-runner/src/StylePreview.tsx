@@ -14,6 +14,13 @@ export type StylePreviewProps = {
   styleId: string;
   options: Record<string, unknown>;
   content: Record<string, unknown>;
+  /**
+   * What the block draws over. `presenter` (the default, used for the web
+   * stills) puts an overlay on the stand-in presenter over black. `none`
+   * draws the block alone on transparency, for the Mac gallery loops that
+   * show the concept without a person.
+   */
+  surface?: "presenter" | "none";
 };
 
 /** One building block on the sample take, with the sample blocks in its slots. */
@@ -21,14 +28,18 @@ export const StylePreview: React.FC<StylePreviewProps> = ({
   styleId,
   options,
   content,
+  surface = "presenter",
 }) => {
   const runtime = useRemotionRuntime();
   const style = getStyle(styleId);
   if (!style) throw new Error(`No style called '${styleId}'.`);
+  const presenter = surface === "presenter";
   return (
-    <AbsoluteFill style={{ backgroundColor: "#000000" }}>
+    <AbsoluteFill
+      style={presenter ? { backgroundColor: "#000000" } : undefined}
+    >
       <StyleRuntimeProvider value={runtime}>
-        {style.layer === "overlay" ? (
+        {presenter && style.layer === "overlay" ? (
           <StyleBlockView
             block={{ styleId: "layouts.full-frame" }}
             material={SAMPLE_MATERIAL}

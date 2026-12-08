@@ -19,7 +19,7 @@ export const gradientShift = defineStyle({
   options: gradientShiftOptions,
   content: gradientShiftContent,
   rules: gradientShiftRules,
-  gallery: "transitions",
+  gallery: "backgrounds",
   preview: {
     durationS: 8.4,
     posterS: 4.1,

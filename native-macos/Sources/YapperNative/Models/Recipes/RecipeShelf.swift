@@ -1,23 +1,36 @@
 import Foundation
 
 /// The style browser's shelves, by what a look is for, in the order the rail
-/// lists them: every layout of the creator on camera together under Talking
-/// head, then the animated recipes by what they show.
+/// lists them: every way of framing the creator on camera together, then the
+/// animated recipes by what they show. Each shelf sits in one
+/// `RecipeCategory`.
 enum RecipeShelf: String, CaseIterable, Sendable {
     case talkingHead
-    case captions, hooks, cards, numbers, product, scenes, transitions, emphasis
+    case captions
+    case hooks, emphasis, cards, numbers, product, scenes, transitions
+    case backgrounds
 
     var label: String {
         switch self {
-        case .talkingHead: "Talking head"
+        case .talkingHead: "Framings"
         case .captions: "Captions"
         case .hooks: "Text and hooks"
         case .cards: "Cards and lists"
         case .numbers: "Numbers and data"
         case .product: "Product and UI"
         case .scenes: "Scenes"
-        case .transitions: "Transitions and backgrounds"
+        case .transitions: "Transitions"
         case .emphasis: "Light and emphasis"
+        case .backgrounds: "Backgrounds"
+        }
+    }
+
+    var category: RecipeCategory {
+        switch self {
+        case .talkingHead: .framings
+        case .captions: .captions
+        case .hooks, .emphasis, .cards, .numbers, .product, .scenes, .transitions: .overlays
+        case .backgrounds: .backgrounds
         }
     }
 
@@ -36,6 +49,7 @@ enum RecipeShelf: String, CaseIterable, Sendable {
         case "scenes": self = .scenes
         case "transitions": self = .transitions
         case "emphasis": self = .emphasis
+        case "backgrounds": self = .backgrounds
         default: return nil
         }
     }

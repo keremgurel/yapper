@@ -1,0 +1,154 @@
+{
+  "captions.blur-slide": {
+    "w": 192,
+    "h": 54
+  },
+  "captions.karaoke": {
+    "w": 198,
+    "h": 52
+  },
+  "cards.before-after": {
+    "w": 360,
+    "h": 224
+  },
+  "cards.card-stack": {
+    "w": 360,
+    "h": 330
+  },
+  "cards.chip-select": {
+    "w": 360,
+    "h": 280
+  },
+  "cards.dial-countdown": {
+    "w": 360,
+    "h": 338
+  },
+  "cards.flip-reveal": {
+    "w": 360,
+    "h": 222
+  },
+  "cards.flyline": {
+    "w": 360,
+    "h": 316
+  },
+  "cards.funnel-merge": {
+    "w": 360,
+    "h": 282
+  },
+  "cards.gauge": {
+    "w": 250,
+    "h": 270
+  },
+  "cards.hub-map": {
+    "w": 360,
+    "h": 292
+  },
+  "cards.live-line": {
+    "w": 360,
+    "h": 284
+  },
+  "cards.orbit-carousel": {
+    "w": 360,
+    "h": 318
+  },
+  "cards.score-slam": {
+    "w": 360,
+    "h": 546
+  },
+  "cards.step-list": {
+    "w": 360,
+    "h": 268
+  },
+  "hooks.beat-words": {
+    "w": 360,
+    "h": 640
+  },
+  "hooks.big-first-word": {
+    "w": 360,
+    "h": 236
+  },
+  "hooks.dictation-pill": {
+    "w": 360,
+    "h": 182
+  },
+  "hooks.flying-words": {
+    "w": 360,
+    "h": 640
+  },
+  "hooks.marker-underline": {
+    "w": 360,
+    "h": 216
+  },
+  "hooks.pill-swap": {
+    "w": 360,
+    "h": 234
+  },
+  "hooks.retype": {
+    "w": 360,
+    "h": 224
+  },
+  "hooks.ring-words": {
+    "w": 360,
+    "h": 210
+  },
+  "hooks.word-roll": {
+    "w": 360,
+    "h": 218
+  },
+  "overlays.blinds": {
+    "w": 360,
+    "h": 640
+  },
+  "overlays.cursor-crowd": {
+    "w": 360,
+    "h": 336
+  },
+  "overlays.cursor-tour": {
+    "w": 360,
+    "h": 640
+  },
+  "overlays.explode-view": {
+    "w": 360,
+    "h": 640
+  },
+  "overlays.gap-dial": {
+    "w": 360,
+    "h": 306
+  },
+  "overlays.gradient-shift": {
+    "w": 360,
+    "h": 640
+  },
+  "overlays.line-carry": {
+    "w": 360,
+    "h": 220
+  },
+  "overlays.space-tour": {
+    "w": 360,
+    "h": 640
+  },
+  "overlays.table-to-cards": {
+    "w": 360,
+    "h": 320
+  },
+  "overlays.toggle-hero": {
+    "w": 360,
+    "h": 284
+  },
+  "overlays.trace-circle": {
+    "w": 122,
+    "h": 160
+  },
+  "template.face-cam": {
+    "w": 360,
+    "h": 640
+  },
+  "template.half-and-half": {
+    "w": 360,
+    "h": 640
+  },
+  "template.speaker-card": {
+    "w": 360,
+    "h": 640
+  }
+}

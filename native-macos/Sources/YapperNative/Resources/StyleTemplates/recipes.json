@@ -1446,7 +1446,7 @@
       "version": 1,
       "name": "Gradient shift",
       "summary": "For a chapter card or a pause between talking parts: a full-screen background that drifts through moving gradients while up to three title lines take turns, then drops to dark for the last line.",
-      "shelf": "transitions",
+      "shelf": "backgrounds",
       "content": [
         {
           "id": "lines",

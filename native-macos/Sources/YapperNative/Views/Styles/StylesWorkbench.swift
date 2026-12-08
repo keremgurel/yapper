@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// The style library's ready-made looks, each drawn on this video. A click
-/// changes the style the pane is showing, or starts the look at the playhead
-/// when there is none; its block on the timeline sets how long it runs. Under
-/// the cards, the look on screen and a way to tell Chirpy what to change
+/// The style library by category (framings, captions, overlays and
+/// backgrounds), each a row of looks that play. A click puts a look on at
+/// the playhead; its block on the timeline sets how long it runs. Under the
+/// rows, the framing on screen and a way to tell Chirpy what to change
 /// (`StyleSpanChatPrompt`). Looks have no settings panel: they are recipes,
 /// named in Chirpy with `/`, and changed in words.
 struct StylesWorkbench: View {
@@ -11,7 +11,6 @@ struct StylesWorkbench: View {
     /// Watched so the layout shown here changes as the playhead moves from
     /// one layout to another.
     @ObservedObject private var cursor: PlaybackCursor
-    @ObservedObject private var favorites = RecipeFavorites.shared
 
     init(session: EditorSession) {
         self.session = session
@@ -35,7 +34,7 @@ struct StylesWorkbench: View {
         .inspectorPane(maxWidth: 660)
     }
 
-    /// The template cards, and one line on where a click puts a look.
+    /// A row per category, then one line on where a click puts a look.
     @ViewBuilder private var picker: some View {
         if session.project.clips.isEmpty {
             WorkbenchEmptyState(
@@ -46,11 +45,16 @@ struct StylesWorkbench: View {
                 ImportMediaButton(session: session)
             }
         } else {
-            VStack(alignment: .leading, spacing: 14) {
-                cards(offer)
+            let all = StyleRecipe.all()
+            let inCategory = { (category: RecipeCategory) in all.filter { $0.shelf.category == category } }
+            VStack(alignment: .leading, spacing: 22) {
+                FramingRow(session: session, recipes: inCategory(.framings))
+                CaptionRow(session: session, recipes: inCategory(.captions))
+                OverlayRow(session: session, recipes: inCategory(.overlays))
+                BackgroundRow(session: session, recipes: inCategory(.backgrounds))
                 Text(spanOnScreen == nil
                     ? "A look starts at the playhead. Drag the edges of its block on the timeline to set where it plays."
-                    : "Click another look to change this one. What is in its boxes stays.")
+                    : "Click another framing to change this one. What is in its boxes stays.")
                     .font(.studioCaption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -75,62 +79,5 @@ struct StylesWorkbench: View {
     /// The stretch on screen, or the one picked on the timeline's layout lane.
     private var spanOnScreen: LayoutSpan? {
         session.focusedLayoutSpan
-    }
-
-    /// The featured layouts and the creator's favorites, each playing, on a
-    /// line that scrolls sideways. A click uses the look at the playhead;
-    /// every other look is in the recipe browser or named with / in Chirpy.
-    private func cards(_ offer: StyleOffer) -> some View {
-        let onScreen = spanOnScreen?.templateID ?? "talking-head"
-        let layouts = StyleTemplateCatalog.bundled.featured.map { StyleRecipe(kind: .layout($0)) }
-        let all = StyleRecipe.all()
-        let hearted = favorites.ids.compactMap { id in all.first { $0.id == id && $0.isPlaceable } }
-            .filter { recipe in !layouts.contains { $0.id == recipe.id } }
-        return ScrollView(.horizontal, showsIndicators: false) {
-            HStack(alignment: .top, spacing: 12) {
-                ForEach(layouts + hearted) { recipe in
-                    StyleTabRecipeCard(recipe: recipe, isChosen: recipe.id == onScreen) { use(recipe) }
-                        .frame(width: Self.cardWidth)
-                }
-            }
-            .padding(.vertical, 4)
-            .padding(.leading, 4)
-            .padding(.trailing, 32)
-        }
-        .padding(.leading, -4)
-        .mask {
-            HStack(spacing: 0) {
-                Rectangle()
-                LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing)
-                    .frame(width: 32)
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel("Layouts and favorites")
-    }
-
-    private func use(_ recipe: StyleRecipe) {
-        Task {
-            switch recipe.kind {
-            case .layout:
-                await session.applyStyleAtPlayhead(recipe.id)
-            case .block:
-                let placed = await session.performAppAction(StyleBlockPlaceInput(
-                    styleID: recipe.id, at: .playhead, until: nil, content: nil, options: nil
-                ))
-                if placed.status != .applied { session.setStatus(placed.message) }
-            }
-        }
-    }
-
-    private static let cardWidth: CGFloat = 116
-
-    /// The stretch the cards are drawn on. A click works its own out, so
-    /// this one going stale while the playhead moves only costs a card its
-    /// picture being of a moment ago.
-    private var offer: StyleOffer {
-        let ids = StyleTemplateCatalog.bundled.templates.map(\.id)
-        return session.styleOfferAtPlayhead(templateIDs: ids)
-            ?? StyleOffer(at: nil, until: nil, start: 0, end: session.duration, templateIDs: ids)
     }
 }

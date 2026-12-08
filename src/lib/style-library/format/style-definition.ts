@@ -37,7 +37,8 @@ export type GalleryShelf =
   | "transitions"
   | "emphasis"
   | "product"
-  | "scenes";
+  | "scenes"
+  | "backgrounds";
 
 /** `frame` when the block draws on the whole picture, `slot` when it sits inside another block's area. */
 export type BlockPlacement = "frame" | "slot";

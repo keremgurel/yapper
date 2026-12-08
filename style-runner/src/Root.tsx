@@ -86,6 +86,7 @@ export const Root: React.FC = () => (
           styleId: z.string(),
           options: zodFromSpecs(style.options),
           content: z.record(z.string(), z.any()),
+          surface: z.enum(["presenter", "none"]).optional(),
         })}
         defaultProps={{
           previewId: style.id,

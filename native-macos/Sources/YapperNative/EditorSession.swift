@@ -78,6 +78,10 @@ final class EditorSession: ObservableObject {
     /// Whether the style browser covers the editor. Held here so the Styles
     /// tab can open it and Escape can close it. See `StyleBrowser`.
     @Published var isStyleBrowserOpen = false
+    /// Where the style browser opens: a category from the Styles tab's
+    /// "See all", or a look clicked there that cannot go on yet. Read once
+    /// when the browser appears.
+    @Published var styleBrowserStart: StyleBrowserStart?
     @Published private(set) var timelineSelection: Set<TimelineSelectionItem> = []
     /// Live drag values live on `timelineDrag`; these read through to it so the
     /// editing logic below is unchanged. They are private on purpose: a view
