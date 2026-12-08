@@ -38,9 +38,9 @@ struct StyleBrowser: View {
         ZStack(alignment: .bottom) {
             HStack(spacing: 0) {
                 StyleBrowserRail(
-                    selection: $filter.selection,
-                    counts: filter.counts(in: recipes, favorites: favorites.ids, backgrounds: GradientCatalog.all)
+                    selection: $filter.selection, filter: filter, recipes: recipes, favoriteIDs: favorites.ids
                 )
+                .equatable()
                 Rectangle().fill(Color.studioLine).frame(width: 1)
                 StyleBrowserGrid(
                     recipes: shown, backgrounds: shownBackgrounds, backgroundAspect: backgroundAspect,

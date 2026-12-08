@@ -37,6 +37,7 @@ struct StyleBrowserGrid<Header: View>: View {
                                     pick: { pick(recipe.id) }, use: { use(recipe.id) },
                                     toggleSelect: { toggleSelect(recipe.id) }
                                 )
+                                .equatable()
                             }
                         }
                     }
@@ -62,6 +63,7 @@ struct StyleBrowserGrid<Header: View>: View {
                         background: background, aspect: backgroundAspect, isPicked: id == pickedID,
                         pick: { pick(id) }, use: { use(id) }
                     )
+                    .equatable()
                 }
             }
         }

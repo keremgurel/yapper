@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// How the words animate, as wide strips that play the animation alone. The
+/// How the words animate, as wide tiles that play the animation alone. The
 /// editor cannot put a caption animation on its captions yet, so a click
 /// opens it large in the recipe browser instead of doing nothing.
 struct CaptionRow: View {
@@ -13,7 +13,7 @@ struct CaptionRow: View {
         }) {
             ForEach(recipes) { recipe in
                 StyleTabRecipeCard(
-                    recipe: recipe, isChosen: false, height: 72, widths: 120...260,
+                    recipe: recipe, isChosen: false, height: 90, widths: 50...200,
                     tip: recipe.isPlaceable ? nil : "Open /\(recipe.slashName) in the recipe browser"
                 ) {
                     if recipe.isPlaceable {

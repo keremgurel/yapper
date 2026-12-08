@@ -10,18 +10,23 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
-import { getCompositions, renderMedia } from "@remotion/renderer";
+import { getCompositions, renderMedia, renderStill } from "@remotion/renderer";
 import { useOneReact } from "../webpack-override.ts";
 
 // Renders a short silent loop of every template and recipe block for galleries where
-// every card plays at once (the Mac style browser). Small on purpose: a
-// third of the design frame.
+// every card plays at once (the Mac style browser).
 //
-// A block is drawn alone on transparency (no stand-in presenter), cropped to
-// the area its animation covers over the whole clip plus a margin, and
-// encoded as HEVC with alpha so the card shows it on its own surface.
-// Templates keep their presenter render as h264 and are only re-rendered
-// when named.
+// A block is first drawn alone on transparency (no stand-in presenter) and
+// cropped to the area its animation covers over the whole clip. That area
+// is then placed, opaque, on a lit backdrop (PreviewStage) at one of three
+// shapes: wide, square or tall, picked from the area's own shape. Captions
+// are always wide. A block that fills the frame plays at full size.
+//
+// The loops are opaque on purpose. Soft transparency (a glow, the shade a
+// hook lays behind its words) breaks up into visible blobs once a video
+// encoder compresses it, so the backdrop is baked in instead.
+//
+// Templates keep their presenter render and are only re-rendered when named.
 //
 // Writes loops.json next to the loops: the pixel size of every loop, keyed
 // by preview id, so the gallery can size each card before the video loads.
@@ -37,35 +42,72 @@ const outDir = path.resolve(
   "../native-macos/Sources/YapperNative/Resources/StyleLoops",
 );
 const only = new Set(process.argv.slice(2));
-/** A third of 1080 x 1920: sharp on a card, a few hundred kilobytes a loop. */
-const SCALE = 1 / 3;
+/** Templates: a third of 1080 x 1920. */
+const TEMPLATE_SCALE = 1 / 3;
+/** Blocks are drawn at full size, then fitted down onto the stage. */
+const BLOCK_SCALE = 1;
 /** Alpha at or under this (of 255) counts as empty when finding the crop. */
 const ALPHA_FLOOR = 4;
-/** Margin around the animated area, as a share of its larger side. */
-const MARGIN = 0.08;
 /**
- * VideoToolbox constant quality (0 to 100) and alpha quality (0 to 1). A
- * target bitrate does not hold here: the alpha layer is spent on top of it,
- * so a soft shadow or a fading scrim could triple the file.
+ * Alpha over this counts as the block's solid part. Only the solid part
+ * running off the frame sets a side against the stage edge; a faint glow
+ * that reaches the edge fades out instead.
  */
-const QUALITY = "50";
-const ALPHA_QUALITY = "0.6";
+const SOLID_FLOOR = 200;
+/** Room left around the block on the stage, as a share of each side. */
+const PADDING = 0.1;
+/** Never blow a block up past its drawn size, or it goes soft. */
+const MAX_UPSCALE = 1;
+/** A block covering this share of the frame each way plays full size. */
+const FULL_FRAME = 0.94;
+
+/** Looks whose only part off the frame is a cursor coming in: centred anyway. */
+const PLACE_CENTRED = new Set<string>([]);
+/**
+ * Looks framed on where they come to rest, because a brief burst (an impact
+ * ring) would otherwise leave the look small in a mostly empty tile. The
+ * burst runs out to the tile's edges.
+ */
+const FRAME_REST = new Set(["cards.score-slam", "overlays.toggle-hero"]);
+
+/** The loop shapes, in pixels. */
+const SHAPES = {
+  wide: { w: 768, h: 432 },
+  square: { w: 540, h: 540 },
+  tall: { w: 432, h: 768 },
+} as const;
+type Shape = keyof typeof SHAPES;
+
+/**
+ * The stage lights, as "r, g, b", taken in turn down the gallery so
+ * neighbours differ: amber, blue, violet, teal, rose.
+ */
+const LIGHTS = [
+  "255, 150, 70",
+  "90, 130, 255",
+  "160, 110, 255",
+  "40, 190, 170",
+  "255, 95, 140",
+];
 
 const isTemplate = (id: string) => id.startsWith("template.");
-/** The recipes the Mac gallery lists: the blocks that get a loop. */
-const recipeIds = new Set(
-  (
-    JSON.parse(
-      readFileSync(
-        path.resolve(
-          root,
-          "../native-macos/Sources/YapperNative/Resources/StyleTemplates/recipes.json",
-        ),
-        "utf8",
+interface RecipeEntry {
+  id: string;
+  shelf: string;
+}
+/** The recipes the Mac gallery lists, in gallery order: the blocks that get a loop. */
+const recipes: RecipeEntry[] = (
+  JSON.parse(
+    readFileSync(
+      path.resolve(
+        root,
+        "../native-macos/Sources/YapperNative/Resources/StyleTemplates/recipes.json",
       ),
-    ) as { blocks: { id: string }[] }
-  ).blocks.map((block) => block.id),
-);
+      "utf8",
+    ),
+  ) as { blocks: RecipeEntry[] }
+).blocks;
+const recipeIds = new Set(recipes.map((recipe) => recipe.id));
 
 mkdirSync(outDir, { recursive: true });
 const workDir = mkdtempSync(path.join(tmpdir(), "style-loops-"));
@@ -77,12 +119,21 @@ interface Box {
   h: number;
 }
 
-/** The union of every frame's non-transparent pixels, or null when the clip is empty. */
+interface Bounds {
+  /** Everything drawn, glows included. */
+  soft: Box;
+  /** The solid part, or the soft box when nothing is solid. */
+  solid: Box;
+  /** The last frame's solid part: where the look comes to rest. */
+  rest: Box;
+}
+
+/** The union of every frame's drawn pixels, soft and solid, or null when the clip is empty. */
 async function alphaBounds(
   file: string,
   width: number,
   height: number,
-): Promise<Box | null> {
+): Promise<Bounds | null> {
   const ffmpeg = spawn(
     "ffmpeg",
     [
@@ -100,23 +151,31 @@ async function alphaBounds(
   );
   const frameBytes = width * height;
   let carry = Buffer.alloc(0);
-  let minX = width;
-  let minY = height;
-  let maxX = -1;
-  let maxY = -1;
+  const soft = { x0: width, y0: height, x1: -1, y1: -1 };
+  const solid = { x0: width, y0: height, x1: -1, y1: -1 };
+  let rest = { x0: width, y0: height, x1: -1, y1: -1 };
+  const grow = (b: typeof soft, x: number, y: number) => {
+    if (x < b.x0) b.x0 = x;
+    if (x > b.x1) b.x1 = x;
+    if (y < b.y0) b.y0 = y;
+    if (y > b.y1) b.y1 = y;
+  };
   for await (const chunk of ffmpeg.stdout) {
     carry = carry.length ? Buffer.concat([carry, chunk]) : chunk;
     while (carry.length >= frameBytes) {
+      const frame = { x0: width, y0: height, x1: -1, y1: -1 };
       for (let y = 0; y < height; y++) {
         const row = y * width;
         for (let x = 0; x < width; x++) {
-          if (carry[row + x] <= ALPHA_FLOOR) continue;
-          if (x < minX) minX = x;
-          if (x > maxX) maxX = x;
-          if (y < minY) minY = y;
-          if (y > maxY) maxY = y;
+          const a = carry[row + x];
+          if (a <= ALPHA_FLOOR) continue;
+          grow(soft, x, y);
+          if (a <= SOLID_FLOOR) continue;
+          grow(solid, x, y);
+          grow(frame, x, y);
         }
       }
+      if (frame.x1 >= 0) rest = frame;
       carry = carry.subarray(frameBytes);
     }
   }
@@ -124,42 +183,142 @@ async function alphaBounds(
     ffmpeg.on("close", resolve),
   );
   if (code !== 0) throw new Error(`ffmpeg could not read alpha of ${file}`);
-  if (maxX < 0) return null;
-  return { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
+  if (soft.x1 < 0) return null;
+  const box = (b: typeof soft): Box => ({
+    x: b.x0,
+    y: b.y0,
+    w: b.x1 - b.x0 + 1,
+    h: b.y1 - b.y0 + 1,
+  });
+  return {
+    soft: box(soft),
+    solid: solid.x1 < 0 ? box(soft) : box(solid),
+    rest: rest.x1 < 0 ? box(soft) : box(rest),
+  };
 }
 
-/** Grows the box by the margin, keeps it on the frame, and makes every edge even. */
-function padBox(box: Box, width: number, height: number): Box {
-  const pad = Math.round(Math.max(box.w, box.h) * MARGIN);
-  const even = (n: number) => n - (n % 2);
-  const x0 = even(Math.max(0, box.x - pad));
-  const y0 = even(Math.max(0, box.y - pad));
-  const x1 = Math.min(width, box.x + box.w + pad);
-  const y1 = Math.min(height, box.y + box.h + pad);
-  return { x: x0, y: y0, w: even(x1 - x0), h: even(y1 - y0) };
+/** The shape a block's area reads best at. */
+function shapeFor(box: Box, height: number, shelf: string): Shape {
+  if (shelf === "captions") return "wide";
+  const aspect = box.w / box.h;
+  if (box.h >= height * FULL_FRAME || aspect < 0.75) return "tall";
+  if (aspect >= 1.15) return "wide";
+  return "square";
 }
 
-function encodeAlphaLoop(input: string, output: string, box: Box) {
+interface Placement {
+  w: number;
+  h: number;
+  x: number;
+  y: number;
+  /** Sides to fade out, in pixels: where the block was cut off by the frame edge but now sits inside the stage. */
+  fade: { left: number; right: number; top: number; bottom: number };
+}
+
+/**
+ * Where the cropped area goes on the stage. A side the block runs off the
+ * frame at (a shade along the bottom, a card sliding in from the edge) is
+ * set against the same side of the stage, so it still runs off. Free sides
+ * get padding. If a cut-off side still ends up inside the stage, it fades
+ * out instead of showing a hard edge.
+ */
+function placement(
+  bounds: Bounds,
+  width: number,
+  height: number,
+  shape: Shape,
+): Placement {
+  const stage = SHAPES[shape];
+  const box = bounds.soft;
+  const edge = 2;
+  const runsOff = (b: Box) => ({
+    left: b.x <= edge,
+    right: b.x + b.w >= width - edge,
+    top: b.y <= edge,
+    bottom: b.y + b.h >= height - edge,
+  });
+  // Sides held against the stage edge: where the solid part runs off.
+  const { left, right, top, bottom } = runsOff(bounds.solid);
+  // Sides cut by the frame at all, glow included: these fade if inside.
+  const cut = runsOff(box);
+  const availW = stage.w * (1 - (left ? 0 : PADDING) - (right ? 0 : PADDING));
+  const availH = stage.h * (1 - (top ? 0 : PADDING) - (bottom ? 0 : PADDING));
+  const scale = Math.min(availW / box.w, availH / box.h, MAX_UPSCALE);
+  const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
+  const w = Math.min(stage.w, even(box.w * scale));
+  const h = Math.min(stage.h, even(box.h * scale));
+  const along = (
+    start: boolean,
+    end: boolean,
+    size: number,
+    room: number,
+    pad: number,
+  ) => {
+    if (start && !end) return 0;
+    if (end && !start) return room - size;
+    if (start && end) return Math.round((room - size) / 2);
+    // Free on both sides: centred in the room the padding leaves.
+    return Math.round(pad + (room - 2 * pad - size) / 2);
+  };
+  const x = along(left, right, w, stage.w, stage.w * PADDING);
+  const y = along(top, bottom, h, stage.h, stage.h * PADDING);
+  const feather = (cut: boolean, inside: boolean, size: number) =>
+    cut && inside ? Math.max(8, Math.round(size * 0.12)) : 0;
+  return {
+    w,
+    h,
+    x,
+    y,
+    fade: {
+      left: feather(cut.left, x > 0, w),
+      right: feather(cut.right, x + w < stage.w, w),
+      top: feather(cut.top, y > 0, h),
+      bottom: feather(cut.bottom, y + h < stage.h, h),
+    },
+  };
+}
+
+/** An alpha ramp over the sides to fade, as a geq expression, or nothing. */
+function fadeFilter({ left, right, top, bottom }: Placement["fade"]): string {
+  const ramps = [
+    left && `min(1,X/${left})`,
+    right && `min(1,(W-1-X)/${right})`,
+    top && `min(1,Y/${top})`,
+    bottom && `min(1,(H-1-Y)/${bottom})`,
+  ].filter(Boolean);
+  if (ramps.length === 0) return "";
+  return `,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='alpha(X,Y)*${ramps.join("*")}'`;
+}
+
+/** Lays the cropped block over the stage still and encodes an opaque loop. */
+function encodeStagedLoop(
+  input: string,
+  stage: string,
+  output: string,
+  box: Box,
+  place: Placement,
+) {
   execFileSync(
     "ffmpeg",
     [
       "-v",
       "error",
       "-y",
+      "-loop",
+      "1",
+      "-i",
+      stage,
       "-i",
       input,
-      "-vf",
-      `crop=${box.w}:${box.h}:${box.x}:${box.y},format=bgra`,
+      "-filter_complex",
+      `[1:v]crop=${box.w}:${box.h}:${box.x}:${box.y},scale=${place.w}:${place.h}:flags=lanczos,format=rgba${fadeFilter(place.fade)}[block];` +
+        `[0:v]format=rgba[stage];[stage][block]overlay=${place.x}:${place.y}:shortest=1,format=yuv420p`,
       "-c:v",
-      "hevc_videotoolbox",
-      "-q:v",
-      QUALITY,
-      "-alpha_quality",
-      ALPHA_QUALITY,
-      "-tag:v",
-      "hvc1",
-      "-allow_sw",
-      "1",
+      "libx264",
+      "-crf",
+      "22",
+      "-preset",
+      "slow",
       "-an",
       "-movflags",
       "+faststart",
@@ -206,6 +365,10 @@ try {
   });
 
   const compositions = await getCompositions(serveUrl);
+  const stageComposition = compositions.find(
+    (composition) => composition.id === "preview-stage",
+  );
+  if (!stageComposition) throw new Error("No preview-stage composition.");
   const looped = new Set<string>();
 
   for (const composition of compositions) {
@@ -223,7 +386,7 @@ try {
         serveUrl,
         codec: "h264",
         crf: 30,
-        scale: SCALE,
+        scale: TEMPLATE_SCALE,
         muted: true,
         outputLocation,
         inputProps: composition.defaultProps,
@@ -243,20 +406,84 @@ try {
       proResProfile: "4444",
       pixelFormat: "yuva444p10le",
       imageFormat: "png",
-      scale: SCALE,
+      scale: BLOCK_SCALE,
       muted: true,
       outputLocation: master,
       inputProps: props,
     });
-    const width = Math.round(composition.width * SCALE);
-    const height = Math.round(composition.height * SCALE);
-    const bounds = await alphaBounds(master, width, height);
-    const box = bounds
-      ? padBox(bounds, width, height)
-      : { x: 0, y: 0, w: width, h: height };
-    encodeAlphaLoop(master, outputLocation, box);
+    const width = Math.round(composition.width * BLOCK_SCALE);
+    const height = Math.round(composition.height * BLOCK_SCALE);
+    const whole = { x: 0, y: 0, w: width, h: height };
+    const bounds = (await alphaBounds(master, width, height)) ?? {
+      soft: whole,
+      solid: whole,
+      rest: whole,
+    };
+    const recipe = recipes.findIndex((entry) => entry.id === previewId);
+    const shape = shapeFor(
+      FRAME_REST.has(previewId)
+        ? bounds.rest
+        : PLACE_CENTRED.has(previewId)
+          ? bounds.soft
+          : bounds.solid,
+      height,
+      recipes[recipe].shelf,
+    );
+    if (PLACE_CENTRED.has(previewId))
+      bounds.solid = { x: width / 2, y: height / 2, w: 2, h: 2 };
+    if (FRAME_REST.has(previewId)) {
+      // A window of the stage's shape around the resting look, with the
+      // padding around it, filling the whole stage.
+      const stage = SHAPES[shape];
+      const fit = Math.max(
+        bounds.rest.w / (stage.w * (1 - 2 * PADDING)),
+        bounds.rest.h / (stage.h * (1 - 2 * PADDING)),
+      );
+      const w = Math.min(width, Math.round(stage.w * fit));
+      const h = Math.min(height, Math.round(stage.h * fit));
+      const cx = bounds.rest.x + bounds.rest.w / 2;
+      const cy = bounds.rest.y + bounds.rest.h / 2;
+      const window = {
+        x: Math.max(0, Math.min(width - w, Math.round(cx - w / 2))),
+        y: Math.max(0, Math.min(height - h, Math.round(cy - h / 2))),
+        w,
+        h,
+      };
+      bounds.soft = window;
+      bounds.solid = window;
+    }
+    const box = bounds.soft;
+    const still = path.join(workDir, `${previewId}.png`);
+    const stageProps = {
+      previewId: "preview-stage",
+      posterS: 0,
+      light: LIGHTS[recipe % LIGHTS.length],
+    };
+    await renderStill({
+      composition: {
+        ...stageComposition,
+        width: SHAPES[shape].w,
+        height: SHAPES[shape].h,
+        props: stageProps,
+      },
+      serveUrl,
+      output: still,
+      inputProps: stageProps,
+    });
+    const place: Placement = FRAME_REST.has(previewId)
+      ? {
+          ...SHAPES[shape],
+          x: 0,
+          y: 0,
+          fade: { left: 0, right: 0, top: 0, bottom: 0 },
+        }
+      : placement(bounds, width, height, shape);
+    encodeStagedLoop(master, still, outputLocation, box, place);
     rmSync(master, { force: true });
-    console.log(`Rendered ${previewId} at ${box.w} x ${box.h}`);
+    rmSync(still, { force: true });
+    console.log(
+      `Rendered ${previewId} ${shape} (block ${place.w} x ${place.h}, fade ${JSON.stringify(place.fade)})`,
+    );
   }
 
   const orphans = readdirSync(outDir)

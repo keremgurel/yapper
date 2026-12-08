@@ -24,7 +24,7 @@ struct BackgroundRow: View {
             seeAll: { session.openStyleBrowser(on: .category(.backgrounds)) }
         ) {
             ForEach(recipes) { recipe in
-                StyleTabRecipeCard(recipe: recipe, isChosen: false, height: Self.height, widths: 48...150) {
+                StyleTabRecipeCard(recipe: recipe, isChosen: false, height: Self.height, widths: 44...160) {
                     Task { await session.useRecipeAtPlayhead(recipe) }
                 }
             }

@@ -1,8 +1,10 @@
+import { useOnPreviewStage } from "../../runtime/style-runtime";
 /**
  * A soft dark wash from `top` down to the bottom of the frame, so white
  * numbers read over a bright take without a box around them.
  */
 export function LowerScrim({ top }: { top: number }) {
+  if (useOnPreviewStage()) return null;
   return (
     <div
       style={{

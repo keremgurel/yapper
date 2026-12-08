@@ -20,7 +20,7 @@ struct OverlayRow: View {
         }) {
             ForEach(ordered) { recipe in
                 StyleTabRecipeCard(
-                    recipe: recipe, isChosen: false, height: 104, widths: 72...190,
+                    recipe: recipe, isChosen: false, height: 108, widths: 60...200,
                     tip: recipe.isPlaceable ? nil : "Open /\(recipe.slashName) in the recipe browser"
                 ) {
                     if recipe.isPlaceable {

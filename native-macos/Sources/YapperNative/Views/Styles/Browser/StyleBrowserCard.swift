@@ -5,7 +5,16 @@ import SwiftUI
 /// gallery card: the loop, its `/name` as the title, one line on what it is
 /// for, and Select, Copy and a heart along the bottom. A click picks it for
 /// the side preview; a double click uses it.
-struct StyleBrowserCard: View {
+///
+/// Equal when it shows the same look in the same state, so a pick or a
+/// Select redraws the two cards that changed and not the whole grid. The
+/// actions are left out of the comparison: they only ever reach the
+/// browser's current state.
+struct StyleBrowserCard: View, @MainActor Equatable {
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.recipe.id == rhs.recipe.id && lhs.isPicked == rhs.isPicked && lhs.isSelected == rhs.isSelected
+    }
+
     let recipe: StyleRecipe
     let isPicked: Bool
     let isSelected: Bool
@@ -17,14 +26,11 @@ struct StyleBrowserCard: View {
     @ObservedObject private var favorites = RecipeFavorites.shared
     private let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
 
-    /// A framing is shown as the tall frame it is; every other look is the
-    /// thing alone, fitted in a square, so a row of them lines up.
-    private var tileAspect: Double { recipe.previewFillsFrame ? 9.0 / 16.0 : 1 }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             RecipeLoopTile(recipe: recipe)
-                .aspectRatio(tileAspect, contentMode: .fit)
+                .aspectRatio(recipe.previewAspect, contentMode: .fit)
                 .frame(maxWidth: .infinity)
                 .clipped()
             VStack(alignment: .leading, spacing: 6) {
@@ -56,8 +62,7 @@ struct StyleBrowserCard: View {
             if isPicked { shape.inset(by: -4).strokeBorder(Color.studioAccent, lineWidth: 2) }
         }
         .contentShape(shape)
-        .onTapGesture(count: 2) { if recipe.isPlaceable { use() } }
-        .onTapGesture(perform: pick)
+        .onTapGesture { BrowserClick.handle(pick: pick, use: recipe.isPlaceable ? use : nil) }
         .clickableCursor()
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(isPicked ? .isSelected : [])

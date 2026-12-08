@@ -1,143 +1,143 @@
 {
   "captions.blur-slide": {
-    "w": 192,
-    "h": 54
+    "w": 768,
+    "h": 432
   },
   "captions.karaoke": {
-    "w": 198,
-    "h": 52
+    "w": 768,
+    "h": 432
   },
   "cards.before-after": {
-    "w": 360,
-    "h": 224
+    "w": 768,
+    "h": 432
   },
   "cards.card-stack": {
-    "w": 360,
-    "h": 330
+    "w": 768,
+    "h": 432
   },
   "cards.chip-select": {
-    "w": 360,
-    "h": 280
+    "w": 768,
+    "h": 432
   },
   "cards.dial-countdown": {
-    "w": 360,
-    "h": 338
+    "w": 768,
+    "h": 432
   },
   "cards.flip-reveal": {
-    "w": 360,
-    "h": 222
+    "w": 768,
+    "h": 432
   },
   "cards.flyline": {
-    "w": 360,
-    "h": 316
+    "w": 768,
+    "h": 432
   },
   "cards.funnel-merge": {
-    "w": 360,
-    "h": 282
+    "w": 768,
+    "h": 432
   },
   "cards.gauge": {
-    "w": 250,
-    "h": 270
+    "w": 540,
+    "h": 540
   },
   "cards.hub-map": {
-    "w": 360,
-    "h": 292
+    "w": 768,
+    "h": 432
   },
   "cards.live-line": {
-    "w": 360,
-    "h": 284
+    "w": 768,
+    "h": 432
   },
   "cards.orbit-carousel": {
-    "w": 360,
-    "h": 318
+    "w": 768,
+    "h": 432
   },
   "cards.score-slam": {
-    "w": 360,
-    "h": 546
+    "w": 768,
+    "h": 432
   },
   "cards.step-list": {
-    "w": 360,
-    "h": 268
+    "w": 768,
+    "h": 432
   },
   "hooks.beat-words": {
-    "w": 360,
-    "h": 640
+    "w": 432,
+    "h": 768
   },
   "hooks.big-first-word": {
-    "w": 360,
-    "h": 236
+    "w": 768,
+    "h": 432
   },
   "hooks.dictation-pill": {
-    "w": 360,
-    "h": 182
+    "w": 768,
+    "h": 432
   },
   "hooks.flying-words": {
-    "w": 360,
-    "h": 640
+    "w": 432,
+    "h": 768
   },
   "hooks.marker-underline": {
-    "w": 360,
-    "h": 216
+    "w": 768,
+    "h": 432
   },
   "hooks.pill-swap": {
-    "w": 360,
-    "h": 234
+    "w": 768,
+    "h": 432
   },
   "hooks.retype": {
-    "w": 360,
-    "h": 224
+    "w": 768,
+    "h": 432
   },
   "hooks.ring-words": {
-    "w": 360,
-    "h": 210
+    "w": 768,
+    "h": 432
   },
   "hooks.word-roll": {
-    "w": 360,
-    "h": 218
+    "w": 768,
+    "h": 432
   },
   "overlays.blinds": {
-    "w": 360,
-    "h": 640
+    "w": 432,
+    "h": 768
   },
   "overlays.cursor-crowd": {
-    "w": 360,
-    "h": 336
+    "w": 768,
+    "h": 432
   },
   "overlays.cursor-tour": {
-    "w": 360,
-    "h": 640
+    "w": 432,
+    "h": 768
   },
   "overlays.explode-view": {
-    "w": 360,
-    "h": 640
+    "w": 432,
+    "h": 768
   },
   "overlays.gap-dial": {
-    "w": 360,
-    "h": 306
+    "w": 768,
+    "h": 432
   },
   "overlays.gradient-shift": {
-    "w": 360,
-    "h": 640
+    "w": 432,
+    "h": 768
   },
   "overlays.line-carry": {
-    "w": 360,
-    "h": 220
+    "w": 768,
+    "h": 432
   },
   "overlays.space-tour": {
-    "w": 360,
-    "h": 640
+    "w": 432,
+    "h": 768
   },
   "overlays.table-to-cards": {
-    "w": 360,
-    "h": 320
+    "w": 768,
+    "h": 432
   },
   "overlays.toggle-hero": {
-    "w": 360,
-    "h": 284
+    "w": 768,
+    "h": 432
   },
   "overlays.trace-circle": {
-    "w": 122,
-    "h": 160
+    "w": 432,
+    "h": 768
   },
   "template.face-cam": {
     "w": 360,

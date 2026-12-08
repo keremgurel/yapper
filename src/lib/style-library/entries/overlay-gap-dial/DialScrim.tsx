@@ -1,4 +1,5 @@
 "use client";
+import { useOnPreviewStage } from "../../runtime/style-runtime";
 
 import { GROUP } from "./dial-layout";
 
@@ -8,6 +9,7 @@ import { GROUP } from "./dial-layout";
  * edges. No hard panel: the take still shows around it.
  */
 export function DialScrim({ top, opacity }: { top: number; opacity: number }) {
+  if (useOnPreviewStage()) return null;
   const h = GROUP.height + 260;
   const mask =
     "radial-gradient(ellipse 46% 42% at 50% 60%, #000 20%, transparent 100%)";

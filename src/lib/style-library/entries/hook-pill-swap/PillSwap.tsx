@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import type { StyleProps } from "../../format/style-definition";
 import { DesignFrame } from "../../runtime/design-frame";
 import { presence } from "../../runtime/presence";
-import { useStyleClock } from "../../runtime/style-runtime";
+import { useOnPreviewStage, useStyleClock } from "../../runtime/style-runtime";
 import { rgba } from "../../shared/rgba";
 import type { PillSwapContentSpecs } from "./content";
 import { Ghost, GHOST_OPACITY } from "./Ghost";
@@ -33,6 +33,7 @@ export function PillSwap({
   content,
 }: StyleProps<PillSwapOptionSpecs, PillSwapContentSpecs>) {
   const { time, durationS } = useStyleClock();
+  const onStage = useOnPreviewStage();
   const words = useMemo(() => parseWords(content.words), [content.words]);
   const before = content.before.trim();
   const after = content.after.trim();
@@ -53,17 +54,19 @@ export function PillSwap({
 
   return (
     <DesignFrame style={{ opacity: shown }}>
-      <div
-        style={{
-          position: "absolute",
-          left: -120,
-          right: -120,
-          top: cy - 330,
-          height: 660,
-          opacity: arrival.t,
-          background: `radial-gradient(ellipse 50% 50% at 50% 50%, ${rgba("#05070D", 0.52)} 0%, ${rgba("#05070D", 0.26)} 50%, ${rgba("#05070D", 0)} 100%)`,
-        }}
-      />
+      {onStage ? null : (
+        <div
+          style={{
+            position: "absolute",
+            left: -120,
+            right: -120,
+            top: cy - 330,
+            height: 660,
+            opacity: arrival.t,
+            background: `radial-gradient(ellipse 50% 50% at 50% 50%, ${rgba("#05070D", 0.52)} 0%, ${rgba("#05070D", 0.26)} 50%, ${rgba("#05070D", 0)} 100%)`,
+          }}
+        />
+      )}
       <div
         style={{
           position: "absolute",

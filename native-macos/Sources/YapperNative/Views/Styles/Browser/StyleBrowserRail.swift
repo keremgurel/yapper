@@ -4,11 +4,25 @@ import SwiftUI
 /// leaves in each: everything, the hearted ones, then the four categories.
 /// Overlays, the only one with several shelves, lists them under it,
 /// indented. A shelf with nothing on it is left out until something is.
-struct StyleBrowserRail: View {
+///
+/// Equal while the search, category and hearts are the same, so picking or
+/// selecting a look in the grid does not count the library again.
+struct StyleBrowserRail: View, @MainActor Equatable {
     @Binding var selection: RecipeBrowse
-    let counts: [RecipeBrowse: Int]
+    let filter: StyleBrowserFilter
+    let recipes: [StyleRecipe]
+    let favoriteIDs: [String]
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.filter == rhs.filter && lhs.favoriteIDs == rhs.favoriteIDs && lhs.recipes.map(\.id) == rhs.recipes.map(\.id)
+    }
+
+    private var counts: [RecipeBrowse: Int] {
+        filter.counts(in: recipes, favorites: favoriteIDs, backgrounds: GradientCatalog.all)
+    }
 
     var body: some View {
+        let counts = counts
         ScrollView {
             VStack(alignment: .leading, spacing: 4) {
                 Text("CATEGORIES")
@@ -17,16 +31,16 @@ struct StyleBrowserRail: View {
                     .foregroundStyle(Color.studioTextMuted)
                     .padding(.horizontal, 14)
                     .padding(.bottom, 8)
-                row(.all, title: "All looks", glyph: nil)
-                row(.favorites, title: "Favorites", glyph: "heart")
+                row(.all, title: "All looks", glyph: nil, count: counts[.all] ?? 0)
+                row(.favorites, title: "Favorites", glyph: "heart", count: counts[.favorites] ?? 0)
                 Divider().overlay(Color.studioLine).padding(.vertical, 8).padding(.horizontal, 14)
                 ForEach(RecipeCategory.allCases, id: \.self) { category in
-                    row(.category(category), title: category.label, glyph: nil)
+                    row(.category(category), title: category.label, glyph: nil, count: counts[.category(category)] ?? 0)
                     let shelves = category.shelves
                     if shelves.count > 1 {
                         ForEach(shelves, id: \.self) { shelf in
                             if (counts[.shelf(shelf)] ?? 0) > 0 || selection == .shelf(shelf) {
-                                row(.shelf(shelf), title: shelf.label, glyph: nil, indent: true)
+                                row(.shelf(shelf), title: shelf.label, glyph: nil, count: counts[.shelf(shelf)] ?? 0, indent: true)
                             }
                         }
                     }
@@ -38,9 +52,8 @@ struct StyleBrowserRail: View {
         .frame(width: 284, alignment: .topLeading)
     }
 
-    private func row(_ browse: RecipeBrowse, title: String, glyph: String?, indent: Bool = false) -> some View {
+    private func row(_ browse: RecipeBrowse, title: String, glyph: String?, count: Int, indent: Bool = false) -> some View {
         let isChosen = selection == browse
-        let count = counts[browse] ?? 0
         return Button { selection = browse } label: {
             HStack(spacing: 8) {
                 if let glyph {

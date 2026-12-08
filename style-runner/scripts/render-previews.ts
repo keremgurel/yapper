@@ -30,6 +30,8 @@ for (const composition of await getCompositions(serveUrl)) {
     posterS: number;
   };
   if (only.size > 0 && !only.has(previewId)) continue;
+  // The gallery loops' backdrop, drawn by render-loops, not a preview.
+  if (previewId === "preview-stage") continue;
 
   const base = path.join(outDir, previewId);
   await renderStill({
