@@ -1,3 +1,4 @@
+import { useOnPreviewStage } from "../../runtime/style-runtime";
 /**
  * A soft dark pool behind the title so white type reads over a bright take.
  * It has no edge: a radial fade that is gone well before the face.
@@ -11,6 +12,7 @@ export function TitleScrim({
   height: number;
   strength: number;
 }) {
+  if (useOnPreviewStage()) return null;
   const h = height + 360;
   return (
     <div

@@ -13,6 +13,7 @@ import {
   SAMPLE_SCREEN_TALL,
   SampleScreen,
 } from "./SampleScreen";
+import { PreviewStage } from "./PreviewStage";
 import { StylePreview } from "./StylePreview";
 import { TemplatePreview } from "./TemplatePreview";
 import { zodFromSpecs } from "./zod-from-specs";
@@ -51,6 +52,19 @@ export const Root: React.FC = () => (
       durationInFrames={SAMPLE_SCREEN_TALL.frames}
       defaultProps={{ previewId: "sample-screen-tall", posterS: 0, tall: true }}
     />
+    <Composition
+      id="preview-stage"
+      component={PreviewStage}
+      width={768}
+      height={432}
+      fps={FPS}
+      durationInFrames={1}
+      defaultProps={{
+        previewId: "preview-stage",
+        posterS: 0,
+        light: "255, 150, 70",
+      }}
+    />
     {TEMPLATES.map((template) => (
       <Composition
         key={template.id}
@@ -86,6 +100,7 @@ export const Root: React.FC = () => (
           styleId: z.string(),
           options: zodFromSpecs(style.options),
           content: z.record(z.string(), z.any()),
+          surface: z.enum(["presenter", "none"]).optional(),
         })}
         defaultProps={{
           previewId: style.id,

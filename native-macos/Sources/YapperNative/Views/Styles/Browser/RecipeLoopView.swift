@@ -5,7 +5,8 @@ import SwiftUI
 /// A recipe's bundled loop, silent and repeating for as long as it is on
 /// screen: what makes every card in the browser alive at once, the way a
 /// shot gallery plays every sample. Leaving the screen stops it, so a long
-/// scroll does not keep dozens of players running.
+/// scroll does not keep dozens of players running. Every loop is opaque and
+/// drawn at its own shape, so it fills the tile it is given.
 struct RecipeLoopView: NSViewRepresentable {
     let url: URL
 
@@ -34,6 +35,9 @@ struct RecipeLoopView: NSViewRepresentable {
             wantsLayer = true
             playerLayer.player = player
             playerLayer.videoGravity = .resizeAspectFill
+            // Clear until the first frame, so the tile's own colour shows
+            // instead of a black box.
+            playerLayer.backgroundColor = .clear
             layer?.addSublayer(playerLayer)
             player.isMuted = true
             player.preventsDisplaySleepDuringVideoPlayback = false

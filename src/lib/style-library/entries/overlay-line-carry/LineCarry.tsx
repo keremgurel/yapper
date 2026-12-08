@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import type { StyleProps } from "../../format/style-definition";
 import { DesignFrame } from "../../runtime/design-frame";
 import { presence } from "../../runtime/presence";
-import { useStyleClock } from "../../runtime/style-runtime";
+import { useOnPreviewStage, useStyleClock } from "../../runtime/style-runtime";
 import { CarryLine } from "./CarryLine";
 import {
   FPS,
@@ -36,6 +36,7 @@ export function LineCarry({
   content,
 }: StyleProps<LineCarryOptionSpecs, LineCarryContentSpecs>) {
   const { time, durationS } = useStyleClock();
+  const onStage = useOnPreviewStage();
   const shown = presence(time, durationS, ENTER_S, EXIT_S);
   if (shown <= 0) return null;
 
@@ -54,13 +55,15 @@ export function LineCarry({
 
   return (
     <DesignFrame style={{ opacity: shown }}>
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: `linear-gradient(180deg, rgba(0,0,0,0) ${lineY - 600}px, rgba(0,0,0,0.5) ${lineY - 420}px, rgba(0,0,0,0.3) ${lineY - 120}px, rgba(0,0,0,0) ${lineY + 110}px)`,
-        }}
-      />
+      {onStage ? null : (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: `linear-gradient(180deg, rgba(0,0,0,0) ${lineY - 600}px, rgba(0,0,0,0.5) ${lineY - 420}px, rgba(0,0,0,0.3) ${lineY - 120}px, rgba(0,0,0,0) ${lineY + 110}px)`,
+          }}
+        />
+      )}
       <SpeedBlur speed={cameraSpeed(f)}>
         <div style={world}>
           <ProgressCard

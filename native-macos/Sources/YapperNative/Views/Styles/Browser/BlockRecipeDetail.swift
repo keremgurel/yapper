@@ -13,15 +13,12 @@ struct BlockRecipeDetail: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                ZStack {
-                    Color.black
-                    if let url = recipe.loopURL { RecipeLoopView(url: url).id(url) }
-                }
-                .aspectRatio(9.0 / 16.0, contentMode: .fit)
-                // Short enough that the buttons stay in view on a laptop.
-                .frame(maxWidth: .infinity, maxHeight: 460)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .overlay(alignment: .topTrailing) { RecipeHeartButton(id: recipe.id, size: 34).padding(10) }
+                RecipeLoopTile(recipe: recipe)
+                    .aspectRatio(recipe.previewAspect, contentMode: .fit)
+                    // Short enough that the buttons stay in view on a laptop.
+                    .frame(maxWidth: .infinity, maxHeight: 460)
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .overlay(alignment: .topTrailing) { RecipeHeartButton(id: recipe.id, size: 34).padding(10) }
 
                 VStack(alignment: .leading, spacing: 6) {
                     Text(recipe.shelf.label.uppercased())

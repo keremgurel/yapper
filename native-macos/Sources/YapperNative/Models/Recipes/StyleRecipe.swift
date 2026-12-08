@@ -58,9 +58,21 @@ struct StyleRecipe: Identifiable, Equatable, Sendable {
     /// The short silent loop the style runner renders on the stand-in
     /// presenter (`style-runner/scripts/render-loops.ts`).
     var loopURL: URL? {
-        let name = plan != nil ? "template.\(id)" : id
-        return AppResources.url(forResource: name, withExtension: "mp4", subdirectory: "StyleLoops")
+        AppResources.url(forResource: loopName, withExtension: "mp4", subdirectory: "StyleLoops")
     }
+
+    /// Width over height of the loop. A framing plays the whole 9:16 frame
+    /// with the stand-in presenter; anything else plays only what it draws,
+    /// cropped to its own shape.
+    var previewAspect: Double {
+        RecipeLoopManifest.bundled.aspect(of: loopName) ?? 9.0 / 16.0
+    }
+
+    /// True when the loop is the presenter's whole frame and fills its card;
+    /// otherwise it is the look alone on a plain surface and is fitted.
+    var previewFillsFrame: Bool { plan != nil }
+
+    private var loopName: String { plan != nil ? "template.\(id)" : id }
 
     /// Every look in browsing order: layouts, then animated recipes.
     static func all(

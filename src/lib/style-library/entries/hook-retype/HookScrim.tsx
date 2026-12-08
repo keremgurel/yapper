@@ -1,3 +1,4 @@
+import { useOnPreviewStage } from "../../runtime/style-runtime";
 /**
  * A soft dark pool behind the line so it reads over a bright take. It has no
  * edge: a radial fade that is gone well before the face.
@@ -11,6 +12,7 @@ export function HookScrim({
   height: number;
   strength: number;
 }) {
+  if (useOnPreviewStage()) return null;
   const h = height + 380;
   return (
     <div

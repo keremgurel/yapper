@@ -1,3 +1,4 @@
+import { useOnPreviewStage } from "../../runtime/style-runtime";
 /**
  * A soft dark pool behind the hook so white type reads over a bright take.
  * It has no edge and fades out before the face.
@@ -11,6 +12,7 @@ export function HookScrim({
   height: number;
   strength: number;
 }) {
+  if (useOnPreviewStage()) return null;
   const h = height + 420;
   return (
     <div

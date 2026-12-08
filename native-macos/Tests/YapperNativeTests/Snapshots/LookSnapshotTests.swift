@@ -54,13 +54,24 @@ struct LookSnapshotTests {
                 to: folder.appending(path: "browser-\(dark ? "dark" : "light").png")
             )
         }
-        // A look with switches, so the corner tiles and the segmented
-        // backdrop show.
+        // A framing picked, so its side preview shows.
         try await ViewSnapshot.write(
             StyleBrowser(session: session, openOn: "face-cam"),
             size: CGSize(width: 1388, height: 780),
             dark: true,
             to: folder.appending(path: "browser-face-cam.png")
         )
+        // Each category the Styles tab's "See all" opens on.
+        for category in RecipeCategory.allCases {
+            for dark in [true, false] {
+                await MainActor.run { session.styleBrowserStart = StyleBrowserStart(browse: .category(category)) }
+                try await ViewSnapshot.write(
+                    StyleBrowser(session: session),
+                    size: CGSize(width: 1388, height: 780),
+                    dark: dark,
+                    to: folder.appending(path: "browser-\(category.rawValue)-\(dark ? "dark" : "light").png")
+                )
+            }
+        }
     }
 }

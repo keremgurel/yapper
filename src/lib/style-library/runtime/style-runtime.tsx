@@ -44,6 +44,12 @@ export interface StyleMedia {
 export interface StyleRuntime {
   clock: StyleClock;
   media: StyleMedia;
+  /**
+   * True when the block is drawn alone for a gallery preview, on a backdrop
+   * instead of a take. Shades that only exist to make words read over
+   * bright footage leave themselves out there.
+   */
+  stage?: boolean;
 }
 
 const StyleRuntimeContext = createContext<StyleRuntime | null>(null);
@@ -61,3 +67,7 @@ function useStyleRuntime(): StyleRuntime {
 export const useStyleClock = (): StyleClock => useStyleRuntime().clock;
 
 export const useStyleMedia = (): StyleMedia => useStyleRuntime().media;
+
+/** True on a gallery preview's backdrop, where there is no footage to shade. */
+export const useOnPreviewStage = (): boolean =>
+  useStyleRuntime().stage === true;

@@ -1,23 +1,26 @@
 import SwiftUI
 
 /// Every look Yapper can make, over the whole editor, laid out like a shot
-/// gallery: categories on the left, a header with search, and a grid where
-/// every look plays at once. Looks are selected and copied as `/names` for
-/// Chirpy, hearted, or opened large to use one straight away. Changing a look
-/// is a sentence to Chirpy, never a control here.
+/// gallery: categories on the left, a header with search, a grid where every
+/// look plays at once, and the picked look large on the right. A click picks
+/// a look for that side preview, a double click or Use puts it on, and looks
+/// can be selected and copied as `/names` for Chirpy or hearted. Changing a
+/// look is a sentence to Chirpy, never a control here.
 struct StyleBrowser: View {
     @ObservedObject var session: EditorSession
-    /// The look to open large when the browser appears. For snapshots.
+    /// The look to have picked when the browser appears. For snapshots.
     var openOn: String?
     @State private var filter = StyleBrowserFilter()
+    @State private var pickedID: String?
     @State private var selected: [String] = []
-    @State private var expandedID: String?
-    @StateObject private var expandedPreview = StylePreviewPlayer()
+    @StateObject private var pickedPreview = StylePreviewPlayer()
     @ObservedObject private var favorites = RecipeFavorites.shared
 
     private let recipes = StyleRecipe.all()
     private var shown: [StyleRecipe] { filter.apply(to: recipes, favorites: favorites.ids) }
-    private var expanded: StyleRecipe? { recipes.first { $0.id == expandedID } }
+    private var shownBackgrounds: [GradientBackground] { filter.apply(to: GradientCatalog.all) }
+    private var shownIDs: [String] { shown.map(\.id) + shownBackgrounds.map(StyleBrowserPick.backgroundID) }
+    private var picked: StyleBrowserPick? { StyleBrowserPick.resolve(pickedID, recipes: recipes) }
 
     /// Where a layout would go, worked out once when the browser opens: the
     /// playhead does not move while it is up.
@@ -27,19 +30,31 @@ struct StyleBrowser: View {
         opened ?? StyleOffer(at: nil, until: nil, start: 0, end: session.duration, templateIDs: [])
     }
 
+    private var backgroundAspect: Double {
+        min(16.0 / 9.0, max(9.0 / 16.0, session.project.resolvedAspectRatio))
+    }
+
     var body: some View {
         ZStack(alignment: .bottom) {
             HStack(spacing: 0) {
-                StyleBrowserRail(selection: $filter.selection, counts: filter.counts(in: recipes, favorites: favorites.ids))
+                StyleBrowserRail(
+                    selection: $filter.selection, filter: filter, recipes: recipes, favoriteIDs: favorites.ids
+                )
+                .equatable()
                 Rectangle().fill(Color.studioLine).frame(width: 1)
                 StyleBrowserGrid(
-                    recipes: shown, selected: Set(selected), selection: filter.selection, query: filter.query,
-                    clearSearch: { filter.query = "" }, toggleSelect: toggleSelect, expand: { expandedID = $0 }
+                    recipes: shown, backgrounds: shownBackgrounds, backgroundAspect: backgroundAspect,
+                    pickedID: pickedID, selected: Set(selected), selection: filter.selection, query: filter.query,
+                    clearSearch: { filter.query = "" }, pick: { pickedID = $0 }, use: use, toggleSelect: toggleSelect
                 ) {
                     StyleBrowserHeader(query: $filter.query, lookCount: recipes.count,
                                        favoriteCount: favorites.ids.count, close: close)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                if let picked {
+                    Rectangle().fill(Color.studioLine).frame(width: 1)
+                    detail(picked)
+                }
             }
             if !selected.isEmpty {
                 RecipeSelectionBar(
@@ -51,20 +66,32 @@ struct StyleBrowser: View {
                 .padding(.bottom, 28)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
-            if let expanded {
-                RecipeExpandedView(close: { expandedID = nil }) { detail(expanded) }
-            }
         }
         .animation(.easeOut(duration: 0.16), value: selected.isEmpty)
-        .animation(.easeOut(duration: 0.16), value: expandedID)
         .background(Color.editorBackground)
         .contentShape(Rectangle())
-        .onAppear {
-            session.pausePlayback()
-            opened = session.styleOfferAtPlayhead(templateIDs: StyleTemplateCatalog.bundled.templates.map(\.id))
-            expandedID = openOn
+        .onAppear(perform: start)
+        .onDisappear { pickedPreview.stop() }
+        // A search or category that hides the picked look moves the preview
+        // to the first look left, so it never shows something not in the grid.
+        .onChange(of: filter) { _, _ in
+            if let pickedID, shownIDs.contains(pickedID) { return }
+            pickedID = shownIDs.first
         }
-        .onDisappear { expandedPreview.stop() }
+    }
+
+    private func start() {
+        session.pausePlayback()
+        opened = session.styleOfferAtPlayhead(templateIDs: StyleTemplateCatalog.bundled.templates.map(\.id))
+        let request = session.styleBrowserStart
+        session.styleBrowserStart = nil
+        if let browse = request?.browse { filter.selection = browse }
+        // Open on what was asked for, else the look already on screen, so
+        // the first thing seen is where the creator is now.
+        let wanted = [request?.pick, openOn, session.focusedLayoutSpan?.templateID]
+            .compactMap { $0 }
+            .first { shownIDs.contains($0) }
+        pickedID = wanted ?? shownIDs.first
     }
 
     /// Selected looks in the order they were picked, so "/a /b" reads the way
@@ -78,18 +105,30 @@ struct StyleBrowser: View {
     }
 
     @ViewBuilder
-    private func detail(_ recipe: StyleRecipe) -> some View {
-        switch recipe.kind {
-        case let .layout(plan):
-            StyleBrowserDetail(
-                session: session, plan: plan, offer: offer, preview: expandedPreview,
-                settings: settingsOnScreen(for: plan),
-                use: { use(recipe) },
-                mention: { mention([recipe]) }
-            )
-        case let .block(block):
-            BlockRecipeDetail(recipe: recipe, block: block, use: { use(recipe) }, mention: { mention([recipe]) })
+    private func detail(_ pick: StyleBrowserPick) -> some View {
+        switch pick {
+        case let .recipe(recipe):
+            switch recipe.kind {
+            case let .layout(plan):
+                StyleBrowserDetail(
+                    session: session, plan: plan, offer: offer, preview: pickedPreview,
+                    settings: settingsOnScreen(for: plan),
+                    use: usePicked,
+                    mention: { mention([recipe]) }
+                )
+            case let .block(block):
+                BlockRecipeDetail(recipe: recipe, block: block, use: usePicked, mention: { mention([recipe]) })
+            }
+        case let .background(background):
+            BackgroundDetail(session: session, background: background, use: usePicked)
         }
+    }
+
+    /// The picked look as it is at the press, not at the draw the button came
+    /// from: Return reaches the button through a shortcut SwiftUI keeps from
+    /// an earlier draw, and that one would use the look picked before.
+    private func usePicked() {
+        if let pickedID { use(pickedID) }
     }
 
     /// The look on screen keeps the switches Chirpy put it on with; any other
@@ -100,19 +139,15 @@ struct StyleBrowser: View {
         return plan.defaultSettings.merging(settings) { _, kept in kept }
     }
 
-    private func use(_ recipe: StyleRecipe) {
-        guard recipe.isPlaceable else { return }
+    private func use(_ id: String) {
+        guard let pick = StyleBrowserPick.resolve(id, recipes: recipes) else { return }
         Task {
-            switch recipe.kind {
-            case .layout:
-                await session.applyStyleAtPlayhead(recipe.id)
-            case .block:
-                // As it comes, at the playhead, with the sample words; the
-                // creator changes the words by saying so in Chirpy.
-                let placed = await session.performAppAction(StyleBlockPlaceInput(
-                    styleID: recipe.id, at: .playhead, until: nil, content: nil, options: nil
-                ))
-                if placed.status != .applied { session.setStatus(placed.message) }
+            switch pick {
+            case let .recipe(recipe):
+                guard recipe.isPlaceable else { return }
+                await session.useRecipeAtPlayhead(recipe)
+            case let .background(background):
+                await session.addBackgroundClip(background)
             }
             close()
         }
