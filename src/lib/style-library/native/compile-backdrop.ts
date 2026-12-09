@@ -7,7 +7,8 @@ export interface CompiledBackdrop {
 
 /**
  * The shared backdrop options in the terms of `editor.project.setBackdrop`.
- * The dotted grid is the editor's Grid preset on the backdrop colour; a flat
+ * The lit stage is the editor's navy glow preset, the dotted grid its Grid
+ * preset on the backdrop colour; a flat
  * colour is the project's colour. The blurred take and the creator's own image
  * or video have no backdrop of that kind in the editor yet.
  */
@@ -17,6 +18,8 @@ export function compileBackdrop(
   if (!options) return { backdrop: null, unsupported: [] };
   const color = String(options.backdropColor ?? "#0A0A0A").toUpperCase();
   switch (options.backdrop) {
+    case "glow":
+      return { backdrop: { preset: "navyGlow" }, unsupported: [] };
     case "dots":
       return {
         backdrop: { preset: "shapeGrid", presetColors: [color] },

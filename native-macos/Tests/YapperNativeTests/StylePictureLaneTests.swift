@@ -195,7 +195,8 @@ struct StylePictureLaneTests {
         #expect(cam.take.frame.x > 0.5 && cam.take.frame.y > 0.5 && cam.take.cornerRadius > 0)
         #expect(cam.layers.count == 1 && cam.layers[0].isBehindTake)
         #expect(cam.layers[0].box.frame == OverlayBox(x: 0, y: 0, width: 1, height: 1))
-        #expect(cam.background?.kind == .grid)
+        // Empty, the clip box sits on a lit stage, not a flat grid.
+        #expect(cam.background?.kind == .gradient && cam.background?.gradient?.id == "midnight")
         // The look brings its own background and leaves the project's alone.
         #expect(session.project.backdropPreset == projectBackdrop)
         let screen = try #require(session.project.overlay(of: cam.layers[0]))
@@ -215,7 +216,7 @@ struct StylePictureLaneTests {
 
         let two = try await style("two-up", from: 4, to: 6, holding: nil, in: session)
         #expect(two.layers.count == 2)
-        #expect(session.project.styleBlockParts(of: two).map(\.title) == ["You", "Add clip", "Add clip", "Grid"])
+        #expect(session.project.styleBlockParts(of: two).map(\.title) == ["You", "Add clip", "Add clip", "Midnight"])
 
         let top = try await style("you-on-top", from: 4, to: 6, holding: nil, in: session)
         #expect(top.take.frame.y == 0 && abs(top.take.frame.height - 0.5) < 0.001)

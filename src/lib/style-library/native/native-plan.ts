@@ -72,7 +72,9 @@ export interface NativeLayoutLayer extends NativeLayoutBox {
 export type NativeSpanBackground =
   | { kind: "blurredTake" }
   | { kind: "grid"; color: string }
-  | { kind: "color"; color: string };
+  | { kind: "color"; color: string }
+  /** A gradient from the editor's background library, by id. */
+  | { kind: "gradient"; gradientID: string };
 
 /**
  * Where the camera goes. `fullFrame` leaves it as every project has it today.
@@ -115,7 +117,7 @@ export type NativeLayout =
 /** The `editor.project.setBackdrop` input. */
 export interface NativeBackdrop {
   color?: string;
-  preset?: "shapeGrid";
+  preset?: "shapeGrid" | "navyGlow";
   presetColors?: string[];
 }
 

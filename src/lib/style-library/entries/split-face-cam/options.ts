@@ -7,7 +7,7 @@ import { backdropOptions } from "../../shared/backdrop/backdrop-options";
  * off an approved reference yet.
  */
 export const faceCamOptions = {
-  ...backdropOptions("dots"),
+  ...backdropOptions("glow"),
   corner: enumOption({
     label: "Corner",
     help: "Which corner of the frame the speaker sits in.",

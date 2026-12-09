@@ -32,15 +32,19 @@ import { useOneReact } from "../webpack-override.ts";
 // by preview id, so the gallery can size each card before the video loads.
 //
 //   node scripts/render-loops.ts [id ...]   e.g. cards.list-reveal template.half-and-half
+//   STYLE_LOOPS_OUT=/tmp/draft node scripts/render-loops.ts hooks.blur-focus
 
 const root = path.resolve(
   path.dirname(new URL(import.meta.url).pathname),
   "..",
 );
-const outDir = path.resolve(
-  root,
-  "../native-macos/Sources/YapperNative/Resources/StyleLoops",
-);
+/** STYLE_LOOPS_OUT renders somewhere else, for a draft look under review. */
+const outDir = process.env.STYLE_LOOPS_OUT
+  ? path.resolve(process.env.STYLE_LOOPS_OUT)
+  : path.resolve(
+      root,
+      "../native-macos/Sources/YapperNative/Resources/StyleLoops",
+    );
 const only = new Set(process.argv.slice(2));
 /** Templates: a third of 1080 x 1920. */
 const TEMPLATE_SCALE = 1 / 3;
@@ -68,7 +72,11 @@ const PLACE_CENTRED = new Set<string>([]);
  * ring) would otherwise leave the look small in a mostly empty tile. The
  * burst runs out to the tile's edges.
  */
-const FRAME_REST = new Set(["cards.score-slam", "overlays.toggle-hero"]);
+const FRAME_REST = new Set([
+  "cards.score-slam",
+  "overlays.toggle-hero",
+  "overlays.prompt-send",
+]);
 
 /** The loop shapes, in pixels. */
 const SHAPES = {

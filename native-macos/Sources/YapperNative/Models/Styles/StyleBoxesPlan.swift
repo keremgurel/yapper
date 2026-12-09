@@ -57,10 +57,13 @@ struct StyleSpanBackgroundPlan: Decodable, Equatable, Sendable {
         case blurredTake
         case grid
         case color
+        /// A gradient from the background library, by id.
+        case gradient
     }
 
     let kind: Kind
     let color: String?
+    let gradientID: String?
 
     var background: LayoutSpanBackground {
         let tint = color.flatMap(StudioColor.init(hex:))
@@ -68,6 +71,9 @@ struct StyleSpanBackgroundPlan: Decodable, Equatable, Sendable {
         case .blurredTake: return .blurredTake
         case .grid: return LayoutSpanBackground(kind: .grid, color: tint)
         case .color: return tint.map(LayoutSpanBackground.flat) ?? .grid
+        case .gradient:
+            guard let gradient = gradientID.flatMap(GradientCatalog.background(id:)) else { return .grid }
+            return .gradient(gradient)
         }
     }
 }

@@ -1,5 +1,5 @@
 import { defineStyle, type StyleProps } from "../../format/style-definition";
-import { SAMPLE_CLIP, SAMPLE_TAKE } from "../../samples/sample-take";
+import { SAMPLE_CLIP_NARROW, SAMPLE_TAKE } from "../../samples/sample-take";
 import { BoxesLayout } from "../../shared/boxes/BoxesLayout";
 import { interFont } from "../../shared/ink";
 import { takeContent, type TakeContentSpecs } from "../../shared/take-content";
@@ -55,7 +55,7 @@ export const splitSideBySide = defineStyle({
     posterS: 2,
     content: { take: SAMPLE_TAKE },
     slots: {
-      side: { styleId: "overlays.media", content: { src: SAMPLE_CLIP } },
+      side: { styleId: "overlays.media", content: { src: SAMPLE_CLIP_NARROW } },
     },
   },
   Component: SplitSideBySide,

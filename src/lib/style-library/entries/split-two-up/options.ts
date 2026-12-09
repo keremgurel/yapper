@@ -7,7 +7,7 @@ import { backdropOptions } from "../../shared/backdrop/backdrop-options";
  * an approved reference yet.
  */
 export const twoUpOptions = {
-  ...backdropOptions("dots"),
+  ...backdropOptions("glow"),
   splitAt: numberOption({
     label: "Where the camera starts",
     help: "960 is the middle of the frame. Lower numbers give the camera more room.",
