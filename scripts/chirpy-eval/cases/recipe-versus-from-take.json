@@ -1,0 +1,46 @@
+{
+  "id": "recipe-versus-from-take",
+  "from": "ChirpyPickAcceptanceTests on the stand-in split screen take, 2026-12-09",
+  "tags": ["recipes"],
+  "catalog": "current",
+  "base": "picked-overlays",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /versus when I say “Consistency beats perfection” (0:06)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "args": [
+      {
+        "pointer": "/content",
+        "some": {
+          "allOf": [
+            { "pointer": "/field", "equals": "leftTitle" },
+            { "pointer": "/value", "matches": "consistency", "flags": "i" }
+          ]
+        },
+        "note": "the sides are the creator's own, not the preview's"
+      },
+      {
+        "pointer": "/content",
+        "some": {
+          "allOf": [
+            { "pointer": "/field", "equals": "winner" },
+            { "pointer": "/value", "equals": "left" }
+          ]
+        }
+      },
+      {
+        "pointer": "/content",
+        "every": {
+          "pointer": "/value",
+          "matches": "^(?![\\s\\S]*(index funds|stock picking|forget it|research a week))",
+          "flags": "i"
+        },
+        "note": "nothing from the preview's sample or the field help"
+      }
+    ]
+  }
+}

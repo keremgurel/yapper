@@ -207,6 +207,47 @@ struct HostedBlockTests {
         #expect(stack.fields?.map(\.id) == ["cards", "title"])
         #expect(stack.switches.map(\.id) == ["surface", "pick"])
         #expect(context.last?.action == "editor.styles.apply")
+
+        // A field that takes one of a few values says which, so Chirpy writes
+        // "left" for the winner rather than the winning side's title.
+        let versus = try #require(RecipeContext.named(in: ["/versus"], catalog: StyleTemplateCatalog.bundled).first)
+        #expect(versus.fields?.first { $0.id == "winner" }?.choices == ["left", "right", "none"])
+        #expect(versus.fields?.first { $0.id == "leftTitle" }?.choices == nil)
+    }
+
+    /// A block placed with no end stays up for the creator's whole sentence,
+    /// not for the length of its demo loop, and never stops before its own
+    /// motion has played out.
+    @Test func aBlockWithNoEndCoversTheSentenceItStartsIn() async throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: "hosted-blocks-\(UUID())")
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let takeURL = root.appending(path: "take.mov")
+        try await SyntheticVideo.write(color: NSColor.green.cgColor, size: CGSize(width: 360, height: 640), seconds: 10, to: takeURL)
+        let take = try await MediaProbe.inspect(url: takeURL)
+        // "Index funds win" runs from 0.1 s to 7.4 s; "Short." is the next sentence.
+        let long = ["Index", "funds", "beat", "picking", "stocks", "for", "almost", "everyone", "who", "has", "a", "job", "win."]
+        var words = long.enumerated().map { index, text in
+            TranscriptWord(mediaID: take.id, text: text, start: 0.1 + Double(index) * 0.55, end: 0.5 + Double(index) * 0.55)
+        }
+        words.append(TranscriptWord(mediaID: take.id, text: "Short.", start: 8, end: 8.4))
+        let project = EditorProject(media: [take], clips: [TimelineClip(mediaID: take.id, sourceStart: 0, sourceEnd: 10)],
+                                    transcript: words, aspectRatio: .source)
+        HostedBlockRenderCache.directory = root.appending(path: "cache", directoryHint: .isDirectory)
+        let session = await session(project, root: root)
+
+        let content = [field("leftTitle", "Index funds"), field("rightTitle", "Stock picking")]
+        let result = try await run(StyleBlockPlaceInput(styleID: "versus", at: phrase("Index"), until: nil,
+                                                        content: content, options: nil), in: session)
+        #expect(result.status == .applied, "\(result.message)")
+        let (overlay, _) = try blockMedia(session)
+        #expect(abs(overlay.timelineStart + overlay.duration - 7.1) < 0.01, "to the end of the sentence, past its 4.5 s loop")
+
+        // On a short sentence it keeps its own length.
+        _ = try await run(StyleBlockPlaceInput(styleID: "versus", at: phrase("Short"), until: nil,
+                                               content: content, options: nil), in: session)
+        let (short, _) = try blockMedia(session)
+        #expect(abs(short.duration - 2) < 0.01, "4.5 s cut only by the end of the video")
     }
 
     @Test func theHostDrawsOnATransparentPage() async throws {
