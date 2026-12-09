@@ -1508,6 +1508,680 @@
           "kind": "boolean"
         }
       ]
+    },
+    {
+      "id": "hooks.blur-focus",
+      "version": 1,
+      "name": "Blur focus",
+      "summary": "For a calm, cinematic opening line: the first word fills the screen out of focus and pulls back sharp, then each word after it racks into focus in place above your face.",
+      "shelf": "hooks",
+      "content": [
+        {
+          "id": "hook",
+          "label": "Hook line",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "kind": "color"
+        },
+        {
+          "id": "accent",
+          "label": "Last word colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "hooks.letter-close",
+      "version": 1,
+      "name": "Letter close",
+      "summary": "For introducing something by name: one heavy word arrives with its letters spread wide and soft, the gaps spring shut as it sharpens, and a short line fades up under it.",
+      "shelf": "hooks",
+      "content": [
+        {
+          "id": "word",
+          "label": "Word",
+          "kind": "text"
+        },
+        {
+          "id": "subline",
+          "label": "Sub line",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "textColor",
+          "label": "Word colour",
+          "kind": "color"
+        },
+        {
+          "id": "accent",
+          "label": "Sub line colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "hooks.outline-fill",
+      "version": 1,
+      "name": "Outline fill",
+      "summary": "For a hook built on one key word: the word draws on as a thin outline above your face, then colour floods up into its letters like a glass filling, with the rest of the line in white below.",
+      "shelf": "hooks",
+      "content": [
+        {
+          "id": "word",
+          "label": "Big word",
+          "kind": "text"
+        },
+        {
+          "id": "rest",
+          "label": "Rest of the line",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "accent",
+          "label": "Fill colour",
+          "kind": "color"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "hooks.word-mask",
+      "version": 1,
+      "name": "Word mask",
+      "summary": "For one word you want to glow: a huge heavy word above your face becomes a window onto a slowly moving bright gradient, settling from a little too big, with a smaller line set under it.",
+      "shelf": "hooks",
+      "content": [
+        {
+          "id": "word",
+          "label": "Big word",
+          "kind": "text"
+        },
+        {
+          "id": "line",
+          "label": "Line under it",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "from",
+          "label": "Gradient colour one",
+          "kind": "color"
+        },
+        {
+          "id": "to",
+          "label": "Gradient colour two",
+          "kind": "color"
+        },
+        {
+          "id": "textColor",
+          "label": "Line colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "hooks.weight-pump",
+      "version": 1,
+      "name": "Weight pump",
+      "summary": "For a line you say with emphasis: the hook sets above your face and its key word pumps from thin to black on three beats, swelling a little each time, then holds heavy.",
+      "shelf": "hooks",
+      "content": [
+        {
+          "id": "hook",
+          "label": "Hook line",
+          "kind": "text"
+        },
+        {
+          "id": "word",
+          "label": "Pumped word",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "kind": "color"
+        },
+        {
+          "id": "accent",
+          "label": "Pumped word colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "hooks.glitch-swap",
+      "version": 1,
+      "name": "Glitch swap",
+      "summary": "For a hook with a twist ending, like This changed my sleep, focus, income: the last word glitches through a few options with colour split and torn bands, then snaps clean onto the real one.",
+      "shelf": "hooks",
+      "content": [
+        {
+          "id": "lead",
+          "label": "Lead",
+          "kind": "text"
+        },
+        {
+          "id": "words",
+          "label": "Words",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "kind": "color"
+        },
+        {
+          "id": "accent",
+          "label": "Final word colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "hooks.wordmark",
+      "version": 1,
+      "name": "Wordmark",
+      "summary": "For a show or series intro: the name builds as a lockup, a heavy first word landing with a small spring and a light second word typing on in your accent colour, with a tagline under it.",
+      "shelf": "hooks",
+      "content": [
+        {
+          "id": "first",
+          "label": "First word",
+          "kind": "text"
+        },
+        {
+          "id": "second",
+          "label": "Second word",
+          "kind": "text"
+        },
+        {
+          "id": "tagline",
+          "label": "Tagline",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "textColor",
+          "label": "Name colour",
+          "kind": "color"
+        },
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "kind": "color"
+        },
+        {
+          "id": "plate",
+          "label": "Light plate",
+          "kind": "boolean"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "overlays.sheen-sweep",
+      "version": 1,
+      "name": "Sheen sweep",
+      "summary": "For the one claim you want remembered, like Free on every Pro plan: it lands on a smoked glass plate with one word in an accent chip, then a light sweeps across the glass twice and lights the words as it passes.",
+      "shelf": "emphasis",
+      "content": [
+        {
+          "id": "line",
+          "label": "Claim",
+          "kind": "text"
+        },
+        {
+          "id": "chip",
+          "label": "Chip word",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "kind": "color"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "overlays.scan-bracket",
+      "version": 1,
+      "name": "Scan bracket",
+      "summary": "For the short phrase or number that is the point of the clip, like 3x more reach: four corner brackets fly in and snap shut around it, a scan line passes once and brings it into focus, then a small tag pops at the corner.",
+      "shelf": "emphasis",
+      "content": [
+        {
+          "id": "focus",
+          "label": "Phrase or number",
+          "kind": "text"
+        },
+        {
+          "id": "tag",
+          "label": "Tag",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "kind": "color"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "overlays.tag-pill",
+      "version": 1,
+      "name": "Tag to pill",
+      "summary": "For naming what the video is about, like #deepwork: the tag types out as plain text and turns into a solid chip with a bounce, then up to two more topic chips deal in beside it.",
+      "shelf": "emphasis",
+      "content": [
+        {
+          "id": "tags",
+          "label": "Tags",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.versus",
+      "version": 1,
+      "name": "Versus",
+      "summary": "For comparing two options, like index funds vs stock picking: two cards slam in from the sides and collide under a vs badge, then the winner lights up with a check while the other dims.",
+      "shelf": "cards",
+      "content": [
+        {
+          "id": "leftTitle",
+          "label": "Left title",
+          "kind": "text"
+        },
+        {
+          "id": "leftDetail",
+          "label": "Left detail",
+          "kind": "text"
+        },
+        {
+          "id": "rightTitle",
+          "label": "Right title",
+          "kind": "text"
+        },
+        {
+          "id": "rightDetail",
+          "label": "Right detail",
+          "kind": "text"
+        },
+        {
+          "id": "winner",
+          "label": "Winner",
+          "kind": "enum",
+          "choices": ["left", "right", "none"]
+        }
+      ],
+      "options": [
+        {
+          "id": "accent",
+          "label": "Winner colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.timeline",
+      "version": 1,
+      "name": "Timeline",
+      "summary": "For telling a story in dates, like how you went from first post to quitting your job: a line draws across a card on the chest and the view follows it, stopping on each date as it pops up and lights in the accent.",
+      "shelf": "cards",
+      "content": [
+        {
+          "id": "stops",
+          "label": "Stops",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.source-card",
+      "version": 1,
+      "name": "Source card",
+      "summary": "For backing a claim with a study or article you mention: a paper card with the publisher, headline and quote rises tipped back and settles flat, then a marker sweeps across the key phrase.",
+      "shelf": "cards",
+      "content": [
+        {
+          "id": "publisher",
+          "label": "Publisher",
+          "kind": "text"
+        },
+        {
+          "id": "date",
+          "label": "Date",
+          "kind": "text"
+        },
+        {
+          "id": "headline",
+          "label": "Headline",
+          "kind": "text"
+        },
+        {
+          "id": "quote",
+          "label": "Quote",
+          "kind": "text"
+        },
+        {
+          "id": "highlight",
+          "label": "Highlighted phrase",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "accent",
+          "label": "Highlight colour",
+          "kind": "color"
+        },
+        {
+          "id": "backCard",
+          "label": "Second card behind",
+          "kind": "boolean"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.face-carousel",
+      "version": 1,
+      "name": "Face carousel",
+      "summary": "For what your clients or customers said: drawn avatars spring up one by one into a fixed focus bracket, each sharpening as it lands while its quote and name rise in beside it.",
+      "shelf": "cards",
+      "content": [
+        {
+          "id": "people",
+          "label": "People",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "bracketColor",
+          "label": "Bracket colour",
+          "kind": "color"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.stat-roll",
+      "version": 1,
+      "name": "Stat roll",
+      "summary": "For a number you say inside a sentence, like up to 50x more reach: the number counts up huge and heavy while it pulls into focus, and the light words either side drift in out of blur.",
+      "shelf": "numbers",
+      "content": [
+        {
+          "id": "before",
+          "label": "Before",
+          "kind": "text"
+        },
+        {
+          "id": "number",
+          "label": "Number",
+          "kind": "text"
+        },
+        {
+          "id": "after",
+          "label": "After",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "numberColor",
+          "label": "Number colour",
+          "kind": "color"
+        },
+        {
+          "id": "wordColor",
+          "label": "Words colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "cards.tape-dial",
+      "version": 1,
+      "name": "Tape dial",
+      "summary": "For a measured amount like 7.5 hours of sleep or 10,000 steps: a ruler tape flicks past a fixed pointer, brakes onto your value with a small overshoot, and the value lands big above it with a label below.",
+      "shelf": "numbers",
+      "content": [
+        {
+          "id": "value",
+          "label": "Value",
+          "kind": "text"
+        },
+        {
+          "id": "unit",
+          "label": "Unit",
+          "kind": "text"
+        },
+        {
+          "id": "label",
+          "label": "Label",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "accent",
+          "label": "Pointer colour",
+          "kind": "color"
+        },
+        {
+          "id": "tapeColor",
+          "label": "Tape colour",
+          "kind": "color"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "id": "overlays.prompt-send",
+      "version": 1,
+      "name": "Prompt and send",
+      "summary": "For showing what you asked an AI tool or typed into a search: a frosted prompt box lands, the prompt types in, the camera pushes in on the send button, a cursor clicks it with a small burst, and the box pulls back sending.",
+      "shelf": "product",
+      "content": [
+        {
+          "id": "prompt",
+          "label": "Prompt",
+          "kind": "text"
+        },
+        {
+          "id": "placeholder",
+          "label": "Placeholder",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "kind": "color"
+        },
+        {
+          "id": "boxColor",
+          "label": "Box colour",
+          "kind": "color"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "kind": "number"
+        },
+        {
+          "id": "push",
+          "label": "Camera push",
+          "kind": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "overlays.card-cloud",
+      "version": 1,
+      "name": "Card cloud",
+      "summary": "For a moment like everything you can build or all my projects this year: a full-screen cloud of small app cards drifts over a glowing horizon and past the camera, then gathers into a tidy cluster with your title under it.",
+      "shelf": "scenes",
+      "content": [
+        {
+          "id": "title",
+          "label": "Title",
+          "kind": "text"
+        }
+      ],
+      "options": [
+        {
+          "id": "background",
+          "label": "Background colour",
+          "kind": "color"
+        },
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "kind": "color"
+        },
+        {
+          "id": "cardColor",
+          "label": "Card colour",
+          "kind": "color"
+        }
+      ]
     }
   ]
 }

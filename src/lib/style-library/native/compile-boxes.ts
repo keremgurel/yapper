@@ -30,6 +30,11 @@ function compileBackground(options: Record<string, unknown>): {
   switch (options.backdrop) {
     case "frosted":
       return { background: { kind: "blurredTake" }, unsupported: [] };
+    case "glow":
+      return {
+        background: { kind: "gradient", gradientID: "midnight" },
+        unsupported: [],
+      };
     case "dots":
       return { background: { kind: "grid", color }, unsupported: [] };
     case "color":

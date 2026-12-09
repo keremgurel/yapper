@@ -23,6 +23,10 @@
     "w": 768,
     "h": 432
   },
+  "cards.face-carousel": {
+    "w": 768,
+    "h": 432
+  },
   "cards.flip-reveal": {
     "w": 768,
     "h": 432
@@ -55,7 +59,27 @@
     "w": 768,
     "h": 432
   },
+  "cards.source-card": {
+    "w": 768,
+    "h": 432
+  },
+  "cards.stat-roll": {
+    "w": 768,
+    "h": 432
+  },
   "cards.step-list": {
+    "w": 768,
+    "h": 432
+  },
+  "cards.tape-dial": {
+    "w": 768,
+    "h": 432
+  },
+  "cards.timeline": {
+    "w": 768,
+    "h": 432
+  },
+  "cards.versus": {
     "w": 768,
     "h": 432
   },
@@ -67,6 +91,10 @@
     "w": 768,
     "h": 432
   },
+  "hooks.blur-focus": {
+    "w": 768,
+    "h": 432
+  },
   "hooks.dictation-pill": {
     "w": 768,
     "h": 432
@@ -75,7 +103,19 @@
     "w": 432,
     "h": 768
   },
+  "hooks.glitch-swap": {
+    "w": 768,
+    "h": 432
+  },
+  "hooks.letter-close": {
+    "w": 768,
+    "h": 432
+  },
   "hooks.marker-underline": {
+    "w": 768,
+    "h": 432
+  },
+  "hooks.outline-fill": {
     "w": 768,
     "h": 432
   },
@@ -91,11 +131,27 @@
     "w": 768,
     "h": 432
   },
+  "hooks.weight-pump": {
+    "w": 768,
+    "h": 432
+  },
+  "hooks.word-mask": {
+    "w": 768,
+    "h": 432
+  },
   "hooks.word-roll": {
     "w": 768,
     "h": 432
   },
+  "hooks.wordmark": {
+    "w": 768,
+    "h": 432
+  },
   "overlays.blinds": {
+    "w": 432,
+    "h": 768
+  },
+  "overlays.card-cloud": {
     "w": 432,
     "h": 768
   },
@@ -123,11 +179,27 @@
     "w": 768,
     "h": 432
   },
+  "overlays.prompt-send": {
+    "w": 768,
+    "h": 432
+  },
+  "overlays.scan-bracket": {
+    "w": 768,
+    "h": 432
+  },
+  "overlays.sheen-sweep": {
+    "w": 768,
+    "h": 432
+  },
   "overlays.space-tour": {
     "w": 432,
     "h": 768
   },
   "overlays.table-to-cards": {
+    "w": 768,
+    "h": 432
+  },
+  "overlays.tag-pill": {
     "w": 768,
     "h": 432
   },
@@ -139,6 +211,18 @@
     "w": 432,
     "h": 768
   },
+  "template.banner": {
+    "w": 360,
+    "h": 640
+  },
+  "template.big-picture": {
+    "w": 360,
+    "h": 640
+  },
+  "template.face-bubble": {
+    "w": 360,
+    "h": 640
+  },
   "template.face-cam": {
     "w": 360,
     "h": 640
@@ -147,7 +231,19 @@
     "w": 360,
     "h": 640
   },
+  "template.side-by-side": {
+    "w": 360,
+    "h": 640
+  },
+  "template.small-speaker": {
+    "w": 360,
+    "h": 640
+  },
   "template.speaker-card": {
+    "w": 360,
+    "h": 640
+  },
+  "template.two-up": {
     "w": 360,
     "h": 640
   }

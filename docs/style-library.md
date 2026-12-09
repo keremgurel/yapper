@@ -36,7 +36,7 @@ The blocks today:
 | `overlays.media`       | A screenshot, picture or clip. Fills a slot, covers the frame, or floats whole over the speaker | Ep. 15 for the floating case                   |
 | `covers.series`        | The cover every episode of a series shares                                                      | Ep. 15, measured off Ep. 9                     |
 
-Both splits share one set of backdrop options (`shared/backdrop/`): blurred take, dotted grid, flat colour, your image, your video. "Change the background" is the same edit whichever split is on screen.
+Both splits share one set of backdrop options (`shared/backdrop/`): blurred take, lit stage, dotted grid, flat colour, your image, your video. The lit stage (near black, lit blue from above, a faint warm light low on the right) is the default for the clip layouts, so a box with nothing dropped in yet still looks finished. "Change the background" is the same edit whichever split is on screen.
 
 Lengths are pixels on a 1080 x 1920 frame. `DesignFrame` scales that frame to the real output, so the measured values from a reference stay in the code as they were measured. Colours accept a hex value or a brand token (`brand.primary`), resolved with the palette code the overlay scenes use (`src/lib/studio/scene/scene-colors.ts`).
 
@@ -245,13 +245,13 @@ Sources, read November 22, 2026: [Remotion licence](https://www.remotion.dev/doc
 
 Decided November 25, 2026: a template reaches the Mac editor as the editor's own project values, compiled from the React entries. The entries stay the design source and keep drawing the gallery. `src/lib/style-library/native/` turns each template into a plan the editor already knows how to store and draw, and writes the plans to `native-macos/Sources/YapperNative/Resources/StyleTemplates/templates.json`, which ships inside the app. `native-catalog.test.ts` fails when that file is out of date; `UPDATE_NATIVE_STYLES=1 npx vitest run src/lib/style-library/native` rewrites it.
 
-| Template part                         | Becomes in the editor                                                                                     |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `splits.half-and-half`                | A layout span: the take in a box over the bottom half, cropped to fill, and an empty picture box above it |
-| `overlays.media` in the top slot      | An ordinary overlay that the span keeps on its picture box, cropped the way the box says                  |
-| The shared backdrop options           | The project backdrop: the dotted grid is the Grid preset, a flat colour is the colour                     |
-| `captions.plain-white`                | The project caption style and words per card, in the same fields `editor.captions.setStyle` takes         |
-| Drawn graphics (cards, the seam line) | Overlay scene JSON (`docs/overlay-scene-format.md`). Not compiled yet                                     |
+| Template part                         | Becomes in the editor                                                                                                                                                                  |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `splits.half-and-half`                | A layout span: the take in a box over the bottom half, cropped to fill, and an empty picture box above it                                                                              |
+| `overlays.media` in the top slot      | An ordinary overlay that the span keeps on its picture box, cropped the way the box says                                                                                               |
+| The shared backdrop options           | The project backdrop: the lit stage is the navy glow preset (the Midnight gradient for a box layout's own background), the dotted grid is the Grid preset, a flat colour is the colour |
+| `captions.plain-white`                | The project caption style and words per card, in the same fields `editor.captions.setStyle` takes                                                                                      |
+| Drawn graphics (cards, the seam line) | Overlay scene JSON (`docs/overlay-scene-format.md`). Not compiled yet                                                                                                                  |
 
 Why not overlay scene JSON for everything, which was the first lean: a scene draws shapes, text and pictures inside one overlay's box. A layout moves where the camera itself is drawn, which no overlay can do. Captions are timed to words and already have their own style system. The picture in a split is the creator's own clip or screenshot, and a scene's pictures are limited to `brand.logo` and generated `image:<key>`, with no video. So scene JSON stays the target for drawn graphics only.
 

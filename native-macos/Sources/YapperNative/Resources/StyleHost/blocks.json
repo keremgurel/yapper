@@ -2116,6 +2116,1068 @@
         "cards": "Write it out loud | one page, read aloud twice\nRecord in one sitting | three takes, best one wins\nCut the dead air | then add captions last",
         "title": "My whole edit in three steps"
       }
+    },
+    {
+      "id": "hooks.blur-focus",
+      "version": 1,
+      "name": "Blur focus",
+      "summary": "For a calm, cinematic opening line: the first word fills the screen out of focus and pulls back sharp, then each word after it racks into focus in place above your face.",
+      "category": "hooks",
+      "categoryLabel": "Text hooks",
+      "durationS": 4,
+      "options": [
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "help": "Every word of the hook but the last.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "accent",
+          "label": "Last word colour",
+          "help": "The last word, the payoff the line lands on. Set it to the text colour for an all white hook.",
+          "kind": "color",
+          "default": "#A8D4FF"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the settled hook on the full frame. The default sits above the face.",
+          "kind": "number",
+          "default": 340,
+          "min": 220,
+          "max": 1650
+        }
+      ],
+      "content": [
+        {
+          "id": "hook",
+          "label": "Hook line",
+          "help": "The opening line, best at three to six words. Its first word racks into focus on its own, so lead with the strongest one, like Most, Stop or Nobody.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 48
+        }
+      ],
+      "sampleContent": {
+        "hook": "Most people quit too early"
+      }
+    },
+    {
+      "id": "hooks.letter-close",
+      "version": 1,
+      "name": "Letter close",
+      "summary": "For introducing something by name: one heavy word arrives with its letters spread wide and soft, the gaps spring shut as it sharpens, and a short line fades up under it.",
+      "category": "hooks",
+      "categoryLabel": "Text hooks",
+      "durationS": 4,
+      "options": [
+        {
+          "id": "textColor",
+          "label": "Word colour",
+          "help": "The big word.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "accent",
+          "label": "Sub line colour",
+          "help": "The line under the word, the only other colour on screen.",
+          "kind": "color",
+          "default": "#FF9152"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the word and sub line on the full frame. The default sits above the face.",
+          "kind": "number",
+          "default": 360,
+          "min": 220,
+          "max": 1650
+        }
+      ],
+      "content": [
+        {
+          "id": "word",
+          "label": "Word",
+          "help": "One heavy word or a two word hook, like Introducing, Day one or Rule three. It arrives spread wide and closes up.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 16
+        },
+        {
+          "id": "subline",
+          "label": "Sub line",
+          "help": "A short line that fades up under the word once it has closed, the thing you are introducing. Leave empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        }
+      ],
+      "sampleContent": {
+        "word": "Introducing",
+        "subline": "The five minute budget"
+      }
+    },
+    {
+      "id": "hooks.outline-fill",
+      "version": 1,
+      "name": "Outline fill",
+      "summary": "For a hook built on one key word: the word draws on as a thin outline above your face, then colour floods up into its letters like a glass filling, with the rest of the line in white below.",
+      "category": "hooks",
+      "categoryLabel": "Text hooks",
+      "durationS": 4.2,
+      "options": [
+        {
+          "id": "accent",
+          "label": "Fill colour",
+          "help": "The outline and the colour that floods up into the big word.",
+          "kind": "color",
+          "default": "#FFC93C"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "help": "The rest of the line under the big word.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the word and the line under it on the full frame. The default sits above the face.",
+          "kind": "number",
+          "default": 360,
+          "min": 220,
+          "max": 1650
+        }
+      ],
+      "content": [
+        {
+          "id": "word",
+          "label": "Big word",
+          "help": "The one word that gets drawn and filled, like Discipline, Compound or Cash. Short words fill bigger.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 14
+        },
+        {
+          "id": "rest",
+          "label": "Rest of the line",
+          "help": "The rest of the hook, set in plain white under the big word. Leave empty for the word alone.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 44
+        }
+      ],
+      "sampleContent": {
+        "word": "Discipline",
+        "rest": "beats motivation"
+      }
+    },
+    {
+      "id": "hooks.word-mask",
+      "version": 1,
+      "name": "Word mask",
+      "summary": "For one word you want to glow: a huge heavy word above your face becomes a window onto a slowly moving bright gradient, settling from a little too big, with a smaller line set under it.",
+      "category": "hooks",
+      "categoryLabel": "Text hooks",
+      "durationS": 4.5,
+      "options": [
+        {
+          "id": "from",
+          "label": "Gradient colour one",
+          "help": "One end of the light moving through the word.",
+          "kind": "color",
+          "default": "#6FE3FF"
+        },
+        {
+          "id": "to",
+          "label": "Gradient colour two",
+          "help": "The other end. Two colours close on the colour wheel blend cleanest.",
+          "kind": "color",
+          "default": "#8C6BFF"
+        },
+        {
+          "id": "textColor",
+          "label": "Line colour",
+          "help": "The smaller line under the word.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the word and the line under it on the full frame. The default sits above the face.",
+          "kind": "number",
+          "default": 360,
+          "min": 220,
+          "max": 1650
+        }
+      ],
+      "content": [
+        {
+          "id": "word",
+          "label": "Big word",
+          "help": "One short, heavy word the colour moves through, like Compound, Focus or Leverage. Short words fill bigger.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 12
+        },
+        {
+          "id": "line",
+          "label": "Line under it",
+          "help": "A smaller line that sets under the word once it has landed. Leave empty for the word alone.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        }
+      ],
+      "sampleContent": {
+        "word": "Compound",
+        "line": "Small habits, huge returns"
+      }
+    },
+    {
+      "id": "hooks.weight-pump",
+      "version": 1,
+      "name": "Weight pump",
+      "summary": "For a line you say with emphasis: the hook sets above your face and its key word pumps from thin to black on three beats, swelling a little each time, then holds heavy.",
+      "category": "hooks",
+      "categoryLabel": "Text hooks",
+      "durationS": 3.6,
+      "options": [
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "help": "Every word but the pumped one.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "accent",
+          "label": "Pumped word colour",
+          "help": "The word that pumps from thin to heavy.",
+          "kind": "color",
+          "default": "#C9F25C"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the hook on the full frame. The default sits above the face.",
+          "kind": "number",
+          "default": 350,
+          "min": 220,
+          "max": 1650
+        }
+      ],
+      "content": [
+        {
+          "id": "hook",
+          "label": "Hook line",
+          "help": "The opening line, best at four to seven words.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 48
+        },
+        {
+          "id": "word",
+          "label": "Pumped word",
+          "help": "The one word you stress when you say the line. It must be in the hook; if it is not, the last word pumps.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 16
+        }
+      ],
+      "sampleContent": {
+        "hook": "This one habit changed everything",
+        "word": "habit"
+      }
+    },
+    {
+      "id": "hooks.glitch-swap",
+      "version": 1,
+      "name": "Glitch swap",
+      "summary": "For a hook with a twist ending, like This changed my sleep, focus, income: the last word glitches through a few options with colour split and torn bands, then snaps clean onto the real one.",
+      "category": "hooks",
+      "categoryLabel": "Text hooks",
+      "durationS": 3.6,
+      "options": [
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "help": "The lead and the endings it glitches through.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "accent",
+          "label": "Final word colour",
+          "help": "The ending it lands on.",
+          "kind": "color",
+          "default": "#5CF0C2"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the hook on the full frame. The default sits above the face.",
+          "kind": "number",
+          "default": 350,
+          "min": 220,
+          "max": 1650
+        }
+      ],
+      "content": [
+        {
+          "id": "lead",
+          "label": "Lead",
+          "help": "The start of the line, which holds still, like This changed my or Stop wasting your.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 32
+        },
+        {
+          "id": "words",
+          "label": "Words",
+          "help": "Two to four endings, separated by commas. The line glitches through them and lands on the last one, so put the real answer last.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 60
+        }
+      ],
+      "sampleContent": {
+        "lead": "This changed my",
+        "words": "sleep, focus, income"
+      }
+    },
+    {
+      "id": "hooks.wordmark",
+      "version": 1,
+      "name": "Wordmark",
+      "summary": "For a show or series intro: the name builds as a lockup, a heavy first word landing with a small spring and a light second word typing on in your accent colour, with a tagline under it.",
+      "category": "hooks",
+      "categoryLabel": "Text hooks",
+      "durationS": 4,
+      "options": [
+        {
+          "id": "textColor",
+          "label": "Name colour",
+          "help": "The heavy first word and the tagline when there is no plate. On the plate they turn near black.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "help": "The light second word and the typing caret. Pick one that reads on both the take and the plate.",
+          "kind": "color",
+          "default": "#FF6A2B"
+        },
+        {
+          "id": "plate",
+          "label": "Light plate",
+          "help": "Sets the lockup on a frosted white plate with dark type, for a branded intro card. Off, it sits straight on the take.",
+          "kind": "boolean",
+          "default": false
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the lockup on the full frame. The default sits above the face.",
+          "kind": "number",
+          "default": 380,
+          "min": 220,
+          "max": 1650
+        }
+      ],
+      "content": [
+        {
+          "id": "first",
+          "label": "First word",
+          "help": "The heavy half of the show or series name, like Founder or Money. It lands first.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 14
+        },
+        {
+          "id": "second",
+          "label": "Second word",
+          "help": "The light half, in the accent colour, typed on letter by letter after the first lands, like fridays or notes.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 14
+        },
+        {
+          "id": "tagline",
+          "label": "Tagline",
+          "help": "A small line under the name, like the episode or what the series is about. Leave empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        }
+      ],
+      "sampleContent": {
+        "first": "Founder",
+        "second": "fridays",
+        "tagline": "One lesson from the week, every Friday"
+      }
+    },
+    {
+      "id": "overlays.sheen-sweep",
+      "version": 1,
+      "name": "Sheen sweep",
+      "summary": "For the one claim you want remembered, like Free on every Pro plan: it lands on a smoked glass plate with one word in an accent chip, then a light sweeps across the glass twice and lights the words as it passes.",
+      "category": "overlays",
+      "categoryLabel": "Overlays",
+      "durationS": 4.2,
+      "options": [
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "help": "The chip inside the plate, the glow that breathes behind it and the thin light along its bottom edge.",
+          "kind": "color",
+          "default": "#FF9A3D"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "help": "The claim on the plate. It sits a touch dimmer at rest and goes full strength while the light crosses it.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the plate on the full frame. Around 1400 sits on the chest, around 340 above the head.",
+          "kind": "number",
+          "default": 1400,
+          "min": 200,
+          "max": 1700
+        }
+      ],
+      "content": [
+        {
+          "id": "line",
+          "label": "Claim",
+          "help": "The one claim you want to land, like Free on every Pro plan. Up to about five words fits on one line; longer claims take two.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        },
+        {
+          "id": "chip",
+          "label": "Chip word",
+          "help": "One word or two from the claim that sit in their own accent chip, like Pro. Leave it empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 16
+        }
+      ],
+      "sampleContent": {
+        "line": "Free on every Pro plan",
+        "chip": "Pro"
+      }
+    },
+    {
+      "id": "overlays.scan-bracket",
+      "version": 1,
+      "name": "Scan bracket",
+      "summary": "For the short phrase or number that is the point of the clip, like 3x more reach: four corner brackets fly in and snap shut around it, a scan line passes once and brings it into focus, then a small tag pops at the corner.",
+      "category": "overlays",
+      "categoryLabel": "Overlays",
+      "durationS": 4,
+      "options": [
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "help": "The corner brackets, the scan line and the label tag. A bright colour holds up over dark and light takes; the brackets carry a soft shadow either way.",
+          "kind": "color",
+          "default": "#5BE0FF"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "help": "The phrase or number inside the brackets.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the brackets on the full frame. Around 1400 sits on the chest, around 340 above the head.",
+          "kind": "number",
+          "default": 1400,
+          "min": 220,
+          "max": 1700
+        }
+      ],
+      "content": [
+        {
+          "id": "focus",
+          "label": "Phrase or number",
+          "help": "The short thing the brackets lock onto, like 3x more reach or $4,200. Shorter is bigger; it stays on one line.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 22
+        },
+        {
+          "id": "tag",
+          "label": "Tag",
+          "help": "A label of one to three words that pops at the top left bracket, like Key point. Leave it empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 20
+        }
+      ],
+      "sampleContent": {
+        "focus": "3x more reach",
+        "tag": "Key point"
+      }
+    },
+    {
+      "id": "overlays.tag-pill",
+      "version": 1,
+      "name": "Tag to pill",
+      "summary": "For naming what the video is about, like #deepwork: the tag types out as plain text and turns into a solid chip with a bounce, then up to two more topic chips deal in beside it.",
+      "category": "overlays",
+      "categoryLabel": "Overlays",
+      "durationS": 4.2,
+      "options": [
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "help": "The solid chip the first tag turns into, the caret while it types and the dots on the other chips. A light, bright colour keeps the dark text on it readable.",
+          "kind": "color",
+          "default": "#C8F25C"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the chips on the full frame. The default sits above the face; around 1400 sits on the chest.",
+          "kind": "number",
+          "default": 360,
+          "min": 200,
+          "max": 1700
+        }
+      ],
+      "content": [
+        {
+          "id": "tags",
+          "label": "Tags",
+          "help": "One per line, one to three of them, each a few words. The first is typed out and turns into the accent chip, like #deepwork; the others deal in beside it.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 72
+        }
+      ],
+      "sampleContent": {
+        "tags": "#deepwork\nPhone off\n90 minute blocks"
+      }
+    },
+    {
+      "id": "cards.versus",
+      "version": 1,
+      "name": "Versus",
+      "summary": "For comparing two options, like index funds vs stock picking: two cards slam in from the sides and collide under a vs badge, then the winner lights up with a check while the other dims.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 4.5,
+      "options": [
+        {
+          "id": "accent",
+          "label": "Winner colour",
+          "help": "The outline, glow and check on the side that wins. Nothing else uses it.",
+          "kind": "color",
+          "default": "#4ADE80"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the two cards on the full frame. Around 1400 sits on the chest, around 380 above the head.",
+          "kind": "number",
+          "default": 1400,
+          "min": 300,
+          "max": 1600
+        }
+      ],
+      "content": [
+        {
+          "id": "leftTitle",
+          "label": "Left title",
+          "help": "The first option, in a few words, like Index funds.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 20
+        },
+        {
+          "id": "leftDetail",
+          "label": "Left detail",
+          "help": "One short line under it, like Set it and forget it.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        },
+        {
+          "id": "rightTitle",
+          "label": "Right title",
+          "help": "The second option, like Stock picking.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 20
+        },
+        {
+          "id": "rightDetail",
+          "label": "Right detail",
+          "help": "One short line under it, like Hours of research a week.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        },
+        {
+          "id": "winner",
+          "label": "Winner",
+          "help": "The side that lights up with a check while the other dims. No winner leaves both as they are.",
+          "kind": "enum",
+          "default": "left",
+          "choices": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "none",
+              "label": "No winner"
+            }
+          ]
+        }
+      ],
+      "sampleContent": {
+        "leftTitle": "Index funds",
+        "leftDetail": "Set it and forget it",
+        "rightTitle": "Stock picking",
+        "rightDetail": "Hours of research a week",
+        "winner": "left"
+      }
+    },
+    {
+      "id": "cards.timeline",
+      "version": 1,
+      "name": "Timeline",
+      "summary": "For telling a story in dates, like how you went from first post to quitting your job: a line draws across a card on the chest and the view follows it, stopping on each date as it pops up and lights in the accent.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 4.8,
+      "options": [
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "help": "The line as it draws, the stop you are on and its date. Earlier stops fall back to grey.",
+          "kind": "color",
+          "default": "#FFB648"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the timeline card on the full frame. Around 1420 sits on the chest, around 400 above the head.",
+          "kind": "number",
+          "default": 1420,
+          "min": 320,
+          "max": 1600
+        }
+      ],
+      "content": [
+        {
+          "id": "stops",
+          "label": "Stops",
+          "help": "One stop per line, three to five of them, as date | what happened: 2021 | Started posting. Keep dates short, like a year or Jan 2024, and the rest to a few words.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 220
+        }
+      ],
+      "sampleContent": {
+        "stops": "2021 | Started posting\n2022 | First brand deal\n2023 | Quit my job\n2025 | 100k subscribers"
+      }
+    },
+    {
+      "id": "cards.source-card",
+      "version": 1,
+      "name": "Source card",
+      "summary": "For backing a claim with a study or article you mention: a paper card with the publisher, headline and quote rises tipped back and settles flat, then a marker sweeps across the key phrase.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 4.5,
+      "options": [
+        {
+          "id": "accent",
+          "label": "Highlight colour",
+          "help": "The marker that sweeps across the key phrase of the quote. A light, bright colour keeps the dark words on it readable.",
+          "kind": "color",
+          "default": "#FFD84A"
+        },
+        {
+          "id": "backCard",
+          "label": "Second card behind",
+          "help": "A second, blank source peeking out behind the first, for when there is more than one study saying the same thing.",
+          "kind": "boolean",
+          "default": true
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the card on the full frame. Around 1380 sits on the chest; above about 1200 it covers the face.",
+          "kind": "number",
+          "default": 1380,
+          "min": 400,
+          "max": 1560
+        }
+      ],
+      "content": [
+        {
+          "id": "publisher",
+          "label": "Publisher",
+          "help": "Where it was published, like the journal, site or paper. Its first letter goes in the little badge.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 36
+        },
+        {
+          "id": "date",
+          "label": "Date",
+          "help": "When it came out, like March 2024. Leave it empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 20
+        },
+        {
+          "id": "headline",
+          "label": "Headline",
+          "help": "The article or study title, shortened to what you are saying about it. Up to about ten words reads best.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 90
+        },
+        {
+          "id": "quote",
+          "label": "Quote",
+          "help": "The line from it you are citing, one or two sentences.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 160
+        },
+        {
+          "id": "highlight",
+          "label": "Highlighted phrase",
+          "help": "The few words of the quote that get the marker. If they are not in the quote, nothing is highlighted.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 60
+        }
+      ],
+      "sampleContent": {
+        "publisher": "Halden Sleep Review",
+        "date": "March 2024",
+        "headline": "Six hours of sleep is not enough, even if you feel fine",
+        "quote": "After two weeks of six-hour nights, people did as badly on focus tests as after a full night awake.",
+        "highlight": "a full night awake"
+      }
+    },
+    {
+      "id": "cards.face-carousel",
+      "version": 1,
+      "name": "Face carousel",
+      "summary": "For what your clients or customers said: drawn avatars spring up one by one into a fixed focus bracket, each sharpening as it lands while its quote and name rise in beside it.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 6,
+      "options": [
+        {
+          "id": "bracketColor",
+          "label": "Bracket colour",
+          "help": "The four corner marks the faces stop in. White is the camera look; a brand colour works too.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "help": "The quote, and the name under it in a softer shade.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the bracket on the full frame. The faces queue about 350 px above and below it. Around 1400 sits on the chest.",
+          "kind": "number",
+          "default": 1400,
+          "min": 500,
+          "max": 1500
+        }
+      ],
+      "content": [
+        {
+          "id": "people",
+          "label": "People",
+          "help": "Two to five people, one per line, as Name | what they said. Keep each quote to one short sentence. The avatar shows their initials.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 400
+        }
+      ],
+      "sampleContent": {
+        "people": "Dana K. | Booked out for March after one video.\nOmar S. | My first course sold 40 seats in a week.\nLena P. | I finally post every day without burning out."
+      }
+    },
+    {
+      "id": "cards.stat-roll",
+      "version": 1,
+      "name": "Stat roll",
+      "summary": "For a number you say inside a sentence, like up to 50x more reach: the number counts up huge and heavy while it pulls into focus, and the light words either side drift in out of blur.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 4.5,
+      "options": [
+        {
+          "id": "numberColor",
+          "label": "Number colour",
+          "help": "The big counting number. White reads over any take; an accent colour works when the words stay white.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "wordColor",
+          "label": "Words colour",
+          "help": "The light words before and after the number.",
+          "kind": "color",
+          "default": "#F2F3F7"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the line on the full frame. Around 360 sits above the head, around 1400 on the chest.",
+          "kind": "number",
+          "default": 1400,
+          "min": 260,
+          "max": 1600
+        }
+      ],
+      "content": [
+        {
+          "id": "before",
+          "label": "Before",
+          "help": "A few light words before the number, like Up to or Over. Leave it empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 16
+        },
+        {
+          "id": "number",
+          "label": "Number",
+          "help": "The number as you would write it, like 50x, $12,400, 3.5% or 1,000. It counts up from zero to this. Long numbers get smaller to fit.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 10
+        },
+        {
+          "id": "after",
+          "label": "After",
+          "help": "A few light words after the number, like more reach or in sales. If the line runs long they drop under the number.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 24
+        }
+      ],
+      "sampleContent": {
+        "before": "Up to",
+        "number": "50x",
+        "after": "more reach"
+      }
+    },
+    {
+      "id": "cards.tape-dial",
+      "version": 1,
+      "name": "Tape dial",
+      "summary": "For a measured amount like 7.5 hours of sleep or 10,000 steps: a ruler tape flicks past a fixed pointer, brakes onto your value with a small overshoot, and the value lands big above it with a label below.",
+      "category": "cards",
+      "categoryLabel": "Cards",
+      "durationS": 4,
+      "options": [
+        {
+          "id": "accent",
+          "label": "Pointer colour",
+          "help": "The fixed needle in the middle of the tape and its glow once the value lands. The one accent of the look.",
+          "kind": "color",
+          "default": "#FF7A2F"
+        },
+        {
+          "id": "tapeColor",
+          "label": "Tape colour",
+          "help": "The frosted bar the ruler is printed on. Ticks and numbers turn dark on a light tape and white on a dark one.",
+          "kind": "color",
+          "default": "#F5F6F8"
+        },
+        {
+          "id": "textColor",
+          "label": "Text colour",
+          "help": "The big value above the tape and the label under it.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the tape on the full frame. The value sits about 260 px above it and the label under it. Around 1420 sits on the chest.",
+          "kind": "number",
+          "default": 1420,
+          "min": 420,
+          "max": 1620
+        }
+      ],
+      "content": [
+        {
+          "id": "value",
+          "label": "Value",
+          "help": "The number the tape lands on, digits only, like 7.5, 30 or 10,000. The marks on the tape are picked to suit it.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 8
+        },
+        {
+          "id": "unit",
+          "label": "Unit",
+          "help": "A short unit beside the big value, like hours, kg or steps. Leave it empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 10
+        },
+        {
+          "id": "label",
+          "label": "Label",
+          "help": "A few words under the tape that say what the value is, like of deep work a day.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 32
+        }
+      ],
+      "sampleContent": {
+        "value": "7.5",
+        "unit": "hours",
+        "label": "of deep work a day"
+      }
+    },
+    {
+      "id": "overlays.prompt-send",
+      "version": 1,
+      "name": "Prompt and send",
+      "summary": "For showing what you asked an AI tool or typed into a search: a frosted prompt box lands, the prompt types in, the camera pushes in on the send button, a cursor clicks it with a small burst, and the box pulls back sending.",
+      "category": "overlays",
+      "categoryLabel": "Overlays",
+      "durationS": 5.5,
+      "options": [
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "help": "The glow around the box, the send button, the caret and the burst when it is clicked.",
+          "kind": "color",
+          "default": "#3D7BFF"
+        },
+        {
+          "id": "boxColor",
+          "label": "Box colour",
+          "help": "The frosted glass of the prompt box. Keep it light; the prompt is typed in dark ink.",
+          "kind": "color",
+          "default": "#FFFFFF"
+        },
+        {
+          "id": "centerY",
+          "label": "Height",
+          "help": "The middle of the box on the full frame. Around 420 sits above the head, around 1320 on the chest.",
+          "kind": "number",
+          "default": 1320,
+          "min": 300,
+          "max": 1600
+        },
+        {
+          "id": "push",
+          "label": "Camera push",
+          "help": "After the prompt is typed, the camera pushes in on the send button for the click, then pulls back. Off keeps the box still.",
+          "kind": "boolean",
+          "default": true
+        }
+      ],
+      "content": [
+        {
+          "id": "prompt",
+          "label": "Prompt",
+          "help": "What gets typed into the box, like Build a booking page for my coaching calls. Up to three lines.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 90
+        },
+        {
+          "id": "placeholder",
+          "label": "Placeholder",
+          "help": "The grey hint in the empty box before typing starts. Leave it empty for none.",
+          "kind": "text",
+          "default": "Ask anything",
+          "maxLength": 32
+        }
+      ],
+      "sampleContent": {
+        "prompt": "Build a booking page for my coaching calls",
+        "placeholder": "Ask anything"
+      }
+    },
+    {
+      "id": "overlays.card-cloud",
+      "version": 1,
+      "name": "Card cloud",
+      "summary": "For a moment like everything you can build or all my projects this year: a full-screen cloud of small app cards drifts over a glowing horizon and past the camera, then gathers into a tidy cluster with your title under it.",
+      "category": "overlays",
+      "categoryLabel": "Overlays",
+      "durationS": 6,
+      "options": [
+        {
+          "id": "background",
+          "label": "Background colour",
+          "help": "The sky the cards fly through. It covers the whole frame while the scene plays; the planet under the horizon is a darker shade of it.",
+          "kind": "color",
+          "default": "#070A12"
+        },
+        {
+          "id": "accent",
+          "label": "Accent colour",
+          "help": "The horizon's glow and the charts, rings and switches on the cards.",
+          "kind": "color",
+          "default": "#5B8CFF"
+        },
+        {
+          "id": "cardColor",
+          "label": "Card colour",
+          "help": "The face of every app card. Their lines and numbers turn dark on a light card and white on a dark one.",
+          "kind": "color",
+          "default": "#F6F7FA"
+        }
+      ],
+      "content": [
+        {
+          "id": "title",
+          "label": "Title",
+          "help": "A short line that rises under the cluster once it has formed, like Everything I shipped this year. Leave it empty for none.",
+          "kind": "text",
+          "default": "",
+          "maxLength": 40
+        }
+      ],
+      "sampleContent": {
+        "title": "Everything I shipped this year"
+      }
     }
   ]
 }

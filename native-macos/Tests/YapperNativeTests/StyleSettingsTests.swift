@@ -64,7 +64,7 @@ struct StyleSettingsTests {
     @Test func theCatalogCarriesEachLooksSwitches() throws {
         let faceCam = try plan("face-cam")
         #expect(faceCam.options?.map(\.id) == ["backdrop", "corner", "shape"])
-        #expect(faceCam.variants?.count == 24)
+        #expect(faceCam.variants?.count == 32)
         #expect(try plan("talking-head").options == nil)
         #expect(try plan("small-speaker").options?.first?.kind == .toggle)
     }

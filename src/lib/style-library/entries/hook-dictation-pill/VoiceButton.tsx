@@ -1,6 +1,6 @@
 import { rgba } from "../../shared/rgba";
 import { barHeight } from "./dictation-motion";
-import { mixHex } from "./mix-hex";
+import { mixHex } from "../../shared/mix-hex";
 import { SAND } from "./palette";
 import { BUTTON, BUTTON_GAP } from "./pill-layout";
 

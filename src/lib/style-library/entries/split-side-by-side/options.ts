@@ -7,7 +7,7 @@ import { backdropOptions } from "../../shared/backdrop/backdrop-options";
  * measured off an approved reference yet.
  */
 export const sideBySideOptions = {
-  ...backdropOptions("dots"),
+  ...backdropOptions("glow"),
   speakerSide: enumOption({
     label: "Speaker side",
     default: "left",

@@ -1,5 +1,5 @@
 import { interStack } from "../../shared/ink";
-import { mixHex } from "./mix-hex";
+import { mixHex } from "../../shared/mix-hex";
 import { SAND } from "./palette";
 import { LINE_HEIGHT } from "./pill-layout";
 

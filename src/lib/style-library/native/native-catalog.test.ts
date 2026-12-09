@@ -40,10 +40,7 @@ describe("native style catalog", () => {
       camera: { x: 0, y: 0.5, width: 1, height: 0.5 },
       top: { x: 0, y: 0, width: 1, height: 0.5 },
     });
-    expect(plan.backdrop).toEqual({
-      preset: "shapeGrid",
-      presetColors: ["#0A0A0A"],
-    });
+    expect(plan.backdrop).toEqual({ preset: "navyGlow" });
   });
 
   it("moves captions to the seam unless their height was set", () => {
@@ -141,7 +138,7 @@ describe("native style catalog", () => {
           behindTake: true,
         },
       ],
-      background: { kind: "grid", color: "#0A0A0A" },
+      background: { kind: "gradient", gradientID: "midnight" },
     });
     // The layout carries its own background, so the project's is left alone.
     expect(cam.backdrop).toBeNull();
@@ -212,10 +209,7 @@ describe("native style catalog", () => {
       popOut: true,
       visual: { x: 0.037, y: 0.1094, width: 0.9259, height: 0.401 },
     });
-    expect(plan.backdrop).toEqual({
-      preset: "shapeGrid",
-      presetColors: ["#0A0A0A"],
-    });
+    expect(plan.backdrop).toEqual({ preset: "navyGlow" });
     expect(plan.captions?.style.y).toBe(0.5234);
   });
 });

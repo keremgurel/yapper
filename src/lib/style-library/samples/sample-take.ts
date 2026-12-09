@@ -21,6 +21,8 @@ export const SAMPLE_FRAME = "style-samples/speaker.jpg";
 export const SAMPLE_CLIP = "style-samples/stand-in-screen.mp4";
 /** The same dashboard tall and dark, for layouts where the clip fills the frame and captions sit on it. */
 export const SAMPLE_CLIP_TALL = "style-samples/stand-in-screen-tall.mp4";
+/** Stacked in a narrow column, for a half-width box such as side by side. */
+export const SAMPLE_CLIP_NARROW = "style-samples/stand-in-screen-narrow.mp4";
 export const SAMPLE_SCREENSHOT = STAND_IN_SCREEN;
 
 const LINE =

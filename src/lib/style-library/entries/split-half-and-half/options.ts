@@ -11,7 +11,7 @@ import { backdropOptions } from "../../shared/backdrop/backdrop-options";
  * reference yet.
  */
 export const halfOptions = {
-  ...backdropOptions("dots"),
+  ...backdropOptions("glow"),
   cameraSide: enumOption({
     label: "Camera side",
     help: "Below is the usual split. Above puts the speaker on top and the clip under them.",

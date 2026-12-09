@@ -13,7 +13,7 @@ const optionIDs = (id: string) => (plan(id).options ?? []).map((o) => o.id);
 describe("switches offered before a look is applied", () => {
   it("offers the face cam's corner, shape and backdrop", () => {
     expect(optionIDs("face-cam")).toEqual(["backdrop", "corner", "shape"]);
-    expect(plan("face-cam").variants).toHaveLength(3 * 4 * 2);
+    expect(plan("face-cam").variants).toHaveLength(4 * 4 * 2);
   });
 
   it("moves the speaker to the corner asked for", () => {

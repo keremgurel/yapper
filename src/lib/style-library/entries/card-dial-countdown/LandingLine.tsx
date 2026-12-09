@@ -1,7 +1,7 @@
 "use client";
 
 import { easeOutSettle, ramp } from "../../runtime/easing";
-import { mixHex } from "../hook-dictation-pill/mix-hex";
+import { mixHex } from "../../shared/mix-hex";
 import { digitType } from "./DialDigit";
 import { accentTint, wordWindows } from "./dial-motion";
 import { MARGIN, TITLE_LINE_HEIGHT } from "./layout";

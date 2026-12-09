@@ -5,7 +5,13 @@ import {
   numberOption,
 } from "../../format/option-builders";
 
-export type BackdropKind = "frosted" | "dots" | "color" | "image" | "video";
+export type BackdropKind =
+  | "frosted"
+  | "glow"
+  | "dots"
+  | "color"
+  | "image"
+  | "video";
 
 const when = (...values: BackdropKind[]) => ({
   option: "backdrop",
@@ -21,10 +27,11 @@ export const backdropOptions = (initial: BackdropKind) =>
   ({
     backdrop: enumOption({
       label: "Backdrop",
-      help: "What fills the frame behind the layout. Glass cards read best on the blurred take, plain screenshots on the dotted grid.",
+      help: "What fills the frame behind the layout. Glass cards read best on the blurred take, clips and screenshots on the lit stage or the dotted grid.",
       default: initial,
       choices: [
         { value: "frosted", label: "Blurred take" },
+        { value: "glow", label: "Lit stage" },
         { value: "dots", label: "Dotted grid" },
         { value: "color", label: "Flat colour" },
         { value: "image", label: "Your image" },

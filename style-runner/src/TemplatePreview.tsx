@@ -1,5 +1,4 @@
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { getTemplate } from "../../src/lib/style-library/templates/registry";
+import { AbsoluteFill } from "remotion";
 import { StyleRuntimeProvider } from "../../src/lib/style-library/runtime/style-runtime";
 import type { Template } from "../../src/lib/style-library/templates/template";
 import { TemplateView } from "../../src/lib/style-library/templates/TemplateView";
@@ -13,29 +12,20 @@ export type TemplatePreviewProps = {
   template: Template;
 };
 
-/** Seconds of plain talking head before the layout cuts in. */
-const CUT_IN_S = 0.9;
-
 /**
- * A template on the sample take and words, the way it happens in an edit:
- * the creator talks full frame, then the layout cuts in and holds. The cut
- * is what tells someone browsing what the look changes.
+ * A template on the sample take and words, showing the layout from the
+ * first frame. It used to open on the plain talking head and cut in, but
+ * every card then started on the same full-frame face, which read as
+ * jarring and made the framings look alike at a glance.
  */
 export const TemplatePreview: React.FC<TemplatePreviewProps> = ({
   template,
 }) => {
   const runtime = useRemotionRuntime();
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const plain = getTemplate("talking-head");
-  const showing =
-    template.id !== "talking-head" && plain && frame < CUT_IN_S * fps
-      ? plain
-      : template;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000000" }}>
       <StyleRuntimeProvider value={runtime}>
-        <TemplateView template={showing} material={SAMPLE_MATERIAL} samples />
+        <TemplateView template={template} material={SAMPLE_MATERIAL} samples />
       </StyleRuntimeProvider>
     </AbsoluteFill>
   );

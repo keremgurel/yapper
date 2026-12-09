@@ -195,8 +195,9 @@ describe("describeTemplate", () => {
       "layouts.framed",
     ]);
     const keys = layout.block?.options.map((option) => option.key);
-    expect(keys).toContain("dotOpacity");
-    // Blur belongs to the blurred take and to media, not to the dotted grid.
+    // The lit stage has no colour or dot controls of its own, and blur
+    // belongs to the blurred take and to media.
+    expect(keys).not.toContain("dotOpacity");
     expect(keys).not.toContain("backdropBlur");
     expect(
       layout.block?.options.find((o) => o.key === "splitAt"),

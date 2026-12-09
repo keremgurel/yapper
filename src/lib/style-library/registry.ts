@@ -46,6 +46,24 @@ import { splitHalfAndHalf } from "./entries/split-half-and-half";
 import { splitSideBySide } from "./entries/split-side-by-side";
 import { splitSpeakerBelow } from "./entries/split-speaker-below";
 import { splitTwoUp } from "./entries/split-two-up";
+import { blurFocusHook } from "./entries/hook-blur-focus";
+import { letterCloseHook } from "./entries/hook-letter-close";
+import { outlineFillHook } from "./entries/hook-outline-fill";
+import { wordMaskHook } from "./entries/hook-word-mask";
+import { weightPumpHook } from "./entries/hook-weight-pump";
+import { glitchSwapHook } from "./entries/hook-glitch-swap";
+import { wordmarkHook } from "./entries/hook-wordmark";
+import { sheenSweep } from "./entries/overlay-sheen-sweep";
+import { scanBracket } from "./entries/overlay-scan-bracket";
+import { tagPill } from "./entries/overlay-tag-pill";
+import { versusCard } from "./entries/card-versus";
+import { timelineCard } from "./entries/card-timeline";
+import { sourceCard } from "./entries/card-source-card";
+import { faceCarousel } from "./entries/card-face-carousel";
+import { statRoll } from "./entries/card-stat-roll";
+import { tapeDial } from "./entries/card-tape-dial";
+import { promptSend } from "./entries/overlay-prompt-send";
+import { cardCloud } from "./entries/overlay-card-cloud";
 
 /** Every first-party building block. Adding one is a folder and a line here. */
 export const STYLES: readonly AnyStyleDefinition[] = [
@@ -96,6 +114,24 @@ export const STYLES: readonly AnyStyleDefinition[] = [
   eraseStyle(seriesCover),
   eraseStyle(gradientShift),
   eraseStyle(spaceTour),
+  eraseStyle(blurFocusHook),
+  eraseStyle(letterCloseHook),
+  eraseStyle(outlineFillHook),
+  eraseStyle(wordMaskHook),
+  eraseStyle(weightPumpHook),
+  eraseStyle(glitchSwapHook),
+  eraseStyle(wordmarkHook),
+  eraseStyle(sheenSweep),
+  eraseStyle(scanBracket),
+  eraseStyle(tagPill),
+  eraseStyle(versusCard),
+  eraseStyle(timelineCard),
+  eraseStyle(sourceCard),
+  eraseStyle(faceCarousel),
+  eraseStyle(statRoll),
+  eraseStyle(tapeDial),
+  eraseStyle(promptSend),
+  eraseStyle(cardCloud),
 ];
 
 const BY_ID = new Map(STYLES.map((style) => [style.id, style]));

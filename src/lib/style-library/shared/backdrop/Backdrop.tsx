@@ -2,6 +2,7 @@ import type { OptionValues } from "../../format/option-spec";
 import { DotGrid } from "../DotGrid";
 import type { BackdropOptionSpecs } from "./backdrop-options";
 import { BlurredMedia } from "./BlurredMedia";
+import { LitStage } from "./LitStage";
 
 /** What fills the frame behind a layout. Falls back to the flat colour when media is missing. */
 export function Backdrop({
@@ -20,6 +21,7 @@ export function Backdrop({
   if ((backdrop === "image" || backdrop === "video") && backdropMedia) {
     return <BlurredMedia kind={backdrop} src={backdropMedia} {...blurred} />;
   }
+  if (backdrop === "glow") return <LitStage />;
   if (backdrop === "dots") {
     return (
       <DotGrid

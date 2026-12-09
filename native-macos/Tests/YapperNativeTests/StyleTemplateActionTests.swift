@@ -96,7 +96,7 @@ struct StyleTemplateActionTests {
         #expect(abs(span.sourceStart - 1.1) < 0.01 && abs(span.sourceEnd - 1.9) < 0.01)
         #expect(session.project.layoutSpan(atTimeline: 1.5)?.id == span.id)
         #expect(session.project.layoutSpan(atTimeline: 0.5) == nil)
-        #expect(session.project.backdropPreset == .shapeGrid)
+        #expect(session.project.backdropPreset == .navyGlow)
         // Only the caption spoken inside moves under the seam.
         #expect(abs(captionY(session.project, 1) - 0.525) < 0.0001)
         #expect(captionY(session.project, 0) == captionY(project, 0))

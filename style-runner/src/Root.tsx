@@ -10,6 +10,7 @@ import { TEMPLATES } from "../../src/lib/style-library/templates/registry";
 import { loadStyleFonts } from "./load-fonts";
 import {
   SAMPLE_SCREEN,
+  SAMPLE_SCREEN_NARROW,
   SAMPLE_SCREEN_TALL,
   SampleScreen,
 } from "./SampleScreen";
@@ -41,7 +42,7 @@ export const Root: React.FC = () => (
       height={SAMPLE_SCREEN.height}
       fps={SAMPLE_SCREEN.fps}
       durationInFrames={SAMPLE_SCREEN.frames}
-      defaultProps={{ previewId: "sample-screen", posterS: 0, tall: false }}
+      defaultProps={{ previewId: "sample-screen", posterS: 0, shape: "wide" }}
     />
     <Composition
       id="sample-screen-tall"
@@ -50,7 +51,24 @@ export const Root: React.FC = () => (
       height={SAMPLE_SCREEN_TALL.height}
       fps={SAMPLE_SCREEN_TALL.fps}
       durationInFrames={SAMPLE_SCREEN_TALL.frames}
-      defaultProps={{ previewId: "sample-screen-tall", posterS: 0, tall: true }}
+      defaultProps={{
+        previewId: "sample-screen-tall",
+        posterS: 0,
+        shape: "tall",
+      }}
+    />
+    <Composition
+      id="sample-screen-narrow"
+      component={SampleScreen}
+      width={SAMPLE_SCREEN_NARROW.width}
+      height={SAMPLE_SCREEN_NARROW.height}
+      fps={SAMPLE_SCREEN_NARROW.fps}
+      durationInFrames={SAMPLE_SCREEN_NARROW.frames}
+      defaultProps={{
+        previewId: "sample-screen-narrow",
+        posterS: 0,
+        shape: "narrow",
+      }}
     />
     <Composition
       id="preview-stage"

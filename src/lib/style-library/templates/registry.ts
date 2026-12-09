@@ -1,4 +1,8 @@
-import { SAMPLE_CLIP, SAMPLE_CLIP_TALL } from "../samples/sample-take";
+import {
+  SAMPLE_CLIP,
+  SAMPLE_CLIP_NARROW,
+  SAMPLE_CLIP_TALL,
+} from "../samples/sample-take";
 import type { Template, TemplateLayer } from "./template";
 
 const layout = (block: TemplateLayer["block"]): TemplateLayer => ({
@@ -54,11 +58,11 @@ export const TEMPLATES: readonly Template[] = [
     category: "card",
     name: "Speaker card",
     summary:
-      "The speaker in a rounded card at the bottom, breaking out past its edge, a picture or clip above on the dotted grid.",
+      "The speaker in a rounded card at the bottom, breaking out past its edge, a picture or clip above on a lit stage.",
     layers: [
       layout({
         styleId: "splits.speaker-below",
-        options: { backdrop: "dots", popOut: true },
+        options: { backdrop: "glow", popOut: true },
         slots: {
           visual: { styleId: "overlays.media", content: { src: SAMPLE_CLIP } },
         },
@@ -266,7 +270,10 @@ export const TEMPLATES: readonly Template[] = [
       layout({
         styleId: "splits.side-by-side",
         slots: {
-          side: { styleId: "overlays.media", content: { src: SAMPLE_CLIP } },
+          side: {
+            styleId: "overlays.media",
+            content: { src: SAMPLE_CLIP_NARROW },
+          },
         },
       }),
       overlay(),
