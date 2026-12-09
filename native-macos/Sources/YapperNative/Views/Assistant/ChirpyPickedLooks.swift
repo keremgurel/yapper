@@ -6,10 +6,16 @@ struct ChirpyPickedLooks: View {
     @ObservedObject var session: EditorSession
     let remove: (BlockRecipe) -> Void
 
+    /// In the order the message names them, which is the order they were picked.
     private var picked: [BlockRecipe] {
-        BlockRecipeCatalog.bundled.blocks.filter {
-            $0.cue != nil && session.chirpyDraftNames.contains($0.slashName)
-        }
+        let text = session.chirpyDraftText
+        return BlockRecipeCatalog.bundled.blocks
+            .filter { $0.cue != nil && session.chirpyDraftNames.contains($0.slashName) }
+            .sorted { first, second in
+                let a = text.range(of: "/" + first.slashName)?.lowerBound ?? text.endIndex
+                let b = text.range(of: "/" + second.slashName)?.lowerBound ?? text.endIndex
+                return a < b
+            }
     }
 
     var body: some View {

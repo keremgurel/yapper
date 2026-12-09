@@ -17,7 +17,7 @@ extension EditorSession {
     /// fits, which the creator can change before sending. Picking a look the
     /// open message already names takes its line out again.
     func pickOverlayForChirpy(_ recipe: BlockRecipe) {
-        if isAssistantOpen, chirpyDraftNames.contains(recipe.slashName) {
+        if chirpyDraftNames.contains(recipe.slashName) {
             postChirpyDraft(ChirpyDraftText.removing(recipe.slashName, from: chirpyDraftText))
             return
         }
@@ -30,8 +30,10 @@ extension EditorSession {
     /// are not overlays.
     func askChirpy(about recipes: [BlockRecipe], alsoNaming extra: String? = nil) {
         let started = ContinuousClock.now
-        let current = isAssistantOpen ? chirpyDraftText : ""
-        let named = isAssistantOpen ? chirpyDraftNames : []
+        // The unsent message is kept while the panel is closed, so a pick
+        // adds to it rather than starting over.
+        let current = chirpyDraftText
+        let named = chirpyDraftNames
         let fresh = recipes.filter { !named.contains($0.slashName) }
         if !fresh.isEmpty || extra != nil {
             let sentences = TranscriptSentence.all(in: project)
@@ -54,5 +56,10 @@ extension EditorSession {
         chirpyDraftText = text
         let names = ChirpyDraftText.names(text)
         if names != chirpyDraftNames { chirpyDraftNames = names }
+    }
+
+    /// Drops the unsent message, as when another project opens.
+    func forgetChirpyDraft() {
+        if !chirpyDraftText.isEmpty { postChirpyDraft("") }
     }
 }

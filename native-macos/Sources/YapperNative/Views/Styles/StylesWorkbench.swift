@@ -65,7 +65,7 @@ struct StylesWorkbench: View {
     private var header: some View {
         WorkbenchPaneHeader(
             title: "Styles",
-            detail: "Click a look to use it, or type / in Chirpy to name one, like “/half-and-half when I talk about pricing”."
+            detail: "Click a framing, caption or background to use it. Click overlays and Chirpy suggests where each fits in your video, or type / in Chirpy to name one."
         ) {
             if !session.project.clips.isEmpty {
                 Button { session.isStyleBrowserOpen = true } label: {

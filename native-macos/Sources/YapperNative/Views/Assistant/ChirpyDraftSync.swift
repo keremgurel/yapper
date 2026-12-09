@@ -3,7 +3,9 @@ import SwiftUI
 /// Keeps Chirpy's message box and the session in step: a draft asked for
 /// from outside the box (an overlay picked in the Styles tab) lands in it with
 /// the caret at the end and focus in the box, and every change to the box is
-/// reported back so the next pick adds to what is there.
+/// reported back so the next pick adds to what is there. The box goes with
+/// the panel, so an unsent message is kept by the session and put back when
+/// the panel opens again.
 struct ChirpyDraftSync: ViewModifier {
     @ObservedObject var session: EditorSession
     @Binding var draft: String
@@ -12,12 +14,18 @@ struct ChirpyDraftSync: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .onAppear(perform: take)
+            .onAppear(perform: restore)
             .onChange(of: session.chirpyDraftEdit) { _, _ in take() }
             .onChange(of: draft) { _, text in session.noteChirpyDraft(text) }
-            // The box goes with the panel, so the looks it named are no
-            // longer picked.
-            .onDisappear { session.noteChirpyDraft("") }
+    }
+
+    private func restore() {
+        if session.chirpyDraftEdit != nil { return take() }
+        let kept = session.chirpyDraftText
+        guard draft.isEmpty, !kept.isEmpty else { return }
+        draft = kept
+        caret = kept.utf16.count
+        focusRequest += 1
     }
 
     private func take() {
