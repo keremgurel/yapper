@@ -22,7 +22,7 @@ struct OverlayRow: View {
             session.openStyleBrowser(on: .category(.overlays))
         }) {
             ForEach(ordered) { recipe in
-                let picked = session.chirpyDraftNames.contains(recipe.slashName)
+                let picked = session.isPickedForChirpy(recipe.slashName)
                 StyleTabRecipeCard(
                     recipe: recipe, isChosen: picked, height: 108, widths: 60...200,
                     tip: tip(for: recipe, picked: picked)
@@ -40,7 +40,7 @@ struct OverlayRow: View {
     private func tip(for recipe: StyleRecipe, picked: Bool) -> String {
         guard recipe.isPlaceable else { return "Open /\(recipe.slashName) in the recipe browser" }
         return picked
-            ? "Take /\(recipe.slashName) out of the message to Chirpy"
+            ? "Unpick /\(recipe.slashName). Lines you wrote or changed stay in the message"
             : "Ask Chirpy where /\(recipe.slashName) fits in your video"
     }
 }

@@ -78,8 +78,10 @@ final class EditorSession: ObservableObject {
     /// A change to Chirpy's message box asked for from outside it, like an
     /// overlay picked in the Styles tab. See `EditorSession+ChirpyPicks`.
     @Published var chirpyDraftEdit: ChirpyDraftEdit?
-    /// The looks Chirpy's message box names with `/`, so their tiles show as picked.
-    @Published var chirpyDraftNames: Set<String> = []
+    /// The overlays picked for Chirpy, in pick order, each with the line
+    /// Yapper wrote for it. Their tiles show as picked and their chips sit over
+    /// the message box.
+    @Published var chirpyPicks: [ChirpyDraftPick] = []
     /// What the message box holds, kept by the box as it changes. Not
     /// published: nothing redraws on a keystroke.
     var chirpyDraftText = ""

@@ -1,21 +1,14 @@
 import Foundation
 
-/// Edits to the text in Chirpy's message box when looks are picked or let go
-/// of. Lines are added under what is already there and only a look's own line
-/// is taken out, so nothing the creator typed is ever replaced.
+/// Reads and adds to the text in Chirpy's message box. Lines are added under
+/// what is already there, so nothing the creator typed is replaced. Taking a
+/// suggestion out again is `ChirpyDraftPick.withdrawn(from:)`.
 enum ChirpyDraftText {
     /// `draft` with `lines` under it.
     static func adding(_ lines: [String], to draft: String) -> String {
         let kept = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         let added = lines.joined(separator: "\n")
         return kept.isEmpty ? added : kept + "\n" + added
-    }
-
-    /// `draft` without the lines that name `/slashName`.
-    static func removing(_ slashName: String, from draft: String) -> String {
-        draft.components(separatedBy: "\n")
-            .filter { !names($0).contains(slashName) }
-            .joined(separator: "\n")
     }
 
     /// The `/names` written in `text`, whether or not the library has them.

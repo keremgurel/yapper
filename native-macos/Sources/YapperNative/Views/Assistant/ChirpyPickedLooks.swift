@@ -1,21 +1,13 @@
 import SwiftUI
 
-/// The overlays the message to Chirpy names, as chips over the box. Each one
-/// can be let go of, which takes its line out of the message.
+/// The overlays picked for Chirpy, as chips over the box in pick order. Each
+/// one can be let go of the same way its tile can (`dropChirpyPick`).
 struct ChirpyPickedLooks: View {
     @ObservedObject var session: EditorSession
-    let remove: (BlockRecipe) -> Void
 
-    /// In the order the message names them, which is the order they were picked.
     private var picked: [BlockRecipe] {
-        let text = session.chirpyDraftText
-        return BlockRecipeCatalog.bundled.blocks
-            .filter { $0.cue != nil && session.chirpyDraftNames.contains($0.slashName) }
-            .sorted { first, second in
-                let a = text.range(of: "/" + first.slashName)?.lowerBound ?? text.endIndex
-                let b = text.range(of: "/" + second.slashName)?.lowerBound ?? text.endIndex
-                return a < b
-            }
+        let blocks = BlockRecipeCatalog.bundled.blocks
+        return session.chirpyPicks.compactMap { pick in blocks.first { $0.slashName == pick.slashName } }
     }
 
     var body: some View {
@@ -39,7 +31,7 @@ struct ChirpyPickedLooks: View {
                 .font(.studioCaption)
                 .lineLimit(1)
             Button {
-                remove(recipe)
+                session.dropChirpyPick(recipe.slashName)
             } label: {
                 Image(systemName: "xmark")
                     .font(.system(size: 9, weight: .semibold))
@@ -47,7 +39,7 @@ struct ChirpyPickedLooks: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .studioHoverTip("Take /\(recipe.slashName) out of the message")
+            .studioHoverTip("Unpick /\(recipe.slashName). Lines you wrote or changed stay")
             .accessibilityLabel("Remove \(recipe.name)")
         }
         .padding(.leading, 9)

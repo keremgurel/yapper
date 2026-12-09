@@ -211,12 +211,7 @@ struct AssistantChat: View {
                 ImportedOverlaySuggestion(onPick: useExample, showsHint: false)
                     .padding(.horizontal, 12)
             }
-            ChirpyPickedLooks(session: session) { recipe in
-                let text = ChirpyDraftText.removing(recipe.slashName, from: draft)
-                draft = text
-                caret = text.utf16.count
-                focusRequest += 1
-            }
+            ChirpyPickedLooks(session: session)
             composer
         }
         .chirpyDraftSync(session: session, draft: $draft, caret: $caret, focusRequest: $focusRequest)

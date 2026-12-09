@@ -81,11 +81,10 @@ import Testing
         #expect(excerpt.split(separator: " ").count == 14)
     }
 
-    @Test func linesAreAddedUnderWhatIsTypedAndTakenOutByName() {
+    @Test func linesAreAddedUnderWhatIsTyped() {
         let typed = "Make it punchy"
         let added = ChirpyDraftText.adding(["Use /versus when I say \u{201C}a vs b\u{201D}."], to: typed)
         #expect(added == "Make it punchy\nUse /versus when I say \u{201C}a vs b\u{201D}.")
         #expect(ChirpyDraftText.names(added) == ["versus"])
-        #expect(ChirpyDraftText.removing("versus", from: added) == "Make it punchy")
     }
 }
