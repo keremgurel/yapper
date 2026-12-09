@@ -11,6 +11,11 @@ export const spaceTour = defineStyle({
   name: "Space tour",
   category: "overlays",
   weight: "produced",
+  cue: {
+    moment: "list",
+    when: "go through three to five parts",
+    listen: ["parts", "steps", "pillars", "stages"],
+  },
   summary:
     "For three to five steps or parts: cards float in space, the camera flies to each one in turn, then pulls back until all of them are in frame and lit.",
   output: "video",

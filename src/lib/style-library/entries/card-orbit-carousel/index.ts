@@ -11,6 +11,11 @@ export const orbitCarousel = defineStyle({
   name: "Orbit carousel",
   category: "cards",
   weight: "produced",
+  cue: {
+    moment: "list",
+    when: "go through several things one by one",
+    listen: ["tools", "apps", "options", "brands"],
+  },
   summary:
     "A ring of three to eight cards on the chest turns once, stopping on each one as it lights up and its name rolls in underneath, for walking through your tools or the products you tried.",
   output: "video",

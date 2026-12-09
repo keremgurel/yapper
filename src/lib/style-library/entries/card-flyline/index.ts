@@ -11,6 +11,7 @@ export const cardFlyline = defineStyle({
   name: "Flyline",
   category: "cards",
   weight: "produced",
+  cue: { moment: "change", when: "go from one number to another" },
   summary:
     "Two dark glass stat cards joined by a glowing line that flies from one to the other and lights it up, for when one number led to another, like views to followers or ad spend to revenue.",
   output: "video",

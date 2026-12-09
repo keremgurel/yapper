@@ -141,6 +141,10 @@
       "name": "Flying words",
       "summary": "The take darkens and the hook holds in the middle while a tunnel of keywords flies past the camera.",
       "shelf": "hooks",
+      "cue": {
+        "moment": "opening",
+        "when": "open the video"
+      },
       "content": [
         {
           "id": "title",
@@ -187,6 +191,11 @@
       "name": "Ring words",
       "summary": "For three quick benefit words like Faster, Cheaper, Yours: each one takes its turn above your face with its own rings, and the last gets a metal shine.",
       "shelf": "hooks",
+      "cue": {
+        "moment": "list",
+        "when": "name three quick benefits",
+        "listen": ["faster", "cheaper", "easier", "better", "simpler"]
+      },
       "content": [
         {
           "id": "words",
@@ -218,6 +227,10 @@
       "name": "Big first word",
       "summary": "For an opening line: its first word fills the screen above your face, then shrinks into place as the rest of the hook slides in around it and a sub line rises below.",
       "shelf": "hooks",
+      "cue": {
+        "moment": "opening",
+        "when": "open the video"
+      },
       "content": [
         {
           "id": "hook",
@@ -254,6 +267,10 @@
       "name": "Dictation pill",
       "summary": "For a quiet opening line: a frosted voice box lands above the face and the hook types into it while its warm glow fades.",
       "shelf": "hooks",
+      "cue": {
+        "moment": "opening",
+        "when": "open the video quietly"
+      },
       "content": [
         {
           "id": "line",
@@ -285,6 +302,10 @@
       "name": "Pill swap",
       "summary": "For a one line hook with a blank in the middle, like Plan your ___ on Sunday: the word in the pill rolls through your list and the pill stretches to fit each one, pushing the sentence apart.",
       "shelf": "hooks",
+      "cue": {
+        "moment": "opening",
+        "when": "open with a line that has a blank in it"
+      },
       "content": [
         {
           "id": "before",
@@ -331,6 +352,11 @@
       "name": "Marker underline",
       "summary": "For your main point on screen: a big title settles above your face, then a marker stroke draws fast under the one word that matters.",
       "shelf": "emphasis",
+      "cue": {
+        "moment": "claim",
+        "when": "make my main point",
+        "listen": ["point", "truth", "lesson", "rule", "mistake"]
+      },
       "content": [
         {
           "id": "title",
@@ -367,6 +393,10 @@
       "name": "Retype",
       "summary": "For a hook that corrects itself: the line types out with a plain word, hesitates, deletes it and types the real word faster above your face.",
       "shelf": "hooks",
+      "cue": {
+        "moment": "opening",
+        "when": "open with a line that corrects itself"
+      },
       "content": [
         {
           "id": "stem",
@@ -408,6 +438,11 @@
       "name": "Beat words",
       "summary": "For a quick run of words like fast, cheap, yours: a full-screen beat where a column of words steps up into a pill and the pill and background change colour on every beat.",
       "shelf": "hooks",
+      "cue": {
+        "moment": "list",
+        "when": "rattle off a few quick words",
+        "listen": ["fast", "cheap", "easy", "simple", "free"]
+      },
       "content": [
         {
           "id": "lead",
@@ -445,6 +480,10 @@
       "name": "Word roll",
       "summary": "For a hook that lists who or what a video is for: the last word of a short sentence rolls up through your options like a drum and lands in the accent colour.",
       "shelf": "hooks",
+      "cue": {
+        "moment": "opening",
+        "when": "say who this video is for"
+      },
       "content": [
         {
           "id": "stem",
@@ -481,6 +520,11 @@
       "name": "Card stack",
       "summary": "A short list dealt up as cards into a stack that fans out, with the middle card lifted at the end.",
       "shelf": "cards",
+      "cue": {
+        "moment": "list",
+        "when": "list a few things",
+        "listen": ["things", "ways", "tips", "reasons", "mistakes"]
+      },
       "content": [
         {
           "id": "cards",
@@ -523,6 +567,10 @@
       "name": "Flyline",
       "summary": "Two dark glass stat cards joined by a glowing line that flies from one to the other and lights it up, for when one number led to another, like views to followers or ad spend to revenue.",
       "shelf": "numbers",
+      "cue": {
+        "moment": "change",
+        "when": "go from one number to another"
+      },
       "content": [
         {
           "id": "fromLabel",
@@ -569,6 +617,11 @@
       "name": "Step list",
       "summary": "For three to seven steps or tools said out loud, a list under the face whose rows come into focus one by one, with the one you mean highlighted.",
       "shelf": "cards",
+      "cue": {
+        "moment": "list",
+        "when": "walk through steps or tools",
+        "listen": ["second", "third", "step", "steps", "tools"]
+      },
       "content": [
         {
           "id": "items",
@@ -605,6 +658,11 @@
       "name": "Before and after",
       "summary": "Two versions of the same picture or clip in one framed card, with a divider flung across and scrubbed back to reveal the after, for a thumbnail, a room or an edit before and after.",
       "shelf": "cards",
+      "cue": {
+        "moment": "change",
+        "when": "show how something looked before and after",
+        "listen": ["before", "after", "used", "now"]
+      },
       "content": [
         {
           "id": "before",
@@ -651,6 +709,11 @@
       "name": "Hub map",
       "summary": "For everything connecting to one thing, like your tool stack or where your audience comes from: a page flips into a hub and up to five apps pipe into it.",
       "shelf": "cards",
+      "cue": {
+        "moment": "list",
+        "when": "list what connects to one thing",
+        "listen": ["stack", "connects", "everything", "tools", "sources"]
+      },
       "content": [
         {
           "id": "hub",
@@ -703,6 +766,11 @@
       "name": "Funnel merge",
       "summary": "For two to four things that added up to one result, like three apps adding up to 1M views: each source slides down a curve and merges into one big number.",
       "shelf": "numbers",
+      "cue": {
+        "moment": "list",
+        "when": "name the things that added up to one result",
+        "listen": ["together", "combined", "added", "total"]
+      },
       "content": [
         {
           "id": "sources",
@@ -749,6 +817,11 @@
       "name": "Gauge",
       "summary": "A dark glass gauge whose needle sweeps the full dial and falls back onto your number while the readout counts up, for one score or rate said out loud, like a 62% retention or an 8.4 out of 10.",
       "shelf": "numbers",
+      "cue": {
+        "moment": "number",
+        "when": "say a number on a scale",
+        "listen": ["score", "rating", "percent"]
+      },
       "content": [
         {
           "id": "value",
@@ -800,6 +873,11 @@
       "name": "Chip select",
       "summary": "For two to six choices said out loud, option chips appear, one gets pressed and turns dark while the rest dim, then it moves up with the result, such as a price or an answer, rising below it.",
       "shelf": "cards",
+      "cue": {
+        "moment": "choice",
+        "when": "pick between a few options",
+        "listen": ["or", "options", "choose", "pick"]
+      },
       "content": [
         {
           "id": "question",
@@ -861,6 +939,10 @@
       "name": "Score slam",
       "summary": "One big number slams down from in front of the camera with a shock ring and shards, then settles with a short label, for the single number you say with emphasis, like $12,400 in one month.",
       "shelf": "numbers",
+      "cue": {
+        "moment": "number",
+        "when": "say one big number"
+      },
       "content": [
         {
           "id": "number",
@@ -902,6 +984,11 @@
       "name": "Dial countdown",
       "summary": "Numbers sweep past on a big dial and brake on the one you say, which drops into the start of your line, for a number like 5 launches or day 30.",
       "shelf": "numbers",
+      "cue": {
+        "moment": "number",
+        "when": "count down to a number",
+        "listen": ["days", "countdown", "left", "until"]
+      },
       "content": [
         {
           "id": "number",
@@ -943,6 +1030,11 @@
       "name": "Flip reveal",
       "summary": "Two to four cards on the chest turn over one after another, each showing what you did on the front and the result it got on the back, for three things and their numbers.",
       "shelf": "cards",
+      "cue": {
+        "moment": "list",
+        "when": "say what I did and what came of it",
+        "listen": ["result", "results", "outcome"]
+      },
       "content": [
         {
           "id": "cards",
@@ -979,6 +1071,19 @@
       "name": "Live line",
       "summary": "A dark glass live chart whose line is written at its right edge, bursts into a spike, then breaks the axis and lands on your final value with a tag, for a number that took off, like views this week or revenue this month.",
       "shelf": "numbers",
+      "cue": {
+        "moment": "change",
+        "when": "talk about something taking off",
+        "listen": [
+          "grew",
+          "growth",
+          "views",
+          "spike",
+          "took",
+          "exploded",
+          "blew"
+        ]
+      },
       "content": [
         {
           "id": "label",
@@ -1025,6 +1130,11 @@
       "name": "Orbit carousel",
       "summary": "A ring of three to eight cards on the chest turns once, stopping on each one as it lights up and its name rolls in underneath, for walking through your tools or the products you tried.",
       "shelf": "cards",
+      "cue": {
+        "moment": "list",
+        "when": "go through several things one by one",
+        "listen": ["tools", "apps", "options", "brands"]
+      },
       "content": [
         {
           "id": "cards",
@@ -1056,6 +1166,11 @@
       "name": "Line carry",
       "summary": "For a step that is done: a progress bar fills, its line runs on and draws a frame, and your picture or clip appears inside with a title.",
       "shelf": "transitions",
+      "cue": {
+        "moment": "cut",
+        "when": "finish one step and start the next",
+        "listen": ["done", "finished", "step"]
+      },
       "content": [
         {
           "id": "label",
@@ -1102,6 +1217,11 @@
       "name": "Trace circle",
       "summary": "For pointing at one thing on screen, like part of a screenshot, a product you hold up or a word on a slide: an ink line draws a circle around it and a short label pops up beside it.",
       "shelf": "emphasis",
+      "cue": {
+        "moment": "product",
+        "when": "point at something on screen",
+        "listen": ["screenshot", "notice", "circled", "highlighted"]
+      },
       "content": [
         {
           "id": "label",
@@ -1159,6 +1279,19 @@
       "name": "Cursor tour",
       "summary": "For walking through your app or a screenshot of a page: the whole page first, then a pointer clicks through up to four spots with a label at each, and it pulls back to the whole page.",
       "shelf": "product",
+      "cue": {
+        "moment": "product",
+        "when": "walk through an app or a page",
+        "listen": [
+          "app",
+          "website",
+          "page",
+          "click",
+          "dashboard",
+          "tool",
+          "site"
+        ]
+      },
       "content": [
         {
           "id": "page",
@@ -1195,6 +1328,11 @@
       "name": "Cursor crowd",
       "summary": "For moments like everyone talking about it or your team jumping on it: five named cursors fly in, one types a short line onto a card, and the rest gather round to look.",
       "shelf": "product",
+      "cue": {
+        "moment": "quote",
+        "when": "say everyone is talking about it",
+        "listen": ["everyone", "everybody", "team", "crowd"]
+      },
       "content": [
         {
           "id": "names",
@@ -1237,6 +1375,11 @@
       "name": "Exploded view",
       "summary": "A full-screen cutaway where a phone app comes apart into labelled layers and snaps back together, for showing what is inside your setup or system.",
       "shelf": "scenes",
+      "cue": {
+        "moment": "product",
+        "when": "show how an app is put together",
+        "listen": ["layers", "architecture", "hood", "works"]
+      },
       "content": [
         {
           "id": "layers",
@@ -1268,6 +1411,11 @@
       "name": "Toggle",
       "summary": "For a switch between two or three options, like before and now, monthly or yearly, or off and on: a big toggle floats up, a pointer clicks it and the thumb slides to the option you land on.",
       "shelf": "product",
+      "cue": {
+        "moment": "choice",
+        "when": "switch between two or three options",
+        "listen": ["monthly", "yearly", "annual", "switched", "toggle"]
+      },
       "content": [
         {
           "id": "segments",
@@ -1314,6 +1462,11 @@
       "name": "Dial it up",
       "summary": "For a moment you turned something up, like posting from 3 to 7 a week: a big number ticks up while a row of blocks with your words is pushed apart by it, then it all springs into place on the new value.",
       "shelf": "product",
+      "cue": {
+        "moment": "change",
+        "when": "say I turned something up",
+        "listen": ["increased", "doubled", "tripled", "bumped", "raised"]
+      },
       "content": [
         {
           "id": "label",
@@ -1365,6 +1518,11 @@
       "name": "Checklist to cards",
       "summary": "For a plan that turned into content, like a to-do list that became your week: three to five checklist rows tick off one by one, then each flies up out of the list and lands as a card on a board.",
       "shelf": "product",
+      "cue": {
+        "moment": "list",
+        "when": "turn a plan into a list",
+        "listen": ["plan", "list", "todo", "week", "schedule", "checklist"]
+      },
       "content": [
         {
           "id": "rows",
@@ -1416,6 +1574,11 @@
       "name": "Blinds",
       "summary": "Put it over a cut: coloured slats flip shut across the take in a wave, hold on an optional chapter title, then flip open onto the next shot.",
       "shelf": "transitions",
+      "cue": {
+        "moment": "cut",
+        "when": "move on to a new part",
+        "listen": ["chapter", "part"]
+      },
       "content": [
         {
           "id": "title",
@@ -1474,6 +1637,11 @@
       "name": "Space tour",
       "summary": "For three to five steps or parts: cards float in space, the camera flies to each one in turn, then pulls back until all of them are in frame and lit.",
       "shelf": "scenes",
+      "cue": {
+        "moment": "list",
+        "when": "go through three to five parts",
+        "listen": ["parts", "steps", "pillars", "stages"]
+      },
       "content": [
         {
           "id": "cards",
@@ -1515,6 +1683,10 @@
       "name": "Blur focus",
       "summary": "For a calm, cinematic opening line: the first word fills the screen out of focus and pulls back sharp, then each word after it racks into focus in place above your face.",
       "shelf": "hooks",
+      "cue": {
+        "moment": "opening",
+        "when": "open the video"
+      },
       "content": [
         {
           "id": "hook",
@@ -1546,6 +1718,11 @@
       "name": "Letter close",
       "summary": "For introducing something by name: one heavy word arrives with its letters spread wide and soft, the gaps spring shut as it sharpens, and a short line fades up under it.",
       "shelf": "hooks",
+      "cue": {
+        "moment": "topic",
+        "when": "introduce something by name",
+        "listen": ["introducing", "meet", "called", "named"]
+      },
       "content": [
         {
           "id": "word",
@@ -1582,6 +1759,10 @@
       "name": "Outline fill",
       "summary": "For a hook built on one key word: the word draws on as a thin outline above your face, then colour floods up into its letters like a glass filling, with the rest of the line in white below.",
       "shelf": "hooks",
+      "cue": {
+        "moment": "opening",
+        "when": "open on one key word"
+      },
       "content": [
         {
           "id": "word",
@@ -1618,6 +1799,10 @@
       "name": "Word mask",
       "summary": "For one word you want to glow: a huge heavy word above your face becomes a window onto a slowly moving bright gradient, settling from a little too big, with a smaller line set under it.",
       "shelf": "hooks",
+      "cue": {
+        "moment": "claim",
+        "when": "lean on one word"
+      },
       "content": [
         {
           "id": "word",
@@ -1659,6 +1844,10 @@
       "name": "Weight pump",
       "summary": "For a line you say with emphasis: the hook sets above your face and its key word pumps from thin to black on three beats, swelling a little each time, then holds heavy.",
       "shelf": "hooks",
+      "cue": {
+        "moment": "claim",
+        "when": "say a line with emphasis"
+      },
       "content": [
         {
           "id": "hook",
@@ -1695,6 +1884,10 @@
       "name": "Glitch swap",
       "summary": "For a hook with a twist ending, like This changed my sleep, focus, income: the last word glitches through a few options with colour split and torn bands, then snaps clean onto the real one.",
       "shelf": "hooks",
+      "cue": {
+        "moment": "opening",
+        "when": "open with a twist ending"
+      },
       "content": [
         {
           "id": "lead",
@@ -1731,6 +1924,11 @@
       "name": "Wordmark",
       "summary": "For a show or series intro: the name builds as a lockup, a heavy first word landing with a small spring and a light second word typing on in your accent colour, with a tagline under it.",
       "shelf": "hooks",
+      "cue": {
+        "moment": "opening",
+        "when": "introduce the show",
+        "listen": ["welcome", "episode", "show", "series", "podcast"]
+      },
       "content": [
         {
           "id": "first",
@@ -1777,6 +1975,11 @@
       "name": "Sheen sweep",
       "summary": "For the one claim you want remembered, like Free on every Pro plan: it lands on a smoked glass plate with one word in an accent chip, then a light sweeps across the glass twice and lights the words as it passes.",
       "shelf": "emphasis",
+      "cue": {
+        "moment": "claim",
+        "when": "make the claim I want remembered",
+        "listen": ["free", "guaranteed", "included"]
+      },
       "content": [
         {
           "id": "line",
@@ -1813,6 +2016,11 @@
       "name": "Scan bracket",
       "summary": "For the short phrase or number that is the point of the clip, like 3x more reach: four corner brackets fly in and snap shut around it, a scan line passes once and brings it into focus, then a small tag pops at the corner.",
       "shelf": "emphasis",
+      "cue": {
+        "moment": "claim",
+        "when": "say the point of the clip",
+        "listen": ["point", "key", "secret", "trick"]
+      },
       "content": [
         {
           "id": "focus",
@@ -1849,6 +2057,11 @@
       "name": "Tag to pill",
       "summary": "For naming what the video is about, like #deepwork: the tag types out as plain text and turns into a solid chip with a bounce, then up to two more topic chips deal in beside it.",
       "shelf": "emphasis",
+      "cue": {
+        "moment": "topic",
+        "when": "name what the video is about",
+        "listen": ["about", "topic", "called"]
+      },
       "content": [
         {
           "id": "tags",
@@ -1875,6 +2088,11 @@
       "name": "Versus",
       "summary": "For comparing two options, like index funds vs stock picking: two cards slam in from the sides and collide under a vs badge, then the winner lights up with a check while the other dims.",
       "shelf": "cards",
+      "cue": {
+        "moment": "comparison",
+        "when": "compare two options",
+        "listen": ["vs", "versus", "instead", "than", "compared"]
+      },
       "content": [
         {
           "id": "leftTitle",
@@ -1922,6 +2140,11 @@
       "name": "Timeline",
       "summary": "For telling a story in dates, like how you went from first post to quitting your job: a line draws across a card on the chest and the view follows it, stopping on each date as it pops up and lights in the accent.",
       "shelf": "cards",
+      "cue": {
+        "moment": "story",
+        "when": "tell the story in dates",
+        "listen": ["ago", "started", "later", "months", "years", "since"]
+      },
       "content": [
         {
           "id": "stops",
@@ -1948,6 +2171,19 @@
       "name": "Source card",
       "summary": "For backing a claim with a study or article you mention: a paper card with the publisher, headline and quote rises tipped back and settles flat, then a marker sweeps across the key phrase.",
       "shelf": "cards",
+      "cue": {
+        "moment": "source",
+        "when": "cite a study or an article",
+        "listen": [
+          "study",
+          "research",
+          "according",
+          "article",
+          "report",
+          "paper",
+          "survey"
+        ]
+      },
       "content": [
         {
           "id": "publisher",
@@ -1999,6 +2235,19 @@
       "name": "Face carousel",
       "summary": "For what your clients or customers said: drawn avatars spring up one by one into a fixed focus bracket, each sharpening as it lands while its quote and name rise in beside it.",
       "shelf": "cards",
+      "cue": {
+        "moment": "quote",
+        "when": "share what clients or customers said",
+        "listen": [
+          "clients",
+          "customers",
+          "said",
+          "told",
+          "reviews",
+          "students",
+          "dms"
+        ]
+      },
       "content": [
         {
           "id": "people",
@@ -2030,6 +2279,10 @@
       "name": "Stat roll",
       "summary": "For a number you say inside a sentence, like up to 50x more reach: the number counts up huge and heavy while it pulls into focus, and the light words either side drift in out of blur.",
       "shelf": "numbers",
+      "cue": {
+        "moment": "number",
+        "when": "say a number worth remembering"
+      },
       "content": [
         {
           "id": "before",
@@ -2071,6 +2324,11 @@
       "name": "Tape dial",
       "summary": "For a measured amount like 7.5 hours of sleep or 10,000 steps: a ruler tape flicks past a fixed pointer, brakes onto your value with a small overshoot, and the value lands big above it with a label below.",
       "shelf": "numbers",
+      "cue": {
+        "moment": "measure",
+        "when": "say an amount, like hours or steps",
+        "listen": ["hours", "minutes", "steps", "miles", "km", "calories", "kg"]
+      },
       "content": [
         {
           "id": "value",
@@ -2117,6 +2375,21 @@
       "name": "Prompt and send",
       "summary": "For showing what you asked an AI tool or typed into a search: a frosted prompt box lands, the prompt types in, the camera pushes in on the send button, a cursor clicks it with a small burst, and the box pulls back sending.",
       "shelf": "product",
+      "cue": {
+        "moment": "product",
+        "when": "say what I asked an AI tool",
+        "listen": [
+          "prompt",
+          "asked",
+          "typed",
+          "chatgpt",
+          "claude",
+          "gemini",
+          "ai",
+          "search",
+          "googled"
+        ]
+      },
       "content": [
         {
           "id": "prompt",
@@ -2158,6 +2431,11 @@
       "name": "Card cloud",
       "summary": "For a moment like everything you can build or all my projects this year: a full-screen cloud of small app cards drifts over a glowing horizon and past the camera, then gathers into a tidy cluster with your title under it.",
       "shelf": "scenes",
+      "cue": {
+        "moment": "list",
+        "when": "talk about everything I have made",
+        "listen": ["everything", "projects", "portfolio"]
+      },
       "content": [
         {
           "id": "title",

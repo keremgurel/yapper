@@ -11,6 +11,11 @@ export const cardStack = defineStyle({
   name: "Card stack",
   category: "cards",
   weight: "produced",
+  cue: {
+    moment: "list",
+    when: "list a few things",
+    listen: ["things", "ways", "tips", "reasons", "mistakes"],
+  },
   summary:
     "A short list dealt up as cards into a stack that fans out, with the middle card lifted at the end.",
   output: "video",

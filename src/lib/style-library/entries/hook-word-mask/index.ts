@@ -11,6 +11,7 @@ export const wordMaskHook = defineStyle({
   name: "Word mask",
   category: "hooks",
   weight: "produced",
+  cue: { moment: "claim", when: "lean on one word" },
   summary:
     "For one word you want to glow: a huge heavy word above your face becomes a window onto a slowly moving bright gradient, settling from a little too big, with a smaller line set under it.",
   output: "video",

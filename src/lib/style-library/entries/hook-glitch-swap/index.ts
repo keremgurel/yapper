@@ -11,6 +11,7 @@ export const glitchSwapHook = defineStyle({
   name: "Glitch swap",
   category: "hooks",
   weight: "produced",
+  cue: { moment: "opening", when: "open with a twist ending" },
   summary:
     "For a hook with a twist ending, like This changed my sleep, focus, income: the last word glitches through a few options with colour split and torn bands, then snaps clean onto the real one.",
   output: "video",

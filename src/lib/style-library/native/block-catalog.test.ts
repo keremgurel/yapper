@@ -33,4 +33,17 @@ describe("native block catalog", () => {
     expect(stack?.options.map((option) => option.id)).toContain("accent");
     expect(stack?.content.map((slot) => slot.id)).toContain("cards");
   });
+
+  it("says where in a video each overlay belongs", () => {
+    // Picking an overlay starts a message to Chirpy that names a moment of
+    // the creator's video; the cue is how the Mac app finds that moment.
+    const overlays = nativeBlockCatalog().blocks.filter(
+      (block) => block.shelf !== "captions" && block.shelf !== "backgrounds",
+    );
+    const without = overlays.filter((block) => !block.cue).map((b) => b.id);
+    expect(without).toEqual([]);
+    for (const block of overlays) {
+      expect(block.cue?.when).not.toMatch(/^(I |when )/i);
+    }
+  });
 });

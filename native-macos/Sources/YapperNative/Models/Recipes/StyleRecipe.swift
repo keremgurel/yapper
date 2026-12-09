@@ -38,6 +38,13 @@ struct StyleRecipe: Identifiable, Equatable, Sendable {
         }
     }
 
+    /// The block, when it is an overlay that goes on a moment of the video
+    /// (one with a cue), as opposed to a caption or background look.
+    var overlay: BlockRecipe? {
+        if case let .block(block) = kind, block.cue != nil { return block }
+        return nil
+    }
+
     var plan: StyleTemplatePlan? {
         if case let .layout(plan) = kind { return plan }
         return nil

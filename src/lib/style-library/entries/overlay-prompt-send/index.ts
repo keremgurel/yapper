@@ -11,6 +11,21 @@ export const promptSend = defineStyle({
   name: "Prompt and send",
   category: "overlays",
   weight: "produced",
+  cue: {
+    moment: "product",
+    when: "say what I asked an AI tool",
+    listen: [
+      "prompt",
+      "asked",
+      "typed",
+      "chatgpt",
+      "claude",
+      "gemini",
+      "ai",
+      "search",
+      "googled",
+    ],
+  },
   summary:
     "For showing what you asked an AI tool or typed into a search: a frosted prompt box lands, the prompt types in, the camera pushes in on the send button, a cursor clicks it with a small burst, and the box pulls back sending.",
   output: "video",

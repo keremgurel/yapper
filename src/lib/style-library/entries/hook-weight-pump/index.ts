@@ -11,6 +11,7 @@ export const weightPumpHook = defineStyle({
   name: "Weight pump",
   category: "hooks",
   weight: "produced",
+  cue: { moment: "claim", when: "say a line with emphasis" },
   summary:
     "For a line you say with emphasis: the hook sets above your face and its key word pumps from thin to black on three beats, swelling a little each time, then holds heavy.",
   output: "video",

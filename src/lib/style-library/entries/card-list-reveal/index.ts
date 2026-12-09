@@ -11,6 +11,11 @@ export const listReveal = defineStyle({
   name: "Step list",
   category: "cards",
   weight: "produced",
+  cue: {
+    moment: "list",
+    when: "walk through steps or tools",
+    listen: ["second", "third", "step", "steps", "tools"],
+  },
   summary:
     "For three to seven steps or tools said out loud, a list under the face whose rows come into focus one by one, with the one you mean highlighted.",
   output: "video",

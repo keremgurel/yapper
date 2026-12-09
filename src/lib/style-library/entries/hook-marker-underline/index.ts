@@ -11,6 +11,11 @@ export const markerUnderlineHook = defineStyle({
   name: "Marker underline",
   category: "hooks",
   weight: "produced",
+  cue: {
+    moment: "claim",
+    when: "make my main point",
+    listen: ["point", "truth", "lesson", "rule", "mistake"],
+  },
   summary:
     "For your main point on screen: a big title settles above your face, then a marker stroke draws fast under the one word that matters.",
   output: "video",

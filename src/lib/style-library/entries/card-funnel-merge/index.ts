@@ -11,6 +11,11 @@ export const funnelMerge = defineStyle({
   name: "Funnel merge",
   category: "cards",
   weight: "produced",
+  cue: {
+    moment: "list",
+    when: "name the things that added up to one result",
+    listen: ["together", "combined", "added", "total"],
+  },
   summary:
     "For two to four things that added up to one result, like three apps adding up to 1M views: each source slides down a curve and merges into one big number.",
   output: "video",

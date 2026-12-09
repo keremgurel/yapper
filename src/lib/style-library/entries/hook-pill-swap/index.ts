@@ -11,6 +11,7 @@ export const pillSwapHook = defineStyle({
   name: "Pill swap",
   category: "hooks",
   weight: "produced",
+  cue: { moment: "opening", when: "open with a line that has a blank in it" },
   summary:
     "For a one line hook with a blank in the middle, like Plan your ___ on Sunday: the word in the pill rolls through your list and the pill stretches to fit each one, pushing the sentence apart.",
   output: "video",

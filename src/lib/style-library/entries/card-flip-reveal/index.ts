@@ -11,6 +11,11 @@ export const flipReveal = defineStyle({
   name: "Flip reveal",
   category: "cards",
   weight: "produced",
+  cue: {
+    moment: "list",
+    when: "say what I did and what came of it",
+    listen: ["result", "results", "outcome"],
+  },
   summary:
     "Two to four cards on the chest turn over one after another, each showing what you did on the front and the result it got on the back, for three things and their numbers.",
   output: "video",

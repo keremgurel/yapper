@@ -53,7 +53,7 @@ struct StylesWorkbench: View {
                 OverlayRow(session: session, recipes: inCategory(.overlays))
                 BackgroundRow(session: session, recipes: inCategory(.backgrounds))
                 Text(spanOnScreen == nil
-                    ? "A look starts at the playhead. Drag the edges of its block on the timeline to set where it plays."
+                    ? "Framings, captions and backgrounds start at the playhead. An overlay opens Chirpy with a line saying where it fits in your video, for you to change and send."
                     : "Click another framing to change this one. What is in its boxes stays.")
                     .font(.studioCaption)
                     .foregroundStyle(.secondary)
