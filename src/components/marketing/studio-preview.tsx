@@ -19,21 +19,16 @@ export default function StudioPreview({
   const [step, setStep] = useState<PreviewStep>(initialStep);
   return (
     <figure className="studio-showcase">
-      <StudioTabs
-        value={step}
-        onChange={setStep}
-        panelId={`${id}-panel`}
-        id={id}
-      />
+      <StudioTabs value={step} onChange={setStep} />
       <div
         className="studio-preview-stage"
         data-interactive={step === "Record" || step === "Publish" || undefined}
       >
         <div
           className="studio-showcase-screen"
-          role="tabpanel"
+          role="region"
           id={`${id}-panel`}
-          aria-labelledby={`${id}-${step}`}
+          aria-label={`Studio ${step.toLowerCase()} preview`}
         >
           <div className="studio-screen-heading">
             <span>

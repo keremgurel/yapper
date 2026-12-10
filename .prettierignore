@@ -47,3 +47,6 @@ workers/*/.wrangler
 
 # Bundled by src/lib/style-library/native-host/build-host.ts and checked byte for byte
 native-macos/Sources/YapperNative/Resources/StyleHost/style-host.html
+
+# Vendored Liquid Glass UI (installed with the shadcn CLI, re-added rather than edited)
+src/components/liquid-glass

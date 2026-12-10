@@ -1,7 +1,7 @@
 "use client";
 
 import { FileText, Lightbulb, Send, Video, Scissors } from "lucide-react";
-import GlassTabs from "@/components/studio-ui/glass-tabs";
+import { GlassTabs } from "@/components/liquid-glass";
 import type { PreviewStep } from "./studio-preview";
 
 const tabs = [
@@ -12,26 +12,29 @@ const tabs = [
   { value: "Publish", label: "Publish", Icon: Send },
 ] as const;
 
-/** The five Studio stages in the glass capsule. */
+/** The five Studio stages as a liquid glass segmented control. */
 export default function StudioTabs({
   value,
   onChange,
-  panelId,
-  id,
 }: {
   value: PreviewStep;
   onChange: (value: PreviewStep) => void;
-  panelId: string;
-  id: string;
 }) {
   return (
-    <GlassTabs
-      tabs={tabs}
-      value={value}
-      onChange={onChange}
-      panelId={panelId}
-      id={id}
-      label="Explore Studio"
-    />
+    <div className="relative z-[2] mb-7 flex justify-center max-md:mb-5">
+      <GlassTabs
+        aria-label="Explore Studio"
+        size="lg"
+        value={value}
+        onValueChange={onChange}
+        highlightClassName="bg-white dark:bg-white/15"
+        options={tabs.map(({ value: tab, label, Icon }) => ({
+          value: tab,
+          label: <span className="max-sm:sr-only">{label}</span>,
+          icon: <Icon aria-hidden />,
+          "aria-label": label,
+        }))}
+      />
+    </div>
   );
 }

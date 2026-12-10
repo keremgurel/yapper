@@ -255,14 +255,18 @@ The specific things that made it look bad. All banned:
 | `Section`                 | re-export of `workbench/section.tsx`                           | In-page section headers, lead or quiet.                                                     |
 | `RailRow`                 | re-export of `workbench/rail-row.tsx`                          | Inline label/value rows in side rails.                                                      |
 
-## Studio glass controls (October 2026)
+## Studio glass controls (December 2026)
 
 This update supersedes the older opaque-only and glass-only-for-overlays rules
-for these specific surfaces. Use `@glass-sdk/liquid-glass` for saved-view tabs,
-the Ideas capture surface, the Chirpy conversation and launcher, and the Studio
-credit button. `StudioGlassScene` supplies a bounded neutral backdrop, current
-theme and no elastic motion. `StudioGlassSurface` shares the readable fallback.
-Do not wrap entire pages or tables in glass. Other surfaces stay quiet and opaque.
+for these specific surfaces. Glass comes from Liquid Glass UI
+(liquidglass.onemorethink.dev, MIT), copied into `src/components/liquid-glass`
+with the shadcn CLI. It draws in WebGL2 and falls back to plain CSS frost.
+Do not edit those files; update them by adding the component again. The saved
+view tabs and the homepage stage tabs use `GlassTabs`, the Chirpy launcher uses
+`GlassButton`, and the Chirpy conversation and the Ideas capture use
+`GlassCard`. A coloured action uses `GlassButton material="tinted"` with a
+`bg-*` class. Do not wrap entire pages or tables in glass. Other surfaces stay
+quiet and opaque.
 
 Light canvas is #fafafa, sunken surfaces #f2f2f4, alternate gray #f0f0f2,
 cards #ffffff, ink #1b181c and muted ink #6b6570. Keep the system font, 4px

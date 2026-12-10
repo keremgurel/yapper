@@ -1303,45 +1303,6 @@ select {
   background: rgb(128 128 128 / 0.08);
 }
 
-/* Liquid Glass is scoped to Studio controls and assistant surfaces. Neutral
-   fills remain readable before WebGPU is ready or when it is unavailable. */
-.studio-glass {
-  --lg-foreground: var(--sg-text);
-}
-.studio-glass-surface,
-.studio-glass .lg-button,
-.studio-glass .lg-tabs-list {
-  background-color: var(--sg-glass-bg);
-  box-shadow:
-    inset 0 0 0 1px var(--sg-border),
-    inset 0 1px 0 var(--sg-glass-highlight);
-  backdrop-filter: blur(var(--sg-blur-md));
-}
-.studio-glass .lg-button:focus-visible,
-.studio-glass .lg-tab:focus-visible {
-  outline: 2px solid var(--sg-accent-strong);
-  outline-offset: 2px;
-}
-.studio-glass .lg-tab[data-active] {
-  background-color: var(--sg-surface);
-  border-radius: 999px;
-}
-.studio-glass .lg-tab {
-  min-height: 36px;
-  padding-inline: 12px;
-}
-.studio-glass .lg-button {
-  min-height: 36px;
-}
-@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-  .studio-glass-surface,
-  .studio-glass .lg-button,
-  .studio-glass .lg-tabs-list {
-    background: var(--sg-surface);
-    backdrop-filter: none;
-  }
-}
-
 /* Same functional balance palette as the native account ring. */
 .credit-indicator {
   color: var(--credit-light);

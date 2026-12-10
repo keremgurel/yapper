@@ -1,6 +1,6 @@
 "use client";
 
-import { StudioGlassSurface } from "@/components/studio-ui/liquid-glass";
+import { GlassCard } from "@/components/liquid-glass";
 import VoiceSurface from "@/components/common/voice-surface";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -201,10 +201,8 @@ export default function IdeaCapture({
       active={recording || transcribing}
       processing={transcribing}
     >
-      <StudioGlassSurface
-        radius={expanded ? 0 : 20}
-        sceneClassName={expanded ? "h-full" : "rounded-[20px]"}
-        className={expanded ? "h-full" : ""}
+      <GlassCard
+        className={`relative ${expanded ? "h-full rounded-none" : "rounded-[20px]"}`}
       >
         <motion.div
           layout
@@ -404,7 +402,7 @@ export default function IdeaCapture({
             </div>
           </motion.div>
         </motion.div>
-      </StudioGlassSurface>
+      </GlassCard>
     </VoiceSurface>
   );
 }
