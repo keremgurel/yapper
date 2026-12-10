@@ -11,6 +11,11 @@ export const toggleHero = defineStyle({
   name: "Toggle",
   category: "overlays",
   weight: "produced",
+  cue: {
+    moment: "choice",
+    when: "switch between two or three options",
+    listen: ["monthly", "yearly", "annual", "switched", "toggle"],
+  },
   summary:
     "For a switch between two or three options, like before and now, monthly or yearly, or off and on: a big toggle floats up, a pointer clicks it and the thumb slides to the option you land on.",
   output: "video",

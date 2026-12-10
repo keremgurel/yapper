@@ -11,6 +11,11 @@ export const liveLine = defineStyle({
   name: "Live line",
   category: "cards",
   weight: "produced",
+  cue: {
+    moment: "change",
+    when: "talk about something taking off",
+    listen: ["grew", "growth", "views", "spike", "took", "exploded", "blew"],
+  },
   summary:
     "A dark glass live chart whose line is written at its right edge, bursts into a spike, then breaks the axis and lands on your final value with a tag, for a number that took off, like views this week or revenue this month.",
   output: "video",

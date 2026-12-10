@@ -154,10 +154,17 @@ struct StyleBrowser: View {
     }
 
     /// Closes the browser and starts a message to Chirpy with the looks named.
+    /// Overlays get a line each naming the moment of the video they fit;
+    /// anything else is named as it is, for the creator to finish.
     private func mention(_ recipes: [StyleRecipe]) {
-        let names = RecipeClipboard.text(recipes)
+        let overlays = recipes.compactMap(\.overlay)
+        let rest = recipes.filter { $0.overlay == nil }
         close()
-        StudioWebCommands.shared.openAssistant(prompt: names + " ")
+        if overlays.isEmpty {
+            StudioWebCommands.shared.openAssistant(prompt: RecipeClipboard.text(rest) + " ")
+        } else {
+            session.askChirpy(about: overlays, alsoNaming: rest.isEmpty ? nil : RecipeClipboard.text(rest))
+        }
     }
 
     private func close() {

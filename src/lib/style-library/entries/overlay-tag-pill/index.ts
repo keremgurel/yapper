@@ -11,6 +11,11 @@ export const tagPill = defineStyle({
   name: "Tag to pill",
   category: "overlays",
   weight: "produced",
+  cue: {
+    moment: "topic",
+    when: "name what the video is about",
+    listen: ["about", "topic", "called"],
+  },
   summary:
     "For naming what the video is about, like #deepwork: the tag types out as plain text and turns into a solid chip with a bounce, then up to two more topic chips deal in beside it.",
   output: "video",

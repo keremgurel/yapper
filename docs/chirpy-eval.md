@@ -51,6 +51,8 @@ The 18 ported cases are the real-provider tests in `src/lib/chirpy/planner.integ
 
 Captured native projects work two ways. `captured-reveal-sounds` reads the payload named by `CHIRPY_QA_CONTEXT`, the format `ChirpyProjectAcceptanceTests.swift` writes, and is skipped when that variable is unset. Any other capture runs with `--payload path/context.json`; its expectations come from a sibling `context.expect.json` if one exists, otherwise only the generic checks apply. Captured payloads are validated with the production `parsePlanInput` before the run starts.
 
+The cases tagged `recipes` (added December 9, 2026) hold a request captured by `ChirpyPickAcceptanceTests` from the stand-in split screen take (`bases/picked-overlays.json`). They check that a picked block is filled from the take's own words and never from the preview's sample or the field help: Versus compares Consistency and Perfection with left as the winner, Stat roll rolls 3, Timeline keeps its date slots short, and "exactly as shown" sends no content. On gpt-5.4 over four runs, three pass 4 of 4. Timeline passed 3 of 4, and its miss still came from the take ("Line went up" in a date slot). On the old prompt Stat roll passed 1 of 3, placing the block with no content twice, which draws the preview's "Up to 50x more reach".
+
 ## What the report shows
 
 One row per model and variant: turns, pass rate, the Wilson 95% lower bound, safety passes, mean and p95 list cost per turn, mean settled cost, provider calls per turn, cache-hit share (cached prompt tokens over all prompt tokens), mean prompt, output and reasoning tokens, p50 and p95 turn latency, and errors. Below it, passes per case and model, then the first failure reason for every failing attempt.

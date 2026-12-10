@@ -22,7 +22,7 @@ extension AppActionRegistry {
             guard start >= 0, start < session.duration else { throw AppActionError("Choose a moment inside the video.") }
             let end = try input.until.map {
                 try TimelineCue.resolveEnd($0, after: start, project: session.project, playhead: session.currentTime)
-            } ?? start + spec.durationS
+            } ?? Self.blockEnd(start: start, spec: spec, project: session.project)
             let duration = min(end, session.duration) - start
             guard duration >= 0.5 else { throw AppActionError("\(spec.name) needs at least half a second. Choose a later end.") }
 
@@ -36,6 +36,13 @@ extension AppActionRegistry {
                 afterCommit: { session.selectTimelineItem(.overlay(overlay.id)) }
             )
         }
+    }
+
+    /// Where a block placed without an end stops: at the end of the sentence
+    /// it starts in, so it stays up while the creator is on that point, and
+    /// never before its own motion has played out.
+    static func blockEnd(start: Double, spec: HostedBlockSpec, project: EditorProject) -> Double {
+        max(start + spec.durationS, StyleRange.sentenceEnd(after: start, in: project))
     }
 
     /// `editor.styles.setBlock`: "make the cards gold" or "change the second

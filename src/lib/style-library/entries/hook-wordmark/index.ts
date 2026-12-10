@@ -11,6 +11,11 @@ export const wordmarkHook = defineStyle({
   name: "Wordmark",
   category: "hooks",
   weight: "produced",
+  cue: {
+    moment: "opening",
+    when: "introduce the show",
+    listen: ["welcome", "episode", "show", "series", "podcast"],
+  },
   summary:
     "For a show or series intro: the name builds as a lockup, a heavy first word landing with a small spring and a light second word typing on in your accent colour, with a tagline under it.",
   output: "video",

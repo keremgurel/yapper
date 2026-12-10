@@ -11,6 +11,7 @@ export const outlineFillHook = defineStyle({
   name: "Outline fill",
   category: "hooks",
   weight: "produced",
+  cue: { moment: "opening", when: "open on one key word" },
   summary:
     "For a hook built on one key word: the word draws on as a thin outline above your face, then colour floods up into its letters like a glass filling, with the rest of the line in white below.",
   output: "video",

@@ -11,6 +11,11 @@ export const blinds = defineStyle({
   name: "Blinds",
   category: "overlays",
   weight: "produced",
+  cue: {
+    moment: "cut",
+    when: "move on to a new part",
+    listen: ["chapter", "part"],
+  },
   summary:
     "Put it over a cut: coloured slats flip shut across the take in a wave, hold on an optional chapter title, then flip open onto the next shot.",
   output: "video",

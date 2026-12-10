@@ -11,6 +11,11 @@ export const sheenSweep = defineStyle({
   name: "Sheen sweep",
   category: "overlays",
   weight: "produced",
+  cue: {
+    moment: "claim",
+    when: "make the claim I want remembered",
+    listen: ["free", "guaranteed", "included"],
+  },
   summary:
     "For the one claim you want remembered, like Free on every Pro plan: it lands on a smoked glass plate with one word in an accent chip, then a light sweeps across the glass twice and lights the words as it passes.",
   output: "video",

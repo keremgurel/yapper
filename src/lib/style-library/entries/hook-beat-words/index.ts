@@ -11,6 +11,11 @@ export const beatWordsHook = defineStyle({
   name: "Beat words",
   category: "hooks",
   weight: "produced",
+  cue: {
+    moment: "list",
+    when: "rattle off a few quick words",
+    listen: ["fast", "cheap", "easy", "simple", "free"],
+  },
   summary:
     "For a quick run of words like fast, cheap, yours: a full-screen beat where a column of words steps up into a pill and the pill and background change colour on every beat.",
   output: "video",

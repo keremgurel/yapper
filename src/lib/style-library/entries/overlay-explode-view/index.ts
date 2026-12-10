@@ -11,6 +11,11 @@ export const explodeView = defineStyle({
   name: "Exploded view",
   category: "overlays",
   weight: "produced",
+  cue: {
+    moment: "product",
+    when: "show how an app is put together",
+    listen: ["layers", "architecture", "hood", "works"],
+  },
   summary:
     "A full-screen cutaway where a phone app comes apart into labelled layers and snaps back together, for showing what is inside your setup or system.",
   output: "video",

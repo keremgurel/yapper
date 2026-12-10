@@ -11,6 +11,7 @@ export const blurFocusHook = defineStyle({
   name: "Blur focus",
   category: "hooks",
   weight: "produced",
+  cue: { moment: "opening", when: "open the video" },
   summary:
     "For a calm, cinematic opening line: the first word fills the screen out of focus and pulls back sharp, then each word after it racks into focus in place above your face.",
   output: "video",

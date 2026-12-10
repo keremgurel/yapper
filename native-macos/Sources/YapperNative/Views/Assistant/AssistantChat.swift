@@ -211,8 +211,10 @@ struct AssistantChat: View {
                 ImportedOverlaySuggestion(onPick: useExample, showsHint: false)
                     .padding(.horizontal, 12)
             }
+            ChirpyPickedLooks(session: session)
             composer
         }
+        .chirpyDraftSync(session: session, draft: $draft, caret: $caret, focusRequest: $focusRequest)
         // Opening it is asking to say something. It is built the moment it
         // appears, whether that was ⌘K, the bird being clicked or the bar
         // opening under the preview.

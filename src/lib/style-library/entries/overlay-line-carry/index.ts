@@ -12,6 +12,11 @@ export const lineCarry = defineStyle({
   name: "Line carry",
   category: "overlays",
   weight: "produced",
+  cue: {
+    moment: "cut",
+    when: "finish one step and start the next",
+    listen: ["done", "finished", "step"],
+  },
   summary:
     "For a step that is done: a progress bar fills, its line runs on and draws a frame, and your picture or clip appears inside with a title.",
   output: "video",
