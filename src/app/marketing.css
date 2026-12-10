@@ -1096,34 +1096,6 @@
   margin: 0;
   container-type: inline-size;
 }
-.studio-showcase-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-.studio-showcase-tabs button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 8px 18px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--sg-text-muted);
-  border-radius: 6px;
-  cursor: pointer;
-}
-.studio-showcase-tabs button:hover {
-  color: var(--sg-text);
-  background: var(--sg-surface-sunken);
-}
-.studio-showcase-tabs button[aria-selected="true"] {
-  background: var(--sg-surface);
-  color: var(--sg-text);
-  box-shadow: 0 0 0 1px var(--sg-border);
-}
 .studio-showcase-screen {
   border: 0;
   border-radius: 12px;
@@ -1380,9 +1352,6 @@
   .studio-working-record .studio-document > div:nth-of-type(2) {
     max-width: none;
   }
-  .studio-showcase-tabs button {
-    padding-inline: 12px;
-  }
   .studio-library-sample {
     padding: 20px;
   }
@@ -1444,23 +1413,8 @@
   .studio-screen-heading {
     padding: 16px 20px;
   }
-  .studio-showcase-tabs {
-    gap: 4px;
-  }
-  .studio-showcase-tabs button {
-    padding: 8px 12px;
-    min-height: 44px;
-  }
 }
 @media (max-width: 400px) {
-  .studio-showcase-tabs button {
-    padding: 8px 9px;
-    gap: 5px;
-    font-size: 12px;
-  }
-  .studio-showcase-tabs svg {
-    width: 14px;
-  }
   .studio-screen-heading > span:last-child {
     display: none;
   }
@@ -1713,15 +1667,6 @@
   }
 }
 @media (max-width: 767px) {
-  .studio-showcase-tabs {
-    gap: 2px;
-  }
-  .studio-showcase-tabs button {
-    padding-inline: 10px;
-  }
-  .studio-showcase-tabs button svg {
-    display: none;
-  }
   .studio-working-edit .studio-camera-area {
     display: none;
   }
@@ -3703,127 +3648,9 @@ button.publisher-remix-glass {
   position: relative;
   isolation: isolate;
 }
-.studio-showcase-tabs {
-  --studio-tab-fill: rgba(255, 255, 255, 0.64);
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(var(--studio-tab-count, 5), minmax(0, 1fr));
-  gap: 0;
-  width: min(100%, calc(var(--studio-tab-count, 5) * 118px));
-  height: 58px;
-  margin: 0 auto 28px;
-  padding: 5px;
-  border: 1px solid rgb(255 255 255 / 0.72);
-  border-radius: 22px;
-  background: linear-gradient(
-    150deg,
-    rgb(255 255 255 / 0.64),
-    rgb(255 255 255 / 0.22)
-  );
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.85),
-    inset 0 -1px 0 rgb(255 255 255 / 0.25),
-    0 4px 12px rgb(30 39 54 / 0.05),
-    0 14px 34px -20px rgb(35 43 65 / 0.26);
-}
-.dark .studio-showcase-tabs {
-  --studio-tab-fill: rgba(235, 239, 255, 0.16);
-  background: linear-gradient(
-    150deg,
-    rgb(53 55 62 / 0.62),
-    rgb(30 32 38 / 0.42)
-  );
-  border-color: rgb(255 255 255 / 0.15);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.15),
-    inset 0 -1px 0 rgb(255 255 255 / 0.025),
-    0 12px 32px -18px rgb(0 0 0 / 0.5);
-}
-.studio-tabs-liquid {
-  position: absolute !important;
-  inset: 5px;
-  pointer-events: none;
-  z-index: 0;
-}
-.studio-tab-indicator {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 20%;
-  height: 100%;
-  border-radius: 17px;
-  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.studio-tab-indicator-static {
-  background: var(--studio-tab-fill);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.3),
-    0 3px 9px rgb(0 0 0 / 0.06);
-  transition: none;
-}
-.studio-showcase-tabs button {
-  position: relative;
-  z-index: 1;
-  padding: 0 8px;
-  min-height: 0;
-  height: 46px;
-  gap: 7px;
-  border-radius: 17px;
-  font-size: 13px;
-  background: transparent;
-  box-shadow: none;
-  transition: color 120ms;
-}
-.studio-showcase-tabs button:hover,
-.studio-showcase-tabs button[aria-selected="true"] {
-  background: transparent;
-  box-shadow: none;
-  color: var(--sg-text);
-}
-.studio-showcase-tabs button[aria-selected="true"] {
-  font-weight: 500;
-}
-.studio-showcase-tabs button svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-}
-.studio-showcase-tabs button:focus-visible {
-  outline-offset: -2px;
-}
 .studio-showcase-screen {
   position: relative;
   z-index: 1;
-}
-@media (max-width: 767px) {
-  .studio-showcase-tabs {
-    max-width: 410px;
-    height: 54px;
-    margin-bottom: 22px;
-    border-radius: 19px;
-    padding: 4px;
-  }
-  .studio-tabs-liquid {
-    inset: 4px;
-  }
-  .studio-showcase-tabs button {
-    height: 44px;
-    padding: 0 3px;
-    font-size: 12px;
-  }
-  .studio-tab-indicator {
-    border-radius: 15px;
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .studio-showcase-tabs,
-  .dark .studio-showcase-tabs {
-    background: var(--sg-surface);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
 }
 /* Match the phone screen composition throughout its 410px-wide breakpoint. */
 @media (min-width: 641px) and (max-width: 767px) {
@@ -4021,126 +3848,6 @@ button.publisher-remix-glass {
     border: 1px solid CanvasText;
     background: Canvas;
     color: CanvasText;
-  }
-}
-
-/* Clear selection lens: neutral transmission with a single fine rim. */
-.studio-showcase-tabs {
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-  overflow: visible;
-}
-.studio-tabs-backdrop {
-  border-radius: inherit;
-  background: inherit;
-  pointer-events: none;
-}
-.studio-tab-lens-track {
-  position: absolute;
-  inset: 5px;
-  pointer-events: none;
-  z-index: 0;
-}
-.studio-tab-lens {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-  will-change: transform;
-}
-/* On the light capsule a clear lens disappears, so it carries a light tint
-   of the ink color. The dark capsule already shows its rim. */
-.studio-tab-lens-surface {
-  position: absolute;
-  inset: -3px -1px;
-  border-radius: 999px;
-  background: rgb(38 35 49 / 0.075);
-  border: 1px solid rgb(38 35 49 / 0.1);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    inset 0 -1px 0 rgb(0 0 0 / 0.06),
-    0 2px 6px rgb(0 0 0 / 0.06);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  transform: scale(1);
-  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.dark .studio-tab-lens-surface {
-  background: rgb(255 255 255 / 0.06);
-  border-color: rgb(255 255 255 / 0.3);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.12),
-    inset 0 -1px 0 rgb(255 255 255 / 0.04),
-    0 2px 6px rgb(0 0 0 / 0.08);
-}
-.studio-showcase-tabs[data-pressed="true"] .studio-tab-lens-surface {
-  transform: scale(0.965, 1.035);
-}
-.studio-showcase-tabs[data-dragging="true"] .studio-tab-lens-surface {
-  transform: scale(1.055, 1.055);
-}
-.studio-showcase-tabs[data-dragging="true"],
-.studio-showcase-tabs[data-dragging="true"] button {
-  cursor: grabbing;
-}
-.studio-showcase-tabs button {
-  gap: 7px;
-  font-weight: 500;
-}
-.studio-showcase-tabs button[aria-selected="true"] {
-  font-weight: 500;
-}
-.studio-showcase-tabs button[data-preview="true"] {
-  color: var(--sg-text);
-  text-shadow: 0 1px 1px rgb(255 255 255 / 0.2);
-}
-.dark .studio-showcase-tabs button[data-preview="true"] {
-  color: #fff;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 0.55);
-}
-.studio-showcase-tabs button svg {
-  display: block;
-}
-@media (max-width: 767px) {
-  .studio-tab-lens-track {
-    inset: 4px;
-  }
-  .studio-tab-lens-surface {
-    inset: -2px 0;
-    border-radius: 999px;
-  }
-  .studio-showcase-tabs button {
-    gap: 4px;
-    font-size: 11px;
-  }
-  .studio-showcase-tabs button svg {
-    display: block;
-    width: 13px;
-    height: 13px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .studio-tab-lens-surface {
-    transition: none;
-  }
-  .studio-showcase-tabs[data-pressed="true"] .studio-tab-lens-surface,
-  .studio-showcase-tabs[data-dragging="true"] .studio-tab-lens-surface {
-    transform: none;
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .studio-tab-lens-surface,
-  .dark .studio-tab-lens-surface {
-    background: var(--sg-surface-raised);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-}
-@media (forced-colors: active) {
-  .studio-tab-lens-surface {
-    background: Canvas;
-    border: 2px solid Highlight;
   }
 }
 
@@ -4994,52 +4701,11 @@ button.publisher-remix-glass {
   margin-top: 14px;
 }
 
-/* The homepage product switch uses the same capsule with two wider slots. */
-.studio-showcase-tabs.product-tabs {
-  width: min(100%, 340px);
-  margin-bottom: 0;
-}
-.studio-showcase-tabs.product-tabs button {
-  font-size: 15px;
-}
-
 /* Keep all account/navigation controls reachable at narrow phone widths. */
 @media (max-width: 400px) {
   .site-product-name {
     display: none;
   }
-}
-
-/* The same capsule at toolbar size, for Studio's saved views. Labels are user
-   names, so they truncate inside their equal slot instead of stretching it. */
-.studio-showcase-tabs.studio-showcase-tabs-compact {
-  width: min(100%, calc(var(--studio-tab-count, 5) * 136px));
-  height: 44px;
-  margin: 0;
-  padding: 4px;
-  border-radius: 999px;
-}
-.studio-showcase-tabs-compact .studio-tab-lens-track {
-  inset: 4px;
-}
-.studio-showcase-tabs.studio-showcase-tabs-compact button {
-  height: 34px;
-  min-height: 0;
-  min-width: 0;
-  padding: 0 12px;
-  border-radius: 999px;
-  font-size: 13px;
-}
-.studio-showcase-tabs-compact .studio-tab-label {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.studio-showcase-tabs-compact button svg {
-  flex-shrink: 0;
-  width: 14px;
-  height: 14px;
 }
 
 /* Demo interiors on the shared foundation. The scripted scenes keep their

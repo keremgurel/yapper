@@ -24,6 +24,8 @@ const eslintConfig = defineConfig([
     "style-runner/node_modules/**",
     "style-runner/out/**",
     "next-env.d.ts",
+    // Liquid Glass UI, copied verbatim from its registry (MIT); updated by re-adding, not edited.
+    "src/components/liquid-glass/**",
   ]),
   // Disable ESLint rules that conflict with Prettier (must stay last).
   eslintConfigPrettier,

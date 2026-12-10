@@ -2,7 +2,7 @@
 
 import type { Ref } from "react";
 import { X } from "lucide-react";
-import { StudioGlassSurface } from "@/components/studio-ui/liquid-glass";
+import { GlassCard } from "@/components/liquid-glass";
 import { Button } from "@/components/ui/button";
 import ChirpyComposer from "@/components/studio-shell/chirpy-composer";
 import ChirpyMessageList from "@/components/studio-shell/chirpy-message-list";
@@ -51,10 +51,11 @@ export default function ChirpyPanel({
 }) {
   const home = pathname === "/studio/home";
   return (
-    <StudioGlassSurface
-      render={<section id="chirpy-panel" aria-label="Chat with Chirpy" />}
-      sceneClassName="h-full rounded-[20px]"
-      className="pointer-events-auto grid h-full w-full grid-rows-[auto_1px_minmax(0,1fr)_auto] overflow-hidden shadow-xl"
+    <GlassCard
+      id="chirpy-panel"
+      role="region"
+      aria-label="Chat with Chirpy"
+      className="pointer-events-auto relative grid h-full w-full grid-rows-[auto_1px_minmax(0,1fr)_auto] overflow-hidden rounded-[20px]"
     >
       <header className="flex h-[60px] items-center gap-3 pr-3 pl-2">
         {/* The launcher flies into this corner when the panel opens and is
@@ -134,6 +135,6 @@ export default function ChirpyPanel({
         }
         onSend={onSend}
       />
-    </StudioGlassSurface>
+    </GlassCard>
   );
 }
