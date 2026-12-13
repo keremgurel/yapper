@@ -51,7 +51,7 @@ export const speedSetup = defineTechnique({
   plans: 2,
   demo: {
     script:
-      "<Five years ago I was selling sourdough out of my car. In May 2019 I took one table to the market.> I sold six.",
+      "<Five years ago I sold bread out of my car. In May 2019 I took one table to the market.> I sold six.",
     rate: 1.25,
   },
 });

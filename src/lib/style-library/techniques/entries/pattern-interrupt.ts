@@ -47,7 +47,7 @@ export const patternInterrupt = defineTechnique({
   plans: 1,
   demo: {
     script:
-      "Tap the plus in the corner. Point your camera at a barcode. It fills in the name for you. Down here is the expiry tab.",
+      "Tap the plus in the corner. Point your camera at a barcode. It fills in the name for you.",
     reframe: true,
   },
 });

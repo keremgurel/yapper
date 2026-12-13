@@ -50,6 +50,6 @@ export const punchIn = defineTechnique({
   plans: 1,
   demo: {
     script:
-      "I spend about *90* minutes a week in the kitchen instead of three hours. I throw out almost nothing.",
+      "I spend about *90* minutes a week instead of three hours. I throw out almost nothing.",
   },
 });

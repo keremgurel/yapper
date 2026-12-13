@@ -211,6 +211,66 @@
     "w": 432,
     "h": 768
   },
+  "techniques.beat-before-punchline": {
+    "w": 540,
+    "h": 674
+  },
+  "techniques.best-take": {
+    "w": 540,
+    "h": 674
+  },
+  "techniques.chapter-beats": {
+    "w": 540,
+    "h": 674
+  },
+  "techniques.cut-filler": {
+    "w": 540,
+    "h": 674
+  },
+  "techniques.key-line-captions": {
+    "w": 540,
+    "h": 674
+  },
+  "techniques.l-cut": {
+    "w": 540,
+    "h": 674
+  },
+  "techniques.loop-ending": {
+    "w": 540,
+    "h": 674
+  },
+  "techniques.open-on-payoff": {
+    "w": 540,
+    "h": 674
+  },
+  "techniques.pattern-interrupt": {
+    "w": 540,
+    "h": 674
+  },
+  "techniques.punch-in": {
+    "w": 540,
+    "h": 674
+  },
+  "techniques.sound-on-beats": {
+    "w": 540,
+    "h": 674
+  },
+  "techniques.speed-setup": {
+    "w": 540,
+    "h": 674
+  },
+  "techniques.start-mid-thought": {
+    "w": 540,
+    "h": 674
+  },
+  "techniques.text-hook": {
+    "w": 540,
+    "h": 674
+  },
+  "techniques.tighten-pauses": {
+    "w": 540,
+    "h": 674
+  },
   "template.banner": {
     "w": 360,
     "h": 640

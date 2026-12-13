@@ -16,6 +16,7 @@ import {
 } from "./SampleScreen";
 import { PreviewStage } from "./PreviewStage";
 import { StylePreview } from "./StylePreview";
+import { TechniqueCompositions } from "./technique-loop/TechniqueCompositions";
 import { TemplatePreview } from "./TemplatePreview";
 import { zodFromSpecs } from "./zod-from-specs";
 
@@ -129,5 +130,6 @@ export const Root: React.FC = () => (
         }}
       />
     ))}
+    <TechniqueCompositions />
   </>
 );

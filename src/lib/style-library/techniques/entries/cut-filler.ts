@@ -49,6 +49,6 @@ export const cutFiller = defineTechnique({
   plans: 1,
   demo: {
     script:
-      "{Um,} so I did that for eight months. By Wednesday {uh,} the rice is dry, the chicken tastes like the container, and {I'm} I'm ordering takeout anyway.",
+      "{Um,} so I did that for eight months. By Wednesday {uh,} the rice is dry, and {I'm} I'm ordering takeout anyway.",
   },
 });
