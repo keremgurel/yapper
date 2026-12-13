@@ -52,7 +52,7 @@ interface CompletionResponse {
   error?: { code?: number; message?: string };
 }
 
-const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
+const MAX_PROVIDER_RESPONSE_BYTES = 2 * 1024 * 1024;
 
 export const callTurnModel: CallModel = async (request) => {
   const key = surplusKey("chirpy");
@@ -71,7 +71,7 @@ export const callTurnModel: CallModel = async (request) => {
     },
     {
       timeoutMs: request.timeoutMs,
-      maxBytes: MAX_RESPONSE_BYTES,
+      maxBytes: MAX_PROVIDER_RESPONSE_BYTES,
       signal: request.signal,
     },
   );

@@ -10,6 +10,7 @@ const CALLERS = [
   "lib/brain/ingest.ts",
   "lib/brain/setup.ts",
   "lib/brain/spin.ts",
+  "lib/chirpy/turn/model.ts",
   "lib/content/brainstorm.ts",
   "lib/content/capture.ts",
   "lib/content/classify-recording.ts",
