@@ -4,6 +4,7 @@ import type {
   AnyStyleDefinition,
   GalleryShelf,
 } from "../format/style-definition";
+import type { StyleCue } from "../format/style-cue";
 import { STYLES } from "../registry";
 
 /**
@@ -26,6 +27,8 @@ export interface NativeBlock {
   name: string;
   summary: string;
   shelf: GalleryShelf;
+  /** Where in a video it belongs, for overlays. See `StyleCue`. */
+  cue?: StyleCue;
   /** What the creator fills in: words, items, a picture. */
   content: NativeBlockSetting[];
   /** The look's taste: colours, height, choices. */
@@ -52,6 +55,7 @@ export const nativeBlock = (
   name: style.name,
   summary: style.summary,
   shelf: style.gallery,
+  ...(style.cue ? { cue: style.cue } : {}),
   content: Object.entries(style.content).map(([id, spec]) => setting(id, spec)),
   options: Object.entries(style.options).map(([id, spec]) => setting(id, spec)),
 });

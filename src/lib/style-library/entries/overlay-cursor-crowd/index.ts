@@ -11,6 +11,11 @@ export const cursorCrowd = defineStyle({
   name: "Cursor crowd",
   category: "overlays",
   weight: "produced",
+  cue: {
+    moment: "quote",
+    when: "say everyone is talking about it",
+    listen: ["everyone", "everybody", "team", "crowd"],
+  },
   summary:
     "For moments like everyone talking about it or your team jumping on it: five named cursors fly in, one types a short line onto a card, and the rest gather round to look.",
   output: "video",

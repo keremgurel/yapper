@@ -11,6 +11,11 @@ export const timelineCard = defineStyle({
   name: "Timeline",
   category: "cards",
   weight: "produced",
+  cue: {
+    moment: "story",
+    when: "tell the story in dates",
+    listen: ["ago", "started", "later", "months", "years", "since"],
+  },
   summary:
     "For telling a story in dates, like how you went from first post to quitting your job: a line draws across a card on the chest and the view follows it, stopping on each date as it pops up and lights in the accent.",
   output: "video",

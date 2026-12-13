@@ -12,13 +12,26 @@ struct BlockRecipe: Decodable, Equatable, Sendable {
         let choices: [String]?
     }
 
+    /// Where in a video an overlay belongs. Captions and backgrounds have none.
+    struct Cue: Decodable, Equatable, Sendable {
+        let moment: CueMoment
+        /// Finishes "Use it when I ...", like "say a number worth remembering".
+        let when: String
+        /// Words that point at this look in particular, lowercased.
+        let listen: [String]?
+    }
+
     let id: String
     let version: Int
     let name: String
     let summary: String
     let shelf: String
+    let cue: Cue?
     let content: [Setting]
     let options: [Setting]
+
+    /// What is typed after `/` in Chirpy: the id without its shelf.
+    var slashName: String { id.split(separator: ".").last.map(String.init) ?? id }
 }
 
 struct BlockRecipeCatalog: Decodable, Sendable {

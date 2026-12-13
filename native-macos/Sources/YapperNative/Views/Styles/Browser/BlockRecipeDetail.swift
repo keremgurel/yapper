@@ -38,7 +38,15 @@ struct BlockRecipeDetail: View {
                 section("You fill in", block.content.map(\.label))
                 section("Change it by saying", block.options.filter { $0.kind == "color" || $0.kind == "enum" }.map(\.label))
 
-                if recipe.isPlaceable {
+                if recipe.isPlaceable, block.cue != nil {
+                    Button("Use in my video", action: use)
+                        .buttonStyle(EditorPrimaryButtonStyle())
+                        .keyboardShortcut(.defaultAction)
+                    Text("Chirpy opens with a line saying where /\(recipe.slashName) fits in your video, picked from what you say. Change it if you like, then send. Nothing goes on until you do.")
+                        .font(.studioCaption)
+                        .foregroundStyle(Color.studioTextMuted)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else if recipe.isPlaceable {
                     HStack(spacing: 10) {
                         Button("Use this look", action: use)
                             .buttonStyle(EditorPrimaryButtonStyle())

@@ -20,6 +20,9 @@ struct RecipeContext: Encodable, Equatable {
         let label: String
         let help: String?
         let maxLength: Int?
+        /// For a field that takes one of a few values, like Versus's winner,
+        /// the values it takes, so Chirpy never writes a side's title there.
+        let choices: [String]?
     }
 
     let id: String
@@ -71,7 +74,9 @@ struct RecipeContext: Encodable, Equatable {
                 return nil
             }
         }
-        fields = block.content.map { Field(id: $0.id, label: $0.label, help: $0.help, maxLength: $0.maxLength) }
+        fields = block.content.map {
+            Field(id: $0.id, label: $0.label, help: $0.help, maxLength: $0.maxLength, choices: $0.choices?.map(\.value))
+        }
         settings = block.options.map(HostedBlockSettingContext.init)
     }
 

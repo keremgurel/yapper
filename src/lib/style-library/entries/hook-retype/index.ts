@@ -11,6 +11,7 @@ export const retypeHook = defineStyle({
   name: "Retype",
   category: "hooks",
   weight: "produced",
+  cue: { moment: "opening", when: "open with a line that corrects itself" },
   summary:
     "For a hook that corrects itself: the line types out with a plain word, hesitates, deletes it and types the real word faster above your face.",
   output: "video",

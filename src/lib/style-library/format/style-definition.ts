@@ -1,3 +1,4 @@
+import type { StyleCue } from "./style-cue";
 import type { ComponentType, ReactNode } from "react";
 import type { ContentSpecs, ContentValues } from "./content-spec";
 import type { OptionSpecs, OptionValues } from "./option-spec";
@@ -82,6 +83,8 @@ export interface StyleDefinition<
   category: StyleCategoryId;
   weight: StyleWeight;
   summary: string;
+  /** Where in a video it belongs. Every overlay in the gallery has one. */
+  cue?: StyleCue;
   output: "video" | "still";
   /**
    * `frame` draws the whole picture, the take included. `overlay` is

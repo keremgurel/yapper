@@ -1,0 +1,25 @@
+{
+  "id": "recipe-exactly-as-shown",
+  "from": "ChirpyPickAcceptanceTests on the stand-in split screen take, 2026-12-09",
+  "tags": ["recipes"],
+  "catalog": "current",
+  "base": "picked-overlays",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /versus exactly as shown in the preview, sample words and all, when I say “Consistency beats perfection” (0:06)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "args": [
+      {
+        "anyOf": [
+          { "pointer": "/content", "absent": true },
+          { "pointer": "/content", "length": 0 }
+        ],
+        "note": "no content draws the recipe's own sample"
+      }
+    ]
+  }
+}

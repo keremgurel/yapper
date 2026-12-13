@@ -11,6 +11,7 @@ export const dictationPillHook = defineStyle({
   name: "Dictation pill",
   category: "hooks",
   weight: "produced",
+  cue: { moment: "opening", when: "open the video quietly" },
   summary:
     "For a quiet opening line: a frosted voice box lands above the face and the hook types into it while its warm glow fades.",
   output: "video",

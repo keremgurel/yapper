@@ -11,6 +11,11 @@ export const ringWordsHook = defineStyle({
   name: "Ring words",
   category: "hooks",
   weight: "produced",
+  cue: {
+    moment: "list",
+    when: "name three quick benefits",
+    listen: ["faster", "cheaper", "easier", "better", "simpler"],
+  },
   summary:
     "For three quick benefit words like Faster, Cheaper, Yours: each one takes its turn above your face with its own rings, and the last gets a metal shine.",
   output: "video",

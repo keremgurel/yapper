@@ -11,6 +11,11 @@ export const tableToCards = defineStyle({
   name: "Checklist to cards",
   category: "overlays",
   weight: "produced",
+  cue: {
+    moment: "list",
+    when: "turn a plan into a list",
+    listen: ["plan", "list", "todo", "week", "schedule", "checklist"],
+  },
   summary:
     "For a plan that turned into content, like a to-do list that became your week: three to five checklist rows tick off one by one, then each flies up out of the list and lands as a card on a board.",
   output: "video",

@@ -11,6 +11,11 @@ export const cardCloud = defineStyle({
   name: "Card cloud",
   category: "overlays",
   weight: "produced",
+  cue: {
+    moment: "list",
+    when: "talk about everything I have made",
+    listen: ["everything", "projects", "portfolio"],
+  },
   summary:
     "For a moment like everything you can build or all my projects this year: a full-screen cloud of small app cards drifts over a glowing horizon and past the camera, then gathers into a tidy cluster with your title under it.",
   output: "video",

@@ -75,6 +75,16 @@ final class EditorSession: ObservableObject {
     /// Held here rather than inside the view so ⌘K and Escape can reach it. A
     /// flag that only the bird can see is a flag only the bird can toggle.
     @Published var isAssistantOpen = false
+    /// A change to Chirpy's message box asked for from outside it, like an
+    /// overlay picked in the Styles tab. See `EditorSession+ChirpyPicks`.
+    @Published var chirpyDraftEdit: ChirpyDraftEdit?
+    /// The overlays picked for Chirpy, in pick order, each with the line
+    /// Yapper wrote for it. Their tiles show as picked and their chips sit over
+    /// the message box.
+    @Published var chirpyPicks: [ChirpyDraftPick] = []
+    /// What the message box holds, kept by the box as it changes. Not
+    /// published: nothing redraws on a keystroke.
+    var chirpyDraftText = ""
     /// Whether the style browser covers the editor. Held here so the Styles
     /// tab can open it and Escape can close it. See `StyleBrowser`.
     @Published var isStyleBrowserOpen = false

@@ -11,6 +11,11 @@ export const traceCircle = defineStyle({
   name: "Trace circle",
   category: "overlays",
   weight: "produced",
+  cue: {
+    moment: "product",
+    when: "point at something on screen",
+    listen: ["screenshot", "notice", "circled", "highlighted"],
+  },
   summary:
     "For pointing at one thing on screen, like part of a screenshot, a product you hold up or a word on a slide: an ink line draws a circle around it and a short label pops up beside it.",
   output: "video",

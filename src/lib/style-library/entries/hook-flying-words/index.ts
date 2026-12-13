@@ -11,6 +11,7 @@ export const flyingWordsHook = defineStyle({
   name: "Flying words",
   category: "hooks",
   weight: "produced",
+  cue: { moment: "opening", when: "open the video" },
   summary:
     "The take darkens and the hook holds in the middle while a tunnel of keywords flies past the camera.",
   output: "video",

@@ -11,6 +11,11 @@ export const cardGauge = defineStyle({
   name: "Gauge",
   category: "cards",
   weight: "produced",
+  cue: {
+    moment: "number",
+    when: "say a number on a scale",
+    listen: ["score", "rating", "percent"],
+  },
   summary:
     "A dark glass gauge whose needle sweeps the full dial and falls back onto your number while the readout counts up, for one score or rate said out loud, like a 62% retention or an 8.4 out of 10.",
   output: "video",

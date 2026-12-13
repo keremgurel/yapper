@@ -225,6 +225,8 @@ extension EditorSession {
     /// paused player, a final save, and a poster that reflects the last edit.
     private func leaveCurrentProject() async {
         pausePlayback()
+        // An unsent message to Chirpy quotes this project's words.
+        forgetChirpyDraft()
         guard let current = projectNavigation.currentPackage else { return }
         try? await persist()
         await ProjectPosterLoader.shared.invalidate(current)

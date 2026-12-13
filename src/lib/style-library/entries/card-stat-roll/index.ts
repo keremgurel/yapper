@@ -11,6 +11,7 @@ export const statRoll = defineStyle({
   name: "Stat roll",
   category: "cards",
   weight: "produced",
+  cue: { moment: "number", when: "say a number worth remembering" },
   summary:
     "For a number you say inside a sentence, like up to 50x more reach: the number counts up huge and heavy while it pulls into focus, and the light words either side drift in out of blur.",
   output: "video",

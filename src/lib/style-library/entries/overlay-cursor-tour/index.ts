@@ -11,6 +11,11 @@ export const cursorTour = defineStyle({
   name: "Cursor tour",
   category: "overlays",
   weight: "produced",
+  cue: {
+    moment: "product",
+    when: "walk through an app or a page",
+    listen: ["app", "website", "page", "click", "dashboard", "tool", "site"],
+  },
   summary:
     "For walking through your app or a screenshot of a page: the whole page first, then a pointer clicks through up to four spots with a label at each, and it pulls back to the whole page.",
   output: "video",

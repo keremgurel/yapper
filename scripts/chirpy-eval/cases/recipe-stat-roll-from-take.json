@@ -1,0 +1,36 @@
+{
+  "id": "recipe-stat-roll-from-take",
+  "from": "ChirpyPickAcceptanceTests on the stand-in split screen take, 2026-12-09",
+  "tags": ["recipes"],
+  "catalog": "current",
+  "base": "picked-overlays",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /stat-roll when I say “Then I started posting three short videos a week” (0:01)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "args": [
+      {
+        "pointer": "/content",
+        "some": {
+          "allOf": [
+            { "pointer": "/field", "equals": "number" },
+            { "pointer": "/value", "matches": "^(3|three)$", "flags": "i" }
+          ]
+        },
+        "note": "rolls the creator's number, not the preview's 50x"
+      },
+      {
+        "pointer": "/content",
+        "every": {
+          "pointer": "/value",
+          "matches": "^(?![\\s\\S]*(50x|up to|more reach))",
+          "flags": "i"
+        }
+      }
+    ]
+  }
+}

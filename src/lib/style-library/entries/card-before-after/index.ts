@@ -15,6 +15,11 @@ export const beforeAfter = defineStyle({
   name: "Before and after",
   category: "cards",
   weight: "produced",
+  cue: {
+    moment: "change",
+    when: "show how something looked before and after",
+    listen: ["before", "after", "used", "now"],
+  },
   summary:
     "Two versions of the same picture or clip in one framed card, with a divider flung across and scrubbed back to reveal the after, for a thumbnail, a room or an edit before and after.",
   output: "video",

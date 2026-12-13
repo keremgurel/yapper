@@ -11,6 +11,11 @@ export const tapeDial = defineStyle({
   name: "Tape dial",
   category: "cards",
   weight: "produced",
+  cue: {
+    moment: "measure",
+    when: "say an amount, like hours or steps",
+    listen: ["hours", "minutes", "steps", "miles", "km", "calories", "kg"],
+  },
   summary:
     "For a measured amount like 7.5 hours of sleep or 10,000 steps: a ruler tape flicks past a fixed pointer, brakes onto your value with a small overshoot, and the value lands big above it with a label below.",
   output: "video",

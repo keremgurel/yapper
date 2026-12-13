@@ -11,6 +11,11 @@ export const dialCountdown = defineStyle({
   name: "Dial countdown",
   category: "cards",
   weight: "produced",
+  cue: {
+    moment: "number",
+    when: "count down to a number",
+    listen: ["days", "countdown", "left", "until"],
+  },
   summary:
     "Numbers sweep past on a big dial and brake on the one you say, which drops into the start of your line, for a number like 5 launches or day 30.",
   output: "video",

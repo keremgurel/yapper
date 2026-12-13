@@ -14,10 +14,14 @@ struct StyleBlockInspector: View {
     private var spec: HostedBlockSpec? { HostedBlockCatalog.bundled.block(record.styleID) }
     private var name: String { spec?.name ?? session.media(for: overlay)?.name ?? "Style" }
 
-    /// What it shows, by the field's own name, in the block's order.
+    /// What it shows, by the field's own name, in the block's order. Like the
+    /// drawing (`StyleHostFrame.Block`), the sample stands in only when
+    /// nothing at all was written; a field left empty beside written ones
+    /// shows nothing.
     private var shows: [(label: String, value: String)] {
-        (spec?.content ?? []).compactMap { field in
-            let value = record.content[field.id]?.label ?? spec?.sampleContent[field.id] ?? ""
+        let written = record.content.contains { $0.value != .text("") }
+        return (spec?.content ?? []).compactMap { field in
+            let value = written ? record.content[field.id]?.label ?? "" : spec?.sampleContent[field.id] ?? ""
             let text = value.replacingOccurrences(of: "\n", with: ", ")
             return text.isEmpty ? nil : (field.label, text)
         }

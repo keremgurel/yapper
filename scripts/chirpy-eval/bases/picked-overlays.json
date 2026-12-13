@@ -1,0 +1,551 @@
+{
+  "context": {
+    "recipes": [
+      {
+        "action": "editor.styles.placeBlock",
+        "switches": [],
+        "shelf": "Cards",
+        "id": "versus",
+        "styleID": "cards.versus",
+        "name": "Versus",
+        "settings": [
+          {
+            "label": "Winner colour",
+            "id": "accent",
+            "kind": "color",
+            "default": "#4ADE80"
+          },
+          {
+            "kind": "number",
+            "default": "1400",
+            "id": "centerY",
+            "label": "Height"
+          }
+        ],
+        "summary": "For comparing two options, like index funds vs stock picking: two cards slam in from the sides and collide under a vs badge, then the winner lights up with a check while the other dims.",
+        "fields": [
+          {
+            "help": "The first option, in a few words, like Index funds.",
+            "maxLength": 20,
+            "id": "leftTitle",
+            "label": "Left title"
+          },
+          {
+            "id": "leftDetail",
+            "help": "One short line under it, like Set it and forget it.",
+            "label": "Left detail",
+            "maxLength": 40
+          },
+          {
+            "maxLength": 20,
+            "id": "rightTitle",
+            "label": "Right title",
+            "help": "The second option, like Stock picking."
+          },
+          {
+            "maxLength": 40,
+            "label": "Right detail",
+            "help": "One short line under it, like Hours of research a week.",
+            "id": "rightDetail"
+          },
+          {
+            "help": "The side that lights up with a check while the other dims. No winner leaves both as they are.",
+            "id": "winner",
+            "label": "Winner",
+            "choices": ["left", "right", "none"]
+          }
+        ]
+      },
+      {
+        "summary": "For a number you say inside a sentence, like up to 50x more reach: the number counts up huge and heavy while it pulls into focus, and the light words either side drift in out of blur.",
+        "shelf": "Cards",
+        "fields": [
+          {
+            "maxLength": 16,
+            "label": "Before",
+            "id": "before",
+            "help": "A few light words before the number, like Up to or Over. Leave it empty for none."
+          },
+          {
+            "id": "number",
+            "help": "The number as you would write it, like 50x, $12,400, 3.5% or 1,000. It counts up from zero to this. Long numbers get smaller to fit.",
+            "maxLength": 10,
+            "label": "Number"
+          },
+          {
+            "label": "After",
+            "maxLength": 24,
+            "id": "after",
+            "help": "A few light words after the number, like more reach or in sales. If the line runs long they drop under the number."
+          }
+        ],
+        "switches": [],
+        "settings": [
+          {
+            "label": "Number colour",
+            "default": "#FFFFFF",
+            "kind": "color",
+            "id": "numberColor"
+          },
+          {
+            "label": "Words colour",
+            "default": "#F2F3F7",
+            "id": "wordColor",
+            "kind": "color"
+          },
+          {
+            "id": "centerY",
+            "default": "1400",
+            "label": "Height",
+            "kind": "number"
+          }
+        ],
+        "name": "Stat roll",
+        "styleID": "cards.stat-roll",
+        "id": "stat-roll",
+        "action": "editor.styles.placeBlock"
+      },
+      {
+        "action": "editor.styles.placeBlock",
+        "name": "Timeline",
+        "switches": [],
+        "styleID": "cards.timeline",
+        "summary": "For telling a story in dates, like how you went from first post to quitting your job: a line draws across a card on the chest and the view follows it, stopping on each date as it pops up and lights in the accent.",
+        "settings": [
+          {
+            "default": "#FFB648",
+            "kind": "color",
+            "label": "Accent colour",
+            "id": "accent"
+          },
+          {
+            "default": "1420",
+            "kind": "number",
+            "id": "centerY",
+            "label": "Height"
+          }
+        ],
+        "fields": [
+          {
+            "maxLength": 220,
+            "help": "One stop per line, three to five of them, as date | what happened: 2021 | Started posting. Keep dates short, like a year or Jan 2024, and the rest to a few words.",
+            "label": "Stops",
+            "id": "stops"
+          }
+        ],
+        "id": "timeline",
+        "shelf": "Cards"
+      }
+    ],
+    "recentResults": [],
+    "videoTrackVolume": 1,
+    "playhead": 0,
+    "sounds": [],
+    "soundLibrary": [
+      {
+        "name": "Whoosh",
+        "id": "whoosh"
+      },
+      {
+        "name": "Fast swoosh",
+        "id": "fast-swoosh"
+      },
+      {
+        "id": "swoosh",
+        "name": "Swoosh"
+      },
+      {
+        "name": "Impact swoosh",
+        "id": "impact-swoosh"
+      },
+      {
+        "name": "Metal riser",
+        "id": "metal-riser"
+      },
+      {
+        "name": "Drum roll",
+        "id": "drum-roll"
+      },
+      {
+        "name": "Pop",
+        "id": "pop"
+      },
+      {
+        "id": "soft-bubble-pop",
+        "name": "Soft bubble pop"
+      },
+      {
+        "name": "Mouse click",
+        "id": "mouse-click"
+      },
+      {
+        "id": "ratchet",
+        "name": "Ratchet"
+      },
+      {
+        "name": "Shutter snap",
+        "id": "shutter-snap"
+      },
+      {
+        "id": "camera-shutter",
+        "name": "Camera shutter"
+      },
+      {
+        "name": "Mechanical tick run",
+        "id": "mechanical-tick-run"
+      },
+      {
+        "name": "Muted key tap",
+        "id": "muted-key-tap"
+      },
+      {
+        "id": "muted-keyboard-burst",
+        "name": "Muted keyboard burst"
+      },
+      {
+        "name": "Keyboard click",
+        "id": "keyboard-click"
+      },
+      {
+        "id": "keyboard-typing",
+        "name": "Keyboard typing"
+      },
+      {
+        "name": "Page flip",
+        "id": "page-flip"
+      },
+      {
+        "name": "Quick highlighter stroke",
+        "id": "quick-highlighter-stroke"
+      },
+      {
+        "name": "Highlighter",
+        "id": "highlighter"
+      },
+      {
+        "id": "close-heartbeat",
+        "name": "Close heartbeat"
+      },
+      {
+        "name": "Cha-ching",
+        "id": "cha-ching"
+      },
+      {
+        "name": "Magic reveal",
+        "id": "magic-reveal"
+      },
+      {
+        "name": "Meme outro",
+        "id": "meme-outro"
+      },
+      {
+        "name": "Crowd cheer",
+        "id": "crowd-cheer"
+      }
+    ],
+    "media": [
+      {
+        "kind": "image",
+        "onMainTrack": false,
+        "height": 1000,
+        "libraryBackground": null,
+        "duration": 4,
+        "width": 1600,
+        "id": "3FED6E25-73C5-41A0-A177-6A8AAD0E7953",
+        "usedAsOverlay": false,
+        "name": "bars.png"
+      },
+      {
+        "id": "93701DBB-EE2F-44F9-A2DE-876B70941BAA",
+        "width": 1600,
+        "height": 1000,
+        "kind": "image",
+        "usedAsOverlay": false,
+        "duration": 4,
+        "onMainTrack": false,
+        "libraryBackground": null,
+        "name": "dashboard.png"
+      },
+      {
+        "width": 1080,
+        "name": "presenter-take.mp4",
+        "libraryBackground": null,
+        "id": "CF75269D-4386-400B-A715-7446520820F4",
+        "duration": 16.067,
+        "usedAsOverlay": false,
+        "onMainTrack": true,
+        "height": 1920,
+        "kind": "video"
+      },
+      {
+        "duration": 12.4,
+        "id": "3FBB92B6-1786-4BCA-9B94-9E954B4A308B",
+        "usedAsOverlay": false,
+        "height": 1920,
+        "width": 1080,
+        "name": "recipe-test-take.mp4",
+        "onMainTrack": false,
+        "libraryBackground": null,
+        "kind": "video"
+      }
+    ],
+    "selectedOverlayIDs": [],
+    "captionsVisible": true,
+    "transcript": [
+      {
+        "text": "[0:Here] [1:is] [2:the] [3:one] [4:chart] [5:that] [6:changed] [7:how] [8:I] [9:post.] 10:Sign 11:ups 12:were 13:flat 14:for 15:months. 16:Then 17:I 18:started 19:posting 20:three 21:short 22:videos 23:a 24:week, 25:and 26:the 27:line 28:went 29:up 30:every 31:single 32:week. 33:Consistency 34:beats 35:perfection. 36:Post 37:the 38:rough 39:version 40:and 41:fix 42:it 43:next 44:time. (pause 14.080-16.067)",
+        "mediaID": "CF75269D-4386-400B-A715-7446520820F4"
+      }
+    ],
+    "hostedBlocks": [],
+    "selectedClipIDs": [],
+    "videoTrackMuted": false,
+    "aspectRatio": "source",
+    "videoTrackHidden": false,
+    "textLayers": [],
+    "revision": 1,
+    "selectedOverlayImage": null,
+    "projectID": "F4058A35-4966-466E-BC37-061611E83124",
+    "visualFilter": {
+      "strength": 1,
+      "id": "original"
+    },
+    "overlays": [],
+    "sessionID": "AEFE798E-31E4-40B2-92A7-1513E9979946",
+    "captionStyle": {
+      "rotation": 0,
+      "width": 0.8333,
+      "x": 0.5,
+      "y": 0.75,
+      "appearance": {
+        "strokeWidth": 0.09,
+        "textCase": "asSpoken",
+        "font": "modern",
+        "color": "#FFFFFF",
+        "cornerRadius": 0.3,
+        "shadowEnabled": true,
+        "strokeEnabled": false,
+        "fontScale": 0.026,
+        "shadowColor": "#000000D9",
+        "shadowRadius": 0.3,
+        "backgroundEnabled": false,
+        "strokeColor": "#000000",
+        "backgroundColor": "#000000DB"
+      }
+    },
+    "duration": 12.616999999999999,
+    "selectedCaptionIDs": [],
+    "activeOperation": false,
+    "dictionary": [],
+    "projectLibrary": [],
+    "layoutSpans": [
+      {
+        "popOut": true,
+        "take": "x 0.09 y 0.52 w 0.82 h 0.48, fill, zoom 1.00, focus 0.50 0.35, corners 0.044",
+        "background": "project backdrop",
+        "template": "Speaker card",
+        "layers": [
+          {
+            "behindTake": false,
+            "id": "E43C354A-6026-4144-85AB-B5D7023A638C",
+            "holds": "empty",
+            "box": "x 0.05 y 0.05 w 0.93 h 0.40, fit, zoom 1.00, focus 0.50 0.50, corners 0.018"
+          }
+        ],
+        "end": 8.340000000000005,
+        "start": 0,
+        "id": "F459C704-D05A-4221-938C-488C55C1E246"
+      }
+    ],
+    "canRedo": false,
+    "savedAudioLibrary": [],
+    "masks": [],
+    "name": "Split screen test (stand-in)",
+    "clips": [
+      {
+        "id": "394866E7-340A-4782-B38C-9F5808769921",
+        "sourceEnd": 4.4399999999999995,
+        "mediaID": "CF75269D-4386-400B-A715-7446520820F4",
+        "framing": {
+          "scale": 0.9801446280991735,
+          "x": 0,
+          "y": 0
+        },
+        "sourceStart": 2.68
+      },
+      {
+        "id": "DB22FCA8-6D1B-4A24-A990-837043B24C17",
+        "sourceEnd": 9.48,
+        "sourceStart": 4.66,
+        "mediaID": "CF75269D-4386-400B-A715-7446520820F4"
+      },
+      {
+        "id": "2C65B309-7456-493B-A1CF-1CAD5F8E6E33",
+        "mediaID": "CF75269D-4386-400B-A715-7446520820F4",
+        "sourceStart": 9.790000000000001,
+        "sourceEnd": 11.56
+      },
+      {
+        "id": "C0B8CBED-90B4-4681-A292-9049585C521F",
+        "sourceEnd": 16.067,
+        "mediaID": "CF75269D-4386-400B-A715-7446520820F4",
+        "sourceStart": 11.8
+      }
+    ],
+    "animationEvents": [],
+    "canUndo": false,
+    "timelineItems": [
+      {
+        "media": "presenter-take.mp4",
+        "start": 0,
+        "id": "394866E7-340A-4782-B38C-9F5808769921",
+        "kind": "clip",
+        "libraryBackground": null,
+        "locked": false,
+        "end": 1.7599999999999993
+      },
+      {
+        "id": "B1FFE936-B071-4318-BCC6-AB10F7140A9E",
+        "start": 0,
+        "styleOverrides": {
+          "y": 0.5234
+        },
+        "end": 0.7349997999999996,
+        "text": "Sign ups were",
+        "kind": "caption"
+      },
+      {
+        "end": 1.7349999999999994,
+        "styleOverrides": {
+          "y": 0.5234
+        },
+        "start": 0.7349997999999996,
+        "id": "C940D710-21DA-401D-8F29-B3C35DA9F850",
+        "kind": "caption",
+        "text": "flat for months."
+      },
+      {
+        "text": "Then I started",
+        "id": "30785BFE-8FB1-4EC8-A41F-7E85D9A88126",
+        "end": 2.5149999999999997,
+        "start": 1.7349999999999994,
+        "kind": "caption",
+        "styleOverrides": {
+          "y": 0.5234
+        }
+      },
+      {
+        "id": "DB22FCA8-6D1B-4A24-A990-837043B24C17",
+        "libraryBackground": null,
+        "end": 6.58,
+        "kind": "clip",
+        "locked": false,
+        "start": 1.7599999999999993,
+        "media": "presenter-take.mp4"
+      },
+      {
+        "id": "087F6CCA-5166-42B3-94FC-C6A6CF0DBF5B",
+        "kind": "caption",
+        "start": 2.5149999999999997,
+        "end": 3.5549999999999997,
+        "styleOverrides": {
+          "y": 0.5234
+        },
+        "text": "posting three short"
+      },
+      {
+        "kind": "caption",
+        "styleOverrides": {
+          "y": 0.5234
+        },
+        "text": "videos a week,",
+        "end": 4.674999999999999,
+        "id": "5090EFA6-329B-493F-B25F-ECFDCD990230",
+        "start": 3.5549999999999997
+      },
+      {
+        "kind": "caption",
+        "end": 5.154999999999999,
+        "text": "and the line",
+        "start": 4.674999999999999,
+        "id": "E676B7AB-0E09-47F3-89B6-E375DB6CD898",
+        "styleOverrides": {
+          "y": 0.5234
+        }
+      },
+      {
+        "end": 5.875,
+        "styleOverrides": {
+          "y": 0.5234
+        },
+        "kind": "caption",
+        "id": "5FC04BBF-7827-4E03-8625-18C40D515197",
+        "text": "went up every",
+        "start": 5.154999999999999
+      },
+      {
+        "id": "28DB1205-B5FE-487E-8894-C92CCEDBA598",
+        "start": 5.875,
+        "styleOverrides": {
+          "y": 0.5234
+        },
+        "end": 7.244999999999999,
+        "text": "single week. Consistency",
+        "kind": "caption"
+      },
+      {
+        "start": 6.58,
+        "libraryBackground": null,
+        "end": 8.35,
+        "id": "2C65B309-7456-493B-A1CF-1CAD5F8E6E33",
+        "kind": "clip",
+        "locked": false,
+        "media": "presenter-take.mp4"
+      },
+      {
+        "end": 8.604999999999999,
+        "kind": "caption",
+        "styleOverrides": {
+          "y": 0.5234
+        },
+        "start": 7.244999999999999,
+        "id": "092FDFB9-7731-4C76-B17A-8E355BFD960B",
+        "text": "beats perfection. Post"
+      },
+      {
+        "id": "C0B8CBED-90B4-4681-A292-9049585C521F",
+        "start": 8.35,
+        "kind": "clip",
+        "end": 12.616999999999999,
+        "media": "presenter-take.mp4",
+        "locked": false,
+        "libraryBackground": null
+      },
+      {
+        "id": "3B108FCD-B7D6-4C4C-92E6-14831100AB92",
+        "end": 9.405,
+        "text": "the rough version",
+        "kind": "caption",
+        "start": 8.604999999999999
+      },
+      {
+        "id": "59B82070-1060-4400-B65E-888D83A97C71",
+        "kind": "caption",
+        "end": 10.0449995,
+        "start": 9.405,
+        "text": "and fix it"
+      },
+      {
+        "id": "EC9C43D5-17AC-4D77-A8C4-EF15CBC2983C",
+        "start": 10.0449995,
+        "text": "next time.",
+        "end": 10.729999999999999,
+        "kind": "caption"
+      }
+    ],
+    "focusedLayoutSpanID": "F459C704-D05A-4221-938C-488C55C1E246",
+    "speechAvailable": true,
+    "selectedOverlayID": null,
+    "backdrop": "#0A0A0A"
+  }
+}

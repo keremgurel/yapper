@@ -11,6 +11,11 @@ export const chipSelect = defineStyle({
   name: "Chip select",
   category: "cards",
   weight: "produced",
+  cue: {
+    moment: "choice",
+    when: "pick between a few options",
+    listen: ["or", "options", "choose", "pick"],
+  },
   summary:
     "For two to six choices said out loud, option chips appear, one gets pressed and turns dark while the rest dim, then it moves up with the result, such as a price or an answer, rising below it.",
   output: "video",

@@ -11,6 +11,11 @@ export const letterCloseHook = defineStyle({
   name: "Letter close",
   category: "hooks",
   weight: "produced",
+  cue: {
+    moment: "topic",
+    when: "introduce something by name",
+    listen: ["introducing", "meet", "called", "named"],
+  },
   summary:
     "For introducing something by name: one heavy word arrives with its letters spread wide and soft, the gaps spring shut as it sharpens, and a short line fades up under it.",
   output: "video",

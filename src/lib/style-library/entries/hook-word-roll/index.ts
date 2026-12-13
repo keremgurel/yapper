@@ -11,6 +11,7 @@ export const wordRollHook = defineStyle({
   name: "Word roll",
   category: "hooks",
   weight: "produced",
+  cue: { moment: "opening", when: "say who this video is for" },
   summary:
     "For a hook that lists who or what a video is for: the last word of a short sentence rolls up through your options like a drum and lands in the accent colour.",
   output: "video",

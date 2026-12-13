@@ -11,6 +11,11 @@ export const hubMap = defineStyle({
   name: "Hub map",
   category: "cards",
   weight: "produced",
+  cue: {
+    moment: "list",
+    when: "list what connects to one thing",
+    listen: ["stack", "connects", "everything", "tools", "sources"],
+  },
   summary:
     "For everything connecting to one thing, like your tool stack or where your audience comes from: a page flips into a hub and up to five apps pipe into it.",
   output: "video",

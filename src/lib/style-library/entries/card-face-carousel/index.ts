@@ -11,6 +11,19 @@ export const faceCarousel = defineStyle({
   name: "Face carousel",
   category: "cards",
   weight: "produced",
+  cue: {
+    moment: "quote",
+    when: "share what clients or customers said",
+    listen: [
+      "clients",
+      "customers",
+      "said",
+      "told",
+      "reviews",
+      "students",
+      "dms",
+    ],
+  },
   summary:
     "For what your clients or customers said: drawn avatars spring up one by one into a fixed focus bracket, each sharpening as it lands while its quote and name rise in beside it.",
   output: "video",

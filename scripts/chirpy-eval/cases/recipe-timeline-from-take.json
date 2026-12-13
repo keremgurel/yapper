@@ -1,0 +1,29 @@
+{
+  "id": "recipe-timeline-from-take",
+  "from": "ChirpyPickAcceptanceTests on the stand-in split screen take, 2026-12-09",
+  "tags": ["recipes"],
+  "catalog": "current",
+  "base": "picked-overlays",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /timeline when I say “Then I started posting three short videos a week, and the line went up…” (0:01)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "args": [
+      {
+        "pointer": "/content/0/value",
+        "matches": "^([^|\\n]{1,12}\\|[^\\n]+\\n?){3,5}$",
+        "note": "three to five stops, each with a short date slot, as its help asks"
+      },
+      {
+        "pointer": "/content/0/value",
+        "matches": "^(?![\\s\\S]*(brand deal|quit my job|100k))",
+        "flags": "i",
+        "note": "none of the preview's story"
+      }
+    ]
+  }
+}

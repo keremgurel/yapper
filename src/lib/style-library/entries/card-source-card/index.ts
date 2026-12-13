@@ -11,6 +11,19 @@ export const sourceCard = defineStyle({
   name: "Source card",
   category: "cards",
   weight: "produced",
+  cue: {
+    moment: "source",
+    when: "cite a study or an article",
+    listen: [
+      "study",
+      "research",
+      "according",
+      "article",
+      "report",
+      "paper",
+      "survey",
+    ],
+  },
   summary:
     "For backing a claim with a study or article you mention: a paper card with the publisher, headline and quote rises tipped back and settles flat, then a marker sweeps across the key phrase.",
   output: "video",

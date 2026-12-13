@@ -11,6 +11,11 @@ export const scanBracket = defineStyle({
   name: "Scan bracket",
   category: "overlays",
   weight: "produced",
+  cue: {
+    moment: "claim",
+    when: "say the point of the clip",
+    listen: ["point", "key", "secret", "trick"],
+  },
   summary:
     "For the short phrase or number that is the point of the clip, like 3x more reach: four corner brackets fly in and snap shut around it, a scan line passes once and brings it into focus, then a small tag pops at the corner.",
   output: "video",

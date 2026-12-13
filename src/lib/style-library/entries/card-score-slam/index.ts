@@ -11,6 +11,7 @@ export const scoreSlam = defineStyle({
   name: "Score slam",
   category: "cards",
   weight: "produced",
+  cue: { moment: "number", when: "say one big number" },
   summary:
     "One big number slams down from in front of the camera with a shock ring and shards, then settles with a short label, for the single number you say with emphasis, like $12,400 in one month.",
   output: "video",
