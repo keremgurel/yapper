@@ -25,14 +25,21 @@ export interface SceneModelCall {
   /** Groups requests that share a prefix onto one cache (OpenAI models). */
   promptCacheKey?: string;
   user: string;
-  /** Validated JPEG data, supplied by the native composition inspector. */
-  images?: readonly string[];
+  /** Validated JPEG data, supplied by the native composition inspector. A
+   * bare string is sent at high detail; a small still that only has to show
+   * where things are can ask for low detail, which costs a fixed few tokens. */
+  images?: readonly (string | SceneModelImage)[];
   maxCompletionTokens: number;
   /** Wall clock for every attempt together. */
   timeoutMs: number;
   signal?: AbortSignal;
   /** Which Surplus key pays. Overlays unless another area borrows this call. */
   keyScope?: SurplusKeyScope;
+}
+
+export interface SceneModelImage {
+  jpeg: string;
+  detail?: "low" | "high";
 }
 
 export interface SceneModelReply {
@@ -121,13 +128,17 @@ export async function callSceneModel(
                 content: call.images?.length
                   ? [
                       { type: "text", text: call.user },
-                      ...call.images.map((jpeg) => ({
-                        type: "image_url",
-                        image_url: {
-                          url: `data:image/jpeg;base64,${jpeg}`,
-                          detail: "high",
-                        },
-                      })),
+                      ...call.images.map((image) => {
+                        const { jpeg, detail = "high" } =
+                          typeof image === "string" ? { jpeg: image } : image;
+                        return {
+                          type: "image_url",
+                          image_url: {
+                            url: `data:image/jpeg;base64,${jpeg}`,
+                            detail,
+                          },
+                        };
+                      }),
                     ]
                   : call.user,
               },

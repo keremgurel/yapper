@@ -88,6 +88,29 @@ export interface PlanInput {
   catalog: Array<{ id: string; parameters?: unknown }>;
   messages: Array<{ role: "user" | "assistant"; content: string }>;
 }
+/** At most this many stills of the edit come with a turn that places or
+ * changes a drawn block (`ChirpyMoments.maximum` in the Mac app). */
+export const MAX_MOMENT_FRAMES = 2;
+const JPEG_BASE64 = /^\/9j\/[A-Za-z0-9+/]*={0,2}$/;
+
+function validMomentFrames(frames: unknown): boolean {
+  if (frames === undefined || frames === null) return true;
+  return (
+    Array.isArray(frames) &&
+    frames.length <= MAX_MOMENT_FRAMES &&
+    frames.every(
+      (frame) =>
+        record(frame) &&
+        typeof frame.at === "number" &&
+        Number.isFinite(frame.at) &&
+        frame.at >= 0 &&
+        typeof frame.jpeg === "string" &&
+        frame.jpeg.length <= 160_000 &&
+        JPEG_BASE64.test(frame.jpeg),
+    )
+  );
+}
+
 export function parsePlanInput(raw: unknown): PlanInput | null {
   if (
     !record(raw) ||
@@ -113,6 +136,7 @@ export function parsePlanInput(raw: unknown): PlanInput | null {
       !/^\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(image.jpeg))
   )
     return null;
+  if (!validMomentFrames(raw.context.momentFrames)) return null;
   if (
     raw.context.projectID !== raw.projectID ||
     raw.context.sessionID !== raw.sessionID ||
