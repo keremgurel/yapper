@@ -59,6 +59,12 @@ cd native-macos && swift test --no-parallel --filter ChirpyTurnDriverTests
 
 The eval runs v2 with a simulated Mac (`scripts/chirpy-eval/turn/`): `sim-project.mjs` keeps the words, cuts, captions and placed blocks a step must see, `sim-actions.mjs` runs the actions the cases use, and `sim-look.mjs` draws placed blocks with the style host over a frame of a stand-in take.
 
+Before a paid run, `turn/self-test.mjs` drives two multi-step cases through the real loop and the simulated Mac with a scripted model, which costs nothing:
+
+```bash
+node --env-file=.env.local scripts/chirpy-eval/turn/self-test.mjs
+```
+
 ```bash
 node scripts/chirpy-eval/run.mjs --planner turn --models claude-sonnet-5.5 --escalate claude-opus-5.5 --runs 3
 ```
