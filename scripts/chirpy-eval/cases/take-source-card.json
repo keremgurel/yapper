@@ -1,0 +1,30 @@
+{
+  "id": "take-source-card",
+  "from": "stand-in take stats, sentence 4",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-stats",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /source-card when I say “61% of them were before ten in the morning” (0:12). The source is my own tracking spreadsheet, January to December."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "cards.source-card",
+      "fields": {
+        "publisher": "spreadsheet|tracking|my",
+        "quote": "61"
+      },
+      "anchor": {
+        "sentence": 4,
+        "text": "61% of them were before ten in the morning, and almost all of those were on my walk to work.",
+        "start": 12.664,
+        "end": 20.464
+      }
+    }
+  }
+}

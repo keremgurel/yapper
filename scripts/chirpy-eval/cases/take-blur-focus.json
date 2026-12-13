@@ -1,0 +1,29 @@
+{
+  "id": "take-blur-focus",
+  "from": "stand-in take comparison, sentence 0",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-comparison",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /blur-focus on my opening line, “Gym membership or a home gym”."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "hooks.blur-focus",
+      "fields": {
+        "hook": "gym"
+      },
+      "anchor": {
+        "sentence": 0,
+        "text": "Gym membership or a home gym?",
+        "start": 0.42,
+        "end": 2.756
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "take-word-roll",
+  "from": "stand-in take story-dates, sentence 8",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-story-dates",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /word-roll when I say “If you're at the folding table stage, selling six loaves, keep showing up” (0:45)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "hooks.word-roll",
+      "words": ["folding table|table"],
+      "anchor": {
+        "sentence": 8,
+        "text": "If you're at the folding table stage, selling six loaves, keep showing up.",
+        "start": 45.504,
+        "end": 51.5
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "take-blinds",
+  "from": "stand-in take walkthrough, sentence 6",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-walkthrough",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /blinds when I say “Now the part I actually love” (0:35)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "overlays.blinds",
+      "fields": {
+        "title": "love|make a list|part"
+      },
+      "anchor": {
+        "sentence": 6,
+        "text": "Now the part I actually love.",
+        "start": 35.268,
+        "end": 37.604
+      }
+    }
+  }
+}

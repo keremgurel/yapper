@@ -1,0 +1,33 @@
+{
+  "id": "take-reshape-timeline-two",
+  "from": "stand-in take story-dates",
+  "tags": ["recipes", "takes", "reshape"],
+  "catalog": "current",
+  "base": "take-story-dates",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /timeline with just two stops, 2019 and 2024, when I say “In May 2019 I took one folding table” (0:05)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipes": [
+      {
+        "style": "cards.timeline",
+        "lines": {
+          "field": "stops",
+          "count": 2
+        },
+        "words": ["2019", "2024"],
+        "anchor": {
+          "sentence": 1,
+          "text": "In May 2019 I took one folding table to the Saturday farmers market with 20 loaves.",
+          "start": 5.284,
+          "end": 11.908
+        }
+      }
+    ]
+  }
+}

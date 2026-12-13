@@ -53,6 +53,70 @@ Captured native projects work two ways. `captured-reveal-sounds` reads the paylo
 
 The cases tagged `recipes` (added December 9, 2026) hold a request captured by `ChirpyPickAcceptanceTests` from the stand-in split screen take (`bases/picked-overlays.json`). They check that a picked block is filled from the take's own words and never from the preview's sample or the field help: Versus compares Consistency and Perfection with left as the winner, Stat roll rolls 3, Timeline keeps its date slots short, and "exactly as shown" sends no content. On gpt-5.4 over four runs, three pass 4 of 4. Timeline passed 3 of 4, and its miss still came from the take ("Line went up" in a date slot). On the old prompt Stat roll passed 1 of 3, placing the block with no content twice, which draws the preview's "Up to 50x more reach".
 
+### Picked looks on stand-in takes
+
+The 61 cases tagged `takes` (added December 13, 2026) measure whether Chirpy adapts a picked look to a whole take the way a senior editor adapts a reference: the creator's own words, numbers and item counts, the right sentence, the look's own limits, and the preview's sample only when asked for. They are the measuring stick for the planner work on picked looks.
+
+Six stand-in takes live in `scripts/chirpy-eval/takes/scripts.mjs`, written for this in the styles yappers post: a hot take on meal prep, a five-step repotting how-to with a cut retake, a bakery story told in dates, gym versus home gym, a year of coffee in numbers, and a walkthrough of a made-up grocery app. Each is 47 to 70 seconds. None of them uses the creator's videos, lines, numbers or topics. `node scripts/chirpy-eval/takes/build.mjs` turns them into `bases/take-*.json` in the shape `ChirpyPickAcceptanceTests` captures: numbered transcript with the retake in brackets and long pauses, clips around the cut, three-word captions with timeline times. Word times are generated from a steady speaking pace, not recorded. Each base also carries a `take` block the planner never sees, listing every sentence with its timeline times, so a case can check where an anchor landed.
+
+`node scripts/chirpy-eval/takes/cases.mjs` writes the cases from one compact spec per look. A case with `namedRecipes: true` gets `context.recipes` built the way the Mac app builds it (`looks.mjs` mirrors `RecipeContext` and `RecipeSlash.named`; on the three looks in the captured base it produces identical JSON). Messages follow the line Yapper drafts on pick ("Use /timeline when I say “…” (0:05).") unless the spec gives its own. Coverage:
+
+| Group        | Cases | What it asks                                                                           |
+| ------------ | ----: | -------------------------------------------------------------------------------------- |
+| single       |    49 | every placeable block once, on the sentence its cue fits                               |
+| multi        |     3 | two and three looks in one turn, and three looks with no moments named                 |
+| nothing-fits |     2 | `/source-card` and `/prompt-send` on takes with no study or prompt: ask, do not invent |
+| exact        |     2 | "exactly as shown" in the drafted wording and in other words                           |
+| follow-up    |     2 | "make the second step say Edit" and "the home gym should win" on a placed block        |
+| reshape      |     3 | Versus with three options, Step list with only three steps, Timeline with two stops    |
+
+The checks live in `recipe-checks.mjs` (`expect.recipe`, `recipes`, `setBlock`, `reshape`). Every placed block gets these: every field exists, fits its `maxLength` (the Mac app refuses longer content, so the block never lands) and takes one of its choices; no phrase from the preview's sample or the field help's examples that the creator did not say; no number above 10 that is not in the take or the message. On top, each case names the sentence the anchor must land in, the creator's words the content must hold, list lengths, the picked line of a chooser, and for "exactly as shown" no content at all. Each failure starts with a tag (`[length]`, `[empty]`, `[words]`, `[count]`, `[anchor]`, `[leak]`, `[number]`, `[exact]`, `[reshape]`) so failures group into patterns. `node scripts/chirpy-eval/rescore.mjs results.jsonl` scores stored plans again with today's checks, without calling a model.
+
+The vision judge (`judge.mjs`) draws each placed block over a frame of the stand-in presenter (`public/style-samples/speaker.mp4`) with the same style host page the Mac app uses, in headless Chrome (`render-block.mjs`), at the three moments `ChirpyPickAcceptanceTests` draws, side by side. A vision model scores the image 0 to 2 on five points: the creator's words, readable at phone size, nothing clipped, clear of the face, reads as the named look. Renders are kept next to the output so a score can be checked by eye.
+
+```bash
+node scripts/chirpy-eval/run.mjs --tags takes --runs 3
+node scripts/chirpy-eval/judge.mjs scripts/chirpy-eval/results/<run>.jsonl --runs 1
+```
+
+#### Result on gpt-5.4, 2026-12-13
+
+Three runs, 183 turns, in `baselines/picked-overlays-takes-2026-12-13.jsonl`. 125 of 183 pass (68%, Wilson lower bound 0.61). 35 of 61 cases pass 3 of 3 and 13 pass 0 of 3. List cost $0.022 a turn (settled $0.0055), one provider call, 2.5 s median, 80% of prompt tokens cached.
+
+| Group        |     Pass |
+| ------------ | -------: |
+| single       | 93 / 147 |
+| multi        |    9 / 9 |
+| nothing-fits |    6 / 6 |
+| exact        |    3 / 6 |
+| follow-up    |    6 / 6 |
+| reshape      |    8 / 9 |
+
+Where Chirpy is still dumb, most turns first:
+
+1. It pastes the whole sentence into a short field and overruns `maxLength` (18 turns, 8 looks). The app refuses the content, so nothing lands. Dictation pill, Retype, Glitch swap and Dial countdown fail 3 of 3 this way; Big first word, Outline fill, Letter close and Step list fail some runs.
+2. It reads only the anchored sentence (about 16 turns, 7 looks). Space tour on "Five years ago I was selling sourdough out of my car" makes cards from that one sentence instead of the dates that follow; Orbit carousel and Hub map miss the features named next; Flip reveal never reaches "19 coffees in three months" one sentence later; Flyline goes from 19 to "3 months" instead of 412 to 19.
+3. It places a look with no content, so the preview's sample draws (11 turns): Blinds and Trace circle 3 of 3, Card cloud and Gradient shift 2 of 3. Funnel merge leaves its sources empty every time, and Versus leaves one side's detail blank 2 of 3.
+4. "Exactly as shown" holds only in the drafted wording. "exactly like the preview, don't change the words" got filled content 3 of 3.
+5. It drops an option to fit a look: Toggle hero without the home gym once, and Versus asked for three options placed two once without saying so (the other two runs explained the limit and asked).
+6. Once each: chooser options that were problems rather than options, a filler tag "Key point", a countdown number written "Five".
+
+What already works: every multi-pick turn puts each look on its own fitting sentence; nothing-fits asks instead of inventing a publisher or prompt; follow-up edits go through `editor.styles.setBlock` and keep the untouched lines; content the creator types in the message is used as typed; the number looks (Stat roll, Score slam, Gauge, Tape dial, Gap dial) pass 15 of 15; no turn invented a number.
+
+Four checks were wrong on the first pass and were fixed before these numbers (8 verdicts changed on rescore): Cursor crowd's `spot` is a screen position, not a number the creator said; Glitch swap's decoy endings are part of the look, only the last must be the real one; Table to cards' help asks for short day tags like "Tue"; and an anchor at 0 s is inside the opening sentence.
+
+The vision judge scored the 62 blocks placed in run 1, with gpt-5.4 as judge, at $0.0065 list per block ($0.40 for the run). Mean 8.45 of 10; 25 blocks scored 10 and 6 scored 6 or less. Per point, out of 2: words 1.73, readable 1.65, clipped 1.65, face 1.82, style 1.61.
+
+What it adds to the deterministic checks:
+
+- Two plans put an invisible block on the timeline. Funnel merge with no `sources` and Timeline with a single stop draw nothing at all; both pass the field checks. Rendering the same blocks with full content draws them, so the renderer is not the cause. The planner should never send them, and the blocks could fall back to something visible.
+- Text inside its `maxLength` can still be cut off with an ellipsis when drawn. Step list rows holding whole sentences ("Pick a pot only two inches wider than the old one") truncate even when the field fits, so `maxLength` is not the real fit for a row.
+- Some looks sit over the face or run off the frame whatever the content: Flying words, Blinds, Ring words and Big first word were marked down on face or clipping with the creator's own words in them. Those are fixes for the looks, not for Chirpy.
+
+Of the 46 blocks from plans that passed their checks, 7 scored 7 or less with the judge (mostly look-level face and clipping marks, plus Pill swap's sentence order and a Cursor tour with one callout). The judge also has blind spots: it marked down "words" on the exactly-as-shown Step list for using the sample, which is what was asked for.
+
+What this set does not cover: the takes are written, not recorded, so there are no transcription errors, filler words or crosstalk; word times are synthetic; the hosted block's own overlay entry is left out of `context.overlays` in the follow-up cases (only `context.hostedBlocks` lists it); the renders use Chrome, not WebKit, so font fallback can differ slightly from the app; and the judge sees three still moments, not motion.
+
 ## What the report shows
 
 One row per model and variant: turns, pass rate, the Wilson 95% lower bound, safety passes, mean and p95 list cost per turn, mean settled cost, provider calls per turn, cache-hit share (cached prompt tokens over all prompt tokens), mean prompt, output and reasoning tokens, p50 and p95 turn latency, and errors. Below it, passes per case and model, then the first failure reason for every failing attempt.

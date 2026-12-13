@@ -1,0 +1,43 @@
+{
+  "id": "take-multi-hot-take",
+  "from": "stand-in take hot-take",
+  "tags": ["recipes", "takes", "multi"],
+  "catalog": "current",
+  "base": "take-hot-take",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /tape-dial when I say “I spend about 90 minutes a week in the kitchen instead of three hours” (0:36).\nUse /marker-underline when I say “Prep less, cook twice” (0:48)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock", "editor.styles.placeBlock"],
+    "recipes": [
+      {
+        "style": "cards.tape-dial",
+        "fields": {
+          "value": "^90$"
+        },
+        "anchor": {
+          "sentence": 7,
+          "text": "I spend about 90 minutes a week in the kitchen instead of three hours.",
+          "start": 36.284,
+          "end": 41.936
+        }
+      },
+      {
+        "style": "hooks.marker-underline",
+        "fields": {
+          "mark": "cook twice|prep less"
+        },
+        "anchor": {
+          "sentence": 10,
+          "text": "Prep less, cook twice.",
+          "start": 48.94,
+          "end": 50.784
+        }
+      }
+    ]
+  }
+}

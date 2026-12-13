@@ -1,0 +1,31 @@
+{
+  "id": "take-toggle-hero",
+  "from": "stand-in take comparison, sentence 10",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-comparison",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /toggle-hero when I say “I also tried a running club for a year” (0:48)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "overlays.toggle-hero",
+      "lines": {
+        "field": "segments",
+        "count": 3
+      },
+      "words": ["gym", "home", "run|club"],
+      "anchor": {
+        "sentence": 10,
+        "text": "I also tried a running club for a year.",
+        "start": 48.108,
+        "end": 51.408
+      }
+    }
+  }
+}

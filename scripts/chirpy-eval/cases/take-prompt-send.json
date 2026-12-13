@@ -1,0 +1,30 @@
+{
+  "id": "take-prompt-send",
+  "from": "stand-in take stats, sentence 6",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-stats",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /prompt-send when I say “So in January I bought a $40 grinder” (0:27). What I asked the AI was: cheapest grinder that makes decent pour over"
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "overlays.prompt-send",
+      "fields": {
+        "prompt": "grinder"
+      },
+      "words": ["pour over"],
+      "anchor": {
+        "sentence": 6,
+        "text": "So in January I bought a $40 grinder and a pour over cone.",
+        "start": 27.576,
+        "end": 32.404
+      }
+    }
+  }
+}

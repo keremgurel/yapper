@@ -1,0 +1,31 @@
+{
+  "id": "take-ring-words",
+  "from": "stand-in take walkthrough, sentence 11",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-walkthrough",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /ring-words when I say “Scan, check the orange stuff, shop the list” (1:05)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "hooks.ring-words",
+      "lines": {
+        "field": "words",
+        "count": 3
+      },
+      "words": ["scan", "orange|check", "list|shop"],
+      "anchor": {
+        "sentence": 11,
+        "text": "Scan, check the orange stuff, shop the list.",
+        "start": 65.028,
+        "end": 68.776
+      }
+    }
+  }
+}

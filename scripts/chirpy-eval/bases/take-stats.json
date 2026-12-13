@@ -1,0 +1,522 @@
+{
+  "context": {
+    "name": "Coffee year in numbers (stand-in)",
+    "aspectRatio": "source",
+    "duration": 47.088,
+    "playhead": 0,
+    "revision": 1,
+    "canUndo": false,
+    "canRedo": false,
+    "activeOperation": false,
+    "speechAvailable": true,
+    "captionsVisible": true,
+    "captionStyle": {
+      "x": 0.5,
+      "y": 0.75,
+      "width": 0.8333,
+      "rotation": 0,
+      "appearance": {
+        "font": "modern",
+        "fontScale": 0.026,
+        "color": "#FFFFFF",
+        "textCase": "asSpoken",
+        "strokeEnabled": false,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.09,
+        "shadowEnabled": true,
+        "shadowColor": "#000000D9",
+        "shadowRadius": 0.3,
+        "backgroundEnabled": false,
+        "backgroundColor": "#000000DB",
+        "cornerRadius": 0.3
+      }
+    },
+    "backdrop": "#0A0A0A",
+    "visualFilter": {
+      "id": "original",
+      "strength": 1
+    },
+    "videoTrackVolume": 1,
+    "videoTrackMuted": false,
+    "videoTrackHidden": false,
+    "media": [
+      {
+        "id": "29ED0484-4172-50E9-A44E-43BA09F52D2D",
+        "name": "coffee-take.mp4",
+        "kind": "video",
+        "width": 1080,
+        "height": 1920,
+        "duration": 47.088,
+        "onMainTrack": true,
+        "usedAsOverlay": false,
+        "libraryBackground": null
+      }
+    ],
+    "clips": [
+      {
+        "id": "60DA90FD-F673-561B-A75C-B698FD569600",
+        "mediaID": "29ED0484-4172-50E9-A44E-43BA09F52D2D",
+        "sourceStart": 0,
+        "sourceEnd": 47.088
+      }
+    ],
+    "transcript": [
+      {
+        "mediaID": "29ED0484-4172-50E9-A44E-43BA09F52D2D",
+        "text": "0:I 1:tracked 2:every 3:coffee 4:I 5:bought 6:for 7:a 8:whole 9:year, 10:and 11:the 12:numbers 13:are 14:embarrassing. 15:412 16:coffees. 17:$2,163. 18:That's 19:$5.25 20:a 21:cup 22:on 23:average. 24:61% 25:of 26:them 27:were 28:before 29:ten 30:in 31:the 32:morning, 33:and 34:almost 35:all 36:of 37:those 38:were 39:on 40:my 41:walk 42:to 43:work. 44:The 45:most 46:expensive 47:was 48:an 49:$11 50:oat 51:milk 52:thing 53:at 54:an 55:airport. (pause 26.276-27.576) 56:So 57:in 58:January 59:I 60:bought 61:a 62:$40 63:grinder 64:and 65:a 66:pour 67:over 68:cone. 69:Since 70:then 71:I've 72:bought 73:19 74:coffees 75:in 76:three 77:months. 78:If 79:you 80:think 81:it's 82:only 83:a 84:few 85:dollars, 86:write 87:it 88:down 89:for 90:30 91:days. 92:The 93:number 94:will 95:surprise 96:you. (pause 45.588-47.088)"
+      }
+    ],
+    "timelineItems": [
+      {
+        "id": "60DA90FD-F673-561B-A75C-B698FD569600",
+        "kind": "clip",
+        "media": "coffee-take.mp4",
+        "start": 0,
+        "end": 47.088,
+        "locked": false,
+        "libraryBackground": null
+      },
+      {
+        "id": "076EBF3B-0D68-537E-A99F-15AD723FABAF",
+        "kind": "caption",
+        "start": 0.42,
+        "end": 1.636,
+        "text": "I tracked every"
+      },
+      {
+        "id": "844CC80F-6841-5A2F-A0EB-79D4DD6F1053",
+        "kind": "caption",
+        "start": 1.696,
+        "end": 2.912,
+        "text": "coffee I bought"
+      },
+      {
+        "id": "DEBEF7DF-AA25-5529-ABA2-8B7817AB27B2",
+        "kind": "caption",
+        "start": 2.972,
+        "end": 3.98,
+        "text": "for a whole"
+      },
+      {
+        "id": "D1F59B3A-6136-544F-AE24-1D263E0C2E2C",
+        "kind": "caption",
+        "start": 4.04,
+        "end": 5.32,
+        "text": "year, and the"
+      },
+      {
+        "id": "4D233E9C-58EB-5FDB-A4CC-20C64C4C820A",
+        "kind": "caption",
+        "start": 5.38,
+        "end": 7.064,
+        "text": "numbers are embarrassing."
+      },
+      {
+        "id": "78E7E6FE-6174-523F-A28E-9068CD20D751",
+        "kind": "caption",
+        "start": 7.604,
+        "end": 8.464,
+        "text": "412 coffees."
+      },
+      {
+        "id": "9C8399F1-114F-5850-AAF4-AC2871A4DE94",
+        "kind": "caption",
+        "start": 9.004,
+        "end": 9.352,
+        "text": "$2,163."
+      },
+      {
+        "id": "D8D84376-3899-51C9-AFDD-5DE00CC6843E",
+        "kind": "caption",
+        "start": 9.892,
+        "end": 10.9,
+        "text": "That's $5.25 a"
+      },
+      {
+        "id": "5CF99104-2A23-5499-AE8E-AAB9738D4FA7",
+        "kind": "caption",
+        "start": 10.96,
+        "end": 12.124,
+        "text": "cup on average."
+      },
+      {
+        "id": "33B5A426-8DB8-5618-A14A-7568836E6F93",
+        "kind": "caption",
+        "start": 12.664,
+        "end": 13.62,
+        "text": "61% of them"
+      },
+      {
+        "id": "30325AFC-E149-500B-A378-A656216FE7C4",
+        "kind": "caption",
+        "start": 13.68,
+        "end": 14.896,
+        "text": "were before ten"
+      },
+      {
+        "id": "4186B60F-DB96-5026-AF62-8631099F7BFD",
+        "kind": "caption",
+        "start": 14.956,
+        "end": 16.12,
+        "text": "in the morning,"
+      },
+      {
+        "id": "F9A1FC11-2606-5AE9-AA90-0EFC18A480CC",
+        "kind": "caption",
+        "start": 16.4,
+        "end": 17.564,
+        "text": "and almost all"
+      },
+      {
+        "id": "4B79E7C6-3167-5526-AFF1-F84A76476AA6",
+        "kind": "caption",
+        "start": 17.624,
+        "end": 18.736,
+        "text": "of those were"
+      },
+      {
+        "id": "7870612D-8D80-583E-A94A-72D4377C2FFD",
+        "kind": "caption",
+        "start": 18.796,
+        "end": 19.752,
+        "text": "on my walk"
+      },
+      {
+        "id": "09A01A1D-91EB-5079-A8F4-D890712C634E",
+        "kind": "caption",
+        "start": 19.812,
+        "end": 20.464,
+        "text": "to work."
+      },
+      {
+        "id": "FB414B67-A0AC-5CA6-A7EC-7667B0E23D79",
+        "kind": "caption",
+        "start": 21.004,
+        "end": 22.376,
+        "text": "The most expensive"
+      },
+      {
+        "id": "C6ECFBEA-044D-5746-A615-5A5823F71573",
+        "kind": "caption",
+        "start": 22.436,
+        "end": 23.34,
+        "text": "was an $11"
+      },
+      {
+        "id": "6284DC69-A44A-5A34-A507-FAE79CD20C33",
+        "kind": "caption",
+        "start": 23.4,
+        "end": 24.564,
+        "text": "oat milk thing"
+      },
+      {
+        "id": "869AF88B-6D65-5BCF-A6E8-C9BE27121C32",
+        "kind": "caption",
+        "start": 24.624,
+        "end": 25.736,
+        "text": "at an airport."
+      },
+      {
+        "id": "FB80CFC0-3C10-5D9B-A55E-A049FA573A6E",
+        "kind": "caption",
+        "start": 27.576,
+        "end": 28.688,
+        "text": "So in January"
+      },
+      {
+        "id": "DD66CC8B-BD43-53EF-A7BE-B66609EC3A8C",
+        "kind": "caption",
+        "start": 28.748,
+        "end": 29.704,
+        "text": "I bought a"
+      },
+      {
+        "id": "3BD43024-7466-578F-A01F-EE1E42899486",
+        "kind": "caption",
+        "start": 29.764,
+        "end": 30.928,
+        "text": "$40 grinder and"
+      },
+      {
+        "id": "316B2458-4D5B-582C-A484-1996FB4A4B90",
+        "kind": "caption",
+        "start": 30.988,
+        "end": 31.996,
+        "text": "a pour over"
+      },
+      {
+        "id": "F33FF37D-8EBC-5C72-AA3B-B9789EC8A254",
+        "kind": "caption",
+        "start": 32.056,
+        "end": 32.404,
+        "text": "cone."
+      },
+      {
+        "id": "7B0BB137-A6A2-5882-A95E-0EF68A97D825",
+        "kind": "caption",
+        "start": 32.944,
+        "end": 34.108,
+        "text": "Since then I've"
+      },
+      {
+        "id": "51D97208-936F-5499-A249-B7AD6031DA34",
+        "kind": "caption",
+        "start": 34.168,
+        "end": 35.488,
+        "text": "bought 19 coffees"
+      },
+      {
+        "id": "E4591676-BB54-5DD5-A712-2EC088A0E060",
+        "kind": "caption",
+        "start": 35.548,
+        "end": 36.764,
+        "text": "in three months."
+      },
+      {
+        "id": "1DDE10A1-7F96-56E5-A90F-4BC7BC3260AE",
+        "kind": "caption",
+        "start": 37.304,
+        "end": 38.364,
+        "text": "If you think"
+      },
+      {
+        "id": "20326E5F-C7F0-5B8D-A8A4-BAD54F0D37AF",
+        "kind": "caption",
+        "start": 38.424,
+        "end": 39.38,
+        "text": "it's only a"
+      },
+      {
+        "id": "15E9E93D-AEFD-5198-A5B1-0B1D043D2EC4",
+        "kind": "caption",
+        "start": 39.44,
+        "end": 40.98,
+        "text": "few dollars, write"
+      },
+      {
+        "id": "FC626E0D-90A2-5FFE-AD6C-BC3BDFC5C7C8",
+        "kind": "caption",
+        "start": 41.04,
+        "end": 42.048,
+        "text": "it down for"
+      },
+      {
+        "id": "36BFE96C-25C7-5C44-A0D8-172D8C5ECA87",
+        "kind": "caption",
+        "start": 42.108,
+        "end": 42.76,
+        "text": "30 days."
+      },
+      {
+        "id": "B36EFA77-A49C-56F7-A804-0C50BCB808A9",
+        "kind": "caption",
+        "start": 43.3,
+        "end": 44.516,
+        "text": "The number will"
+      },
+      {
+        "id": "FBCD8C86-D869-5066-A48E-52964FD77209",
+        "kind": "caption",
+        "start": 44.576,
+        "end": 45.488,
+        "text": "surprise you."
+      }
+    ],
+    "recipes": [],
+    "hostedBlocks": [],
+    "overlays": [],
+    "textLayers": [],
+    "masks": [],
+    "sounds": [],
+    "animationEvents": [],
+    "layoutSpans": [],
+    "focusedLayoutSpanID": null,
+    "selectedClipIDs": [],
+    "selectedOverlayIDs": [],
+    "selectedCaptionIDs": [],
+    "selectedOverlayID": null,
+    "selectedOverlayImage": null,
+    "recentResults": [],
+    "dictionary": [],
+    "projectLibrary": [],
+    "savedAudioLibrary": [],
+    "soundLibrary": [
+      {
+        "name": "Whoosh",
+        "id": "whoosh"
+      },
+      {
+        "name": "Fast swoosh",
+        "id": "fast-swoosh"
+      },
+      {
+        "id": "swoosh",
+        "name": "Swoosh"
+      },
+      {
+        "name": "Impact swoosh",
+        "id": "impact-swoosh"
+      },
+      {
+        "name": "Metal riser",
+        "id": "metal-riser"
+      },
+      {
+        "name": "Drum roll",
+        "id": "drum-roll"
+      },
+      {
+        "name": "Pop",
+        "id": "pop"
+      },
+      {
+        "id": "soft-bubble-pop",
+        "name": "Soft bubble pop"
+      },
+      {
+        "name": "Mouse click",
+        "id": "mouse-click"
+      },
+      {
+        "id": "ratchet",
+        "name": "Ratchet"
+      },
+      {
+        "name": "Shutter snap",
+        "id": "shutter-snap"
+      },
+      {
+        "id": "camera-shutter",
+        "name": "Camera shutter"
+      },
+      {
+        "name": "Mechanical tick run",
+        "id": "mechanical-tick-run"
+      },
+      {
+        "name": "Muted key tap",
+        "id": "muted-key-tap"
+      },
+      {
+        "id": "muted-keyboard-burst",
+        "name": "Muted keyboard burst"
+      },
+      {
+        "name": "Keyboard click",
+        "id": "keyboard-click"
+      },
+      {
+        "id": "keyboard-typing",
+        "name": "Keyboard typing"
+      },
+      {
+        "name": "Page flip",
+        "id": "page-flip"
+      },
+      {
+        "name": "Quick highlighter stroke",
+        "id": "quick-highlighter-stroke"
+      },
+      {
+        "name": "Highlighter",
+        "id": "highlighter"
+      },
+      {
+        "id": "close-heartbeat",
+        "name": "Close heartbeat"
+      },
+      {
+        "name": "Cha-ching",
+        "id": "cha-ching"
+      },
+      {
+        "name": "Magic reveal",
+        "id": "magic-reveal"
+      },
+      {
+        "name": "Meme outro",
+        "id": "meme-outro"
+      },
+      {
+        "name": "Crowd cheer",
+        "id": "crowd-cheer"
+      }
+    ]
+  },
+  "take": {
+    "id": "stats",
+    "words": 97,
+    "sentences": [
+      {
+        "text": "I tracked every coffee I bought for a whole year, and the numbers are embarrassing.",
+        "first": 0,
+        "last": 14,
+        "start": 0.42,
+        "end": 7.064
+      },
+      {
+        "text": "412 coffees.",
+        "first": 15,
+        "last": 16,
+        "start": 7.604,
+        "end": 8.464
+      },
+      {
+        "text": "$2,163.",
+        "first": 17,
+        "last": 17,
+        "start": 9.004,
+        "end": 9.352
+      },
+      {
+        "text": "That's $5.25 a cup on average.",
+        "first": 18,
+        "last": 23,
+        "start": 9.892,
+        "end": 12.124
+      },
+      {
+        "text": "61% of them were before ten in the morning, and almost all of those were on my walk to work.",
+        "first": 24,
+        "last": 43,
+        "start": 12.664,
+        "end": 20.464
+      },
+      {
+        "text": "The most expensive was an $11 oat milk thing at an airport.",
+        "first": 44,
+        "last": 55,
+        "start": 21.004,
+        "end": 25.736
+      },
+      {
+        "text": "So in January I bought a $40 grinder and a pour over cone.",
+        "first": 56,
+        "last": 68,
+        "start": 27.576,
+        "end": 32.404
+      },
+      {
+        "text": "Since then I've bought 19 coffees in three months.",
+        "first": 69,
+        "last": 77,
+        "start": 32.944,
+        "end": 36.764
+      },
+      {
+        "text": "If you think it's only a few dollars, write it down for 30 days.",
+        "first": 78,
+        "last": 91,
+        "start": 37.304,
+        "end": 42.76
+      },
+      {
+        "text": "The number will surprise you.",
+        "first": 92,
+        "last": 96,
+        "start": 43.3,
+        "end": 45.488
+      }
+    ]
+  }
+}

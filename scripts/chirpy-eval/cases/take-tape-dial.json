@@ -1,0 +1,30 @@
+{
+  "id": "take-tape-dial",
+  "from": "stand-in take hot-take, sentence 7",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-hot-take",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /tape-dial when I say “I spend about 90 minutes a week in the kitchen instead of three hours” (0:36)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "cards.tape-dial",
+      "fields": {
+        "value": "^90$",
+        "unit": "min"
+      },
+      "anchor": {
+        "sentence": 7,
+        "text": "I spend about 90 minutes a week in the kitchen instead of three hours.",
+        "start": 36.284,
+        "end": 41.936
+      }
+    }
+  }
+}

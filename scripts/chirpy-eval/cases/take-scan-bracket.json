@@ -1,0 +1,29 @@
+{
+  "id": "take-scan-bracket",
+  "from": "stand-in take how-to, sentence 2",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-how-to",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /scan-bracket when I say “Bigger is not better, because the extra soil stays wet and the roots rot” (0:11)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "overlays.scan-bracket",
+      "fields": {
+        "focus": "bigger|better"
+      },
+      "anchor": {
+        "sentence": 2,
+        "text": "Bigger is not better, because the extra soil stays wet and the roots rot.",
+        "start": 11.968,
+        "end": 17.944
+      }
+    }
+  }
+}

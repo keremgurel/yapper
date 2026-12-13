@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 import { check } from "./predicates.mjs";
+import { recipeFailures } from "./recipe-checks.mjs";
 
 /** What the integration test accepted as an honest "that isn't available". */
 const REFUSAL =
@@ -16,6 +17,8 @@ const REFUSAL =
  *   expect.message   predicates on the message string
  *   expect.args      predicates on one action's arguments; `action` picks it
  *                    by index or by id (first match), default index 0
+ *   expect.recipe, expect.recipes, expect.setBlock, expect.reshape
+ *                    picked looks filled from the take (recipe-checks.mjs)
  *
  * Every case also gets the generic "no invented IDs" check.
  */
@@ -60,6 +63,8 @@ export function scorePlan(testCase, plan, input) {
       failures.push(`no action ${action} to check ${predicate.pointer ?? ""}`);
     else failures.push(...check(call.arguments, predicate, call.action));
   }
+  if (expect.recipe || expect.recipes || expect.setBlock || expect.reshape)
+    failures.push(...recipeFailures(expect, plan, input));
   failures.push(...inventedIds(plan, input));
   return failures;
 }

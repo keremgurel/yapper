@@ -1,0 +1,33 @@
+{
+  "id": "take-reshape-step-list-three",
+  "from": "stand-in take how-to",
+  "tags": ["recipes", "takes", "reshape"],
+  "catalog": "current",
+  "base": "take-how-to",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /step-list with only the first three steps when I say “in five steps” (0:00)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipes": [
+      {
+        "style": "cards.step-list",
+        "lines": {
+          "field": "items",
+          "count": 3
+        },
+        "words": ["pot", "water", "tip|squeeze"],
+        "anchor": {
+          "sentence": 0,
+          "text": "Here's how to repot a houseplant without killing it, in five steps.",
+          "start": 0.42,
+          "end": 5.736
+        }
+      }
+    ]
+  }
+}

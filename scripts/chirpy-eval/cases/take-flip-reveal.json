@@ -1,0 +1,27 @@
+{
+  "id": "take-flip-reveal",
+  "from": "stand-in take stats, sentence 6",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-stats",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /flip-reveal when I say “So in January I bought a $40 grinder and a pour over cone” (0:27)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "cards.flip-reveal",
+      "words": ["grinder|\\$40", "19"],
+      "anchor": {
+        "sentence": 6,
+        "text": "So in January I bought a $40 grinder and a pour over cone.",
+        "start": 27.576,
+        "end": 32.404
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "take-dial-countdown",
+  "from": "stand-in take how-to, sentence 10",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-how-to",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /dial-countdown when I say “Five steps, ten minutes, and your monstera will thank you” (0:53)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "cards.dial-countdown",
+      "fields": {
+        "number": "^(10|5)$"
+      },
+      "anchor": {
+        "sentence": 10,
+        "text": "Five steps, ten minutes, and your monstera will thank you.",
+        "start": 53.608,
+        "end": 58.38
+      }
+    }
+  }
+}

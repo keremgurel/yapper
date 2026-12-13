@@ -1,0 +1,27 @@
+{
+  "id": "take-table-to-cards",
+  "from": "stand-in take hot-take, sentence 6",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-hot-take",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /table-to-cards when I say “Now I cook twice: a big dinner on Sunday and another on Wednesday, and…” (0:27)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "overlays.table-to-cards",
+      "words": ["\\bsun", "\\bwed"],
+      "anchor": {
+        "sentence": 6,
+        "text": "Now I cook twice: a big dinner on Sunday and another on Wednesday, and lunch is whatever is left over.",
+        "start": 27.204,
+        "end": 35.744
+      }
+    }
+  }
+}

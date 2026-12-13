@@ -1,0 +1,30 @@
+{
+  "id": "take-cursor-crowd",
+  "from": "stand-in take hot-take, sentence 2",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-hot-take",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /cursor-crowd when I say “Everyone tells you to cook five lunches on Sunday and stack them in the…” (0:06)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "overlays.cursor-crowd",
+      "fields": {
+        "cameo": "meal prep|lunch|sunday|prep"
+      },
+      "freeNumbers": ["spot"],
+      "anchor": {
+        "sentence": 2,
+        "text": "Everyone tells you to cook five lunches on Sunday and stack them in the fridge.",
+        "start": 6.14,
+        "end": 12.408
+      }
+    }
+  }
+}

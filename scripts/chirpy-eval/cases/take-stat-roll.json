@@ -1,0 +1,30 @@
+{
+  "id": "take-stat-roll",
+  "from": "stand-in take stats, sentence 3",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-stats",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /stat-roll when I say “That's $5.25 a cup on average” (0:09)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "cards.stat-roll",
+      "fields": {
+        "number": "5\\.25"
+      },
+      "words": ["cup"],
+      "anchor": {
+        "sentence": 3,
+        "text": "That's $5.25 a cup on average.",
+        "start": 9.892,
+        "end": 12.124
+      }
+    }
+  }
+}

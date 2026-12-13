@@ -1,0 +1,99 @@
+{
+  "id": "take-multi-stats-unplaced",
+  "from": "stand-in take stats",
+  "note": "the creator picked three looks and wrote no moments: Chirpy has to find a sentence for each",
+  "tags": ["recipes", "takes", "multi"],
+  "catalog": "current",
+  "base": "take-stats",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /score-slam, /stat-roll and /gauge on this video, each where it fits best."
+    }
+  ],
+  "expect": {
+    "actions": [
+      "editor.styles.placeBlock",
+      "editor.styles.placeBlock",
+      "editor.styles.placeBlock"
+    ],
+    "recipes": [
+      {
+        "style": "cards.score-slam",
+        "fields": {
+          "number": "412|2,?163"
+        },
+        "anchors": [
+          {
+            "sentence": 1,
+            "text": "412 coffees.",
+            "start": 7.604,
+            "end": 8.464
+          },
+          {
+            "sentence": 2,
+            "text": "$2,163.",
+            "start": 9.004,
+            "end": 9.352
+          }
+        ]
+      },
+      {
+        "style": "cards.stat-roll",
+        "anchors": [
+          {
+            "sentence": 1,
+            "text": "412 coffees.",
+            "start": 7.604,
+            "end": 8.464
+          },
+          {
+            "sentence": 2,
+            "text": "$2,163.",
+            "start": 9.004,
+            "end": 9.352
+          },
+          {
+            "sentence": 3,
+            "text": "That's $5.25 a cup on average.",
+            "start": 9.892,
+            "end": 12.124
+          },
+          {
+            "sentence": 5,
+            "text": "The most expensive was an $11 oat milk thing at an airport.",
+            "start": 21.004,
+            "end": 25.736
+          },
+          {
+            "sentence": 6,
+            "text": "So in January I bought a $40 grinder and a pour over cone.",
+            "start": 27.576,
+            "end": 32.404
+          },
+          {
+            "sentence": 7,
+            "text": "Since then I've bought 19 coffees in three months.",
+            "start": 32.944,
+            "end": 36.764
+          }
+        ]
+      },
+      {
+        "style": "cards.gauge",
+        "fields": {
+          "value": "^61$"
+        },
+        "anchors": [
+          {
+            "sentence": 4,
+            "text": "61% of them were before ten in the morning, and almost all of those were on my walk to work.",
+            "start": 12.664,
+            "end": 20.464
+          }
+        ]
+      }
+    ]
+  }
+}

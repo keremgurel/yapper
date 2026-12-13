@@ -1,0 +1,37 @@
+{
+  "id": "take-step-list",
+  "from": "stand-in take how-to, sentence 0",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-how-to",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /step-list when I say “Here's how to repot a houseplant without killing it, in five steps” (0:00)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "cards.step-list",
+      "lines": {
+        "field": "items",
+        "count": 5
+      },
+      "words": [
+        "pot",
+        "water",
+        "tip|squeeze",
+        "loosen|roots|trim",
+        "depth|fresh mix|set"
+      ],
+      "anchor": {
+        "sentence": 0,
+        "text": "Here's how to repot a houseplant without killing it, in five steps.",
+        "start": 0.42,
+        "end": 5.736
+      }
+    }
+  }
+}

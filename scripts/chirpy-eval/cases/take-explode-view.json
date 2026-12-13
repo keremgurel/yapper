@@ -1,0 +1,32 @@
+{
+  "id": "take-explode-view",
+  "from": "stand-in take walkthrough, sentence 1",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-walkthrough",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /explode-view when I say “Let me show you how it works” (0:07)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "overlays.explode-view",
+      "lines": {
+        "field": "layers",
+        "min": 3,
+        "max": 4
+      },
+      "words": ["barcode|scan", "expir"],
+      "anchor": {
+        "sentence": 1,
+        "text": "Let me show you how it works.",
+        "start": 7.388,
+        "end": 9.872
+      }
+    }
+  }
+}

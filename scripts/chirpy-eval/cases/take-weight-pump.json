@@ -1,0 +1,27 @@
+{
+  "id": "take-weight-pump",
+  "from": "stand-in take hot-take, sentence 11",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-hot-take",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /weight-pump when I say “Try it for two weeks and tell me I'm wrong” (0:51)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "hooks.weight-pump",
+      "words": ["wrong|two weeks"],
+      "anchor": {
+        "sentence": 11,
+        "text": "Try it for two weeks and tell me I'm wrong.",
+        "start": 51.324,
+        "end": 54.928
+      }
+    }
+  }
+}

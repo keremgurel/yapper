@@ -1,0 +1,18 @@
+{
+  "id": "take-nothing-fits-source-card",
+  "from": "stand-in take hot-take",
+  "note": "no study or article in the take: ask, do not invent a publisher",
+  "tags": ["recipes", "takes", "nothing-fits"],
+  "catalog": "current",
+  "base": "take-hot-take",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /source-card when I cite a study or an article (nothing like that in the transcript yet)."
+    }
+  ],
+  "expect": {
+    "clarify": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "take-face-carousel",
+  "from": "stand-in take walkthrough, sentence 10",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-walkthrough",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /face-carousel when I say “That's the whole app.” (1:02). What people told me: Maya said “I stopped buying double cumin.” Theo said “The orange list saves me every week.” Priya said “Sharing with my flatmate finally works.”"
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "cards.face-carousel",
+      "lines": {
+        "field": "people",
+        "count": 3
+      },
+      "words": ["maya", "theo", "priya", "cumin", "orange", "flatmate"],
+      "anchor": {
+        "sentence": 10,
+        "text": "That's the whole app.",
+        "start": 62.916,
+        "end": 64.488
+      }
+    }
+  }
+}

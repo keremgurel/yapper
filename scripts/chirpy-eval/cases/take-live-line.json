@@ -1,0 +1,30 @@
+{
+  "id": "take-live-line",
+  "from": "stand-in take story-dates, sentence 7",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-story-dates",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /live-line when I say “We bake 400 loaves on a Saturday now” (0:41)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "cards.live-line",
+      "fields": {
+        "value": "400"
+      },
+      "freeNumbers": ["series"],
+      "anchor": {
+        "sentence": 7,
+        "text": "We bake 400 loaves on a Saturday now.",
+        "start": 41.916,
+        "end": 44.964
+      }
+    }
+  }
+}

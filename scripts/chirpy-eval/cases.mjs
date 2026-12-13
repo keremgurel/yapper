@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROOT } from "./env.mjs";
+import { namedRecipes } from "./looks.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -15,7 +16,9 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
  *   replaceContext, append (arrays concatenated onto the base), files
  *   (pointer into context -> file read as base64), payload (a captured
  *   CHIRPY_QA_CONTEXT file, `$NAME` reads an env var), requiresEnv,
- *   messages, expect (see score.mjs).
+ *   messages, expect (see score.mjs), namedRecipes (true: context.recipes
+ *   lists the blocks the user messages name with /, built the way the Mac
+ *   app builds them, see looks.mjs).
  *
  * `planner: "studio"` cases run the Studio planner instead: base names a
  * bases/*.json holding surface, timeZone and the overview the server would
@@ -86,6 +89,7 @@ async function prepare(spec, contract) {
       : { ...base, ...spec.context };
     for (const [key, items] of Object.entries(spec.append ?? {}))
       context[key] = [...(context[key] ?? []), ...items];
+    if (spec.namedRecipes) context.recipes = namedRecipes(spec.messages);
     for (const [pointer, file] of Object.entries(spec.files ?? {}))
       setAt(
         context,

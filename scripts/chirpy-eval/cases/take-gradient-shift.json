@@ -1,0 +1,27 @@
+{
+  "id": "take-gradient-shift",
+  "from": "stand-in take hot-take, sentence 5",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-hot-take",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /gradient-shift when I say “So I stopped.” (0:24)"
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "overlays.gradient-shift",
+      "words": ["stop"],
+      "anchor": {
+        "sentence": 5,
+        "text": "So I stopped.",
+        "start": 24.304,
+        "end": 25.364
+      }
+    }
+  }
+}
