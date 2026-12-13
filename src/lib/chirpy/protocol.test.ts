@@ -151,6 +151,28 @@ it("accepts only a bounded JPEG for the selected overlay", () => {
     ).toBeNull();
 });
 
+it("accepts at most two bounded JPEG stills of the moment", () => {
+  const frame = { at: 18.5, jpeg: "/9j/AA==", faces: [] };
+  const withFrames = (momentFrames: unknown) => ({
+    ...input,
+    context: { ...input.context, momentFrames },
+  });
+  expect(parsePlanInput(withFrames([frame]))).not.toBeNull();
+  expect(
+    parsePlanInput(withFrames([frame, { ...frame, at: 20 }])),
+  ).not.toBeNull();
+  expect(parsePlanInput(withFrames(null))).not.toBeNull();
+  for (const bad of [
+    [frame, frame, frame],
+    [{ ...frame, jpeg: "iVBORw0KGgo=" }],
+    [{ ...frame, jpeg: `/9j/${"A".repeat(160_000)}` }],
+    [{ ...frame, at: -1 }],
+    [{ ...frame, at: "0:18" }],
+    "frame",
+  ])
+    expect(parsePlanInput(withFrames(bad))).toBeNull();
+});
+
 it("discovers only the definitions used by available feature actions", () => {
   const request = {
     ...input,

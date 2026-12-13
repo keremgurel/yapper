@@ -28,6 +28,64 @@ it("sends the selected overlay image as vision input without duplicating base64 
   expect(request.reference).toContain("editor.overlays.zoom");
 });
 
+it("sends the stills of the moment as low-detail images after the overlay image", async () => {
+  vi.mocked(callSceneModel).mockClear();
+  vi.mocked(callSceneModel).mockResolvedValue({
+    content: '{"message":"Placed.","actions":[]}',
+  });
+  const input: PlanInput = {
+    protocolVersion: 1,
+    executionID: "33333333-3333-4333-8333-333333333333",
+    projectID: "11111111-1111-4111-8111-111111111111",
+    sessionID: "22222222-2222-4222-8222-222222222222",
+    revision: 1,
+    context: {
+      selectedOverlayImage: { overlayID: "overlay", jpeg: "/9j/AA==" },
+      momentFrames: [
+        {
+          at: 18.5,
+          jpeg: "/9j/BB==",
+          faces: [{ x: 0.3, y: 0.2, width: 0.4, height: 0.2 }],
+          captionCenterY: 0.75,
+        },
+      ],
+    },
+    catalog: [{ id: "editor.styles.placeBlock" }],
+    messages: [
+      { role: "user", content: "Use /stat-roll when I say 40% (0:18)." },
+    ],
+  };
+  await planChirpy(input);
+  const request = vi.mocked(callSceneModel).mock.calls[0][0];
+  expect(request.images).toEqual([
+    "/9j/AA==",
+    { jpeg: "/9j/BB==", detail: "low" },
+  ]);
+  expect(request.user).not.toContain("/9j/BB==");
+  const sent = JSON.parse(request.user);
+  expect(sent.context.momentFrames.frames).toEqual([
+    {
+      at: 18.5,
+      faces: [{ x: 0.3, y: 0.2, width: 0.4, height: 0.2 }],
+      captionCenterY: 0.75,
+    },
+  ]);
+  expect(sent.context.momentFrames.description).toContain(
+    "stills of the edited video",
+  );
+});
+
+it("sends no images and no stills section on a turn without them", async () => {
+  vi.mocked(callSceneModel).mockClear();
+  vi.mocked(callSceneModel).mockResolvedValue({
+    content: '{"message":"Hi.","actions":[]}',
+  });
+  await planChirpy({ ...bulkInput });
+  const request = vi.mocked(callSceneModel).mock.calls[0][0];
+  expect(request.images).toEqual([]);
+  expect(JSON.parse(request.user).context.momentFrames).toBeUndefined();
+});
+
 const bulkInput: PlanInput = {
   protocolVersion: 1,
   executionID: "33333333-3333-4333-8333-333333333333",

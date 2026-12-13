@@ -140,6 +140,9 @@ extension EditorSession {
             if !recipes.isEmpty { context["recipes"] = try .encoding(recipes) }
             // "This part", said from the Styles tab, is the look on screen.
             if let span = focusedLayoutSpan { context["focusedLayoutSpanID"] = .string(span.id.uuidString) }
+            // Where the face and the free space are at the moment a block goes on.
+            let frames = await chirpyMomentFrames(for: text)
+            if frames != .null { context["momentFrames"] = frames }
             try Task.checkCancellation()
             guard project.id == projectID, actionRevision == revision else {
                 throw AppActionError("The project changed while I was reading it. Ask again using its current state.")
