@@ -1,0 +1,655 @@
+{
+  "context": {
+    "name": "Paying off a card (stand-in)",
+    "aspectRatio": "source",
+    "duration": 68.9,
+    "playhead": 0,
+    "revision": 1,
+    "canUndo": false,
+    "canRedo": false,
+    "activeOperation": false,
+    "speechAvailable": true,
+    "captionsVisible": true,
+    "captionStyle": {
+      "x": 0.5,
+      "y": 0.75,
+      "width": 0.8333,
+      "rotation": 0,
+      "appearance": {
+        "font": "modern",
+        "fontScale": 0.026,
+        "color": "#FFFFFF",
+        "textCase": "asSpoken",
+        "strokeEnabled": false,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.09,
+        "shadowEnabled": true,
+        "shadowColor": "#000000D9",
+        "shadowRadius": 0.3,
+        "backgroundEnabled": false,
+        "backgroundColor": "#000000DB",
+        "cornerRadius": 0.3
+      }
+    },
+    "backdrop": "#0A0A0A",
+    "visualFilter": {
+      "id": "original",
+      "strength": 1
+    },
+    "videoTrackVolume": 1,
+    "videoTrackMuted": false,
+    "videoTrackHidden": false,
+    "media": [
+      {
+        "id": "D0EB833B-DE64-52D8-A4A3-25A9E7B7084C",
+        "name": "debt-take.mp4",
+        "kind": "video",
+        "width": 1080,
+        "height": 1920,
+        "duration": 68.9,
+        "onMainTrack": true,
+        "usedAsOverlay": false,
+        "libraryBackground": null
+      }
+    ],
+    "clips": [
+      {
+        "id": "2C39C214-CD62-57A2-A268-18513650D462",
+        "mediaID": "D0EB833B-DE64-52D8-A4A3-25A9E7B7084C",
+        "sourceStart": 0,
+        "sourceEnd": 68.9
+      }
+    ],
+    "transcript": [
+      {
+        "mediaID": "D0EB833B-DE64-52D8-A4A3-25A9E7B7084C",
+        "text": "0:I 1:paid 2:off 3:$8,400 4:of 5:credit 6:card 7:debt 8:in 9:14 10:months, 11:on 12:a 13:teacher's 14:salary. 15:Here's 16:exactly 17:how. 18:The 19:first 20:thing 21:I 22:did 23:was, 24:no, 25:hold 26:on, 27:let 28:me 29:say 30:that 31:again. 32:The 33:first 34:thing 35:I 36:did 37:was 38:cancel 39:four 40:subscriptions 41:I 42:forgot 43:I 44:had, 45:which 46:freed 47:up 48:$63 49:a 50:month. 51:Then 52:I 53:listed 54:every 55:card 56:from 57:smallest 58:balance 59:to 60:largest 61:and 62:put 63:every 64:extra 65:dollar 66:on 67:the 68:smallest 69:one. 70:When 71:it 72:hit 73:zero, 74:I 75:rolled 76:that 77:payment 78:into 79:the 80:next 81:card. 82:Third, 83:I 84:moved 85:my 86:groceries 87:to 88:one 89:big 90:shop 91:on 92:Sundays 93:with 94:a 95:written 96:list, 97:and 98:my 99:food 100:spending 101:dropped 102:by 103:a 104:third. 105:By 106:month 107:nine, 108:three 109:cards 110:were 111:gone. 112:In 113:month 114:14 115:I 116:paid 117:the 118:last 119:$412 120:and 121:cut 122:the 123:card 124:in 125:half 126:on 127:camera. 128:If 129:you're 130:staring 131:at 132:a 133:balance 134:that 135:feels 136:impossible, 137:start 138:with 139:the 140:smallest 141:card. 142:The 143:first 144:zero 145:changes 146:everything. (pause 67.400-68.900)"
+      }
+    ],
+    "timelineItems": [
+      {
+        "id": "2C39C214-CD62-57A2-A268-18513650D462",
+        "kind": "clip",
+        "media": "debt-take.mp4",
+        "start": 0,
+        "end": 68.9,
+        "locked": false,
+        "libraryBackground": null
+      },
+      {
+        "id": "FB809FDF-AE9D-53D7-A2C7-B3817E5611CF",
+        "kind": "caption",
+        "start": 0.42,
+        "end": 1.376,
+        "text": "I paid off"
+      },
+      {
+        "id": "85F4B4F8-5E55-5016-AC98-111B95A6E78B",
+        "kind": "caption",
+        "start": 1.436,
+        "end": 2.6,
+        "text": "$8,400 of credit"
+      },
+      {
+        "id": "3F435B90-20CD-5947-A038-25DC844DD8BE",
+        "kind": "caption",
+        "start": 2.66,
+        "end": 3.72,
+        "text": "card debt in"
+      },
+      {
+        "id": "AD2CFB59-3692-5FC9-AA5B-65888686FA33",
+        "kind": "caption",
+        "start": 3.78,
+        "end": 5.06,
+        "text": "14 months, on"
+      },
+      {
+        "id": "7A7173E6-E8AF-5A08-A407-08690276CEA5",
+        "kind": "caption",
+        "start": 5.12,
+        "end": 6.44,
+        "text": "a teacher's salary."
+      },
+      {
+        "id": "21293576-1FEC-57C5-A3FB-C6255F631449",
+        "kind": "caption",
+        "start": 6.98,
+        "end": 8.3,
+        "text": "Here's exactly how."
+      },
+      {
+        "id": "A1026752-5751-5B3F-A956-6D902A98572C",
+        "kind": "caption",
+        "start": 8.84,
+        "end": 10.056,
+        "text": "The first thing"
+      },
+      {
+        "id": "5270FC02-D75A-5589-A7EA-482EE751EDE2",
+        "kind": "caption",
+        "start": 10.116,
+        "end": 11.02,
+        "text": "I did was,"
+      },
+      {
+        "id": "ED3142EF-C189-543F-A6CD-421B9F18F3CE",
+        "kind": "caption",
+        "start": 11.3,
+        "end": 12.476,
+        "text": "no, hold on,"
+      },
+      {
+        "id": "01FF3665-27C5-529B-ADBE-A007C87711E6",
+        "kind": "caption",
+        "start": 12.756,
+        "end": 13.712,
+        "text": "let me say"
+      },
+      {
+        "id": "AC174FBE-5005-500C-A80E-638339CA3A78",
+        "kind": "caption",
+        "start": 13.772,
+        "end": 14.58,
+        "text": "that again."
+      },
+      {
+        "id": "E0CEF46E-25C7-528D-ACB6-15AF110AC06F",
+        "kind": "caption",
+        "start": 15.12,
+        "end": 16.336,
+        "text": "The first thing"
+      },
+      {
+        "id": "F4F8D79D-AD8B-52FC-ACB3-405A682CA145",
+        "kind": "caption",
+        "start": 16.396,
+        "end": 17.3,
+        "text": "I did was"
+      },
+      {
+        "id": "312C3D1B-1FB8-56BC-A13B-D1C0698D70A6",
+        "kind": "caption",
+        "start": 17.36,
+        "end": 19.06,
+        "text": "cancel four subscriptions"
+      },
+      {
+        "id": "7F627223-3858-57F5-A772-4D45EF4134FF",
+        "kind": "caption",
+        "start": 19.12,
+        "end": 20.076,
+        "text": "I forgot I"
+      },
+      {
+        "id": "A449EDB8-17CF-5FB1-AE51-757C36F1D513",
+        "kind": "caption",
+        "start": 20.136,
+        "end": 21.572,
+        "text": "had, which freed"
+      },
+      {
+        "id": "8073AE42-CB75-5F7B-A565-6D292B3F3F50",
+        "kind": "caption",
+        "start": 21.632,
+        "end": 22.432,
+        "text": "up $63 a"
+      },
+      {
+        "id": "4883A0D4-A13B-5767-A0A7-6267B422DF7F",
+        "kind": "caption",
+        "start": 22.492,
+        "end": 22.892,
+        "text": "month."
+      },
+      {
+        "id": "D9DEDA7F-A64F-51BD-AA48-32202566C540",
+        "kind": "caption",
+        "start": 23.432,
+        "end": 24.544,
+        "text": "Then I listed"
+      },
+      {
+        "id": "E4B5606B-BA68-5AE1-ACB5-42D7958F4183",
+        "kind": "caption",
+        "start": 24.604,
+        "end": 25.82,
+        "text": "every card from"
+      },
+      {
+        "id": "931C1C92-F8BF-54B6-A8AC-8CEB31DD72CE",
+        "kind": "caption",
+        "start": 25.88,
+        "end": 27.304,
+        "text": "smallest balance to"
+      },
+      {
+        "id": "026F909A-4567-5A14-A85B-28B12EC5757F",
+        "kind": "caption",
+        "start": 27.364,
+        "end": 28.58,
+        "text": "largest and put"
+      },
+      {
+        "id": "7540D93C-51B3-5B62-AA85-E3B8215F27CE",
+        "kind": "caption",
+        "start": 28.64,
+        "end": 30.012,
+        "text": "every extra dollar"
+      },
+      {
+        "id": "D02CBC8C-363E-5821-A7F9-5EF54BBC2D63",
+        "kind": "caption",
+        "start": 30.072,
+        "end": 31.288,
+        "text": "on the smallest"
+      },
+      {
+        "id": "7955CB44-43C3-559D-AF25-F0F3455F6E9F",
+        "kind": "caption",
+        "start": 31.348,
+        "end": 31.644,
+        "text": "one."
+      },
+      {
+        "id": "EB021DDF-A6E7-5D1C-AED8-8334A5195BE2",
+        "kind": "caption",
+        "start": 32.184,
+        "end": 33.192,
+        "text": "When it hit"
+      },
+      {
+        "id": "9447AA7F-FC55-5829-A25E-ECEAA846095E",
+        "kind": "caption",
+        "start": 33.252,
+        "end": 34.584,
+        "text": "zero, I rolled"
+      },
+      {
+        "id": "1F0AF69D-9BEE-5CF6-A9E2-39E0C78978B7",
+        "kind": "caption",
+        "start": 34.644,
+        "end": 35.964,
+        "text": "that payment into"
+      },
+      {
+        "id": "94166E42-7B76-5EF1-A562-EEAD8666D5E4",
+        "kind": "caption",
+        "start": 36.024,
+        "end": 37.136,
+        "text": "the next card."
+      },
+      {
+        "id": "C2F4798B-F647-55A9-AEA2-B554890FC8A7",
+        "kind": "caption",
+        "start": 37.676,
+        "end": 39.008,
+        "text": "Third, I moved"
+      },
+      {
+        "id": "B8181DFD-A6C3-5769-A564-C20762939CB2",
+        "kind": "caption",
+        "start": 39.068,
+        "end": 40.284,
+        "text": "my groceries to"
+      },
+      {
+        "id": "9BA481D8-8EF2-5B95-A415-1FA767A2DD66",
+        "kind": "caption",
+        "start": 40.344,
+        "end": 41.404,
+        "text": "one big shop"
+      },
+      {
+        "id": "DE6B52EA-9DC5-57AF-A5CB-AF6E190327B4",
+        "kind": "caption",
+        "start": 41.464,
+        "end": 42.68,
+        "text": "on Sundays with"
+      },
+      {
+        "id": "ABAE41EB-F788-5774-A8EC-040E9E2CE005",
+        "kind": "caption",
+        "start": 42.74,
+        "end": 43.904,
+        "text": "a written list,"
+      },
+      {
+        "id": "C77146D7-5287-5ADC-A2DA-ADC196549435",
+        "kind": "caption",
+        "start": 44.184,
+        "end": 45.192,
+        "text": "and my food"
+      },
+      {
+        "id": "22BD6F6C-B555-5051-A472-17FD176C821C",
+        "kind": "caption",
+        "start": 45.252,
+        "end": 46.676,
+        "text": "spending dropped by"
+      },
+      {
+        "id": "C326B91B-8875-56FA-A6F0-B251E293D2D7",
+        "kind": "caption",
+        "start": 46.736,
+        "end": 47.388,
+        "text": "a third."
+      },
+      {
+        "id": "A31074FA-02AA-5726-A39E-925F60C4A3D1",
+        "kind": "caption",
+        "start": 47.928,
+        "end": 49.04,
+        "text": "By month nine,"
+      },
+      {
+        "id": "7BACACA4-266F-5A57-A1E0-39512C694DA7",
+        "kind": "caption",
+        "start": 49.32,
+        "end": 50.588,
+        "text": "three cards were"
+      },
+      {
+        "id": "6B7D5D78-D1D3-5B1E-AB60-A1C7F1B10AC4",
+        "kind": "caption",
+        "start": 50.648,
+        "end": 50.996,
+        "text": "gone."
+      },
+      {
+        "id": "C8111594-2FFA-5F1B-A168-E70A8BAE4714",
+        "kind": "caption",
+        "start": 51.536,
+        "end": 52.544,
+        "text": "In month 14"
+      },
+      {
+        "id": "AA14BFDD-E5FD-5D0B-A2FA-0138F7880F19",
+        "kind": "caption",
+        "start": 52.604,
+        "end": 53.56,
+        "text": "I paid the"
+      },
+      {
+        "id": "9A572B4D-53D2-5322-AA0F-0B280980B578",
+        "kind": "caption",
+        "start": 53.62,
+        "end": 54.68,
+        "text": "last $412 and"
+      },
+      {
+        "id": "659224DA-623D-5EF6-AB12-12384DE18864",
+        "kind": "caption",
+        "start": 54.74,
+        "end": 55.8,
+        "text": "cut the card"
+      },
+      {
+        "id": "FDFF03BF-69E6-5DE8-A35E-26D7B8BED2C0",
+        "kind": "caption",
+        "start": 55.86,
+        "end": 56.816,
+        "text": "in half on"
+      },
+      {
+        "id": "ACC73519-7613-5DA0-A0F6-3B9CC0A564E5",
+        "kind": "caption",
+        "start": 56.876,
+        "end": 57.328,
+        "text": "camera."
+      },
+      {
+        "id": "018F3FFC-4B5C-52DF-A0F6-C233D43E7033",
+        "kind": "caption",
+        "start": 57.868,
+        "end": 59.136,
+        "text": "If you're staring"
+      },
+      {
+        "id": "2CA31A2E-0D07-5407-A4A0-359E605E70B6",
+        "kind": "caption",
+        "start": 59.196,
+        "end": 60.256,
+        "text": "at a balance"
+      },
+      {
+        "id": "B76A64F2-3472-566C-A6D3-959326F47124",
+        "kind": "caption",
+        "start": 60.316,
+        "end": 61.844,
+        "text": "that feels impossible,"
+      },
+      {
+        "id": "CCC5CFE3-D506-5C76-ACEA-569A2B246B1E",
+        "kind": "caption",
+        "start": 62.124,
+        "end": 63.288,
+        "text": "start with the"
+      },
+      {
+        "id": "FE6E2AA3-6D15-5DD3-A7A8-202C4A5A3C89",
+        "kind": "caption",
+        "start": 63.348,
+        "end": 64.312,
+        "text": "smallest card."
+      },
+      {
+        "id": "5CD21C76-EEEB-50F0-A26B-94B6A8885A4A",
+        "kind": "caption",
+        "start": 64.852,
+        "end": 66.016,
+        "text": "The first zero"
+      },
+      {
+        "id": "4116D42E-36C4-5B76-A90D-5F061BCDB7FB",
+        "kind": "caption",
+        "start": 66.076,
+        "end": 67.3,
+        "text": "changes everything."
+      }
+    ],
+    "recipes": [],
+    "hostedBlocks": [],
+    "overlays": [],
+    "textLayers": [],
+    "masks": [],
+    "sounds": [],
+    "animationEvents": [],
+    "layoutSpans": [],
+    "focusedLayoutSpanID": null,
+    "selectedClipIDs": [],
+    "selectedOverlayIDs": [],
+    "selectedCaptionIDs": [],
+    "selectedOverlayID": null,
+    "selectedOverlayImage": null,
+    "recentResults": [],
+    "dictionary": [],
+    "projectLibrary": [],
+    "savedAudioLibrary": [],
+    "soundLibrary": [
+      {
+        "name": "Whoosh",
+        "id": "whoosh"
+      },
+      {
+        "name": "Fast swoosh",
+        "id": "fast-swoosh"
+      },
+      {
+        "id": "swoosh",
+        "name": "Swoosh"
+      },
+      {
+        "name": "Impact swoosh",
+        "id": "impact-swoosh"
+      },
+      {
+        "name": "Metal riser",
+        "id": "metal-riser"
+      },
+      {
+        "name": "Drum roll",
+        "id": "drum-roll"
+      },
+      {
+        "name": "Pop",
+        "id": "pop"
+      },
+      {
+        "id": "soft-bubble-pop",
+        "name": "Soft bubble pop"
+      },
+      {
+        "name": "Mouse click",
+        "id": "mouse-click"
+      },
+      {
+        "id": "ratchet",
+        "name": "Ratchet"
+      },
+      {
+        "name": "Shutter snap",
+        "id": "shutter-snap"
+      },
+      {
+        "id": "camera-shutter",
+        "name": "Camera shutter"
+      },
+      {
+        "name": "Mechanical tick run",
+        "id": "mechanical-tick-run"
+      },
+      {
+        "name": "Muted key tap",
+        "id": "muted-key-tap"
+      },
+      {
+        "id": "muted-keyboard-burst",
+        "name": "Muted keyboard burst"
+      },
+      {
+        "name": "Keyboard click",
+        "id": "keyboard-click"
+      },
+      {
+        "id": "keyboard-typing",
+        "name": "Keyboard typing"
+      },
+      {
+        "name": "Page flip",
+        "id": "page-flip"
+      },
+      {
+        "name": "Quick highlighter stroke",
+        "id": "quick-highlighter-stroke"
+      },
+      {
+        "name": "Highlighter",
+        "id": "highlighter"
+      },
+      {
+        "id": "close-heartbeat",
+        "name": "Close heartbeat"
+      },
+      {
+        "name": "Cha-ching",
+        "id": "cha-ching"
+      },
+      {
+        "name": "Magic reveal",
+        "id": "magic-reveal"
+      },
+      {
+        "name": "Meme outro",
+        "id": "meme-outro"
+      },
+      {
+        "name": "Crowd cheer",
+        "id": "crowd-cheer"
+      }
+    ]
+  },
+  "take": {
+    "id": "debt",
+    "words": 147,
+    "sentences": [
+      {
+        "text": "I paid off $8,400 of credit card debt in 14 months, on a teacher's salary.",
+        "first": 0,
+        "last": 14,
+        "start": 0.42,
+        "end": 6.44
+      },
+      {
+        "text": "Here's exactly how.",
+        "first": 15,
+        "last": 17,
+        "start": 6.98,
+        "end": 8.3
+      },
+      {
+        "text": "The first thing I did was, no, hold on, let me say that again.",
+        "first": 18,
+        "last": 31,
+        "start": 8.84,
+        "end": 14.58
+      },
+      {
+        "text": "The first thing I did was cancel four subscriptions I forgot I had, which freed up $63 a month.",
+        "first": 32,
+        "last": 50,
+        "start": 15.12,
+        "end": 22.892
+      },
+      {
+        "text": "Then I listed every card from smallest balance to largest and put every extra dollar on the smallest one.",
+        "first": 51,
+        "last": 69,
+        "start": 23.432,
+        "end": 31.644
+      },
+      {
+        "text": "When it hit zero, I rolled that payment into the next card.",
+        "first": 70,
+        "last": 81,
+        "start": 32.184,
+        "end": 37.136
+      },
+      {
+        "text": "Third, I moved my groceries to one big shop on Sundays with a written list, and my food spending dropped by a third.",
+        "first": 82,
+        "last": 104,
+        "start": 37.676,
+        "end": 47.388
+      },
+      {
+        "text": "By month nine, three cards were gone.",
+        "first": 105,
+        "last": 111,
+        "start": 47.928,
+        "end": 50.996
+      },
+      {
+        "text": "In month 14 I paid the last $412 and cut the card in half on camera.",
+        "first": 112,
+        "last": 127,
+        "start": 51.536,
+        "end": 57.328
+      },
+      {
+        "text": "If you're staring at a balance that feels impossible, start with the smallest card.",
+        "first": 128,
+        "last": 141,
+        "start": 57.868,
+        "end": 64.312
+      },
+      {
+        "text": "The first zero changes everything.",
+        "first": 142,
+        "last": 146,
+        "start": 64.852,
+        "end": 67.3
+      }
+    ]
+  }
+}

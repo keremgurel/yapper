@@ -1,6 +1,9 @@
 import { withTurn } from "./capture.mjs";
 import { scorePlan } from "./score.mjs";
 import { listCostUsd, usageSummary } from "./surplus.mjs";
+import { runAct } from "./turn/sim-actions.mjs";
+import { SimProject } from "./turn/sim-project.mjs";
+import { finalStateFailures } from "./turn/state-checks.mjs";
 
 /**
  * One case, one model, one variant, one run: call the production planner
@@ -27,7 +30,10 @@ export async function runAttempt({
   const plan = turn.value ?? null;
   const failures = turn.error
     ? [`planner threw ${turn.error.message}`]
-    : scorePlan(testCase, plan, input);
+    : [
+        ...scorePlan(testCase, plan, input),
+        ...v1FinalState(testCase, plan, input),
+      ];
 
   const price = prices.get(model);
   const calls = turn.calls.map((call) => ({
@@ -70,4 +76,26 @@ export async function runAttempt({
       : null,
     plan,
   };
+}
+
+/**
+ * Multi-step cases judge the project a turn leaves behind (`expect.final`).
+ * v1's one plan runs as one batch on the same simulated project v2 edits,
+ * so both are held to the same result.
+ */
+function v1FinalState(testCase, plan, input) {
+  if (!testCase.expect?.final || !plan || input.studio) return [];
+  const project = new SimProject(input.context, testCase.take);
+  if (plan.actions.length)
+    runAct(
+      project,
+      {
+        id: "v1",
+        actions: plan.actions,
+        invocationIDs: plan.actions.map((_, index) => `v1-${index}`),
+        revision: project.context.revision,
+      },
+      input.executionID,
+    );
+  return finalStateFailures(testCase, project, plan, []);
 }

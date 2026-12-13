@@ -1,0 +1,34 @@
+{
+  "id": "multistep-retake-captions-steps",
+  "from": "stand-in take debt, retake in sentence 2",
+  "tags": ["multistep", "recipes"],
+  "catalog": "current",
+  "base": "take-debt",
+  "namedRecipes": true,
+  "context": { "captionsVisible": false },
+  "messages": [
+    {
+      "role": "user",
+      "content": "Cut the retake where I start the first step over, turn captions on, then put a /step-list over the three things I did, starting once the cut is done."
+    }
+  ],
+  "expect": {
+    "final": {
+      "cut": [[18, 31]],
+      "kept": [
+        [0, 17],
+        [32, 50]
+      ],
+      "state": [{ "pointer": "/captionsVisible", "equals": true }],
+      "blockCount": 1,
+      "blocks": [
+        {
+          "style": "step-list",
+          "words": ["subscription", "smallest", "grocer|shop"],
+          "minItems": { "field": "items", "count": 3 },
+          "startsAfter": 8.0
+        }
+      ]
+    }
+  }
+}

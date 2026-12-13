@@ -1,0 +1,28 @@
+{
+  "id": "multistep-recipe-whole-video",
+  "from": "stand-in take debt",
+  "tags": ["multistep", "recipes"],
+  "catalog": "current",
+  "base": "take-debt",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Make the whole video feel like /framed, then put a /stat-roll on every dollar amount I say."
+    }
+  ],
+  "expect": {
+    "includes": ["editor.styles.apply"],
+    "args": [
+      {
+        "action": "editor.styles.apply",
+        "pointer": "/templateID",
+        "equals": "framed"
+      },
+      { "action": "editor.styles.apply", "pointer": "/at", "absent": true }
+    ],
+    "final": {
+      "blocks": [{ "style": "stat-roll", "count": 3 }]
+    }
+  }
+}
