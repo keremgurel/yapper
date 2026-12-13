@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { runAttempt } from "./attempt.mjs";
+import { runTurnAttempt } from "./turn/attempt.mjs";
 import { installFetchCapture } from "./capture.mjs";
 import { loadCases } from "./cases.mjs";
 import { loadEvalEnv, ROOT } from "./env.mjs";
@@ -17,6 +18,11 @@ import { pickVariants } from "./variants.mjs";
  *     [--variants baseline,effort-low] [--cases id,id] [--tags safety] \
  *     [--payload captured.json,...] [--concurrency 4] [--out results.jsonl] \
  *     [--report report.md] [--dry]
+ *     [--planner turn] [--escalate claude-opus-5.5]
+ *
+ * `--planner turn` runs the v2 turn loop (src/lib/chirpy/turn/) with a
+ * simulated Mac (turn/attempt.mjs) instead of the v1 planner; `--escalate`
+ * names the model hard turns move to.
  *
  * Models run one after another because the planners read the model from the
  * environment (AI_CHIRPY_MODEL, and AI_CHIRPY_STUDIO_MODEL for Studio cases);
@@ -83,7 +89,16 @@ for (const model of models) {
     Array.from({ length: Math.min(concurrency, jobs.length) }, async () => {
       while (next < jobs.length) {
         const job = jobs[next++];
-        const attempt = await runAttempt({ planner, model, prices, ...job });
+        const attempt =
+          args.planner === "turn" && !job.testCase.tags.includes("studio")
+            ? await runTurnAttempt({
+                turn: planner.turn,
+                model,
+                escalate: args.escalate,
+                prices,
+                ...job,
+              })
+            : await runAttempt({ planner, model, prices, ...job });
         attempts.push(attempt);
         await fs.appendFile(out, JSON.stringify(attempt) + "\n");
         console.error(

@@ -70,20 +70,24 @@ async function prepare(spec, contract) {
   if (spec.planner === "studio") return prepareStudio(spec);
   const catalog = catalogFor(spec.catalog, contract);
   let template;
+  let take = null;
   if (spec.payload) {
     const file = expandEnv(spec.payload);
     template = JSON.parse(
       await fs.readFile(path.resolve(path.dirname(spec.file), file), "utf8"),
     );
   } else {
-    const base = spec.base
+    const baseFile = spec.base
       ? JSON.parse(
           await fs.readFile(
             path.join(HERE, "bases", `${spec.base}.json`),
             "utf8",
           ),
-        ).context
+        )
       : {};
+    const base = baseFile.context ?? {};
+    // The v2 eval's simulated project times words from the take's sentences.
+    take = baseFile.take ?? null;
     const context = spec.replaceContext
       ? { ...spec.context }
       : { ...base, ...spec.context };
@@ -114,6 +118,7 @@ async function prepare(spec, contract) {
     tags: spec.tags ?? [],
     safety: (spec.tags ?? []).includes("safety"),
     expect: spec.expect ?? {},
+    take,
     build: () => freshInput(template),
   };
 }

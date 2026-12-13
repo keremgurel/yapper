@@ -1,0 +1,52 @@
+/**
+ * What a v2 turn did, as one v1-shaped plan, so the v1 checks score both
+ * planners on the same terms. Only edits the app applied count. An undo
+ * takes back the edit before it; a setBlock on a block placed earlier in
+ * the same turn is folded into that placeBlock, because the creator ends up
+ * with one block showing the final words.
+ *
+ * log: [{ call: ActCall, result: ClientResult, created: [{ index, overlayID }] }]
+ */
+export function netPlan(message, log) {
+  const kept = [];
+  for (const entry of log) {
+    if (!entry.result.ok) continue;
+    const [first] = entry.call.actions;
+    if (
+      entry.call.actions.length === 1 &&
+      first.action === "editor.history.restore"
+    ) {
+      if (first.arguments.direction === "undo") kept.pop();
+      continue;
+    }
+    kept.push(entry);
+  }
+  const actions = [];
+  const placedBy = new Map();
+  for (const entry of kept)
+    entry.call.actions.forEach((action, index) => {
+      const copy = structuredClone(action);
+      const folded =
+        copy.action === "editor.styles.setBlock" &&
+        placedBy.get(copy.arguments.overlayID);
+      if (folded) {
+        merge(folded.arguments, "content", copy.arguments.content);
+        merge(folded.arguments, "options", copy.arguments.options);
+        return;
+      }
+      actions.push(copy);
+      const created = entry.created.find((c) => c.index === index);
+      if (created) placedBy.set(created.overlayID, copy);
+    });
+  return { message, actions };
+}
+
+function merge(target, key, pairs = []) {
+  if (!pairs?.length) return;
+  const list = (target[key] ??= []);
+  for (const pair of pairs) {
+    const at = list.findIndex((p) => p.field === pair.field);
+    if (at >= 0) list[at] = pair;
+    else list.push(pair);
+  }
+}
