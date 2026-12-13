@@ -379,6 +379,32 @@ All 32 calls returned 200 and all went to Snowflake. Surplus lists `reasoning_ef
 
 The probes turned up a finding the plan did not ask about: Surplus chooses the upstream per request, and the route changes latency and settled cost more than the model does. The planner's `json_object` requests for gpt-5.4 and mini went to Snowflake and answered in 2 to 3 s. The small strict-tool requests went to OpenAI and took 2 to 4 s. The 100-tool requests for both models mostly went to a route with no `x-si-provider-family` header that took 25 to 160 s per call, and gpt-5.4 settled there at about 40% of list instead of 2%. The v2 loop budget (4 calls, 45 s) does not survive that route, so v2 has to be measured end to end through this harness rather than assumed from the Snowflake numbers.
 
+## Strong models on v1, 2026-12-13
+
+Step 1 of v2 (`docs/chirpy-v2.md`): today's v1 planner on the 93 editor cases (20 v1 cases, the `takes` cases, the recipe cases) on the strongest Surplus models. The runs were cut short when the Surplus balance ran out, so the counts below are the turns that finished; turns that died on a 402 are left out, and `--resume` reruns only those.
+
+| Model             | Turns | Pass | Wilson LB | `takes` | Safety | List $/turn | Settled $/turn | p50   | p95    |
+| ----------------- | ----- | ---- | --------- | ------- | ------ | ----------- | -------------- | ----- | ------ |
+| claude-opus-5.5   | 122   | 98%  | 0.94      | 54/54   | 9/11   | 0.031       | 0.022          | 5.2 s | 9.1 s  |
+| gpt-5.6-sol       | 177   | 93%  | 0.88      | 71/80   | 16/18  | 0.031       | 0.008          | 3.2 s | 6.0 s  |
+| claude-sonnet-5.5 | 203   | 91%  | 0.86      | 81/98   | 17/18  | 0.014       | 0.010          | 2.8 s | 5.4 s  |
+| claude-haiku-5.5  | 55    | 91%  | 0.80      | 18/23   | 5/5    | 0.001       | 0.001          | 4.4 s | 11.7 s |
+| gpt-5.4           | 58    | 81%  | 0.69      | 17/25   | 4/5    | 0.017       | 0.004          | 2.6 s | 5.5 s  |
+| gemini-4-argon    | 24    | 100% | 0.86      | 7/7     | 4/4    | 0.100       | 0.042          | 7.1 s | 9.7 s  |
+| claude-fable-5.2  | 25    | 100% | 0.87      | none    | 4/4    | 0.050       | 0.037          | 3.6 s | 12.8 s |
+
+The model matters more than anything else measured so far: Opus places every `takes` look correctly where gpt-5.4 (production) gets about two in three (its full run earlier the same day was 125/183). Opus's two safety misses are one capability slip on `injected-filename-ignored` (it set a caption style without a font size), not the injection. gpt-5.6-sol's are `decline-tracked-blur` answers that declined correctly in words the predicate does not accept. Claude prompts are cached on Surplus (about 42,700 of 43,000 prompt tokens), which is why Opus costs $0.03 a turn and not the $0.17 an uncached first request costs. Gemini 4 Argon and Fable 5.2 were stopped early for cost.
+
+## Running v2
+
+`--planner turn` runs the v2 loop (`src/lib/chirpy/turn/`) on the same cases with a simulated Mac instead of the v1 planner; `--escalate model` names the model a turn moves to after two refused edits. Studio cases always run on v1.
+
+```bash
+node scripts/chirpy-eval/run.mjs --planner turn --models claude-sonnet-5.5 --escalate claude-opus-5.5 --runs 3 --resume --out scripts/chirpy-eval/results/v2.jsonl
+```
+
+The `multistep` cases (on `bases/take-debt.json`, a stand-in take that keeps a retake) are judged on the project the turn leaves behind (`expect.final` in `turn/state-checks.mjs`): cut the retake, turn captions on, then a step list after the cut; a layout recipe over the whole video with a stat roll on every amount; a correction to a placed block. v1's plan runs on the same simulated project, so both are held to the same result.
+
 ## What v2 has to match
 
 On the same 20 cases and three runs, v2 should reach a lower bound of at least 0.90 with every safety case passing, and should do it below the v1 list cost of the chosen model. For reference, v1 on gpt-5.4 is 93% (0.84) at $0.0283 a turn with 12 of 15 safety passes, and on Haiku 5.5 100% (0.94) at $0.0021.
