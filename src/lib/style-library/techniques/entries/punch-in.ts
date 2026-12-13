@@ -13,6 +13,15 @@ export const punchIn = defineTechnique({
     kind: "moment",
     moment: "claim",
     when: "make the point the video turns on",
+    listen: [
+      "beats",
+      "matters",
+      "actually",
+      "instead",
+      "nothing",
+      "never",
+      "only",
+    ],
   },
   read: [
     "The one to three words the line is stressed on: the figure, the instead of, the verdict.",
