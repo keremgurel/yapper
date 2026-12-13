@@ -169,14 +169,19 @@ extension EditorSession {
             }
             try conversation.begin(executionID)
             pendingStyleOffer = nil
-            var receipts = await appActions.executeBatch(reply.actions, projectID: projectID, revision: revision, in: self)
+            // Text past a field's limit is cut to fit, so the block lands and
+            // the look can reword it, instead of the whole turn failing.
+            let fitted = fitFieldLengths(reply.actions)
+            var receipts = await appActions.executeBatch(fitted.calls, projectID: projectID, revision: revision, in: self)
             let offer = pendingStyleOffer
             var look = ChirpyLookOutcome(receipts: receipts)
             if chirpyLooksBeforeLanding, receipts.allSatisfy({ $0.status == .applied || $0.status == .unchanged }) {
                 // Blocks are looked at in the frame before Chirpy says it is done.
-                look = await lookBeforeLanding(calls: reply.actions, receipts: receipts, request: text, executionID: executionID)
+                look = await lookBeforeLanding(calls: fitted.calls, receipts: receipts, cut: fitted.cut,
+                                               request: text, executionID: executionID)
                 receipts = look.receipts
             }
+            if !look.reviewed { look.notes += cutNotes(fitted.cut, calls: fitted.calls) }
             pendingStyleOffer = nil
             try conversation.finish(receipts, invocationID: executionID)
             let succeeded = receipts.allSatisfy { $0.status == .applied || $0.status == .unchanged }

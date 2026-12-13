@@ -46,6 +46,7 @@ struct ChirpyLookBlock {
             }
         }
         guard pictures.count == stills.count else { return nil }
+        let empty = spec.content.map(\.id).filter { (placed.record.content[$0] ?? .text("")) == .text("") }
         return .object([
             "overlayID": .string(placed.overlay.id.uuidString),
             "recipe": (try? .encoding(RecipeContext(spec))) ?? .object(["id": .string(spec.shortID), "name": .string(spec.name)]),
@@ -57,6 +58,11 @@ struct ChirpyLookBlock {
                       let min = field.min, let max = field.max else { return nil }
                 return (field.id, ActionJSON.array([.number(min), .number(max)]))
             })),
+            "textLimits": .object(Dictionary(uniqueKeysWithValues: spec.content.compactMap { field in
+                field.kind == .text ? (field.id, ActionJSON.number(Double(field.maxLength ?? 400))) : nil
+            })),
+            "showsSample": .bool(empty.count == spec.content.count),
+            "emptyFields": .array(empty.map(ActionJSON.string)),
             "stills": .array(pictures),
         ])
     }

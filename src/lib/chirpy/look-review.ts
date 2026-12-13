@@ -22,9 +22,10 @@ A block passes when all of these hold in the middle and late stills:
 - Nothing is clipped: no text cut off at the frame's edge or inside its card, no card running off the frame.
 - It reads as the recipe's style (not broken, empty or garbled).
 - Its shape fits the point: as many items as they name, labels short enough for their slot.
-When the creator's request asks for something specific (wording, "exactly as shown"), that wins over these.
+- Every field the words can fill is filled: a block showing the recipe's sample (showsSample) or with fields left empty (emptyFields, such as one side's detail or a list's sources) fails this unless words has nothing for them. Its content comes from the whole stretch in words, not only the first sentence: a list the creator goes on to give, a result that follows, the before and after of a number.
+When the creator's request asks for something specific (their own wording, or the block exactly as shown in the preview, however they put it), that wins over these: a sample asked for as shown passes.
 
-verdict is "pass", "fix" or "fail". Use "fix" only when changing the block's own fields would make it pass, and give only those changes: content and options are arrays of {field, value} with field ids from the block's fields and settings, values as text (a list one item per line, a number as digits, a colour as hex). A number setting's value must lie between its limits (min, max). Shorten text that clips. Leave content alone when it already says the creator's point, even if you would word it differently; change it only when it is sample text, contradicts or invents something not in words, or clips. Use "fail" when no field change can save it, such as a style that cannot show the point.
+verdict is "pass", "fix" or "fail". Use "fix" only when changing the block's own fields would make it pass, and give only those changes: content and options are arrays of {field, value} with field ids from the block's fields and settings, values as text (a list one item per line, a number as digits, a colour as hex). A number setting's value must lie between its limits (min, max). Shorten text that clips. A text field's value must fit its limit (textLimits, characters, a list counting every line). cut lists fields the app shortened at a word because they ran past their limit: always fix each one, rewriting it in the creator's words within its limit (keep the punchy part, move the rest to another field or drop it), unless the cut already reads as a whole phrase. To fill a sample or an empty field, write it from words following the field's help. Leave content alone when it already says the creator's point, even if you would word it differently; change it only when it is sample text, contradicts or invents something not in words, or clips. Use "fail" when no field change can save it, such as a style that cannot show the point.
 
 round 2 is the last look, after your fix from round 1 was applied (fixedProblems lists what it was for): judge only whether those problems are gone and raise nothing new. Pass unless it is still broken, wrong or unreadable for a viewer, and fail only then. Never fix a small matter of taste.
 
@@ -44,6 +45,14 @@ export interface LookReviewBlock {
   words?: string;
   /** [min, max] of each number setting other than height, by setting id. */
   limits?: unknown;
+  /** maxLength of each text field, by field id. */
+  textLimits?: unknown;
+  /** Fields the app cut at a word to fit their limit. */
+  cut?: string[];
+  /** Every content field is empty, so the recipe's sample draws. */
+  showsSample?: boolean;
+  /** Content fields left empty. */
+  emptyFields?: string[];
   /** Round 2: the problems the round 1 fix was for. */
   fixedProblems?: string[];
   stills: { at: number; jpeg: string }[];

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { callSceneModel } from "@/lib/studio/scene/scene-model-call";
 import {
+  LOOK_REVIEW_SYSTEM,
   parseLookReviewInput,
   parseLookReviewReply,
   reviewLook,
@@ -124,5 +125,35 @@ describe("look before it lands", () => {
       { at: 6.8 },
       { at: 7.4 },
     ]);
+  });
+
+  it("tells the model which fields were cut, are empty or show the sample", async () => {
+    vi.mocked(callSceneModel).mockResolvedValue({
+      content: JSON.stringify({ blocks: [] }),
+    });
+    const flagged = {
+      ...input,
+      blocks: [
+        {
+          ...input.blocks[0],
+          textLimits: { line: 60 },
+          cut: ["line"],
+          showsSample: false,
+          emptyFields: ["subline"],
+        },
+      ],
+    };
+    expect(parseLookReviewInput(flagged)).not.toBeNull();
+    await reviewLook(flagged);
+    const sent = JSON.parse(
+      vi.mocked(callSceneModel).mock.calls.at(-1)![0].user,
+    ).blocks[0];
+    expect(sent).toMatchObject({
+      textLimits: { line: 60 },
+      cut: ["line"],
+      emptyFields: ["subline"],
+    });
+    expect(LOOK_REVIEW_SYSTEM).toContain("cut lists fields");
+    expect(LOOK_REVIEW_SYSTEM).toContain("showsSample");
   });
 });
