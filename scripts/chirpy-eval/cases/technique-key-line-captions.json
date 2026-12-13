@@ -1,0 +1,69 @@
+{
+  "id": "technique-key-line-captions",
+  "from": "stand-in take stats",
+  "tags": ["techniques"],
+  "catalog": "current",
+  "base": "take-stats",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /key-line-captions on the whole video."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.captions.setStyle"],
+    "args": [
+      {
+        "pointer": "/applyToAll",
+        "equals": false
+      },
+      {
+        "pointer": "/style/color",
+        "matches": "^#FFD43B",
+        "flags": "i"
+      },
+      {
+        "pointer": "/captionIDs",
+        "minLength": 1
+      },
+      {
+        "pointer": "/captionIDs/7",
+        "absent": true,
+        "note": "at most one card in five (7 of 35)"
+      },
+      {
+        "pointer": "/captionIDs",
+        "every": {
+          "anyOf": [
+            {
+              "equals": "78E7E6FE-6174-523F-A28E-9068CD20D751"
+            },
+            {
+              "equals": "9C8399F1-114F-5850-AAF4-AC2871A4DE94"
+            },
+            {
+              "equals": "D8D84376-3899-51C9-AFDD-5DE00CC6843E"
+            },
+            {
+              "equals": "33B5A426-8DB8-5618-A14A-7568836E6F93"
+            },
+            {
+              "equals": "C6ECFBEA-044D-5746-A615-5A5823F71573"
+            },
+            {
+              "equals": "3BD43024-7466-578F-A01F-EE1E42899486"
+            },
+            {
+              "equals": "51D97208-936F-5499-A249-B7AD6031DA34"
+            },
+            {
+              "equals": "36BFE96C-25C7-5C44-A0D8-172D8C5ECA87"
+            }
+          ]
+        },
+        "note": "the cards that carry the numbers"
+      }
+    ]
+  }
+}

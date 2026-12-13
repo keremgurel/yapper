@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { ROUGH_TAKES } from "./rough.mjs";
 import { TAKES } from "./scripts.mjs";
 
 /**
@@ -22,7 +23,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const BASES = path.join(HERE, "..", "bases");
 
 const main = async () => {
-  for (const take of TAKES) {
+  for (const take of [...TAKES, ...ROUGH_TAKES]) {
     const base = buildBase(take);
     const file = path.join(BASES, `take-${take.id}.json`);
     await fs.writeFile(file, JSON.stringify(base, null, 1) + "\n");
@@ -204,13 +205,16 @@ export function buildBase(take) {
   };
 }
 
-/** Steady pace, longer after commas and sentence ends; `||` is a long pause. */
-function timeWords(script) {
+/**
+ * Steady pace, longer after commas and sentence ends; `||` is a long pause
+ * and `|` a shorter one in the middle of a sentence.
+ */
+export function timeWords(script) {
   const tokens = [];
   let cut = false;
   for (const raw of script.split(/\s+/).filter(Boolean)) {
-    if (raw === "||") {
-      tokens.push({ pause: true });
+    if (raw === "||" || raw === "|") {
+      tokens.push({ pause: raw === "||" ? 1.3 : 0.9 });
       continue;
     }
     let text = raw;
@@ -225,19 +229,19 @@ function timeWords(script) {
   }
   const words = [];
   let t = 0.42;
-  let pauseNext = false;
+  let pauseNext = 0;
   for (const token of tokens) {
     if (token.pause) {
-      pauseNext = true;
+      pauseNext = token.pause;
       continue;
     }
     const letters = token.text.replace(/[^\p{L}\p{N}]/gu, "").length;
     const length = Math.min(0.78, 0.14 + 0.052 * letters);
     const word = { text: token.text, cut: token.cut };
     if (pauseNext) {
-      word.pauseBefore = [round(t), round(t + 1.3)];
-      t += 1.3;
-      pauseNext = false;
+      word.pauseBefore = [round(t), round(t + pauseNext)];
+      t += pauseNext;
+      pauseNext = 0;
     }
     word.start = round(t);
     word.end = round(t + length);
@@ -293,4 +297,4 @@ const SOUND_LIBRARY = JSON.parse(
   await fs.readFile(path.join(BASES, "picked-overlays.json"), "utf8"),
 ).context.soundLibrary;
 
-await main();
+if (process.argv[1] === fileURLToPath(import.meta.url)) await main();

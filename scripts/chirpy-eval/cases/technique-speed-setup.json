@@ -1,0 +1,31 @@
+{
+  "id": "technique-speed-setup",
+  "from": "stand-in take story-dates",
+  "tags": ["techniques"],
+  "catalog": "current",
+  "base": "take-story-dates",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /speed-setup when I say “In May 2019 I took one folding table to the Saturday farmers market with 20 loaves” (0:05)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.timeline.split", "editor.timeline.split"],
+    "technique": {
+      "splits": [
+        {
+          "phrase": "^in may",
+          "start": 4.984,
+          "end": 5.684
+        },
+        {
+          "phrase": "^(i sold|i kept|by the)",
+          "start": 12.148,
+          "end": 16.456
+        }
+      ]
+    }
+  }
+}

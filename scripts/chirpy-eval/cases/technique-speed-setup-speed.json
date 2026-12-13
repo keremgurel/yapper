@@ -1,0 +1,391 @@
+{
+  "id": "technique-speed-setup-speed",
+  "from": "stand-in take story-dates",
+  "tags": ["techniques"],
+  "catalog": "current",
+  "base": "take-story-dates",
+  "context": {
+    "clips": [
+      {
+        "id": "2A9ECD2C-32EF-5ED0-A557-2C51B90085FF",
+        "mediaID": "066500B7-6E43-549E-AF23-747453189B2C",
+        "sourceStart": 0,
+        "sourceEnd": 5.284
+      },
+      {
+        "id": "E8242E5E-DC3A-5E09-AFA5-5F5F0F64A3D7",
+        "mediaID": "066500B7-6E43-549E-AF23-747453189B2C",
+        "sourceStart": 5.284,
+        "sourceEnd": 13.944
+      },
+      {
+        "id": "6971AB91-0669-5E5D-AF11-0C88ABE2E754",
+        "mediaID": "066500B7-6E43-549E-AF23-747453189B2C",
+        "sourceStart": 13.944,
+        "sourceEnd": 56.74
+      }
+    ],
+    "timelineItems": [
+      {
+        "id": "2A9ECD2C-32EF-5ED0-A557-2C51B90085FF",
+        "kind": "clip",
+        "media": "bakery-take.mp4",
+        "start": 0,
+        "end": 5.284,
+        "locked": false,
+        "libraryBackground": null
+      },
+      {
+        "id": "FA454D06-7130-5317-A4AD-7F417C45529A",
+        "kind": "caption",
+        "start": 0.42,
+        "end": 1.584,
+        "text": "Five years ago"
+      },
+      {
+        "id": "79F3CFAF-CE6B-5D2F-A93B-8572E2857BED",
+        "kind": "caption",
+        "start": 1.644,
+        "end": 2.756,
+        "text": "I was selling"
+      },
+      {
+        "id": "9EE34A17-366B-554F-A68E-CC3D52BF51BD",
+        "kind": "caption",
+        "start": 2.816,
+        "end": 4.084,
+        "text": "sourdough out of"
+      },
+      {
+        "id": "2C5B0E11-C76A-5321-A3CC-F3F8654CB4CC",
+        "kind": "caption",
+        "start": 4.144,
+        "end": 4.744,
+        "text": "my car."
+      },
+      {
+        "id": "E8242E5E-DC3A-5E09-AFA5-5F5F0F64A3D7",
+        "kind": "clip",
+        "media": "bakery-take.mp4",
+        "start": 5.284,
+        "end": 13.944,
+        "locked": false,
+        "libraryBackground": null
+      },
+      {
+        "id": "82C70822-459B-52F1-A135-D2DB5C04D222",
+        "kind": "caption",
+        "start": 5.284,
+        "end": 6.292,
+        "text": "In May 2019"
+      },
+      {
+        "id": "A30D7D23-0372-5FF9-A529-AC33A5FECD96",
+        "kind": "caption",
+        "start": 6.352,
+        "end": 7.308,
+        "text": "I took one"
+      },
+      {
+        "id": "6B4738E3-2C1A-5B6F-A07E-45A647B7D10E",
+        "kind": "caption",
+        "start": 7.368,
+        "end": 8.636,
+        "text": "folding table to"
+      },
+      {
+        "id": "26C8D3B5-F61A-5DE1-A230-6C0C1D650511",
+        "kind": "caption",
+        "start": 8.696,
+        "end": 10.172,
+        "text": "the Saturday farmers"
+      },
+      {
+        "id": "F73D787F-00B2-5E16-ADC6-D67AD0DADE3A",
+        "kind": "caption",
+        "start": 10.232,
+        "end": 11.396,
+        "text": "market with 20"
+      },
+      {
+        "id": "906D6144-82EB-5F69-AF83-21DD3F9C022D",
+        "kind": "caption",
+        "start": 11.456,
+        "end": 11.908,
+        "text": "loaves."
+      },
+      {
+        "id": "8D115B9E-192F-5718-A10A-E483F3968B35",
+        "kind": "caption",
+        "start": 12.448,
+        "end": 13.404,
+        "text": "I sold six."
+      },
+      {
+        "id": "6971AB91-0669-5E5D-AF11-0C88ABE2E754",
+        "kind": "clip",
+        "media": "bakery-take.mp4",
+        "start": 13.944,
+        "end": 56.74,
+        "locked": false,
+        "libraryBackground": null
+      },
+      {
+        "id": "0051C1CC-F845-5418-AF27-F6F80D01458C",
+        "kind": "caption",
+        "start": 13.944,
+        "end": 15.004,
+        "text": "I kept going"
+      },
+      {
+        "id": "A02E2A64-3DA7-592F-AF22-CE8A04137589",
+        "kind": "caption",
+        "start": 15.064,
+        "end": 15.516,
+        "text": "anyway."
+      },
+      {
+        "id": "C4BF1B6D-46CC-5621-A327-92C21D894ADB",
+        "kind": "caption",
+        "start": 16.056,
+        "end": 17.168,
+        "text": "By the summer"
+      },
+      {
+        "id": "525F3ABC-FFD7-5658-A8BB-84E4A9DC3455",
+        "kind": "caption",
+        "start": 17.228,
+        "end": 18.132,
+        "text": "of 2020 I"
+      },
+      {
+        "id": "AE5BDA7D-4133-51D0-AAAA-0D33E14668F8",
+        "kind": "caption",
+        "start": 18.192,
+        "end": 19.304,
+        "text": "had a waiting"
+      },
+      {
+        "id": "12891BC8-D6D5-5831-A1BD-BB1E4B02FF2F",
+        "kind": "caption",
+        "start": 19.364,
+        "end": 21.112,
+        "text": "list, because everyone"
+      },
+      {
+        "id": "56BC2436-D770-5799-AE5F-87E9992DB52A",
+        "kind": "caption",
+        "start": 21.172,
+        "end": 22.232,
+        "text": "was home and"
+      },
+      {
+        "id": "A2544484-D15F-5ABA-ABAB-8833DD9B196C",
+        "kind": "caption",
+        "start": 22.292,
+        "end": 23.612,
+        "text": "nobody could find"
+      },
+      {
+        "id": "F5511F56-E1A5-546A-AE6A-6D8EDCFE7211",
+        "kind": "caption",
+        "start": 23.672,
+        "end": 24.072,
+        "text": "bread."
+      },
+      {
+        "id": "71B586F3-5756-56B7-A641-E0B6DD146556",
+        "kind": "caption",
+        "start": 24.612,
+        "end": 25.828,
+        "text": "In January 2022"
+      },
+      {
+        "id": "C51961F0-05AB-5246-A08E-4D1A4A465084",
+        "kind": "caption",
+        "start": 25.888,
+        "end": 26.948,
+        "text": "I signed the"
+      },
+      {
+        "id": "0D564598-0CF0-5329-A669-D223BF4FD2C7",
+        "kind": "caption",
+        "start": 27.008,
+        "end": 27.964,
+        "text": "lease on a"
+      },
+      {
+        "id": "77B6EC47-41CD-5356-A9E0-D41BBE56E410",
+        "kind": "caption",
+        "start": 28.024,
+        "end": 29.188,
+        "text": "tiny shop with"
+      },
+      {
+        "id": "920977C2-2412-5887-A20A-15B348AF64F8",
+        "kind": "caption",
+        "start": 29.248,
+        "end": 30.684,
+        "text": "no seating, just"
+      },
+      {
+        "id": "8FD233F3-5F1A-56F2-A43B-AE0FC438BFC5",
+        "kind": "caption",
+        "start": 30.744,
+        "end": 31.856,
+        "text": "a counter and"
+      },
+      {
+        "id": "C828DFBC-1971-5296-A3E8-3C0C3DDC8225",
+        "kind": "caption",
+        "start": 31.916,
+        "end": 32.62,
+        "text": "one oven."
+      },
+      {
+        "id": "3886BC44-76EC-55BE-A3FE-1504077965B1",
+        "kind": "caption",
+        "start": 34.46,
+        "end": 36.156,
+        "text": "Last October, October"
+      },
+      {
+        "id": "F9561965-17AF-5C16-AB94-3F212C26747C",
+        "kind": "caption",
+        "start": 36.216,
+        "end": 37.6,
+        "text": "2024, we opened"
+      },
+      {
+        "id": "721BFE51-7EF6-50B4-A3D4-9E6D2BC5C406",
+        "kind": "caption",
+        "start": 37.66,
+        "end": 38.876,
+        "text": "the second oven"
+      },
+      {
+        "id": "4E9A1AE1-116B-52EC-A2B2-406F8F425FE9",
+        "kind": "caption",
+        "start": 38.936,
+        "end": 40.048,
+        "text": "and hired our"
+      },
+      {
+        "id": "29DF2AAA-B763-5242-A785-4CFC4DB033DA",
+        "kind": "caption",
+        "start": 40.108,
+        "end": 41.376,
+        "text": "first two bakers."
+      },
+      {
+        "id": "B10F1AAE-54A6-55B7-A860-410C49F64A27",
+        "kind": "caption",
+        "start": 41.916,
+        "end": 42.924,
+        "text": "We bake 400"
+      },
+      {
+        "id": "DD990DAF-A7DD-57D1-A70D-CD7521AC620A",
+        "kind": "caption",
+        "start": 42.984,
+        "end": 43.992,
+        "text": "loaves on a"
+      },
+      {
+        "id": "B57C58DF-F858-58C2-A1FC-96CA446D1C0A",
+        "kind": "caption",
+        "start": 44.052,
+        "end": 44.964,
+        "text": "Saturday now."
+      },
+      {
+        "id": "7C5A3BC5-8446-5E63-A4FF-47DBB242BC7A",
+        "kind": "caption",
+        "start": 45.504,
+        "end": 46.512,
+        "text": "If you're at"
+      },
+      {
+        "id": "58FAF813-1328-5763-ACB3-7C247F88F7ED",
+        "kind": "caption",
+        "start": 46.572,
+        "end": 47.892,
+        "text": "the folding table"
+      },
+      {
+        "id": "3DDFCA14-CBE0-525D-AD36-55992065CA54",
+        "kind": "caption",
+        "start": 47.952,
+        "end": 49.492,
+        "text": "stage, selling six"
+      },
+      {
+        "id": "DF6C3135-41E9-54A2-AF66-8C3F2D623B0B",
+        "kind": "caption",
+        "start": 49.552,
+        "end": 51.196,
+        "text": "loaves, keep showing"
+      },
+      {
+        "id": "F067EB53-11AE-57D5-A7FA-B338CABE18A7",
+        "kind": "caption",
+        "start": 51.256,
+        "end": 51.5,
+        "text": "up."
+      },
+      {
+        "id": "E1F53563-22DB-5BFF-A452-7C1E0F84CCBE",
+        "kind": "caption",
+        "start": 52.04,
+        "end": 53.152,
+        "text": "That table is"
+      },
+      {
+        "id": "FA802909-3CCC-52B2-A60A-266D97877372",
+        "kind": "caption",
+        "start": 53.212,
+        "end": 54.272,
+        "text": "where all of"
+      },
+      {
+        "id": "BD53D05C-5A44-5A81-A8DC-363BD1A3096E",
+        "kind": "caption",
+        "start": 54.332,
+        "end": 55.14,
+        "text": "it started."
+      }
+    ]
+  },
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /speed-setup when I say “In May 2019 I took one folding table to the Saturday farmers market with 20 loaves” (0:05)."
+    },
+    {
+      "role": "assistant",
+      "content": "I split out the setup, from the farmers market to “I sold six”, as a clip of its own. Send another message and I'll speed it up."
+    },
+    {
+      "role": "user",
+      "content": "Go on."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.clips.setSpeed"],
+    "args": [
+      {
+        "pointer": "/clipIDs",
+        "equals": ["E8242E5E-DC3A-5E09-AFA5-5F5F0F64A3D7"]
+      },
+      {
+        "pointer": "/rate",
+        "gte": 1.1
+      },
+      {
+        "pointer": "/rate",
+        "lte": 1.35
+      }
+    ]
+  }
+}

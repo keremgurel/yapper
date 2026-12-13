@@ -1,0 +1,438 @@
+{
+  "context": {
+    "name": "Coffee year with a sign-off (stand-in)",
+    "aspectRatio": "source",
+    "duration": 33.692,
+    "playhead": 0,
+    "revision": 1,
+    "canUndo": false,
+    "canRedo": false,
+    "activeOperation": false,
+    "speechAvailable": true,
+    "captionsVisible": true,
+    "captionStyle": {
+      "x": 0.5,
+      "y": 0.75,
+      "width": 0.8333,
+      "rotation": 0,
+      "appearance": {
+        "font": "modern",
+        "fontScale": 0.026,
+        "color": "#FFFFFF",
+        "textCase": "asSpoken",
+        "strokeEnabled": false,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.09,
+        "shadowEnabled": true,
+        "shadowColor": "#000000D9",
+        "shadowRadius": 0.3,
+        "backgroundEnabled": false,
+        "backgroundColor": "#000000DB",
+        "cornerRadius": 0.3
+      }
+    },
+    "backdrop": "#0A0A0A",
+    "visualFilter": {
+      "id": "original",
+      "strength": 1
+    },
+    "videoTrackVolume": 1,
+    "videoTrackMuted": false,
+    "videoTrackHidden": false,
+    "media": [
+      {
+        "id": "AABDA6DB-19E1-5C4C-A3AF-70B5AC89C003",
+        "name": "coffee-signoff.mp4",
+        "kind": "video",
+        "width": 1080,
+        "height": 1920,
+        "duration": 33.692,
+        "onMainTrack": true,
+        "usedAsOverlay": false,
+        "libraryBackground": null
+      }
+    ],
+    "clips": [
+      {
+        "id": "607D6B3B-E8FA-5A52-A3E2-B58023B30BCC",
+        "mediaID": "AABDA6DB-19E1-5C4C-A3AF-70B5AC89C003",
+        "sourceStart": 0,
+        "sourceEnd": 33.692
+      }
+    ],
+    "transcript": [
+      {
+        "mediaID": "AABDA6DB-19E1-5C4C-A3AF-70B5AC89C003",
+        "text": "0:I 1:tracked 2:every 3:coffee 4:I 5:bought 6:for 7:a 8:whole 9:year, 10:and 11:the 12:numbers 13:are 14:embarrassing. 15:412 16:coffees. 17:$2,163. 18:So 19:in 20:January 21:I 22:bought 23:a 24:$40 25:grinder 26:and 27:a 28:pour 29:over 30:cone. 31:Since 32:then 33:I've 34:bought 35:19 36:coffees 37:in 38:three 39:months. 40:If 41:you 42:think 43:it's 44:only 45:a 46:few 47:dollars, 48:write 49:it 50:down 51:for 52:30 53:days. 54:The 55:number 56:will 57:surprise 58:you. 59:Thanks 60:for 61:watching, 62:see 63:you 64:next 65:time, 66:bye. (pause 32.192-33.692)"
+      }
+    ],
+    "timelineItems": [
+      {
+        "id": "607D6B3B-E8FA-5A52-A3E2-B58023B30BCC",
+        "kind": "clip",
+        "media": "coffee-signoff.mp4",
+        "start": 0,
+        "end": 33.692,
+        "locked": false,
+        "libraryBackground": null
+      },
+      {
+        "id": "E2786853-179D-50AE-A507-672CB7E15159",
+        "kind": "caption",
+        "start": 0.42,
+        "end": 1.636,
+        "text": "I tracked every"
+      },
+      {
+        "id": "A468F436-73F8-51D3-A589-DBA4D5A469C4",
+        "kind": "caption",
+        "start": 1.696,
+        "end": 2.912,
+        "text": "coffee I bought"
+      },
+      {
+        "id": "232DABE3-6D53-5DC7-A859-3864129990E8",
+        "kind": "caption",
+        "start": 2.972,
+        "end": 3.98,
+        "text": "for a whole"
+      },
+      {
+        "id": "0A2A27E4-C579-55BF-A770-75D93BBEC4D9",
+        "kind": "caption",
+        "start": 4.04,
+        "end": 5.32,
+        "text": "year, and the"
+      },
+      {
+        "id": "FBFA0FDA-62D0-5C46-AF71-86E98CFBACFB",
+        "kind": "caption",
+        "start": 5.38,
+        "end": 7.064,
+        "text": "numbers are embarrassing."
+      },
+      {
+        "id": "0981D980-C3D1-5FF7-AD78-9DDA32B3817E",
+        "kind": "caption",
+        "start": 7.604,
+        "end": 8.464,
+        "text": "412 coffees."
+      },
+      {
+        "id": "2DDA3D2E-645D-5687-A64C-CC1F3B79D942",
+        "kind": "caption",
+        "start": 9.004,
+        "end": 9.352,
+        "text": "$2,163."
+      },
+      {
+        "id": "4EF40601-0551-5469-A751-43AF45F95A5E",
+        "kind": "caption",
+        "start": 9.892,
+        "end": 11.004,
+        "text": "So in January"
+      },
+      {
+        "id": "98297C28-B44F-54E5-A5A2-23003CDC0B57",
+        "kind": "caption",
+        "start": 11.064,
+        "end": 12.02,
+        "text": "I bought a"
+      },
+      {
+        "id": "F4F89940-26A7-5681-AF41-ADEAAFE47E2B",
+        "kind": "caption",
+        "start": 12.08,
+        "end": 13.244,
+        "text": "$40 grinder and"
+      },
+      {
+        "id": "7A049AA4-CB4D-5B4C-A292-EA92AABBFFE9",
+        "kind": "caption",
+        "start": 13.304,
+        "end": 14.312,
+        "text": "a pour over"
+      },
+      {
+        "id": "A85551EB-0D54-52BC-AE35-D68C477B2393",
+        "kind": "caption",
+        "start": 14.372,
+        "end": 14.72,
+        "text": "cone."
+      },
+      {
+        "id": "C6A67A6E-B274-5BF4-A1EA-53167AD2D315",
+        "kind": "caption",
+        "start": 15.26,
+        "end": 16.424,
+        "text": "Since then I've"
+      },
+      {
+        "id": "4BBB0823-7B3C-5BE4-AE31-8DF759DDD197",
+        "kind": "caption",
+        "start": 16.484,
+        "end": 17.804,
+        "text": "bought 19 coffees"
+      },
+      {
+        "id": "3183C6D6-A154-53A7-A9C3-AB27E7278D8B",
+        "kind": "caption",
+        "start": 17.864,
+        "end": 19.08,
+        "text": "in three months."
+      },
+      {
+        "id": "8DDEC7E4-0CFC-5837-A5E8-5BA1B04AEAAE",
+        "kind": "caption",
+        "start": 19.62,
+        "end": 20.68,
+        "text": "If you think"
+      },
+      {
+        "id": "B7B83550-0A58-5289-A524-A91C06A95C3C",
+        "kind": "caption",
+        "start": 20.74,
+        "end": 21.696,
+        "text": "it's only a"
+      },
+      {
+        "id": "E1F7E970-6C71-555F-A6B1-BFECD22BB47C",
+        "kind": "caption",
+        "start": 21.756,
+        "end": 23.296,
+        "text": "few dollars, write"
+      },
+      {
+        "id": "A3236A10-3CD9-5DAC-A3F1-E0335CC891B5",
+        "kind": "caption",
+        "start": 23.356,
+        "end": 24.364,
+        "text": "it down for"
+      },
+      {
+        "id": "C81DB87A-A862-56C4-AADF-B1A7B4C1AE7B",
+        "kind": "caption",
+        "start": 24.424,
+        "end": 25.076,
+        "text": "30 days."
+      },
+      {
+        "id": "E8C85471-B429-569A-A83D-96DBF48DD328",
+        "kind": "caption",
+        "start": 25.616,
+        "end": 26.832,
+        "text": "The number will"
+      },
+      {
+        "id": "3E3181B2-EAC7-5E04-A6D6-2E85F80DFC0F",
+        "kind": "caption",
+        "start": 26.892,
+        "end": 27.804,
+        "text": "surprise you."
+      },
+      {
+        "id": "47335932-68E1-5E3F-A229-B766767D436D",
+        "kind": "caption",
+        "start": 28.344,
+        "end": 29.768,
+        "text": "Thanks for watching,"
+      },
+      {
+        "id": "7CC9A3CD-F964-5FDE-A92F-E38C57956970",
+        "kind": "caption",
+        "start": 30.048,
+        "end": 31.108,
+        "text": "see you next"
+      },
+      {
+        "id": "B83639B0-13AF-5E6F-A65E-5F61E0BBE79E",
+        "kind": "caption",
+        "start": 31.168,
+        "end": 32.092,
+        "text": "time, bye."
+      }
+    ],
+    "recipes": [],
+    "hostedBlocks": [],
+    "overlays": [],
+    "textLayers": [],
+    "masks": [],
+    "sounds": [],
+    "animationEvents": [],
+    "layoutSpans": [],
+    "focusedLayoutSpanID": null,
+    "selectedClipIDs": [],
+    "selectedOverlayIDs": [],
+    "selectedCaptionIDs": [],
+    "selectedOverlayID": null,
+    "selectedOverlayImage": null,
+    "recentResults": [],
+    "dictionary": [],
+    "projectLibrary": [],
+    "savedAudioLibrary": [],
+    "soundLibrary": [
+      {
+        "name": "Whoosh",
+        "id": "whoosh"
+      },
+      {
+        "name": "Fast swoosh",
+        "id": "fast-swoosh"
+      },
+      {
+        "id": "swoosh",
+        "name": "Swoosh"
+      },
+      {
+        "name": "Impact swoosh",
+        "id": "impact-swoosh"
+      },
+      {
+        "name": "Metal riser",
+        "id": "metal-riser"
+      },
+      {
+        "name": "Drum roll",
+        "id": "drum-roll"
+      },
+      {
+        "name": "Pop",
+        "id": "pop"
+      },
+      {
+        "id": "soft-bubble-pop",
+        "name": "Soft bubble pop"
+      },
+      {
+        "name": "Mouse click",
+        "id": "mouse-click"
+      },
+      {
+        "id": "ratchet",
+        "name": "Ratchet"
+      },
+      {
+        "name": "Shutter snap",
+        "id": "shutter-snap"
+      },
+      {
+        "id": "camera-shutter",
+        "name": "Camera shutter"
+      },
+      {
+        "name": "Mechanical tick run",
+        "id": "mechanical-tick-run"
+      },
+      {
+        "name": "Muted key tap",
+        "id": "muted-key-tap"
+      },
+      {
+        "id": "muted-keyboard-burst",
+        "name": "Muted keyboard burst"
+      },
+      {
+        "name": "Keyboard click",
+        "id": "keyboard-click"
+      },
+      {
+        "id": "keyboard-typing",
+        "name": "Keyboard typing"
+      },
+      {
+        "name": "Page flip",
+        "id": "page-flip"
+      },
+      {
+        "name": "Quick highlighter stroke",
+        "id": "quick-highlighter-stroke"
+      },
+      {
+        "name": "Highlighter",
+        "id": "highlighter"
+      },
+      {
+        "id": "close-heartbeat",
+        "name": "Close heartbeat"
+      },
+      {
+        "name": "Cha-ching",
+        "id": "cha-ching"
+      },
+      {
+        "name": "Magic reveal",
+        "id": "magic-reveal"
+      },
+      {
+        "name": "Meme outro",
+        "id": "meme-outro"
+      },
+      {
+        "name": "Crowd cheer",
+        "id": "crowd-cheer"
+      }
+    ]
+  },
+  "take": {
+    "id": "stats-signoff",
+    "words": 67,
+    "sentences": [
+      {
+        "text": "I tracked every coffee I bought for a whole year, and the numbers are embarrassing.",
+        "first": 0,
+        "last": 14,
+        "start": 0.42,
+        "end": 7.064
+      },
+      {
+        "text": "412 coffees.",
+        "first": 15,
+        "last": 16,
+        "start": 7.604,
+        "end": 8.464
+      },
+      {
+        "text": "$2,163.",
+        "first": 17,
+        "last": 17,
+        "start": 9.004,
+        "end": 9.352
+      },
+      {
+        "text": "So in January I bought a $40 grinder and a pour over cone.",
+        "first": 18,
+        "last": 30,
+        "start": 9.892,
+        "end": 14.72
+      },
+      {
+        "text": "Since then I've bought 19 coffees in three months.",
+        "first": 31,
+        "last": 39,
+        "start": 15.26,
+        "end": 19.08
+      },
+      {
+        "text": "If you think it's only a few dollars, write it down for 30 days.",
+        "first": 40,
+        "last": 53,
+        "start": 19.62,
+        "end": 25.076
+      },
+      {
+        "text": "The number will surprise you.",
+        "first": 54,
+        "last": 58,
+        "start": 25.616,
+        "end": 27.804
+      },
+      {
+        "text": "Thanks for watching, see you next time, bye.",
+        "first": 59,
+        "last": 66,
+        "start": 28.344,
+        "end": 32.092
+      }
+    ]
+  }
+}

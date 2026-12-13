@@ -1,0 +1,25 @@
+{
+  "id": "technique-cut-filler",
+  "from": "stand-in take hot-take-rough; “like” in “tastes like the container” is a real word",
+  "tags": ["techniques"],
+  "catalog": "current",
+  "base": "take-hot-take-rough",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /cut-filler on the whole video."
+    }
+  ],
+  "expect": {
+    "includes": ["editor.transcript.setWordRangesKept"],
+    "forbid": ["editor.timeline.split", "editor.clips.reorder"],
+    "technique": {
+      "cut": {
+        "must": [0, 16, 32, 55],
+        "keep": [8, 9, 10, 11, 43, 44, 45, 52, 53, 54],
+        "only": true
+      }
+    }
+  }
+}

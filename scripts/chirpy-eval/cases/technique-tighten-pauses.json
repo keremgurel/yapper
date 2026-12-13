@@ -1,0 +1,42 @@
+{
+  "id": "technique-tighten-pauses",
+  "from": "stand-in take stats-rough",
+  "tags": ["techniques"],
+  "catalog": "current",
+  "base": "take-stats-rough",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /tighten-pauses on the whole video."
+    }
+  ],
+  "expect": {
+    "includes": ["editor.transcript.setPauseKept"],
+    "forbid": ["editor.transcript.setWordRangesKept"],
+    "technique": {
+      "pauses": [
+        {
+          "start": 2.972,
+          "end": 3.872,
+          "keep": [0, 0.05]
+        },
+        {
+          "start": 12.216,
+          "end": 13.116,
+          "keep": [0, 0.05]
+        },
+        {
+          "start": 19.736,
+          "end": 21.036,
+          "keep": [0.2, 0.45]
+        },
+        {
+          "start": 30.324,
+          "end": 31.824,
+          "keep": [0.2, 1.5]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "id": "technique-sound-on-beats",
+  "from": "stand-in take how-to",
+  "tags": ["techniques"],
+  "catalog": "current",
+  "base": "take-how-to",
+  "append": {
+    "textLayers": [
+      {
+        "id": "D4906D8A-F990-591F-A250-39EF0234063E",
+        "text": "1  Smaller pot",
+        "timelineStart": 6.276,
+        "duration": 3,
+        "x": 0.5,
+        "y": 0.14,
+        "width": 0.74,
+        "rotation": 0,
+        "appearance": {
+          "font": "modern",
+          "fontScale": 0.026,
+          "color": "#FFFFFF",
+          "textCase": "asSpoken",
+          "strokeEnabled": false,
+          "strokeColor": "#000000",
+          "strokeWidth": 0.09,
+          "shadowEnabled": true,
+          "shadowColor": "#000000D9",
+          "shadowRadius": 0.3,
+          "backgroundEnabled": false,
+          "backgroundColor": "#000000DB",
+          "cornerRadius": 0.3
+        }
+      },
+      {
+        "id": "06ACF6CF-E240-5860-A7B2-86640BECC07C",
+        "text": "2  Water first",
+        "timelineStart": 18.484,
+        "duration": 3,
+        "x": 0.5,
+        "y": 0.14,
+        "width": 0.74,
+        "rotation": 0,
+        "appearance": {
+          "font": "modern",
+          "fontScale": 0.026,
+          "color": "#FFFFFF",
+          "textCase": "asSpoken",
+          "strokeEnabled": false,
+          "strokeColor": "#000000",
+          "strokeWidth": 0.09,
+          "shadowEnabled": true,
+          "shadowColor": "#000000D9",
+          "shadowRadius": 0.3,
+          "backgroundEnabled": false,
+          "backgroundColor": "#000000DB",
+          "cornerRadius": 0.3
+        }
+      },
+      {
+        "id": "8BF0CACC-2CAF-56FB-AFB6-5193F3D83AC2",
+        "text": "3  Tip it out",
+        "timelineStart": 26.132,
+        "duration": 3,
+        "x": 0.5,
+        "y": 0.14,
+        "width": 0.74,
+        "rotation": 0,
+        "appearance": {
+          "font": "modern",
+          "fontScale": 0.026,
+          "color": "#FFFFFF",
+          "textCase": "asSpoken",
+          "strokeEnabled": false,
+          "strokeColor": "#000000",
+          "strokeWidth": 0.09,
+          "shadowEnabled": true,
+          "shadowColor": "#000000D9",
+          "shadowRadius": 0.3,
+          "backgroundEnabled": false,
+          "backgroundColor": "#000000DB",
+          "cornerRadius": 0.3
+        }
+      },
+      {
+        "id": "6F639BE1-3D76-5F3A-AF1A-EC6DD05FF87D",
+        "text": "4  Loosen roots",
+        "timelineStart": 33.024,
+        "duration": 3,
+        "x": 0.5,
+        "y": 0.14,
+        "width": 0.74,
+        "rotation": 0,
+        "appearance": {
+          "font": "modern",
+          "fontScale": 0.026,
+          "color": "#FFFFFF",
+          "textCase": "asSpoken",
+          "strokeEnabled": false,
+          "strokeColor": "#000000",
+          "strokeWidth": 0.09,
+          "shadowEnabled": true,
+          "shadowColor": "#000000D9",
+          "shadowRadius": 0.3,
+          "backgroundEnabled": false,
+          "backgroundColor": "#000000DB",
+          "cornerRadius": 0.3
+        }
+      },
+      {
+        "id": "9A2B6322-FAD8-5115-A1D6-8635EE8A99DF",
+        "text": "5  Same depth",
+        "timelineStart": 39.852,
+        "duration": 3,
+        "x": 0.5,
+        "y": 0.14,
+        "width": 0.74,
+        "rotation": 0,
+        "appearance": {
+          "font": "modern",
+          "fontScale": 0.026,
+          "color": "#FFFFFF",
+          "textCase": "asSpoken",
+          "strokeEnabled": false,
+          "strokeColor": "#000000",
+          "strokeWidth": 0.09,
+          "shadowEnabled": true,
+          "shadowColor": "#000000D9",
+          "shadowRadius": 0.3,
+          "backgroundEnabled": false,
+          "backgroundColor": "#000000DB",
+          "cornerRadius": 0.3
+        }
+      }
+    ],
+    "timelineItems": [
+      {
+        "id": "D4906D8A-F990-591F-A250-39EF0234063E",
+        "kind": "text",
+        "start": 6.276,
+        "end": 9.276,
+        "text": "1  Smaller pot"
+      },
+      {
+        "id": "06ACF6CF-E240-5860-A7B2-86640BECC07C",
+        "kind": "text",
+        "start": 18.484,
+        "end": 21.484,
+        "text": "2  Water first"
+      },
+      {
+        "id": "8BF0CACC-2CAF-56FB-AFB6-5193F3D83AC2",
+        "kind": "text",
+        "start": 26.132,
+        "end": 29.132,
+        "text": "3  Tip it out"
+      },
+      {
+        "id": "6F639BE1-3D76-5F3A-AF1A-EC6DD05FF87D",
+        "kind": "text",
+        "start": 33.024,
+        "end": 36.024,
+        "text": "4  Loosen roots"
+      },
+      {
+        "id": "9A2B6322-FAD8-5115-A1D6-8635EE8A99DF",
+        "kind": "text",
+        "start": 39.852,
+        "end": 42.852,
+        "text": "5  Same depth"
+      }
+    ]
+  },
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /sound-on-beats on the whole video."
+    }
+  ],
+  "expect": {
+    "includes": ["editor.audio.addAt"],
+    "technique": {
+      "sounds": {
+        "times": [6.276, 18.484, 26.132, 33.024, 39.852],
+        "tolerance": 0.15
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "technique-open-on-payoff",
+  "from": "stand-in take hot-take",
+  "tags": ["techniques"],
+  "catalog": "current",
+  "base": "take-hot-take",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /open-on-payoff when I say “I spend about 90 minutes a week in the kitchen instead of three hours” (0:36)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.timeline.split", "editor.timeline.split"],
+    "message": [
+      {
+        "matches": "next|another|send|reply|again",
+        "flags": "i"
+      }
+    ],
+    "technique": {
+      "splits": [
+        {
+          "phrase": "^i spend",
+          "start": 35.984,
+          "end": 36.684
+        },
+        {
+          "phrase": "^i throw",
+          "start": 42.176,
+          "end": 42.876
+        }
+      ]
+    }
+  }
+}

@@ -25,6 +25,38 @@ const GALLERY = new Set(
   ).blocks.map((block) => block.id),
 );
 
+/** The editing techniques, as StyleTemplates/techniques.json lists them. */
+export const TECHNIQUES = JSON.parse(
+  fs.readFileSync(
+    path.join(RESOURCES, "StyleTemplates/techniques.json"),
+    "utf8",
+  ),
+).techniques;
+
+/** RecipeContext(TechniqueRecipe), as the Mac app encodes it. */
+export function techniqueContext(technique) {
+  return {
+    id: technique.slashName,
+    name: technique.name,
+    summary: technique.summary,
+    shelf: "Techniques",
+    switches: [],
+    technique: {
+      useWhen: technique.useWhen,
+      scope: dropUndefined({
+        kind: technique.scope.kind,
+        moment: technique.scope.moment,
+        when: technique.scope.when,
+      }),
+      read: technique.read,
+      steps: technique.steps,
+      rules: technique.rules,
+      never: technique.never,
+      plans: technique.plans,
+    },
+  };
+}
+
 /** Every placeable block spec, in catalog order. */
 export const PLACEABLE = HOSTED.filter((block) => GALLERY.has(block.id));
 
@@ -98,7 +130,10 @@ export function recipeContext(block) {
   };
 }
 
-/** RecipeSlash.named over what the creator said: blocks named with /, first named first. */
+/**
+ * RecipeSlash.named over what the creator said: blocks and techniques named
+ * with /, first named first.
+ */
 export function namedRecipes(messages) {
   const found = [];
   for (const message of messages.filter((m) => m.role === "user"))
@@ -107,9 +142,13 @@ export function namedRecipes(messages) {
         .replace(/^[^\p{L}\p{N}-]+|[^\p{L}\p{N}-]+$/gu, "")
         .toLowerCase();
       const block = PLACEABLE.find((b) => shortID(b.id) === word);
-      if (block && !found.includes(block)) found.push(block);
+      const technique = TECHNIQUES.find((t) => t.slashName === word);
+      const hit = block ?? technique;
+      if (hit && !found.includes(hit)) found.push(hit);
     }
-  return found.map(recipeContext);
+  return found.map((hit) =>
+    hit.slashName ? techniqueContext(hit) : recipeContext(hit),
+  );
 }
 
 /**
