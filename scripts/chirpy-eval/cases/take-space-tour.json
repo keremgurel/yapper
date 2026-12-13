@@ -1,0 +1,32 @@
+{
+  "id": "take-space-tour",
+  "from": "stand-in take story-dates, sentence 0",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-story-dates",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /space-tour when I say “Five years ago I was selling sourdough out of my car” (0:00)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "overlays.space-tour",
+      "lines": {
+        "field": "cards",
+        "min": 3,
+        "max": 5
+      },
+      "words": ["2019|table", "2022|shop|lease"],
+      "anchor": {
+        "sentence": 0,
+        "text": "Five years ago I was selling sourdough out of my car.",
+        "start": 0.42,
+        "end": 4.744
+      }
+    }
+  }
+}

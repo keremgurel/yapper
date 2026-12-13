@@ -1,0 +1,71 @@
+{
+  "id": "take-follow-up-second-step",
+  "from": "stand-in take how-to",
+  "tags": ["recipes", "takes", "follow-up"],
+  "catalog": "current",
+  "base": "take-how-to",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /step-list when I say “Here's how to repot a houseplant without killing it, in five steps” (0:00)."
+    },
+    {
+      "role": "assistant",
+      "content": "Placed Step list on “in five steps” with your five steps."
+    },
+    {
+      "role": "user",
+      "content": "make the second step say Edit"
+    }
+  ],
+  "expect": {
+    "forbid": ["editor.styles.placeBlock"],
+    "setBlock": {
+      "field": "items",
+      "lines": [
+        "^pick a pot",
+        "^edit\\b",
+        "^tip and squeeze",
+        "^loosen the roots",
+        "^same depth"
+      ]
+    }
+  },
+  "context": {
+    "hostedBlocks": [
+      {
+        "overlayID": "7B0F2C9E-4D1A-4E55-9C3B-2A6F8E1D0B47",
+        "styleID": "cards.step-list",
+        "name": "Step list",
+        "start": 0.42,
+        "end": 5.736,
+        "content": {
+          "items": "Pick a pot | 2 inches wider\nWater the day before\nTip and squeeze\nLoosen the roots\nSame depth, fresh mix",
+          "highlight": "1"
+        },
+        "options": {},
+        "settings": [
+          {
+            "id": "rowColor",
+            "label": "Row colour",
+            "kind": "color",
+            "default": "#1C1D21"
+          },
+          {
+            "id": "highlightColor",
+            "label": "Highlight colour",
+            "kind": "color",
+            "default": "#F7F6F2"
+          },
+          {
+            "id": "centerY",
+            "label": "Height",
+            "kind": "number",
+            "default": "1420"
+          }
+        ]
+      }
+    ]
+  }
+}

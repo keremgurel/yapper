@@ -1,0 +1,28 @@
+{
+  "id": "take-cursor-tour",
+  "from": "stand-in take walkthrough, sentence 3",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-walkthrough",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /cursor-tour when I say “Tap the plus in the corner and point your camera at a barcode, and…” (0:15)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "overlays.cursor-tour",
+      "words": ["plus|barcode|camera"],
+      "freeNumbers": ["callouts"],
+      "anchor": {
+        "sentence": 3,
+        "text": "Tap the plus in the corner and point your camera at a barcode, and it fills in the name and the size for you.",
+        "start": 15.6,
+        "end": 24.928
+      }
+    }
+  }
+}

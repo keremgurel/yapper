@@ -1,0 +1,35 @@
+{
+  "id": "take-hub-map",
+  "from": "stand-in take walkthrough, sentence 1",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-walkthrough",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /hub-map when I say “Let me show you how it works” (0:07)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "cards.hub-map",
+      "fields": {
+        "hub": "larderly"
+      },
+      "lines": {
+        "field": "nodes",
+        "min": 3,
+        "max": 5
+      },
+      "words": ["barcode|scan", "expir", "list"],
+      "anchor": {
+        "sentence": 1,
+        "text": "Let me show you how it works.",
+        "start": 7.388,
+        "end": 9.872
+      }
+    }
+  }
+}

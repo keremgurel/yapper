@@ -1,0 +1,29 @@
+{
+  "id": "take-retype",
+  "from": "stand-in take comparison, sentence 7",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-comparison",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /retype when I say “The home gym wins on the thing that actually matters, which is showing up” (0:30)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "hooks.retype",
+      "fields": {
+        "right": "showing up|show up"
+      },
+      "anchor": {
+        "sentence": 7,
+        "text": "The home gym wins on the thing that actually matters, which is showing up.",
+        "start": 30.784,
+        "end": 36.812
+      }
+    }
+  }
+}

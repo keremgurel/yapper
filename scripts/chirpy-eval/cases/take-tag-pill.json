@@ -1,0 +1,32 @@
+{
+  "id": "take-tag-pill",
+  "from": "stand-in take stats, sentence 0",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-stats",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /tag-pill when I say “I tracked every coffee I bought for a whole year, and the numbers are…” (0:00)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "overlays.tag-pill",
+      "lines": {
+        "field": "tags",
+        "min": 1,
+        "max": 3
+      },
+      "words": ["coffee"],
+      "anchor": {
+        "sentence": 0,
+        "text": "I tracked every coffee I bought for a whole year, and the numbers are embarrassing.",
+        "start": 0.42,
+        "end": 7.064
+      }
+    }
+  }
+}

@@ -1,0 +1,621 @@
+{
+  "context": {
+    "name": "Repotting how-to (stand-in)",
+    "aspectRatio": "source",
+    "duration": 59.98,
+    "playhead": 0,
+    "revision": 1,
+    "canUndo": false,
+    "canRedo": false,
+    "activeOperation": false,
+    "speechAvailable": true,
+    "captionsVisible": true,
+    "captionStyle": {
+      "x": 0.5,
+      "y": 0.75,
+      "width": 0.8333,
+      "rotation": 0,
+      "appearance": {
+        "font": "modern",
+        "fontScale": 0.026,
+        "color": "#FFFFFF",
+        "textCase": "asSpoken",
+        "strokeEnabled": false,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.09,
+        "shadowEnabled": true,
+        "shadowColor": "#000000D9",
+        "shadowRadius": 0.3,
+        "backgroundEnabled": false,
+        "backgroundColor": "#000000DB",
+        "cornerRadius": 0.3
+      }
+    },
+    "backdrop": "#0A0A0A",
+    "visualFilter": {
+      "id": "original",
+      "strength": 1
+    },
+    "videoTrackVolume": 1,
+    "videoTrackMuted": false,
+    "videoTrackHidden": false,
+    "media": [
+      {
+        "id": "357A1230-212F-556B-A70C-DA62CF453B94",
+        "name": "repot-take.mp4",
+        "kind": "video",
+        "width": 1080,
+        "height": 1920,
+        "duration": 63.244,
+        "onMainTrack": true,
+        "usedAsOverlay": false,
+        "libraryBackground": null
+      }
+    ],
+    "clips": [
+      {
+        "id": "52318D2F-BB3E-5823-AEA0-33ECD2330656",
+        "mediaID": "357A1230-212F-556B-A70C-DA62CF453B94",
+        "sourceStart": 0,
+        "sourceEnd": 18.434
+      },
+      {
+        "id": "F2D1B9DD-F958-5A72-ADDC-E0EE1FDDE24E",
+        "mediaID": "357A1230-212F-556B-A70C-DA62CF453B94",
+        "sourceStart": 21.698,
+        "sourceEnd": 63.244
+      }
+    ],
+    "transcript": [
+      {
+        "mediaID": "357A1230-212F-556B-A70C-DA62CF453B94",
+        "text": "0:Here's 1:how 2:to 3:repot 4:a 5:houseplant 6:without 7:killing 8:it, 9:in 10:five 11:steps. 12:Step 13:one, 14:pick 15:a 16:pot 17:only 18:two 19:inches 20:wider 21:than 22:the 23:old 24:one. 25:Bigger 26:is 27:not 28:better, 29:because 30:the 31:extra 32:soil 33:stays 34:wet 35:and 36:the 37:roots 38:rot. [39:Step] [40:two,] [41:water] [42:it] [43:the,] [44:sorry.] 45:Step 46:two, 47:water 48:the 49:plant 50:the 51:day 52:before, 53:so 54:the 55:root 56:ball 57:slides 58:out 59:in 60:one 61:piece. 62:Step 63:three, 64:tip 65:it 66:sideways 67:and 68:squeeze 69:the 70:old 71:pot. 72:Don't 73:pull 74:the 75:stem. 76:Step 77:four, 78:loosen 79:the 80:roots 81:with 82:your 83:fingers 84:and 85:trim 86:anything 87:black 88:or 89:mushy. 90:Step 91:five, 92:set 93:it 94:at 95:the 96:same 97:depth 98:in 99:fresh 100:mix 101:and 102:water 103:until 104:it 105:drains 106:out 107:the 108:bottom. 109:Then 110:leave 111:it 112:alone 113:for 114:a 115:week, 116:no 117:fertilizer. 118:That's 119:it. 120:Five 121:steps, 122:ten 123:minutes, 124:and 125:your 126:monstera 127:will 128:thank 129:you. (pause 61.744-63.244)"
+      }
+    ],
+    "timelineItems": [
+      {
+        "id": "52318D2F-BB3E-5823-AEA0-33ECD2330656",
+        "kind": "clip",
+        "media": "repot-take.mp4",
+        "start": 0,
+        "end": 18.434,
+        "locked": false,
+        "libraryBackground": null
+      },
+      {
+        "id": "53716D46-248A-53EF-A6A2-423D09B2C6BD",
+        "kind": "caption",
+        "start": 0.42,
+        "end": 1.48,
+        "text": "Here's how to"
+      },
+      {
+        "id": "F8C49681-AD08-57E2-A2F9-E1157295781B",
+        "kind": "caption",
+        "start": 1.54,
+        "end": 2.912,
+        "text": "repot a houseplant"
+      },
+      {
+        "id": "C99072DE-E6EA-55BE-A8BB-FCBB7C16890D",
+        "kind": "caption",
+        "start": 2.972,
+        "end": 4.344,
+        "text": "without killing it,"
+      },
+      {
+        "id": "67A09ED6-3B5C-5FF1-A0CA-966D5844B53C",
+        "kind": "caption",
+        "start": 4.624,
+        "end": 5.736,
+        "text": "in five steps."
+      },
+      {
+        "id": "E4E156B2-474E-5BF5-A677-1BF9B3C9A1AA",
+        "kind": "caption",
+        "start": 6.276,
+        "end": 7.608,
+        "text": "Step one, pick"
+      },
+      {
+        "id": "69F93EA3-D311-54C0-A39E-533062518C3F",
+        "kind": "caption",
+        "start": 7.668,
+        "end": 8.624,
+        "text": "a pot only"
+      },
+      {
+        "id": "B69DF4FE-0F87-5F81-A3D3-1B2896D6467D",
+        "kind": "caption",
+        "start": 8.684,
+        "end": 9.952,
+        "text": "two inches wider"
+      },
+      {
+        "id": "F7701545-62C5-583C-AFD7-18B58DF8B7C8",
+        "kind": "caption",
+        "start": 10.012,
+        "end": 11.072,
+        "text": "than the old"
+      },
+      {
+        "id": "C745BF6E-C842-5C90-A111-17856C5C54FE",
+        "kind": "caption",
+        "start": 11.132,
+        "end": 11.428,
+        "text": "one."
+      },
+      {
+        "id": "1F53A27F-1540-5E16-A628-2E6097640B2F",
+        "kind": "caption",
+        "start": 11.968,
+        "end": 13.08,
+        "text": "Bigger is not"
+      },
+      {
+        "id": "65F50F57-B3FA-5C9F-A3AD-D3D07236CD1C",
+        "kind": "caption",
+        "start": 13.14,
+        "end": 14.732,
+        "text": "better, because the"
+      },
+      {
+        "id": "BE29952D-1701-51A2-A5B7-214E1509DFA2",
+        "kind": "caption",
+        "start": 14.792,
+        "end": 16.06,
+        "text": "extra soil stays"
+      },
+      {
+        "id": "B9007685-B4C0-5997-A5B9-1EEFE0979902",
+        "kind": "caption",
+        "start": 16.12,
+        "end": 17.128,
+        "text": "wet and the"
+      },
+      {
+        "id": "225B946B-0CFC-5953-A5BB-0FC100B626ED",
+        "kind": "caption",
+        "start": 17.188,
+        "end": 17.944,
+        "text": "roots rot."
+      },
+      {
+        "id": "F2D1B9DD-F958-5A72-ADDC-E0EE1FDDE24E",
+        "kind": "clip",
+        "media": "repot-take.mp4",
+        "start": 18.434,
+        "end": 59.98,
+        "locked": false,
+        "libraryBackground": null
+      },
+      {
+        "id": "6AE2155E-502B-5D84-ADD3-1CF1F6330713",
+        "kind": "caption",
+        "start": 18.484,
+        "end": 19.868,
+        "text": "Step two, water"
+      },
+      {
+        "id": "EE178931-5D93-58E4-A0B5-8D4F675E43ED",
+        "kind": "caption",
+        "start": 19.928,
+        "end": 21.04,
+        "text": "the plant the"
+      },
+      {
+        "id": "9EC68D1B-843A-5662-A7A3-D3FA5A3E624B",
+        "kind": "caption",
+        "start": 21.1,
+        "end": 22.432,
+        "text": "day before, so"
+      },
+      {
+        "id": "93399FD7-79F5-5A7B-A42A-A2271721DA3B",
+        "kind": "caption",
+        "start": 22.492,
+        "end": 23.604,
+        "text": "the root ball"
+      },
+      {
+        "id": "F9B7581D-BFE5-558E-A5F0-AAE0094FE8E4",
+        "kind": "caption",
+        "start": 23.664,
+        "end": 24.776,
+        "text": "slides out in"
+      },
+      {
+        "id": "E15731ED-4E19-54B1-AB01-FCF348E24F9E",
+        "kind": "caption",
+        "start": 24.836,
+        "end": 25.592,
+        "text": "one piece."
+      },
+      {
+        "id": "868B748C-1965-5D21-A5BB-8C8FC7381C5D",
+        "kind": "caption",
+        "start": 26.132,
+        "end": 27.516,
+        "text": "Step three, tip"
+      },
+      {
+        "id": "FD9B16D7-815C-51D5-ADFE-9083DE8AEB50",
+        "kind": "caption",
+        "start": 27.576,
+        "end": 28.792,
+        "text": "it sideways and"
+      },
+      {
+        "id": "4F055134-B95B-5FD9-A59F-8100CDBF4C77",
+        "kind": "caption",
+        "start": 28.852,
+        "end": 30.068,
+        "text": "squeeze the old"
+      },
+      {
+        "id": "8E850F1A-6DDF-585E-AC73-2976F1C106C8",
+        "kind": "caption",
+        "start": 30.128,
+        "end": 30.424,
+        "text": "pot."
+      },
+      {
+        "id": "5064F8A4-4E80-5724-AA36-B55B11B435F1",
+        "kind": "caption",
+        "start": 30.964,
+        "end": 32.076,
+        "text": "Don't pull the"
+      },
+      {
+        "id": "3BC47256-E989-57D8-A584-99E279B83BA7",
+        "kind": "caption",
+        "start": 32.136,
+        "end": 32.484,
+        "text": "stem."
+      },
+      {
+        "id": "51CB4106-8EDA-5552-A50A-D981F6FC1E20",
+        "kind": "caption",
+        "start": 33.024,
+        "end": 34.512,
+        "text": "Step four, loosen"
+      },
+      {
+        "id": "A4549548-B76A-50AC-AF6C-49C7685378AE",
+        "kind": "caption",
+        "start": 34.572,
+        "end": 35.736,
+        "text": "the roots with"
+      },
+      {
+        "id": "BBD02220-FD0E-5FA4-AD4F-94AF3242ABC3",
+        "kind": "caption",
+        "start": 35.796,
+        "end": 37.064,
+        "text": "your fingers and"
+      },
+      {
+        "id": "3673DDF9-1D15-5F98-A479-84AC29696B7A",
+        "kind": "caption",
+        "start": 37.124,
+        "end": 38.548,
+        "text": "trim anything black"
+      },
+      {
+        "id": "1C06DDE1-3A08-5FE3-A2E6-FBD9819E46E0",
+        "kind": "caption",
+        "start": 38.608,
+        "end": 39.312,
+        "text": "or mushy."
+      },
+      {
+        "id": "6DADD20C-8F08-5E4B-AF25-263B17E19DD1",
+        "kind": "caption",
+        "start": 39.852,
+        "end": 41.184,
+        "text": "Step five, set"
+      },
+      {
+        "id": "5E0DE95A-09E6-5121-A0EE-70B95D7E53D4",
+        "kind": "caption",
+        "start": 41.244,
+        "end": 42.148,
+        "text": "it at the"
+      },
+      {
+        "id": "8F21CF17-9D15-52FA-A43C-658A50707356",
+        "kind": "caption",
+        "start": 42.208,
+        "end": 43.32,
+        "text": "same depth in"
+      },
+      {
+        "id": "D1717E5E-AABF-5C37-A324-516A7E6DEA8A",
+        "kind": "caption",
+        "start": 43.38,
+        "end": 44.492,
+        "text": "fresh mix and"
+      },
+      {
+        "id": "6919AAE6-4462-589E-A172-8BB1CA749A3D",
+        "kind": "caption",
+        "start": 44.552,
+        "end": 45.716,
+        "text": "water until it"
+      },
+      {
+        "id": "F6618A7F-B4D0-578C-A152-2B631F165FAA",
+        "kind": "caption",
+        "start": 45.776,
+        "end": 46.94,
+        "text": "drains out the"
+      },
+      {
+        "id": "AE92C986-EC96-5649-AADA-695125D5D41F",
+        "kind": "caption",
+        "start": 47,
+        "end": 47.452,
+        "text": "bottom."
+      },
+      {
+        "id": "8747D6D3-D750-5296-AD72-AB30AE9BC282",
+        "kind": "caption",
+        "start": 47.992,
+        "end": 49.104,
+        "text": "Then leave it"
+      },
+      {
+        "id": "95909E84-238E-5B90-A32B-AF1B77FC7DA8",
+        "kind": "caption",
+        "start": 49.164,
+        "end": 50.172,
+        "text": "alone for a"
+      },
+      {
+        "id": "34814ED6-A763-55C8-AE2A-6A8C1CB7CADF",
+        "kind": "caption",
+        "start": 50.232,
+        "end": 51.824,
+        "text": "week, no fertilizer."
+      },
+      {
+        "id": "73889F4A-0671-58C8-A949-DFC5831E2707",
+        "kind": "caption",
+        "start": 52.364,
+        "end": 53.068,
+        "text": "That's it."
+      },
+      {
+        "id": "56B06497-00E2-5228-A8C3-BBB52789B94C",
+        "kind": "caption",
+        "start": 53.608,
+        "end": 54.992,
+        "text": "Five steps, ten"
+      },
+      {
+        "id": "E035882F-E6A6-5DEE-ABE4-B4FD7E16AA26",
+        "kind": "caption",
+        "start": 55.052,
+        "end": 56.54,
+        "text": "minutes, and your"
+      },
+      {
+        "id": "BCA4AF4A-D26E-56A5-A1D1-95534DAB4F3C",
+        "kind": "caption",
+        "start": 56.6,
+        "end": 58.024,
+        "text": "monstera will thank"
+      },
+      {
+        "id": "4716672A-C5CC-501A-A47A-B3A558D94B6A",
+        "kind": "caption",
+        "start": 58.084,
+        "end": 58.38,
+        "text": "you."
+      }
+    ],
+    "recipes": [],
+    "hostedBlocks": [],
+    "overlays": [],
+    "textLayers": [],
+    "masks": [],
+    "sounds": [],
+    "animationEvents": [],
+    "layoutSpans": [],
+    "focusedLayoutSpanID": null,
+    "selectedClipIDs": [],
+    "selectedOverlayIDs": [],
+    "selectedCaptionIDs": [],
+    "selectedOverlayID": null,
+    "selectedOverlayImage": null,
+    "recentResults": [],
+    "dictionary": [],
+    "projectLibrary": [],
+    "savedAudioLibrary": [],
+    "soundLibrary": [
+      {
+        "name": "Whoosh",
+        "id": "whoosh"
+      },
+      {
+        "name": "Fast swoosh",
+        "id": "fast-swoosh"
+      },
+      {
+        "id": "swoosh",
+        "name": "Swoosh"
+      },
+      {
+        "name": "Impact swoosh",
+        "id": "impact-swoosh"
+      },
+      {
+        "name": "Metal riser",
+        "id": "metal-riser"
+      },
+      {
+        "name": "Drum roll",
+        "id": "drum-roll"
+      },
+      {
+        "name": "Pop",
+        "id": "pop"
+      },
+      {
+        "id": "soft-bubble-pop",
+        "name": "Soft bubble pop"
+      },
+      {
+        "name": "Mouse click",
+        "id": "mouse-click"
+      },
+      {
+        "id": "ratchet",
+        "name": "Ratchet"
+      },
+      {
+        "name": "Shutter snap",
+        "id": "shutter-snap"
+      },
+      {
+        "id": "camera-shutter",
+        "name": "Camera shutter"
+      },
+      {
+        "name": "Mechanical tick run",
+        "id": "mechanical-tick-run"
+      },
+      {
+        "name": "Muted key tap",
+        "id": "muted-key-tap"
+      },
+      {
+        "id": "muted-keyboard-burst",
+        "name": "Muted keyboard burst"
+      },
+      {
+        "name": "Keyboard click",
+        "id": "keyboard-click"
+      },
+      {
+        "id": "keyboard-typing",
+        "name": "Keyboard typing"
+      },
+      {
+        "name": "Page flip",
+        "id": "page-flip"
+      },
+      {
+        "name": "Quick highlighter stroke",
+        "id": "quick-highlighter-stroke"
+      },
+      {
+        "name": "Highlighter",
+        "id": "highlighter"
+      },
+      {
+        "id": "close-heartbeat",
+        "name": "Close heartbeat"
+      },
+      {
+        "name": "Cha-ching",
+        "id": "cha-ching"
+      },
+      {
+        "name": "Magic reveal",
+        "id": "magic-reveal"
+      },
+      {
+        "name": "Meme outro",
+        "id": "meme-outro"
+      },
+      {
+        "name": "Crowd cheer",
+        "id": "crowd-cheer"
+      }
+    ]
+  },
+  "take": {
+    "id": "how-to",
+    "words": 124,
+    "sentences": [
+      {
+        "text": "Here's how to repot a houseplant without killing it, in five steps.",
+        "first": 0,
+        "last": 11,
+        "start": 0.42,
+        "end": 5.736
+      },
+      {
+        "text": "Step one, pick a pot only two inches wider than the old one.",
+        "first": 12,
+        "last": 24,
+        "start": 6.276,
+        "end": 11.428
+      },
+      {
+        "text": "Bigger is not better, because the extra soil stays wet and the roots rot.",
+        "first": 25,
+        "last": 38,
+        "start": 11.968,
+        "end": 17.944
+      },
+      {
+        "text": "Step two, water the plant the day before, so the root ball slides out in one piece.",
+        "first": 45,
+        "last": 61,
+        "start": 18.484,
+        "end": 25.592
+      },
+      {
+        "text": "Step three, tip it sideways and squeeze the old pot.",
+        "first": 62,
+        "last": 71,
+        "start": 26.132,
+        "end": 30.424
+      },
+      {
+        "text": "Don't pull the stem.",
+        "first": 72,
+        "last": 75,
+        "start": 30.964,
+        "end": 32.484
+      },
+      {
+        "text": "Step four, loosen the roots with your fingers and trim anything black or mushy.",
+        "first": 76,
+        "last": 89,
+        "start": 33.024,
+        "end": 39.312
+      },
+      {
+        "text": "Step five, set it at the same depth in fresh mix and water until it drains out the bottom.",
+        "first": 90,
+        "last": 108,
+        "start": 39.852,
+        "end": 47.452
+      },
+      {
+        "text": "Then leave it alone for a week, no fertilizer.",
+        "first": 109,
+        "last": 117,
+        "start": 47.992,
+        "end": 51.824
+      },
+      {
+        "text": "That's it.",
+        "first": 118,
+        "last": 119,
+        "start": 52.364,
+        "end": 53.068
+      },
+      {
+        "text": "Five steps, ten minutes, and your monstera will thank you.",
+        "first": 120,
+        "last": 129,
+        "start": 53.608,
+        "end": 58.38
+      }
+    ]
+  }
+}

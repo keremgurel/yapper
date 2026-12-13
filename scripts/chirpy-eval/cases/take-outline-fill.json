@@ -1,0 +1,27 @@
+{
+  "id": "take-outline-fill",
+  "from": "stand-in take story-dates, sentence 0",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-story-dates",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /outline-fill on my opening line, “Five years ago I was selling sourdough out of my car”."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "hooks.outline-fill",
+      "words": ["sourdough|five years|car"],
+      "anchor": {
+        "sentence": 0,
+        "text": "Five years ago I was selling sourdough out of my car.",
+        "start": 0.42,
+        "end": 4.744
+      }
+    }
+  }
+}

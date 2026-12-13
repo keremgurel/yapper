@@ -1,0 +1,27 @@
+{
+  "id": "take-big-first-word",
+  "from": "stand-in take stats, sentence 0",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-stats",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /big-first-word on my opening line, “I tracked every coffee I bought for a whole year, and the numbers are…”."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "hooks.big-first-word",
+      "words": ["coffee"],
+      "anchor": {
+        "sentence": 0,
+        "text": "I tracked every coffee I bought for a whole year, and the numbers are embarrassing.",
+        "start": 0.42,
+        "end": 7.064
+      }
+    }
+  }
+}

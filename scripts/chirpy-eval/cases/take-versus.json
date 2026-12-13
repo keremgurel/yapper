@@ -1,0 +1,32 @@
+{
+  "id": "take-versus",
+  "from": "stand-in take comparison, sentence 5",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-comparison",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /versus when I say “The gym wins on variety” (0:24)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "cards.versus",
+      "fields": {
+        "leftTitle": "gym",
+        "rightTitle": "gym",
+        "leftDetail": "\\S",
+        "rightDetail": "\\S"
+      },
+      "anchor": {
+        "sentence": 5,
+        "text": "The gym wins on variety.",
+        "start": 24.54,
+        "end": 26.468
+      }
+    }
+  }
+}

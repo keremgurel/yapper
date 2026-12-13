@@ -1,0 +1,29 @@
+{
+  "id": "take-marker-underline",
+  "from": "stand-in take hot-take, sentence 10",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-hot-take",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /marker-underline when I say “Prep less, cook twice” (0:48)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "hooks.marker-underline",
+      "fields": {
+        "mark": "cook twice|prep less"
+      },
+      "anchor": {
+        "sentence": 10,
+        "text": "Prep less, cook twice.",
+        "start": 48.94,
+        "end": 50.784
+      }
+    }
+  }
+}

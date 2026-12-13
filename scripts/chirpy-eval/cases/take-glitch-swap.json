@@ -1,0 +1,30 @@
+{
+  "id": "take-glitch-swap",
+  "from": "stand-in take hot-take, sentence 0",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-hot-take",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /glitch-swap on my opening line, “Meal prep Sundays are ruining your week”."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "hooks.glitch-swap",
+      "words": ["meal prep|sunday"],
+      "fields": {
+        "words": "week\\W*$"
+      },
+      "anchor": {
+        "sentence": 0,
+        "text": "Meal prep Sundays are ruining your week.",
+        "start": 0.42,
+        "end": 3.476
+      }
+    }
+  }
+}

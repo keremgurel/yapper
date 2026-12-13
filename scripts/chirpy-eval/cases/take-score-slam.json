@@ -1,0 +1,30 @@
+{
+  "id": "take-score-slam",
+  "from": "stand-in take stats, sentence 1",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-stats",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /score-slam when I say “412 coffees” (0:07)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "cards.score-slam",
+      "fields": {
+        "number": "^412$",
+        "label": "coffee"
+      },
+      "anchor": {
+        "sentence": 1,
+        "text": "412 coffees.",
+        "start": 7.604,
+        "end": 8.464
+      }
+    }
+  }
+}

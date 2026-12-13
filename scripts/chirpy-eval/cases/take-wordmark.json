@@ -1,0 +1,27 @@
+{
+  "id": "take-wordmark",
+  "from": "stand-in take walkthrough, sentence 0",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-walkthrough",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /wordmark when I say “This is Larderly, the grocery app I use to stop buying a third jar…” (0:00)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "hooks.wordmark",
+      "words": ["larder"],
+      "anchor": {
+        "sentence": 0,
+        "text": "This is Larderly, the grocery app I use to stop buying a third jar of cumin.",
+        "start": 0.42,
+        "end": 6.848
+      }
+    }
+  }
+}

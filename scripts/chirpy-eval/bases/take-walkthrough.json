@@ -1,0 +1,669 @@
+{
+  "context": {
+    "name": "Larderly app walkthrough (stand-in)",
+    "aspectRatio": "source",
+    "duration": 70.376,
+    "playhead": 0,
+    "revision": 1,
+    "canUndo": false,
+    "canRedo": false,
+    "activeOperation": false,
+    "speechAvailable": true,
+    "captionsVisible": true,
+    "captionStyle": {
+      "x": 0.5,
+      "y": 0.75,
+      "width": 0.8333,
+      "rotation": 0,
+      "appearance": {
+        "font": "modern",
+        "fontScale": 0.026,
+        "color": "#FFFFFF",
+        "textCase": "asSpoken",
+        "strokeEnabled": false,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.09,
+        "shadowEnabled": true,
+        "shadowColor": "#000000D9",
+        "shadowRadius": 0.3,
+        "backgroundEnabled": false,
+        "backgroundColor": "#000000DB",
+        "cornerRadius": 0.3
+      }
+    },
+    "backdrop": "#0A0A0A",
+    "visualFilter": {
+      "id": "original",
+      "strength": 1
+    },
+    "videoTrackVolume": 1,
+    "videoTrackMuted": false,
+    "videoTrackHidden": false,
+    "media": [
+      {
+        "id": "A5A5270E-BA9C-5743-A0C3-79E000210B4C",
+        "name": "larderly-take.mp4",
+        "kind": "video",
+        "width": 1080,
+        "height": 1920,
+        "duration": 70.376,
+        "onMainTrack": true,
+        "usedAsOverlay": false,
+        "libraryBackground": null
+      }
+    ],
+    "clips": [
+      {
+        "id": "B61270F0-30C0-5A95-A5B5-E3DD0305F594",
+        "mediaID": "A5A5270E-BA9C-5743-A0C3-79E000210B4C",
+        "sourceStart": 0,
+        "sourceEnd": 70.376
+      }
+    ],
+    "transcript": [
+      {
+        "mediaID": "A5A5270E-BA9C-5743-A0C3-79E000210B4C",
+        "text": "0:This 1:is 2:Larderly, 3:the 4:grocery 5:app 6:I 7:use 8:to 9:stop 10:buying 11:a 12:third 13:jar 14:of 15:cumin. 16:Let 17:me 18:show 19:you 20:how 21:it 22:works. 23:On 24:the 25:home 26:screen 27:you 28:see 29:your 30:pantry, 31:sorted 32:by 33:shelf. 34:Tap 35:the 36:plus 37:in 38:the 39:corner 40:and 41:point 42:your 43:camera 44:at 45:a 46:barcode, 47:and 48:it 49:fills 50:in 51:the 52:name 53:and 54:the 55:size 56:for 57:you. 58:Down 59:here 60:is 61:the 62:expiry 63:tab. 64:Anything 65:going 66:off 67:in 68:the 69:next 70:three 71:days 72:turns 73:orange, 74:so 75:you 76:cook 77:that 78:first. 79:Now 80:the 81:part 82:I 83:actually 84:love. 85:Tap 86:Make 87:a 88:list, 89:and 90:it 91:builds 92:your 93:shopping 94:list 95:from 96:what's 97:running 98:low, 99:grouped 100:by 101:aisle. 102:You 103:can 104:share 105:that 106:list 107:with 108:whoever 109:you 110:live 111:with, 112:and 113:when 114:they 115:tick 116:something 117:off, 118:it 119:updates 120:on 121:your 122:phone 123:right 124:away. 125:It's 126:free 127:for 128:one 129:pantry, 130:and 131:$3 132:a 133:month 134:if 135:you 136:want 137:to 138:share 139:it. 140:That's 141:the 142:whole 143:app. 144:Scan, 145:check 146:the 147:orange 148:stuff, 149:shop 150:the 151:list. (pause 68.876-70.376)"
+      }
+    ],
+    "timelineItems": [
+      {
+        "id": "B61270F0-30C0-5A95-A5B5-E3DD0305F594",
+        "kind": "clip",
+        "media": "larderly-take.mp4",
+        "start": 0,
+        "end": 70.376,
+        "locked": false,
+        "libraryBackground": null
+      },
+      {
+        "id": "A2747699-E48F-53B1-AB41-E5476EEEB4DD",
+        "kind": "caption",
+        "start": 0.42,
+        "end": 1.688,
+        "text": "This is Larderly,"
+      },
+      {
+        "id": "5F04A751-97CB-58EE-AF4E-796F315F5163",
+        "kind": "caption",
+        "start": 1.968,
+        "end": 3.184,
+        "text": "the grocery app"
+      },
+      {
+        "id": "213AAC31-86F6-5661-AC3D-8D9251F135A3",
+        "kind": "caption",
+        "start": 3.244,
+        "end": 4.096,
+        "text": "I use to"
+      },
+      {
+        "id": "947FFC22-C9E6-5CDE-AEF5-0DC7DDBA7A5D",
+        "kind": "caption",
+        "start": 4.156,
+        "end": 5.268,
+        "text": "stop buying a"
+      },
+      {
+        "id": "E8F70AA0-630F-5E5C-AFF5-051960B80EB4",
+        "kind": "caption",
+        "start": 5.328,
+        "end": 6.388,
+        "text": "third jar of"
+      },
+      {
+        "id": "E4E61AA1-F3B0-5C41-A055-B89A363FF139",
+        "kind": "caption",
+        "start": 6.448,
+        "end": 6.848,
+        "text": "cumin."
+      },
+      {
+        "id": "82C7C777-CEC4-5190-A926-900FC549CF36",
+        "kind": "caption",
+        "start": 7.388,
+        "end": 8.396,
+        "text": "Let me show"
+      },
+      {
+        "id": "C03F6E5D-7077-5B58-A1AE-F9A30C145F7E",
+        "kind": "caption",
+        "start": 8.456,
+        "end": 9.412,
+        "text": "you how it"
+      },
+      {
+        "id": "75CBC58C-F597-5CC9-A33A-A400B3E9D870",
+        "kind": "caption",
+        "start": 9.472,
+        "end": 9.872,
+        "text": "works."
+      },
+      {
+        "id": "739EDAAD-DBCB-544D-AC49-330EBEC6372A",
+        "kind": "caption",
+        "start": 10.412,
+        "end": 11.42,
+        "text": "On the home"
+      },
+      {
+        "id": "49328431-F986-50CF-A00E-4C289F0D1F11",
+        "kind": "caption",
+        "start": 11.48,
+        "end": 12.644,
+        "text": "screen you see"
+      },
+      {
+        "id": "F3A3DCD2-A443-5525-ADAC-153F637EB499",
+        "kind": "caption",
+        "start": 12.704,
+        "end": 14.296,
+        "text": "your pantry, sorted"
+      },
+      {
+        "id": "A98E62D8-A39D-53B2-AC36-63400497BA27",
+        "kind": "caption",
+        "start": 14.356,
+        "end": 15.06,
+        "text": "by shelf."
+      },
+      {
+        "id": "1967042A-719B-5925-A1C2-960FF427EC01",
+        "kind": "caption",
+        "start": 15.6,
+        "end": 16.66,
+        "text": "Tap the plus"
+      },
+      {
+        "id": "5B822402-57D7-596D-AC5E-428EF412BA0E",
+        "kind": "caption",
+        "start": 16.72,
+        "end": 17.832,
+        "text": "in the corner"
+      },
+      {
+        "id": "AD555FE0-0DC9-5E57-A576-16665ED0A96E",
+        "kind": "caption",
+        "start": 17.892,
+        "end": 19.056,
+        "text": "and point your"
+      },
+      {
+        "id": "0DFA9203-EDF8-5E5D-A58C-605C645B11E3",
+        "kind": "caption",
+        "start": 19.116,
+        "end": 20.124,
+        "text": "camera at a"
+      },
+      {
+        "id": "0A460625-766F-5664-A3DB-51A356B92A76",
+        "kind": "caption",
+        "start": 20.184,
+        "end": 21.568,
+        "text": "barcode, and it"
+      },
+      {
+        "id": "25729586-2BEB-5840-A6D4-377AC5494DA3",
+        "kind": "caption",
+        "start": 21.628,
+        "end": 22.688,
+        "text": "fills in the"
+      },
+      {
+        "id": "D9F21FAE-D8C9-56A9-A6F4-F178FBAEDF7B",
+        "kind": "caption",
+        "start": 22.748,
+        "end": 23.808,
+        "text": "name and the"
+      },
+      {
+        "id": "F97F7C68-6ABE-59FB-A28F-019BD38A4193",
+        "kind": "caption",
+        "start": 23.868,
+        "end": 24.928,
+        "text": "size for you."
+      },
+      {
+        "id": "AC8EFE13-5A29-5D1A-A97E-3DF1B8451029",
+        "kind": "caption",
+        "start": 25.468,
+        "end": 26.528,
+        "text": "Down here is"
+      },
+      {
+        "id": "4C3B34AB-4C2A-5A08-A17B-DC0066CA2D80",
+        "kind": "caption",
+        "start": 26.588,
+        "end": 27.752,
+        "text": "the expiry tab."
+      },
+      {
+        "id": "1E75EB56-494F-5E67-A14E-1A9001C819F3",
+        "kind": "caption",
+        "start": 28.292,
+        "end": 29.664,
+        "text": "Anything going off"
+      },
+      {
+        "id": "C1C5C227-E334-5E05-A1FD-ABB48DE309DA",
+        "kind": "caption",
+        "start": 29.724,
+        "end": 30.732,
+        "text": "in the next"
+      },
+      {
+        "id": "086085F9-2A67-5F0F-A1CC-2819F304D052",
+        "kind": "caption",
+        "start": 30.792,
+        "end": 32.06,
+        "text": "three days turns"
+      },
+      {
+        "id": "C2948525-910F-57A9-AC54-05B64BF10118",
+        "kind": "caption",
+        "start": 32.12,
+        "end": 33.452,
+        "text": "orange, so you"
+      },
+      {
+        "id": "E91FCD24-9C16-50E4-AD76-937D261C1D50",
+        "kind": "caption",
+        "start": 33.512,
+        "end": 34.728,
+        "text": "cook that first."
+      },
+      {
+        "id": "CE5D0561-426D-546E-A194-191700EB8E3B",
+        "kind": "caption",
+        "start": 35.268,
+        "end": 36.328,
+        "text": "Now the part"
+      },
+      {
+        "id": "D3535407-2510-5F08-ACED-80777C6D8C6C",
+        "kind": "caption",
+        "start": 36.388,
+        "end": 37.604,
+        "text": "I actually love."
+      },
+      {
+        "id": "8B74504E-FD7F-5A4D-AFED-1C744B5479E0",
+        "kind": "caption",
+        "start": 38.144,
+        "end": 39.1,
+        "text": "Tap Make a"
+      },
+      {
+        "id": "BE19F5BB-65AE-57D2-AF51-833588C5F092",
+        "kind": "caption",
+        "start": 39.16,
+        "end": 40.388,
+        "text": "list, and it"
+      },
+      {
+        "id": "F61CB9E8-52E3-5FB4-A1C2-956BED551F47",
+        "kind": "caption",
+        "start": 40.448,
+        "end": 41.924,
+        "text": "builds your shopping"
+      },
+      {
+        "id": "AD63AABB-CB4D-5B14-A039-E6FD92A7A592",
+        "kind": "caption",
+        "start": 41.984,
+        "end": 43.2,
+        "text": "list from what's"
+      },
+      {
+        "id": "2D0FD7D1-0BD6-5379-AD57-5437A8EB6065",
+        "kind": "caption",
+        "start": 43.26,
+        "end": 44.904,
+        "text": "running low, grouped"
+      },
+      {
+        "id": "8F0A67D5-5BF2-52CC-AC6B-B921C0687C1A",
+        "kind": "caption",
+        "start": 44.964,
+        "end": 45.668,
+        "text": "by aisle."
+      },
+      {
+        "id": "B1BAC936-CD1B-5F5F-A268-50EA88BE0036",
+        "kind": "caption",
+        "start": 46.208,
+        "end": 47.32,
+        "text": "You can share"
+      },
+      {
+        "id": "36867AA9-692C-5A23-AF5F-7CC300F70971",
+        "kind": "caption",
+        "start": 47.38,
+        "end": 48.544,
+        "text": "that list with"
+      },
+      {
+        "id": "1150770D-02EC-5E9E-AA90-AE116EECAD7A",
+        "kind": "caption",
+        "start": 48.604,
+        "end": 49.872,
+        "text": "whoever you live"
+      },
+      {
+        "id": "3ADF0116-BD9D-51FD-AE11-B37378680881",
+        "kind": "caption",
+        "start": 49.932,
+        "end": 51.264,
+        "text": "with, and when"
+      },
+      {
+        "id": "754E711C-378C-5E7F-ACEF-AFCD4F827E12",
+        "kind": "caption",
+        "start": 51.324,
+        "end": 52.748,
+        "text": "they tick something"
+      },
+      {
+        "id": "72098566-038F-5C04-A16B-F79DE4ED6D12",
+        "kind": "caption",
+        "start": 52.808,
+        "end": 54.192,
+        "text": "off, it updates"
+      },
+      {
+        "id": "97930FDA-A126-5228-A8E5-C82BD0C65D38",
+        "kind": "caption",
+        "start": 54.252,
+        "end": 55.364,
+        "text": "on your phone"
+      },
+      {
+        "id": "3D55D012-DB36-54EA-A691-F45ADAF7B469",
+        "kind": "caption",
+        "start": 55.424,
+        "end": 56.232,
+        "text": "right away."
+      },
+      {
+        "id": "FE7A4BBA-D321-59D7-ABAA-746603DDABAC",
+        "kind": "caption",
+        "start": 56.772,
+        "end": 57.832,
+        "text": "It's free for"
+      },
+      {
+        "id": "1CEA7491-25BB-524C-A4F1-68A59D302A49",
+        "kind": "caption",
+        "start": 57.892,
+        "end": 59.276,
+        "text": "one pantry, and"
+      },
+      {
+        "id": "72B78782-34D5-5990-A0AA-AAD1E1851EAE",
+        "kind": "caption",
+        "start": 59.336,
+        "end": 60.24,
+        "text": "$3 a month"
+      },
+      {
+        "id": "0233397D-88B8-5A92-AC16-DEF09E9C4569",
+        "kind": "caption",
+        "start": 60.3,
+        "end": 61.308,
+        "text": "if you want"
+      },
+      {
+        "id": "5F838B4E-63D4-5615-A95A-CB4FCB1C69C7",
+        "kind": "caption",
+        "start": 61.368,
+        "end": 62.376,
+        "text": "to share it."
+      },
+      {
+        "id": "8743B9F1-26D5-539F-A556-EECE8173A32B",
+        "kind": "caption",
+        "start": 62.916,
+        "end": 64.132,
+        "text": "That's the whole"
+      },
+      {
+        "id": "6A92E651-3C61-57AE-A4C1-6C674C3B63B2",
+        "kind": "caption",
+        "start": 64.192,
+        "end": 64.488,
+        "text": "app."
+      },
+      {
+        "id": "D8177481-6B19-5AD3-AB98-4114E7AF8809",
+        "kind": "caption",
+        "start": 65.028,
+        "end": 66.412,
+        "text": "Scan, check the"
+      },
+      {
+        "id": "484145D0-EE40-56CE-A802-AA7E186ECCBA",
+        "kind": "caption",
+        "start": 66.472,
+        "end": 68.012,
+        "text": "orange stuff, shop"
+      },
+      {
+        "id": "E3C9EA5E-B630-5477-A8C6-F8AC6D93EBAB",
+        "kind": "caption",
+        "start": 68.072,
+        "end": 68.776,
+        "text": "the list."
+      }
+    ],
+    "recipes": [],
+    "hostedBlocks": [],
+    "overlays": [],
+    "textLayers": [],
+    "masks": [],
+    "sounds": [],
+    "animationEvents": [],
+    "layoutSpans": [],
+    "focusedLayoutSpanID": null,
+    "selectedClipIDs": [],
+    "selectedOverlayIDs": [],
+    "selectedCaptionIDs": [],
+    "selectedOverlayID": null,
+    "selectedOverlayImage": null,
+    "recentResults": [],
+    "dictionary": [],
+    "projectLibrary": [],
+    "savedAudioLibrary": [],
+    "soundLibrary": [
+      {
+        "name": "Whoosh",
+        "id": "whoosh"
+      },
+      {
+        "name": "Fast swoosh",
+        "id": "fast-swoosh"
+      },
+      {
+        "id": "swoosh",
+        "name": "Swoosh"
+      },
+      {
+        "name": "Impact swoosh",
+        "id": "impact-swoosh"
+      },
+      {
+        "name": "Metal riser",
+        "id": "metal-riser"
+      },
+      {
+        "name": "Drum roll",
+        "id": "drum-roll"
+      },
+      {
+        "name": "Pop",
+        "id": "pop"
+      },
+      {
+        "id": "soft-bubble-pop",
+        "name": "Soft bubble pop"
+      },
+      {
+        "name": "Mouse click",
+        "id": "mouse-click"
+      },
+      {
+        "id": "ratchet",
+        "name": "Ratchet"
+      },
+      {
+        "name": "Shutter snap",
+        "id": "shutter-snap"
+      },
+      {
+        "id": "camera-shutter",
+        "name": "Camera shutter"
+      },
+      {
+        "name": "Mechanical tick run",
+        "id": "mechanical-tick-run"
+      },
+      {
+        "name": "Muted key tap",
+        "id": "muted-key-tap"
+      },
+      {
+        "id": "muted-keyboard-burst",
+        "name": "Muted keyboard burst"
+      },
+      {
+        "name": "Keyboard click",
+        "id": "keyboard-click"
+      },
+      {
+        "id": "keyboard-typing",
+        "name": "Keyboard typing"
+      },
+      {
+        "name": "Page flip",
+        "id": "page-flip"
+      },
+      {
+        "name": "Quick highlighter stroke",
+        "id": "quick-highlighter-stroke"
+      },
+      {
+        "name": "Highlighter",
+        "id": "highlighter"
+      },
+      {
+        "id": "close-heartbeat",
+        "name": "Close heartbeat"
+      },
+      {
+        "name": "Cha-ching",
+        "id": "cha-ching"
+      },
+      {
+        "name": "Magic reveal",
+        "id": "magic-reveal"
+      },
+      {
+        "name": "Meme outro",
+        "id": "meme-outro"
+      },
+      {
+        "name": "Crowd cheer",
+        "id": "crowd-cheer"
+      }
+    ]
+  },
+  "take": {
+    "id": "walkthrough",
+    "words": 152,
+    "sentences": [
+      {
+        "text": "This is Larderly, the grocery app I use to stop buying a third jar of cumin.",
+        "first": 0,
+        "last": 15,
+        "start": 0.42,
+        "end": 6.848
+      },
+      {
+        "text": "Let me show you how it works.",
+        "first": 16,
+        "last": 22,
+        "start": 7.388,
+        "end": 9.872
+      },
+      {
+        "text": "On the home screen you see your pantry, sorted by shelf.",
+        "first": 23,
+        "last": 33,
+        "start": 10.412,
+        "end": 15.06
+      },
+      {
+        "text": "Tap the plus in the corner and point your camera at a barcode, and it fills in the name and the size for you.",
+        "first": 34,
+        "last": 57,
+        "start": 15.6,
+        "end": 24.928
+      },
+      {
+        "text": "Down here is the expiry tab.",
+        "first": 58,
+        "last": 63,
+        "start": 25.468,
+        "end": 27.752
+      },
+      {
+        "text": "Anything going off in the next three days turns orange, so you cook that first.",
+        "first": 64,
+        "last": 78,
+        "start": 28.292,
+        "end": 34.728
+      },
+      {
+        "text": "Now the part I actually love.",
+        "first": 79,
+        "last": 84,
+        "start": 35.268,
+        "end": 37.604
+      },
+      {
+        "text": "Tap Make a list, and it builds your shopping list from what's running low, grouped by aisle.",
+        "first": 85,
+        "last": 101,
+        "start": 38.144,
+        "end": 45.668
+      },
+      {
+        "text": "You can share that list with whoever you live with, and when they tick something off, it updates on your phone right away.",
+        "first": 102,
+        "last": 124,
+        "start": 46.208,
+        "end": 56.232
+      },
+      {
+        "text": "It's free for one pantry, and $3 a month if you want to share it.",
+        "first": 125,
+        "last": 139,
+        "start": 56.772,
+        "end": 62.376
+      },
+      {
+        "text": "That's the whole app.",
+        "first": 140,
+        "last": 143,
+        "start": 62.916,
+        "end": 64.488
+      },
+      {
+        "text": "Scan, check the orange stuff, shop the list.",
+        "first": 144,
+        "last": 151,
+        "start": 65.028,
+        "end": 68.776
+      }
+    ]
+  }
+}

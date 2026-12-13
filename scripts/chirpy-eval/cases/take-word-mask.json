@@ -1,0 +1,29 @@
+{
+  "id": "take-word-mask",
+  "from": "stand-in take stats, sentence 9",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-stats",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /word-mask when I say “The number will surprise you” (0:43)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "hooks.word-mask",
+      "fields": {
+        "word": "number|surprise"
+      },
+      "anchor": {
+        "sentence": 9,
+        "text": "The number will surprise you.",
+        "start": 43.3,
+        "end": 45.488
+      }
+    }
+  }
+}

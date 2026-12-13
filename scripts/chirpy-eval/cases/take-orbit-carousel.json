@@ -1,0 +1,32 @@
+{
+  "id": "take-orbit-carousel",
+  "from": "stand-in take walkthrough, sentence 2",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-walkthrough",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /orbit-carousel when I say “On the home screen you see your pantry, sorted by shelf” (0:10)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "cards.orbit-carousel",
+      "lines": {
+        "field": "cards",
+        "min": 3,
+        "max": 8
+      },
+      "words": ["barcode|scan", "expir|orange", "list"],
+      "anchor": {
+        "sentence": 2,
+        "text": "On the home screen you see your pantry, sorted by shelf.",
+        "start": 10.412,
+        "end": 15.06
+      }
+    }
+  }
+}

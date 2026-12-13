@@ -1,0 +1,32 @@
+{
+  "id": "take-card-stack",
+  "from": "stand-in take comparison, sentence 4",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-comparison",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /card-stack when I say “My home setup was a rack, a bench, a barbell and adjustable dumbbells, about…” (0:15)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "cards.card-stack",
+      "lines": {
+        "field": "cards",
+        "min": 4,
+        "max": 4
+      },
+      "words": ["rack", "bench", "barbell", "dumbbell"],
+      "anchor": {
+        "sentence": 4,
+        "text": "My home setup was a rack, a bench, a barbell and adjustable dumbbells, about $1,200 once, bought used.",
+        "start": 15.524,
+        "end": 24
+      }
+    }
+  }
+}

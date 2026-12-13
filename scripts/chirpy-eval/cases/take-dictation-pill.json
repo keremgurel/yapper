@@ -1,0 +1,29 @@
+{
+  "id": "take-dictation-pill",
+  "from": "stand-in take how-to, sentence 0",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-how-to",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /dictation-pill on my opening line, “Here's how to repot a houseplant without killing it, in five steps”."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "hooks.dictation-pill",
+      "fields": {
+        "line": "repot|houseplant"
+      },
+      "anchor": {
+        "sentence": 0,
+        "text": "Here's how to repot a houseplant without killing it, in five steps.",
+        "start": 0.42,
+        "end": 5.736
+      }
+    }
+  }
+}

@@ -1,0 +1,655 @@
+{
+  "context": {
+    "name": "Gym or home gym (stand-in)",
+    "aspectRatio": "source",
+    "duration": 67.66,
+    "playhead": 0,
+    "revision": 1,
+    "canUndo": false,
+    "canRedo": false,
+    "activeOperation": false,
+    "speechAvailable": true,
+    "captionsVisible": true,
+    "captionStyle": {
+      "x": 0.5,
+      "y": 0.75,
+      "width": 0.8333,
+      "rotation": 0,
+      "appearance": {
+        "font": "modern",
+        "fontScale": 0.026,
+        "color": "#FFFFFF",
+        "textCase": "asSpoken",
+        "strokeEnabled": false,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.09,
+        "shadowEnabled": true,
+        "shadowColor": "#000000D9",
+        "shadowRadius": 0.3,
+        "backgroundEnabled": false,
+        "backgroundColor": "#000000DB",
+        "cornerRadius": 0.3
+      }
+    },
+    "backdrop": "#0A0A0A",
+    "visualFilter": {
+      "id": "original",
+      "strength": 1
+    },
+    "videoTrackVolume": 1,
+    "videoTrackMuted": false,
+    "videoTrackHidden": false,
+    "media": [
+      {
+        "id": "D6D7477C-23A5-5F34-A634-C150ED5D45FC",
+        "name": "gym-take.mp4",
+        "kind": "video",
+        "width": 1080,
+        "height": 1920,
+        "duration": 67.66,
+        "onMainTrack": true,
+        "usedAsOverlay": false,
+        "libraryBackground": null
+      }
+    ],
+    "clips": [
+      {
+        "id": "F941DEA8-EBA8-563A-ACE6-913BB4CB9F1B",
+        "mediaID": "D6D7477C-23A5-5F34-A634-C150ED5D45FC",
+        "sourceStart": 0,
+        "sourceEnd": 67.66
+      }
+    ],
+    "transcript": [
+      {
+        "mediaID": "D6D7477C-23A5-5F34-A634-C150ED5D45FC",
+        "text": "0:Gym 1:membership 2:or 3:a 4:home 5:gym? 6:I've 7:done 8:both, 9:so 10:here's 11:the 12:honest 13:math. 14:My 15:gym 16:was 17:$45 18:a 19:month. 20:Over 21:three 22:years 23:that's 24:$1,620, 25:plus 26:20 27:minutes 28:of 29:driving 30:each 31:way. 32:My 33:home 34:setup 35:was 36:a 37:rack, 38:a 39:bench, 40:a 41:barbell 42:and 43:adjustable 44:dumbbells, 45:about 46:$1,200 47:once, 48:bought 49:used. 50:The 51:gym 52:wins 53:on 54:variety. 55:Machines, 56:a 57:pool, 58:people 59:to 60:spot 61:you. 62:The 63:home 64:gym 65:wins 66:on 67:the 68:thing 69:that 70:actually 71:matters, 72:which 73:is 74:showing 75:up. 76:I 77:trained 78:twice 79:a 80:week 81:at 82:the 83:gym. 84:At 85:home 86:I 87:train 88:four 89:times 90:a 91:week, 92:because 93:the 94:barbell 95:is 96:ten 97:steps 98:from 99:my 100:bed. 101:I 102:also 103:tried 104:a 105:running 106:club 107:for 108:a 109:year. 110:It's 111:free, 112:but 113:it 114:only 115:covers 116:cardio. 117:If 118:you 119:need 120:other 121:people 122:to 123:get 124:you 125:moving, 126:keep 127:the 128:membership. 129:If 130:your 131:problem 132:is 133:getting 134:out 135:the 136:door, 137:buy 138:the 139:dumbbells. (pause 66.160-67.660)"
+      }
+    ],
+    "timelineItems": [
+      {
+        "id": "F941DEA8-EBA8-563A-ACE6-913BB4CB9F1B",
+        "kind": "clip",
+        "media": "gym-take.mp4",
+        "start": 0,
+        "end": 67.66,
+        "locked": false,
+        "libraryBackground": null
+      },
+      {
+        "id": "35CF4B05-C130-55DC-A07D-6D06251A7AF0",
+        "kind": "caption",
+        "start": 0.42,
+        "end": 1.74,
+        "text": "Gym membership or"
+      },
+      {
+        "id": "1064BA90-7C8B-58E9-A867-D51BC8E985EE",
+        "kind": "caption",
+        "start": 1.8,
+        "end": 2.756,
+        "text": "a home gym?"
+      },
+      {
+        "id": "2DA80E4B-6C6C-5492-A9D3-1D9F62829E8A",
+        "kind": "caption",
+        "start": 3.296,
+        "end": 4.408,
+        "text": "I've done both,"
+      },
+      {
+        "id": "8F7EA34B-F7A3-52BF-A5C1-9DAED274FE53",
+        "kind": "caption",
+        "start": 4.688,
+        "end": 5.748,
+        "text": "so here's the"
+      },
+      {
+        "id": "B6206244-B71D-5FED-A40A-2473D26C2136",
+        "kind": "caption",
+        "start": 5.808,
+        "end": 6.668,
+        "text": "honest math."
+      },
+      {
+        "id": "CC8210BF-C6D9-5F01-AAEF-ACA0BA1FCCB0",
+        "kind": "caption",
+        "start": 7.208,
+        "end": 8.164,
+        "text": "My gym was"
+      },
+      {
+        "id": "54017B02-0832-52C6-A96E-C535BBC78EB2",
+        "kind": "caption",
+        "start": 8.224,
+        "end": 9.18,
+        "text": "$45 a month."
+      },
+      {
+        "id": "1CACE06D-AED9-5E22-A91E-FDE200C5622C",
+        "kind": "caption",
+        "start": 9.72,
+        "end": 10.988,
+        "text": "Over three years"
+      },
+      {
+        "id": "9B300CB7-A275-53DC-AE27-02FB766D9A47",
+        "kind": "caption",
+        "start": 11.048,
+        "end": 12.484,
+        "text": "that's $1,620, plus"
+      },
+      {
+        "id": "981218BF-01F5-5347-A2FB-471E9334C3F8",
+        "kind": "caption",
+        "start": 12.544,
+        "end": 13.656,
+        "text": "20 minutes of"
+      },
+      {
+        "id": "3ECCF4DE-0CC8-51E7-A7E1-015BF87FEA74",
+        "kind": "caption",
+        "start": 13.716,
+        "end": 14.984,
+        "text": "driving each way."
+      },
+      {
+        "id": "C0E58A7E-1CE6-50DB-ADB2-B0ACC08A86F3",
+        "kind": "caption",
+        "start": 15.524,
+        "end": 16.636,
+        "text": "My home setup"
+      },
+      {
+        "id": "98CD6148-7ABC-552C-AC93-E5896886D89B",
+        "kind": "caption",
+        "start": 16.696,
+        "end": 17.652,
+        "text": "was a rack,"
+      },
+      {
+        "id": "0C59D716-C00F-5EB7-A23A-9D4DF317E7E5",
+        "kind": "caption",
+        "start": 17.932,
+        "end": 19.056,
+        "text": "a bench, a"
+      },
+      {
+        "id": "E36BEEBA-49FA-52C4-AAFA-EEC655C47BB0",
+        "kind": "caption",
+        "start": 19.116,
+        "end": 20.696,
+        "text": "barbell and adjustable"
+      },
+      {
+        "id": "7443BC5E-617B-5262-AE7C-9F4CD99F35FC",
+        "kind": "caption",
+        "start": 20.756,
+        "end": 22.452,
+        "text": "dumbbells, about $1,200"
+      },
+      {
+        "id": "7A6C385A-D297-54B0-A7D5-576E866CEF5E",
+        "kind": "caption",
+        "start": 22.512,
+        "end": 24,
+        "text": "once, bought used."
+      },
+      {
+        "id": "783CDB05-C194-50D2-A28F-C8A214790CF4",
+        "kind": "caption",
+        "start": 24.54,
+        "end": 25.6,
+        "text": "The gym wins"
+      },
+      {
+        "id": "92C077C7-0360-5169-A28C-A7366BE6C217",
+        "kind": "caption",
+        "start": 25.66,
+        "end": 26.468,
+        "text": "on variety."
+      },
+      {
+        "id": "9278F3E1-E414-518D-A1A0-FD5EB73CBB0D",
+        "kind": "caption",
+        "start": 27.008,
+        "end": 28.444,
+        "text": "Machines, a pool,"
+      },
+      {
+        "id": "0B7717B3-3396-5EE8-A23B-5BD8B7444E1A",
+        "kind": "caption",
+        "start": 28.724,
+        "end": 29.888,
+        "text": "people to spot"
+      },
+      {
+        "id": "803DD364-C5D0-5B18-A18F-D3AD3A7E9B98",
+        "kind": "caption",
+        "start": 29.948,
+        "end": 30.244,
+        "text": "you."
+      },
+      {
+        "id": "7B66146E-4D57-5AA1-ADB2-4DEF40779968",
+        "kind": "caption",
+        "start": 30.784,
+        "end": 31.844,
+        "text": "The home gym"
+      },
+      {
+        "id": "4EA87075-00A7-5321-AA0E-B7AE29C0FE58",
+        "kind": "caption",
+        "start": 31.904,
+        "end": 32.912,
+        "text": "wins on the"
+      },
+      {
+        "id": "C83EA8B9-15CF-5317-A64B-63DDA7DC1CF8",
+        "kind": "caption",
+        "start": 32.972,
+        "end": 34.396,
+        "text": "thing that actually"
+      },
+      {
+        "id": "96F4939D-8BCF-50B2-ADAC-A229C0FF9F94",
+        "kind": "caption",
+        "start": 34.456,
+        "end": 35.944,
+        "text": "matters, which is"
+      },
+      {
+        "id": "29A75607-21F4-53DA-AAF0-899EA1FEC1D7",
+        "kind": "caption",
+        "start": 36.004,
+        "end": 36.812,
+        "text": "showing up."
+      },
+      {
+        "id": "52D1106E-73CA-5A96-A4C9-1C63688CD53F",
+        "kind": "caption",
+        "start": 37.352,
+        "end": 38.568,
+        "text": "I trained twice"
+      },
+      {
+        "id": "36BF5AED-9BAD-5E41-ABD2-5C32BB72CEE3",
+        "kind": "caption",
+        "start": 38.628,
+        "end": 39.532,
+        "text": "a week at"
+      },
+      {
+        "id": "309CDC0D-FBD0-50B3-AE92-383DBC4EEE1B",
+        "kind": "caption",
+        "start": 39.592,
+        "end": 40.244,
+        "text": "the gym."
+      },
+      {
+        "id": "D09455AC-1B6D-51EC-A096-4D5B9248EE55",
+        "kind": "caption",
+        "start": 40.784,
+        "end": 41.688,
+        "text": "At home I"
+      },
+      {
+        "id": "C83AF220-6590-52FB-AD41-F77F0ADCE4D4",
+        "kind": "caption",
+        "start": 41.748,
+        "end": 43.016,
+        "text": "train four times"
+      },
+      {
+        "id": "90254FB5-8743-5FE5-A5EA-D81C7732D485",
+        "kind": "caption",
+        "start": 43.076,
+        "end": 44.46,
+        "text": "a week, because"
+      },
+      {
+        "id": "C449B65D-94B2-5099-A258-5152F9FAA0DF",
+        "kind": "caption",
+        "start": 44.52,
+        "end": 45.684,
+        "text": "the barbell is"
+      },
+      {
+        "id": "062C92AC-0B93-512B-ADC5-3E0E18DB0933",
+        "kind": "caption",
+        "start": 45.744,
+        "end": 46.908,
+        "text": "ten steps from"
+      },
+      {
+        "id": "151BC89F-3C6E-544A-AB4B-8A6406351C50",
+        "kind": "caption",
+        "start": 46.968,
+        "end": 47.568,
+        "text": "my bed."
+      },
+      {
+        "id": "3F10D663-A3A8-5153-AF33-B517C0292A3C",
+        "kind": "caption",
+        "start": 48.108,
+        "end": 49.168,
+        "text": "I also tried"
+      },
+      {
+        "id": "D6A28220-F508-5A60-AD96-CB74E82B644F",
+        "kind": "caption",
+        "start": 49.228,
+        "end": 50.392,
+        "text": "a running club"
+      },
+      {
+        "id": "BC681A6E-5C16-5A64-A253-B5E8E5E2A64B",
+        "kind": "caption",
+        "start": 50.452,
+        "end": 51.408,
+        "text": "for a year."
+      },
+      {
+        "id": "6C5734CC-C20A-58DF-A413-28591FC2366E",
+        "kind": "caption",
+        "start": 51.948,
+        "end": 53.228,
+        "text": "It's free, but"
+      },
+      {
+        "id": "56340652-D780-50C2-AA01-A1681E707FE5",
+        "kind": "caption",
+        "start": 53.288,
+        "end": 54.452,
+        "text": "it only covers"
+      },
+      {
+        "id": "A64B6EA7-3A3C-5BD8-A632-B7EC6A9538FA",
+        "kind": "caption",
+        "start": 54.512,
+        "end": 54.964,
+        "text": "cardio."
+      },
+      {
+        "id": "78CE4B04-5F46-54C2-AEE1-FDFF594BA045",
+        "kind": "caption",
+        "start": 55.504,
+        "end": 56.512,
+        "text": "If you need"
+      },
+      {
+        "id": "F3CDF22B-D2A4-5459-ABC6-E88B539EF3DF",
+        "kind": "caption",
+        "start": 56.572,
+        "end": 57.788,
+        "text": "other people to"
+      },
+      {
+        "id": "6867880A-9472-5D0B-A002-68D5CC1425F3",
+        "kind": "caption",
+        "start": 57.848,
+        "end": 59.012,
+        "text": "get you moving,"
+      },
+      {
+        "id": "7BD86287-45AD-5FC2-ABCE-735E406EA12A",
+        "kind": "caption",
+        "start": 59.292,
+        "end": 60.716,
+        "text": "keep the membership."
+      },
+      {
+        "id": "776AA865-9363-5BB6-AEFA-1B08226E75DB",
+        "kind": "caption",
+        "start": 61.256,
+        "end": 62.472,
+        "text": "If your problem"
+      },
+      {
+        "id": "7AD722A8-3F2E-5783-A669-1BBEF0D2C53B",
+        "kind": "caption",
+        "start": 62.532,
+        "end": 63.696,
+        "text": "is getting out"
+      },
+      {
+        "id": "BD2E3209-EBF8-54E7-A683-BD733919E298",
+        "kind": "caption",
+        "start": 63.756,
+        "end": 65.036,
+        "text": "the door, buy"
+      },
+      {
+        "id": "E29D0AA6-BA22-5FF8-A5B3-61AF007C26A6",
+        "kind": "caption",
+        "start": 65.096,
+        "end": 66.06,
+        "text": "the dumbbells."
+      }
+    ],
+    "recipes": [],
+    "hostedBlocks": [],
+    "overlays": [],
+    "textLayers": [],
+    "masks": [],
+    "sounds": [],
+    "animationEvents": [],
+    "layoutSpans": [],
+    "focusedLayoutSpanID": null,
+    "selectedClipIDs": [],
+    "selectedOverlayIDs": [],
+    "selectedCaptionIDs": [],
+    "selectedOverlayID": null,
+    "selectedOverlayImage": null,
+    "recentResults": [],
+    "dictionary": [],
+    "projectLibrary": [],
+    "savedAudioLibrary": [],
+    "soundLibrary": [
+      {
+        "name": "Whoosh",
+        "id": "whoosh"
+      },
+      {
+        "name": "Fast swoosh",
+        "id": "fast-swoosh"
+      },
+      {
+        "id": "swoosh",
+        "name": "Swoosh"
+      },
+      {
+        "name": "Impact swoosh",
+        "id": "impact-swoosh"
+      },
+      {
+        "name": "Metal riser",
+        "id": "metal-riser"
+      },
+      {
+        "name": "Drum roll",
+        "id": "drum-roll"
+      },
+      {
+        "name": "Pop",
+        "id": "pop"
+      },
+      {
+        "id": "soft-bubble-pop",
+        "name": "Soft bubble pop"
+      },
+      {
+        "name": "Mouse click",
+        "id": "mouse-click"
+      },
+      {
+        "id": "ratchet",
+        "name": "Ratchet"
+      },
+      {
+        "name": "Shutter snap",
+        "id": "shutter-snap"
+      },
+      {
+        "id": "camera-shutter",
+        "name": "Camera shutter"
+      },
+      {
+        "name": "Mechanical tick run",
+        "id": "mechanical-tick-run"
+      },
+      {
+        "name": "Muted key tap",
+        "id": "muted-key-tap"
+      },
+      {
+        "id": "muted-keyboard-burst",
+        "name": "Muted keyboard burst"
+      },
+      {
+        "name": "Keyboard click",
+        "id": "keyboard-click"
+      },
+      {
+        "id": "keyboard-typing",
+        "name": "Keyboard typing"
+      },
+      {
+        "name": "Page flip",
+        "id": "page-flip"
+      },
+      {
+        "name": "Quick highlighter stroke",
+        "id": "quick-highlighter-stroke"
+      },
+      {
+        "name": "Highlighter",
+        "id": "highlighter"
+      },
+      {
+        "id": "close-heartbeat",
+        "name": "Close heartbeat"
+      },
+      {
+        "name": "Cha-ching",
+        "id": "cha-ching"
+      },
+      {
+        "name": "Magic reveal",
+        "id": "magic-reveal"
+      },
+      {
+        "name": "Meme outro",
+        "id": "meme-outro"
+      },
+      {
+        "name": "Crowd cheer",
+        "id": "crowd-cheer"
+      }
+    ]
+  },
+  "take": {
+    "id": "comparison",
+    "words": 140,
+    "sentences": [
+      {
+        "text": "Gym membership or a home gym?",
+        "first": 0,
+        "last": 5,
+        "start": 0.42,
+        "end": 2.756
+      },
+      {
+        "text": "I've done both, so here's the honest math.",
+        "first": 6,
+        "last": 13,
+        "start": 3.296,
+        "end": 6.668
+      },
+      {
+        "text": "My gym was $45 a month.",
+        "first": 14,
+        "last": 19,
+        "start": 7.208,
+        "end": 9.18
+      },
+      {
+        "text": "Over three years that's $1,620, plus 20 minutes of driving each way.",
+        "first": 20,
+        "last": 31,
+        "start": 9.72,
+        "end": 14.984
+      },
+      {
+        "text": "My home setup was a rack, a bench, a barbell and adjustable dumbbells, about $1,200 once, bought used.",
+        "first": 32,
+        "last": 49,
+        "start": 15.524,
+        "end": 24
+      },
+      {
+        "text": "The gym wins on variety.",
+        "first": 50,
+        "last": 54,
+        "start": 24.54,
+        "end": 26.468
+      },
+      {
+        "text": "Machines, a pool, people to spot you.",
+        "first": 55,
+        "last": 61,
+        "start": 27.008,
+        "end": 30.244
+      },
+      {
+        "text": "The home gym wins on the thing that actually matters, which is showing up.",
+        "first": 62,
+        "last": 75,
+        "start": 30.784,
+        "end": 36.812
+      },
+      {
+        "text": "I trained twice a week at the gym.",
+        "first": 76,
+        "last": 83,
+        "start": 37.352,
+        "end": 40.244
+      },
+      {
+        "text": "At home I train four times a week, because the barbell is ten steps from my bed.",
+        "first": 84,
+        "last": 100,
+        "start": 40.784,
+        "end": 47.568
+      },
+      {
+        "text": "I also tried a running club for a year.",
+        "first": 101,
+        "last": 109,
+        "start": 48.108,
+        "end": 51.408
+      },
+      {
+        "text": "It's free, but it only covers cardio.",
+        "first": 110,
+        "last": 116,
+        "start": 51.948,
+        "end": 54.964
+      },
+      {
+        "text": "If you need other people to get you moving, keep the membership.",
+        "first": 117,
+        "last": 128,
+        "start": 55.504,
+        "end": 60.716
+      },
+      {
+        "text": "If your problem is getting out the door, buy the dumbbells.",
+        "first": 129,
+        "last": 139,
+        "start": 61.256,
+        "end": 66.06
+      }
+    ]
+  }
+}
