@@ -21,6 +21,7 @@ export type ProviderSpendEndpoint =
   | "generate-script"
   | "generate-canvas"
   | "chirpy-plan"
+  | "chirpy-draft"
   | "brain-spin"
   | "brain-ingest"
   | "brain-voice-sample"
@@ -67,6 +68,9 @@ const ENDPOINT_POLICIES: Record<
   // while shaping a piece, so it gets more room than a full script.
   "generate-canvas": { capacity: 6, refillPerSecond: 40 / HOUR },
   "chirpy-plan": { capacity: 6, refillPerSecond: 60 / HOUR },
+  // A suggested line per overlay picked. Creators click through a gallery
+  // picking and unpicking, so it gets room; each call is a fraction of a cent.
+  "chirpy-draft": { capacity: 20, refillPerSecond: 120 / HOUR },
   "brain-spin": { capacity: 3, refillPerSecond: 12 / HOUR },
   "brain-ingest": { capacity: 4, refillPerSecond: 20 / HOUR },
   // Routing is infrastructure, not a feature: it rides along with a generation
@@ -270,5 +274,37 @@ export async function guardRouterSpend(userId: string): Promise<boolean> {
       actor: "user",
     });
     return false;
+  }
+}
+
+/**
+ * The limiter for the line Chirpy suggests when an overlay is picked. Like
+ * routing, the creator did not ask for a model call: they clicked a tile, and
+ * the app already showed a line of its own. So it uses only its own scope,
+ * never the shared `user:provider-spend` budget their real requests draw on.
+ * A denial is a 429 the Mac takes as "keep the line you have".
+ */
+export async function guardDraftSpend(
+  userId: string,
+): Promise<Response | null> {
+  const scope = "user:provider-spend:chirpy-draft";
+  try {
+    const decision = await consumeRateLimit(rateLimitUserSubject(userId), {
+      scope,
+      ...ENDPOINT_POLICIES["chirpy-draft"],
+    });
+    recordRateLimitTelemetry({
+      outcome: decision.allowed ? "allowed" : "denied",
+      scope,
+      actor: "user",
+    });
+    return decision.allowed ? null : rateLimitErrorResponse(decision);
+  } catch (error) {
+    recordRateLimitTelemetry({ outcome: "unavailable", scope, actor: "user" });
+    return rateLimitErrorResponse(
+      error instanceof RateLimitUnavailableError
+        ? error
+        : new RateLimitUnavailableError({ cause: error }),
+    );
   }
 }

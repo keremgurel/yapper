@@ -11,16 +11,26 @@ struct TranscriptSentence: Equatable, Sendable {
     let tokens: [String]
     /// Seconds from the start of the edited video.
     let start: Double
+    /// When each word starts in the edited video, when known.
+    let times: [Double]?
 
-    init(words: [String], start: Double) {
+    init(words: [String], start: Double, times: [Double]? = nil) {
         self.words = words
         self.start = start
+        self.times = times?.count == words.count ? times : nil
         tokens = words.map { word in
             word.lowercased().filter { $0.isLetter || $0.isNumber || $0 == "%" || $0 == "$" || $0 == "'" }
         }
     }
 
     var text: String { words.joined(separator: " ") }
+
+    /// When the word at `index` is said, or the sentence's start when its
+    /// words have no times.
+    func time(ofWord index: Int) -> Double {
+        guard let times, times.indices.contains(index) else { return start }
+        return times[index]
+    }
 
     /// A run-on longer than this is cut into pieces, so a quote stays short
     /// enough to read in a message box.
@@ -31,14 +41,18 @@ struct TranscriptSentence: Equatable, Sendable {
         let kept = project.timelineTranscript.filter(project.isWordKept)
         var sentences: [TranscriptSentence] = []
         var words: [String] = []
+        var times: [Double] = []
         var start: Double?
         func close() {
-            if let start, !words.isEmpty { sentences.append(TranscriptSentence(words: words, start: start)) }
+            if let start, !words.isEmpty { sentences.append(TranscriptSentence(words: words, start: start, times: times)) }
             words = []
+            times = []
             start = nil
         }
         for word in kept {
-            if start == nil { start = project.timelineTime(for: word) }
+            let time = project.timelineTime(for: word)
+            if start == nil { start = time }
+            times.append(time ?? start ?? 0)
             words.append(word.text)
             if SentenceSeamRepair.endsSentence(word.text) || words.count >= longest { close() }
         }

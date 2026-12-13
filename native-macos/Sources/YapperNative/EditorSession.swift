@@ -85,6 +85,11 @@ final class EditorSession: ObservableObject {
     /// What the message box holds, kept by the box as it changes. Not
     /// published: nothing redraws on a keystroke.
     var chirpyDraftText = ""
+    /// Asks for the lines picked overlays open Chirpy with; tests swap it.
+    var chirpyDrafter: ((ChirpyDraftRequest) async throws -> ChirpyDraftReply)?
+    /// The newest such request, so a new project can drop it and tests can
+    /// wait for it.
+    var chirpyDraftTask: Task<Void, Never>?
     /// Whether the style browser covers the editor. Held here so the Styles
     /// tab can open it and Escape can close it. See `StyleBrowser`.
     @Published var isStyleBrowserOpen = false
