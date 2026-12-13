@@ -92,6 +92,46 @@ Each overlay says what kind of moment it belongs on with a `cue` in its definiti
 
 It is plain matching, not a model call, so the message is there the moment the panel opens: about 8 ms to split a 1,100 word transcript and under 2 ms to write three lines. A model pass that rewrites the lines in place would be smarter about borderline picks; it is not built, because it would need a credit decision first.
 
+## Editing techniques
+
+Added December 13, 2026. Kerem wanted references Chirpy can copy for how a video is cut and paced, not only for how it looks. A look says what to draw; a technique says what to do to the take. Both are recipes, picked and named with `/` in the same places.
+
+A technique (`src/lib/style-library/techniques/format.ts`) has a name, a `/name`, when to use it, what the creator gets, a scope (the whole video, or a kind of moment from the same `cue` moments the overlays use), what to read in the transcript to find where it applies, steps, rules with the reason for each, and a list of things that must never happen. Each step is a sentence plus the action ids it is made of, and the catalog test fails if an id is not in `protocol/actions` as a reversible client edit, if a step names an action it does not list, or if a rule has no reason. `plans` is 2 when a step needs a clip that only exists after a split runs, because v1 has no ID for a clip created inside the same plan. `UPDATE_NATIVE_STYLES=1 npx vitest run src/lib/style-library/techniques` writes `StyleTemplates/techniques.json` for the Mac app.
+
+| Recipe                 | Name                        | What it does                                                                                 | Actions                                                   | Scope       | Plans |
+| ---------------------- | --------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------- | ----- |
+| /cut-filler            | Cut the ums                 | Takes out ums, doubled words and dropped starts, and keeps every word that means something.  | `transcript.setWordRangesKept`                            | whole video | 1     |
+| /best-take             | Keep the best take          | When a line was said more than once, keeps the one clean take and cuts the others.           | `transcript.setWordRangesKept`                            | whole video | 1     |
+| /tighten-pauses        | Tighten pauses              | Cuts dead air inside sentences and trims long gaps between them down to a breath.            | `transcript.setPauseKept`                                 | whole video | 1     |
+| /start-mid-thought     | Start mid-thought           | Cuts the hello and the run-up so the video opens on the first real line.                     | `transcript.setWordRangesKept`, `transcript.setPauseKept` | opening     | 1     |
+| /text-hook             | Text hook on the first line | A short line of text over the opening that adds to what is said instead of repeating it.     | `text.add`                                                | opening     | 1     |
+| /open-on-payoff        | Open on the payoff          | Moves the strongest line to the very start, then lets the video tell how it got there.       | `timeline.split`, `clips.reorder`                         | change      | 2     |
+| /punch-in              | Punch in on the point       | A quick cut closer on the words that carry the line, and back out at the next sentence.      | `video.animateFraming`                                    | claim       | 1     |
+| /beat-before-punchline | Beat before the punchline   | Holds half a second of silence before the line the setup builds to, then punches in on it.   | `transcript.setPauseKept`, `video.animateFraming`         | cut         | 1     |
+| /pattern-interrupt     | Reframe every few seconds   | Switches between a close and a wide frame at sentence starts through a long talking stretch. | `video.animateFraming`                                    | whole video | 1     |
+| /speed-setup           | Speed through the setup     | Plays the background part of a story a little faster so the video reaches the point sooner.  | `timeline.split`, `clips.setSpeed`                        | story       | 2     |
+| /chapter-beats         | Chapter beats               | A numbered label comes on as each point of a list starts.                                    | `text.add`                                                | list        | 1     |
+| /l-cut                 | Cutaway over the voice      | The creator's clip covers the picture while they keep talking.                               | `overlays.add`                                            | product     | 1     |
+| /sound-on-beats        | Sound on the beats          | A soft pop or whoosh under each thing that comes on screen.                                  | `audio.addAt`                                             | whole video | 1     |
+| /key-line-captions     | Colour the key line         | Turns the caption cards that hold the key numbers or words to one accent colour.             | `captions.setStyle`                                       | whole video | 1     |
+| /loop-ending           | Loop ending                 | Cuts the sign-off so the last line runs straight back into the first on replay.              | `transcript.setWordRangesKept`, `transcript.setPauseKept` | whole video | 1     |
+
+### What the actions cannot do yet
+
+The starting list had a speed ramp and a J-cut. Neither is honest with today's actions, so neither is in the catalog. `editor.clips.setSpeed` sets one rate for a whole clip, so there is no ramp into a reveal; `/speed-setup` splits out the setup and plays it at 1.2 instead. A J-cut needs the next shot's sound to start before its picture, and main-track audio cannot lead its own picture in one plan. Extracting the audio and shifting it would need the IDs the extraction creates, which v1 has no way to name inside the plan. `/l-cut` is the half that works: a cutaway over a voice that keeps going.
+
+Other gaps the techniques work around: no action inserts silence or holds a frame, so `/beat-before-punchline` only trims or restores a pause the take already has. Captions are styled per card, not per word, so `/key-line-captions` colours a whole card. Nothing copies a stretch of the take, so `/open-on-payoff` moves the payoff instead of repeating it at the start. Reordering or speeding up part of a clip takes two messages, because the split clips have no ID until the first plan runs.
+
+### Picking a technique
+
+Techniques are a fifth category, Techniques, in the Styles tab (`TechniqueRow`) and the recipe browser (`TechniqueRecipeDetail`). Every one plays a before and after loop on the stand-in presenter. Clicking a technique, or Use in my video in the browser, opens Chirpy with a drafted line the creator edits and sends: `Use /cut-filler on the whole video.` for a whole-video technique, and a quoted moment for the rest, written by the same `ChirpyDraftLine` the overlays use (`Use /text-hook on my opening line, “Meal prep Sundays are ruining your week” (0:00).`). Picks go through the overlays' pick tracking (`chirpyPicks`, `ChirpyDraftPick`), so a second click unpicks and techniques and overlays can be picked into one message. Unlike overlays, a technique's line is never rewritten by a model.
+
+Chirpy gets a named technique through `context.recipes` like any recipe: `RecipeContext` with no `action` and a `technique` field holding the scope, what to read, steps, rules and the never list. One paragraph of `CHIRPY_SYSTEM` tells it to carry out the steps with the actions they name, keep the rules, and split now and finish in the next message when `plans` is 2.
+
+### Loops
+
+`style-runner/scripts/render-technique-loops.ts` renders each technique's loop at 540 by 675 into `StyleLoops/techniques.<name>.mp4` and rewrites `loops.json`. The composition is `style-runner/src/technique-loop/`. A technique's `demo` is a line from a stand-in take with marks on the words the technique changes (`{cut}`, `[moved to the front]`, `<faster>`, `(cutaway)`, `*punch*`, `!accent!`, `^sound`, `|1.4>0.3|` for a pause before and after, `#Label#` for a chapter); `techniques/demo.ts` parses it. The loop plays the line as recorded, with cut words struck through in red and the take as a strip of word blocks along the bottom, then plays it as the technique leaves it, where the strip is as long as what is left.
+
 ## The gallery: recipes
 
 Decided December 3 to 7, 2026, after Kerem pointed at the video-shotcraft gallery. Every look Yapper can make is a recipe: a named look with placeholder content a creator can picture their own material in, browsed in a gallery where every card plays at once, hearted, copied or selected as `/names`, and used by naming it in Chirpy. Changing a recipe is a sentence to Chirpy ("make the cards gold", "my face in the bottom right", "start it when I say the price"), never a control.
