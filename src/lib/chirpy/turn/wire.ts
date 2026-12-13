@@ -97,6 +97,11 @@ export interface TurnUsage {
 const MAX_RESULTS = 8;
 const MAX_FRAMES = 6;
 const MAX_JPEG = 300_000;
+/** The project snapshot, as v1's whole request. Only look stills may make a
+ * step's body larger. */
+const MAX_CONTEXT_CHARS = 512 * 1024;
+const MAX_RECEIPTS_CHARS = 16 * 1024;
+const MAX_ERROR_CHARS = 2_000;
 
 /** Shape checks only; the loop checks results against its pending calls. */
 export function parseTurnRequest(raw: unknown): TurnRequest | null {
@@ -111,14 +116,18 @@ export function parseTurnRequest(raw: unknown): TurnRequest | null {
     !Number.isSafeInteger(raw.step) ||
     (raw.step as number) < 0 ||
     (raw.step as number) > 64 ||
-    !record(raw.context)
+    !record(raw.context) ||
+    JSON.stringify(raw.context).length > MAX_CONTEXT_CHARS
   )
     return null;
   if (
     !Array.isArray(raw.catalog) ||
     !raw.catalog.length ||
     raw.catalog.length > 160 ||
-    !raw.catalog.every((item) => record(item) && typeof item.id === "string")
+    !raw.catalog.every(
+      (item) =>
+        record(item) && typeof item.id === "string" && item.id.length <= 120,
+    )
   )
     return null;
   if (raw.step === 0 && !validMessages(raw.messages)) return null;
@@ -153,9 +162,13 @@ function validResults(value: unknown): boolean {
         typeof item.id === "string" &&
         typeof item.ok === "boolean" &&
         (item.receipts === undefined ||
-          (Array.isArray(item.receipts) && item.receipts.length <= 8)) &&
+          (Array.isArray(item.receipts) &&
+            item.receipts.length <= 8 &&
+            JSON.stringify(item.receipts).length <= MAX_RECEIPTS_CHARS)) &&
         (item.frames === undefined || validFrames(item.frames)) &&
-        (item.error === undefined || typeof item.error === "string"),
+        (item.error === undefined ||
+          (typeof item.error === "string" &&
+            item.error.length <= MAX_ERROR_CHARS)),
     )
   );
 }

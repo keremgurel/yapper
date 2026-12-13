@@ -42,3 +42,18 @@ export function imageCount(messages: ChatMessage[]): number {
     0,
   );
 }
+
+/** Rough prompt size in tokens, for the budget check before a call: about
+ * three characters a token, and a high-detail still at about 1,600. */
+export function estimatedTokens(messages: ChatMessage[]): number {
+  let chars = 0;
+  for (const message of messages) {
+    if (typeof message.content === "string") chars += message.content.length;
+    else if (Array.isArray(message.content))
+      for (const part of message.content)
+        if (part.type === "text") chars += part.text.length;
+    if (message.role === "assistant" && message.tool_calls)
+      chars += JSON.stringify(message.tool_calls).length;
+  }
+  return Math.ceil(chars / 3) + imageCount(messages) * 1_600;
+}

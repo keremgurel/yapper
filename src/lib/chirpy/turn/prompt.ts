@@ -49,10 +49,20 @@ export function openingMessage(
 ${conversation}
 
 <project_data>
-${JSON.stringify(context)}
+${projectData(context)}
 </project_data>
 
 <transcript_data>
 ${transcript}
 </transcript_data>`;
+}
+
+/** The opening's project view stops at this size; read_project and
+ * read_timeline return the rest on request. */
+const MAX_PROJECT_CHARS = 60_000;
+
+function projectData(context: Record<string, unknown>): string {
+  const text = JSON.stringify(context);
+  if (text.length <= MAX_PROJECT_CHARS) return text;
+  return `${text.slice(0, MAX_PROJECT_CHARS)}\n[cut at ${MAX_PROJECT_CHARS} characters; read_project returns any section in full]`;
 }

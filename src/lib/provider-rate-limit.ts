@@ -23,6 +23,7 @@ export type ProviderSpendEndpoint =
   | "chirpy-plan"
   | "chirpy-draft"
   | "chirpy-review"
+  | "chirpy-turn-step"
   | "brain-spin"
   | "brain-ingest"
   | "brain-voice-sample"
@@ -75,6 +76,11 @@ const ENDPOINT_POLICIES: Record<
   // At most two looks follow a plan that placed a block: the first, and one
   // after its fix.
   "chirpy-review": { capacity: 12, refillPerSecond: 120 / HOUR },
+  // Each step of a Chirpy v2 turn can call the model. The turn itself is
+  // charged and counted as one chirpy-plan; this scope only bounds how many
+  // steps (retries included) a creator can drive, so a step retried after a
+  // failure cannot spend without limit.
+  "chirpy-turn-step": { capacity: 40, refillPerSecond: 300 / HOUR },
   "brain-spin": { capacity: 3, refillPerSecond: 12 / HOUR },
   "brain-ingest": { capacity: 4, refillPerSecond: 20 / HOUR },
   // Routing is infrastructure, not a feature: it rides along with a generation
@@ -296,6 +302,36 @@ export async function guardDraftSpend(
     const decision = await consumeRateLimit(rateLimitUserSubject(userId), {
       scope,
       ...ENDPOINT_POLICIES["chirpy-draft"],
+    });
+    recordRateLimitTelemetry({
+      outcome: decision.allowed ? "allowed" : "denied",
+      scope,
+      actor: "user",
+    });
+    return decision.allowed ? null : rateLimitErrorResponse(decision);
+  } catch (error) {
+    recordRateLimitTelemetry({ outcome: "unavailable", scope, actor: "user" });
+    return rateLimitErrorResponse(
+      error instanceof RateLimitUnavailableError
+        ? error
+        : new RateLimitUnavailableError({ cause: error }),
+    );
+  }
+}
+
+/**
+ * Every step of a Chirpy v2 turn after the first. It consumes only its own
+ * scope: the turn already paid the shared provider-spend budget on step 0.
+ * Fails closed, like the guards above.
+ */
+export async function guardChirpyTurnStep(
+  userId: string,
+): Promise<Response | null> {
+  const scope = "user:provider-spend:chirpy-turn-step";
+  try {
+    const decision = await consumeRateLimit(rateLimitUserSubject(userId), {
+      scope,
+      ...ENDPOINT_POLICIES["chirpy-turn-step"],
     });
     recordRateLimitTelemetry({
       outcome: decision.allowed ? "allowed" : "denied",

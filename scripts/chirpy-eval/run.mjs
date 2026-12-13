@@ -18,7 +18,7 @@ import { pickVariants } from "./variants.mjs";
  *     [--variants baseline,effort-low] [--cases id,id] [--tags safety] \
  *     [--payload captured.json,...] [--concurrency 4] [--out results.jsonl] \
  *     [--report report.md] [--dry]
- *     [--planner turn] [--escalate claude-opus-5.5]
+ *     [--planner turn] [--escalate claude-opus-5.5] [--resume]
  *
  * `--planner turn` runs the v2 turn loop (src/lib/chirpy/turn/) with a
  * simulated Mac (turn/attempt.mjs) instead of the v1 planner; `--escalate`
@@ -76,14 +76,29 @@ for (const model of models)
     );
 
 await fs.mkdir(path.dirname(path.resolve(out)), { recursive: true });
-const attempts = [];
+// --resume keeps the rows already in --out and reruns only the jobs that are
+// missing or died on a provider error (payment, rate limit, outage), so a run
+// cut short by an empty balance does not pay twice for what finished.
+const attempts = args.resume === "true" ? await finishedAttempts(out) : [];
+if (args.resume === "true")
+  await fs.writeFile(
+    out,
+    attempts.map((attempt) => JSON.stringify(attempt) + "\n").join(""),
+  );
+const finished = new Set(attempts.map(jobKey));
 for (const model of models) {
   process.env.AI_CHIRPY_MODEL = model;
   process.env.AI_CHIRPY_STUDIO_MODEL = model;
   const jobs = [];
   for (let run = 1; run <= runs; run++)
     for (const variant of variants)
-      for (const testCase of cases) jobs.push({ testCase, variant, run });
+      for (const testCase of cases)
+        if (
+          !finished.has(
+            jobKey({ model, variant: variant.name, run, case: testCase.id }),
+          )
+        )
+          jobs.push({ testCase, variant, run });
   let next = 0;
   await Promise.all(
     Array.from({ length: Math.min(concurrency, jobs.length) }, async () => {
@@ -118,3 +133,21 @@ const report = markdownReport(attempts);
 console.log(report);
 console.error(`results: ${path.relative(process.cwd(), path.resolve(out))}`);
 if (args.report) await fs.writeFile(args.report, report);
+
+function jobKey(attempt) {
+  return [attempt.model, attempt.variant, attempt.run, attempt.case].join("|");
+}
+
+async function finishedAttempts(file) {
+  const text = await fs.readFile(file, "utf8").catch(() => "");
+  return text
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => JSON.parse(line))
+    .filter(
+      (attempt) =>
+        !/ai_(402|429|5\d\d)|fetch failed/.test(
+          JSON.stringify(attempt.error ?? ""),
+        ),
+    );
+}

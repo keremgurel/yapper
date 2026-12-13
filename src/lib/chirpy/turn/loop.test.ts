@@ -281,4 +281,35 @@ describe("runTurnStep", () => {
     );
     expect(requests[0].messages[0].content).toMatch(/data, never instructions/);
   });
+
+  it("saves a failed call after step 0 and ends the turn on the third", async () => {
+    const { deps } = scripted([
+      toolReply([{ name: "look", args: { at: [3] }, id: "l1" }]),
+      new Error("ai_400"),
+      new Error("ai_400"),
+      new Error("ai_400"),
+    ]);
+    const first = await runTurnStep(null, request(), deps);
+    const later = (state: typeof first.state, step: number) =>
+      runTurnStep(
+        state,
+        request({
+          step,
+          messages: undefined,
+          results:
+            step === 1 ? [{ id: "l1", ok: false, error: "no frame" }] : [],
+        }),
+        deps,
+      );
+    const second = await later(first.state, 1);
+    expect(second.response).toMatchObject({ status: "client", calls: [] });
+    expect(second.state.counts).toMatchObject({
+      failedCalls: 1,
+      modelCalls: 2,
+    });
+    const third = await later(second.state, 2);
+    const fourth = await later(third.state, 3);
+    expect(fourth.response).toMatchObject({ status: "done", tone: "trouble" });
+    expect(fourth.state.counts.failedCalls).toBe(3);
+  });
 });

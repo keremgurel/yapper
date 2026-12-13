@@ -15,6 +15,7 @@ import {
   requestBodyErrorResponse,
 } from "@/lib/http/bounded-body";
 import {
+  guardChirpyTurnStep,
   guardProviderIngress,
   guardProviderSpend,
 } from "@/lib/provider-rate-limit";
@@ -48,6 +49,12 @@ async function trackedPOST(req: Request): Promise<Response> {
     await ensureUser(userId);
     if (!surplusKey("chirpy"))
       return Response.json({ error: "no_provider" }, { status: 501 });
+    // Step 0 is guarded with the charge, inside the ledger. Every later step
+    // that can call the model has its own limit, retries included.
+    if (request.step > 0 && !request.cancel) {
+      const limited = await guardChirpyTurnStep(userId);
+      if (limited) return limited;
+    }
     const response = await withTurnLedger(
       userId,
       request,

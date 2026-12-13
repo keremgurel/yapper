@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { openingContext, overlayImage } from "./context-view";
 import { dispatch } from "./dispatch";
 import { TURN_LIMITS } from "./limits";
-import { forgetImages, type ChatMessage } from "./messages";
+import { estimatedTokens, forgetImages, type ChatMessage } from "./messages";
 import {
   retryableModelFailure,
   type CallModel,
@@ -126,7 +126,10 @@ async function drive(
         progress: "Still working…",
       };
     const closing = turnSpent(state, deps.now());
-    if (closing && state.counts.modelCalls >= TURN_LIMITS.modelCalls)
+    if (
+      (closing && state.counts.modelCalls >= TURN_LIMITS.modelCalls) ||
+      wouldBreakBudget(state)
+    )
       return finish(state, closingWithoutModel(state), "done");
     maybeEscalate(state, deps);
     let reply: ModelReply;
@@ -138,16 +141,30 @@ async function drive(
         Math.min(stepLeft - 2_000, 45_000),
       );
     } catch (error) {
-      // Nothing applied yet: fail the step, so step 0 is not charged.
-      if (!state.counts.appliedActs) throw error;
-      return finish(
-        state,
-        closingWithoutModel(
+      // A first call that fails fails step 0, so the turn is not charged.
+      // Anywhere else the step saves the state with the failure counted
+      // (rolling it back would let a retried step spend without limit) and
+      // the client posts again, until a third failure ends the turn.
+      if (
+        state.step === 0 &&
+        state.counts.modelCalls === state.counts.failedCalls
+      )
+        throw error;
+      if (state.counts.appliedActs || state.counts.failedCalls >= 3)
+        return finish(
           state,
-          "I lost the connection before I could finish.",
-        ),
-        "trouble",
-      );
+          closingWithoutModel(
+            state,
+            "I lost the connection before I could finish.",
+          ),
+          "trouble",
+        );
+      return {
+        status: "client",
+        step: state.step + 1,
+        calls: [],
+        progress: "Still working…",
+      };
     }
     state.messages.push({
       role: "assistant",
@@ -232,6 +249,8 @@ async function callModel(
       if (!state.models.includes(state.model)) state.models.push(state.model);
       return reply;
     } catch (error) {
+      state.counts.modelCalls += 1;
+      state.counts.failedCalls += 1;
       if (
         attempt > 0 ||
         !retryableModelFailure(error) ||
@@ -240,6 +259,17 @@ async function callModel(
         throw error;
     }
   }
+}
+
+/** A call whose uncached price alone would take the turn past twice its
+ * budget is not made, however large the context or results grew. */
+function wouldBreakBudget(state: LoopState): boolean {
+  const estimate = listUsd(state.model, {
+    promptTokens: estimatedTokens(state.messages),
+    cachedTokens: 0,
+    completionTokens: TURN_LIMITS.completionTokens,
+  });
+  return state.listUsd + estimate > TURN_LIMITS.listUsd * 2;
 }
 
 function turnSpent(state: LoopState, now: number): boolean {

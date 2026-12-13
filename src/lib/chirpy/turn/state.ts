@@ -24,6 +24,8 @@ export interface TurnCounts {
   refusals: number;
   /** act calls with at least one applied receipt. */
   appliedActs: number;
+  /** Model calls that failed. They count against modelCalls too. */
+  failedCalls: number;
 }
 
 export interface LoopState {
@@ -72,6 +74,7 @@ export function newState(input: {
       actions: 0,
       refusals: 0,
       appliedActs: 0,
+      failedCalls: 0,
     },
     listUsd: 0,
     settledMicro: 0,
