@@ -1,5 +1,7 @@
 # Yapper (ypr.app) keyword research — US, October 2026
 
+> **Refreshed 2026-12-13:** see [keyword-research-2026-12.md](keyword-research-2026-12.md) and `keywords-2026-12.json` for current volumes, KD and positions. This October file stays as the historical record.
+
 Prepared 2026-10-24 for Can Gurel. Data: DataForSEO Labs (US, English, location 2840), Google Search Console for `sc-domain:ypr.app` (28 and 90 days to 2026-10-22), live Google SERPs checked 2026-10-24, plus Reddit, X and Quora searches. Dataset: [`keywords-2026-10.json`](./keywords-2026-10.json). Posts written from this research are tracked in the [blog post log](./blog-post-log.md); keywords a post targets are marked **covered** below and carry a `covered` value in the JSON.
 
 ## How to use this when writing content
