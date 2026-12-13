@@ -11,6 +11,8 @@ final class StyleHostWebView: NSView, WKNavigationDelegate {
     private var isLoaded = false
     private var pending: StyleHostFrame?
     private var drawn: StyleHostFrame?
+    /// Written blocks the loaded page has defined, by module hash.
+    private var defined: Set<String> = []
     private var loadWaiters: [CheckedContinuation<Void, Error>] = []
     private var loadError: Error?
 
@@ -35,7 +37,14 @@ final class StyleHostWebView: NSView, WKNavigationDelegate {
         }
         guard frame != drawn else { return }
         drawn = frame
-        webView.evaluateJavaScript(frame.script, completionHandler: nil)
+        webView.evaluateJavaScript(script(for: frame), completionHandler: nil)
+    }
+
+    private func script(for frame: StyleHostFrame) -> String {
+        let sources = frame.sources(skipping: defined)
+        guard !sources.isEmpty else { return frame.script }
+        defined.formUnion(sources.map(\.hash))
+        return frame.script(defining: sources)
     }
 
     /// Draws a frame and returns once the page has committed it.
@@ -43,7 +52,7 @@ final class StyleHostWebView: NSView, WKNavigationDelegate {
         try await loaded()
         guard let webView else { return }
         drawn = frame
-        let result = try await webView.evaluateJavaScript(frame.script)
+        let result = try await webView.evaluateJavaScript(script(for: frame))
         guard (result as? Bool) == true || (result as? NSNumber)?.boolValue == true else {
             throw NativeEditorError.exportFailed("The style host page did not draw the block.")
         }

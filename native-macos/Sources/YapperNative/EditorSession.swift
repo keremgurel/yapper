@@ -223,6 +223,9 @@ final class EditorSession: ObservableObject {
     /// Reviews how placed blocks look (`/api/chirpy/review`). Tests answer
     /// with verdicts of their own.
     var chirpyReviewer: (@Sendable ([String: ActionJSON]) async throws -> [ChirpyLookVerdict])?
+    /// Writes a block for `editor.styles.composeBlock`; tests set it, the app
+    /// leaves it nil and asks the server (`ChirpyComposeService`).
+    var chirpyComposer: (@Sendable ([String: ActionJSON]) async throws -> HostedBlockSource)?
     /// Off, a plan's blocks land as the planner sent them, without the fit
     /// or the review. The acceptance check turns it off for its before stills.
     var chirpyLooksBeforeLanding = true

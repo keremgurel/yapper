@@ -16,7 +16,7 @@ extension EditorProject {
             guard let media = media.first(where: { $0.id == overlay.mediaID }),
                   media.isHostedBlock, let record = media.hostedBlock else { return nil }
             return PlacedHostedBlock(overlay: overlay, name: media.name, record: record,
-                                     spec: HostedBlockCatalog.bundled.block(record.styleID))
+                                     spec: record.spec)
         }
     }
 }

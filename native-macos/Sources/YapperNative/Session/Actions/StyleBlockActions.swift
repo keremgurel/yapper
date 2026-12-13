@@ -62,7 +62,7 @@ extension AppActionRegistry {
                     ? "There is no drawn block on the timeline to change. Place one with editor.styles.placeBlock."
                     : "That is not a drawn block. These are: \(placed.joined(separator: ", ")).")
             }
-            guard let spec = HostedBlockCatalog.bundled.block(record.styleID) else {
+            guard let spec = record.spec else {
                 throw AppActionError("This build cannot draw \(record.styleID), so it cannot change it.")
             }
             guard !(input.content ?? []).isEmpty || !(input.options ?? []).isEmpty else {

@@ -11,7 +11,7 @@ struct StyleBlockInspector: View {
     let overlay: ProjectOverlay
     let record: HostedBlockRecord
 
-    private var spec: HostedBlockSpec? { HostedBlockCatalog.bundled.block(record.styleID) }
+    private var spec: HostedBlockSpec? { record.spec }
     private var name: String { spec?.name ?? session.media(for: overlay)?.name ?? "Style" }
 
     /// What it shows, by the field's own name, in the block's order. Like the
