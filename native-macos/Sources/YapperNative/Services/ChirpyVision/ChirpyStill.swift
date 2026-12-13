@@ -14,9 +14,19 @@ enum ChirpyStill {
         /// Faces in the frame as fractions from the top left, found before
         /// anything was drawn over the take.
         let faces: [CGRect]
-        /// Heights taken by a face, a caption, a text card or a block, as
-        /// fractions from the top.
-        let occupied: [ClosedRange<Double>]
+        /// Heights taken by a face, a caption or a text card, as fractions
+        /// from the top.
+        let takeOccupied: [ClosedRange<Double>]
+        /// The rows each drawn block covers on its own, by overlay.
+        let blockRows: [UUID: [ClosedRange<Double>]]
+
+        /// Heights taken by anything: the take's and every block's.
+        var occupied: [ClosedRange<Double>] { takeOccupied + blockRows.values.flatMap { $0 } }
+
+        /// Heights taken by everything except one block.
+        func occupied(except overlayID: UUID) -> [ClosedRange<Double>] {
+            takeOccupied + blockRows.filter { $0.key != overlayID }.values.flatMap { $0 }
+        }
 
         /// Heights a block can go without covering any of that.
         var free: [ClosedRange<Double>] { ChirpyFreeSpace.bands(occupied: occupied) }
@@ -52,11 +62,21 @@ enum ChirpyStill {
             let faces = Self.faces(in: take)
             let visible = placed.filter { time >= $0.overlay.timelineStart && time < $0.overlay.timelineStart + $0.overlay.duration }
             var drawnBlocks: CGImage?
+            var blockRows: [UUID: [ClosedRange<Double>]] = [:]
             if !visible.isEmpty {
                 if capture == nil { capture = StyleHostCapture(pixelSize: size) }
-                drawnBlocks = try await capture?.capture(StyleHostFrame(width: size.width, height: size.height, fps: 30,
-                    blocks: visible.map { .init(record: $0.record, key: $0.overlay.id.uuidString,
-                                                time: time - $0.overlay.timelineStart, duration: $0.overlay.duration) }))
+                func draw(_ blocks: [PlacedHostedBlock]) async throws -> CGImage? {
+                    try await capture?.capture(StyleHostFrame(width: size.width, height: size.height, fps: 30,
+                        blocks: blocks.map { .init(record: $0.record, key: $0.overlay.id.uuidString,
+                                                   time: time - $0.overlay.timelineStart, duration: $0.overlay.duration) }))
+                }
+                drawnBlocks = try await draw(visible)
+                // Each block alone as well, to know which rows are whose. One
+                // block on screen is its own picture already.
+                for block in visible {
+                    let alone = visible.count == 1 ? drawnBlocks : try await draw([block])
+                    blockRows[block.overlay.id] = alone.map { ChirpyFreeSpace.drawnRows(in: $0) } ?? []
+                }
             }
             let text = textLayers(project: project, time: time, size: size)
             guard let image = compose(take: take, text: text, blocks: drawnBlocks, size: size) else {
@@ -64,9 +84,8 @@ enum ChirpyStill {
             }
             // Core Animation counts from the bottom; the bands count from the top.
             let textBands = text.map { 1 - Double($0.frame.maxY / size.height)...1 - Double($0.frame.minY / size.height) }
-            let occupied = faces.map(ChirpyFreeSpace.band(face:)) + textBands
-                + (drawnBlocks.map { ChirpyFreeSpace.drawnRows(in: $0) } ?? [])
-            frames.append(Frame(time: time, image: image, faces: faces, occupied: occupied))
+            frames.append(Frame(time: time, image: image, faces: faces,
+                                takeOccupied: faces.map(ChirpyFreeSpace.band(face:)) + textBands, blockRows: blockRows))
         }
         return frames
     }

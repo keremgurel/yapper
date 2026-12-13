@@ -12,7 +12,19 @@ enum ChirpyFreeSpace {
     static let minimumBand = 0.08
 
     static func bands(occupied: [ClosedRange<Double>], minimum: Double = minimumBand) -> [ClosedRange<Double>] {
-        let merged = occupied
+        var free: [ClosedRange<Double>] = []
+        var cursor = 0.0
+        for range in merged(occupied) {
+            if range.lowerBound - cursor >= minimum { free.append(cursor...range.lowerBound) }
+            cursor = max(cursor, range.upperBound)
+        }
+        if 1 - cursor >= minimum { free.append(cursor...1) }
+        return free
+    }
+
+    /// Overlapping ranges joined, inside the frame, top first.
+    static func merged(_ ranges: [ClosedRange<Double>]) -> [ClosedRange<Double>] {
+        ranges
             .map { max(0, $0.lowerBound)...min(1, $0.upperBound) }
             .filter { $0.upperBound > $0.lowerBound }
             .sorted { $0.lowerBound < $1.lowerBound }
@@ -23,14 +35,6 @@ enum ChirpyFreeSpace {
                     result.append(range)
                 }
             }
-        var free: [ClosedRange<Double>] = []
-        var cursor = 0.0
-        for range in merged {
-            if range.lowerBound - cursor >= minimum { free.append(cursor...range.lowerBound) }
-            cursor = max(cursor, range.upperBound)
-        }
-        if 1 - cursor >= minimum { free.append(cursor...1) }
-        return free
     }
 
     /// A face with room around it.
