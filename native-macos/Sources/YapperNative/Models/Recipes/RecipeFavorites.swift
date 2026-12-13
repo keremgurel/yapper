@@ -43,10 +43,13 @@ final class RecipeFavorites: ObservableObject {
 }
 
 extension RecipeEntry {
-    /// The id a heart is kept under: the template id, or a block's full
-    /// style id, the same key the style browser uses.
+    /// The id a heart is kept under: the template id, or a block's or
+    /// technique's full id, the same key the style browser uses.
     var favoriteKey: String {
-        if case let .block(styleID) = kind { return styleID }
-        return id
+        switch kind {
+        case let .block(styleID): styleID
+        case let .technique(techniqueID): techniqueID
+        case .template: id
+        }
     }
 }

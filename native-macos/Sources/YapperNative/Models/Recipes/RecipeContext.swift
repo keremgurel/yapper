@@ -6,7 +6,9 @@ import Foundation
 ///
 /// A template is applied with `editor.styles.apply`. A block is placed on
 /// words with `editor.styles.placeBlock`, and lists the fields it shows
-/// (`fields`) so Chirpy can fill them from what the creator said.
+/// (`fields`) so Chirpy can fill them from what the creator said. A
+/// technique has no single action: it carries its steps, rules and what to
+/// read in the take (`technique`), and Chirpy does the steps.
 struct RecipeContext: Encodable, Equatable {
     struct Switch: Encodable, Equatable {
         let id: String
@@ -29,8 +31,8 @@ struct RecipeContext: Encodable, Equatable {
     let name: String
     let summary: String
     let shelf: String?
-    /// The action that applies it.
-    let action: String
+    /// The action that applies it. None for a technique, which is steps.
+    let action: String?
     /// For a block, the id `editor.styles.placeBlock` takes.
     let styleID: String?
     let switches: [Switch]
@@ -38,6 +40,8 @@ struct RecipeContext: Encodable, Equatable {
     /// For a block, every setting it has, colours and sizes included, so
     /// "/card-stack but gold" is one call.
     let settings: [HostedBlockSettingContext]?
+    /// For a technique, how it is done.
+    let technique: TechniqueContext?
 
     init(_ recipe: StyleTemplatePlan) {
         id = recipe.id
@@ -51,6 +55,7 @@ struct RecipeContext: Encodable, Equatable {
         }
         fields = nil
         settings = nil
+        technique = nil
     }
 
     init(_ block: HostedBlockSpec) {
@@ -78,15 +83,30 @@ struct RecipeContext: Encodable, Equatable {
             Field(id: $0.id, label: $0.label, help: $0.help, maxLength: $0.maxLength, choices: $0.choices?.map(\.value))
         }
         settings = block.options.map(HostedBlockSettingContext.init)
+        technique = nil
+    }
+
+    init(_ technique: TechniqueRecipe) {
+        id = technique.slashName
+        name = technique.name
+        summary = technique.summary
+        shelf = RecipeCategory.techniques.label
+        action = nil
+        styleID = nil
+        switches = []
+        fields = nil
+        settings = nil
+        self.technique = TechniqueContext(technique)
     }
 
     /// The looks named anywhere in what the creator has said so far, first named first.
     static func named(
         in messages: [String],
         catalog: StyleTemplateCatalog,
-        blocks: HostedBlockCatalog = .bundled
+        blocks: HostedBlockCatalog = .bundled,
+        techniques: TechniqueCatalog = .bundled
     ) -> [RecipeContext] {
-        let library = RecipeEntry.library(templates: catalog, blocks: blocks)
+        let library = RecipeEntry.library(templates: catalog, blocks: blocks, techniques: techniques)
         var seen = Set<String>()
         return messages
             .flatMap { RecipeSlash.named(in: $0, recipes: library) }
@@ -95,6 +115,7 @@ struct RecipeContext: Encodable, Equatable {
                 switch entry.kind {
                 case .template: catalog.template(entry.id).map(RecipeContext.init)
                 case let .block(styleID): blocks.block(styleID).map(RecipeContext.init)
+                case let .technique(techniqueID): techniques.technique(techniqueID).map(RecipeContext.init)
                 }
             }
     }

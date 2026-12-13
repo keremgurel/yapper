@@ -9,6 +9,7 @@ enum RecipeShelf: String, CaseIterable, Sendable {
     case captions
     case hooks, emphasis, cards, numbers, product, scenes, transitions
     case backgrounds
+    case techniques
 
     var label: String {
         switch self {
@@ -22,6 +23,7 @@ enum RecipeShelf: String, CaseIterable, Sendable {
         case .transitions: "Transitions"
         case .emphasis: "Light and emphasis"
         case .backgrounds: "Backgrounds"
+        case .techniques: "Editing techniques"
         }
     }
 
@@ -31,6 +33,7 @@ enum RecipeShelf: String, CaseIterable, Sendable {
         case .captions: .captions
         case .hooks, .emphasis, .cards, .numbers, .product, .scenes, .transitions: .overlays
         case .backgrounds: .backgrounds
+        case .techniques: .techniques
         }
     }
 

@@ -1,10 +1,11 @@
 import Foundation
 
-/// The four kinds of look the Styles tab and the recipe browser are sorted
-/// into, by what a look does to the video: how the creator is framed, how the
-/// words animate, what goes over the picture, and what sits behind it.
+/// The kinds of recipe the Styles tab and the recipe browser are sorted
+/// into, by what each does to the video: how the creator is framed, how the
+/// words animate, what goes over the picture, what sits behind it, and how
+/// the take itself is cut and paced.
 enum RecipeCategory: String, CaseIterable, Sendable {
-    case framings, captions, overlays, backgrounds
+    case framings, captions, overlays, backgrounds, techniques
 
     var label: String {
         switch self {
@@ -12,6 +13,7 @@ enum RecipeCategory: String, CaseIterable, Sendable {
         case .captions: "Captions"
         case .overlays: "Overlays"
         case .backgrounds: "Backgrounds"
+        case .techniques: "Techniques"
         }
     }
 

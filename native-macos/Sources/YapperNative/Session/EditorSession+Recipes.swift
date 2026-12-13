@@ -4,13 +4,15 @@ extension EditorSession {
     /// Uses a recipe: a framing lays out the stretch at the playhead and a
     /// caption look goes on there. An overlay is never dropped at the
     /// playhead with sample words; it opens Chirpy with a line naming the
-    /// moment it fits (`askChirpy`). A look the editor cannot place yet does
-    /// nothing.
+    /// moment it fits (`askChirpy`), and so does a technique. A look the
+    /// editor cannot place yet does nothing.
     func useRecipeAtPlayhead(_ recipe: StyleRecipe) async {
         guard recipe.isPlaceable else { return }
         switch recipe.kind {
         case .layout:
             await applyStyleAtPlayhead(recipe.id)
+        case let .technique(technique):
+            askChirpy(aboutTechniques: [technique])
         case let .block(block) where block.cue != nil:
             // An overlay goes on a moment of the video, which Chirpy finds.
             askChirpy(about: [block])

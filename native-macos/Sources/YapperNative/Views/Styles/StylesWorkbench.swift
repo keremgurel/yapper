@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The style library by category (framings, captions, overlays and
-/// backgrounds), each a row of looks that play. A click puts a look on at
+/// The style library by category (framings, captions, overlays, backgrounds
+/// and editing techniques), each a row of recipes that play. A click puts a look on at
 /// the playhead; its block on the timeline sets how long it runs. Under the
 /// rows, the framing on screen and a way to tell Chirpy what to change
 /// (`StyleSpanChatPrompt`). Looks have no settings panel: they are recipes,
@@ -52,8 +52,9 @@ struct StylesWorkbench: View {
                 CaptionRow(session: session, recipes: inCategory(.captions))
                 OverlayRow(session: session, recipes: inCategory(.overlays))
                 BackgroundRow(session: session, recipes: inCategory(.backgrounds))
+                TechniqueRow(session: session, recipes: inCategory(.techniques))
                 Text(spanOnScreen == nil
-                    ? "Framings, captions and backgrounds start at the playhead. An overlay opens Chirpy with a line saying where it fits in your video, for you to change and send."
+                    ? "Framings, captions and backgrounds start at the playhead. An overlay or a technique opens Chirpy with a line saying where it goes in your video, for you to change and send."
                     : "Click another framing to change this one. What is in its boxes stays.")
                     .font(.studioCaption)
                     .foregroundStyle(.secondary)
@@ -65,7 +66,7 @@ struct StylesWorkbench: View {
     private var header: some View {
         WorkbenchPaneHeader(
             title: "Styles",
-            detail: "Click a framing, caption or background to use it. Click overlays and Chirpy suggests where each fits in your video, or type / in Chirpy to name one."
+            detail: "Click a framing, caption or background to use it. Click overlays or techniques and Chirpy suggests where each goes in your video, or type / in Chirpy to name one."
         ) {
             if !session.project.clips.isEmpty {
                 Button { session.isStyleBrowserOpen = true } label: {
