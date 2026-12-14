@@ -12,16 +12,29 @@ const turn = (pass, settledUsd, extra = {}) => ({
   ...extra,
 });
 
-test("stops before the cap counting turns in flight", () => {
+test("waits beside turns in flight, then decides on real cost", async () => {
   const budget = new RunBudget({ maxUsd: 1, guessUsd: () => 0.3 });
   budget.plan("m", { jobs: 10 });
   const a = budget.take("m");
   const b = budget.take("m");
   const c = budget.take("m");
-  assert.equal(budget.take("m"), null, "a fourth 0.30 turn would pass $1");
+  assert.equal(budget.take("m"), "wait", "a fourth 0.30 turn waits");
+  const fourth = budget.acquire("m");
+  budget.settle("m", turn(true, 0.05), a);
+  assert.equal(await fourth, 0.05, "priced at the dearest real turn");
+  budget.settle("m", turn(true, 0.3), b);
+  budget.settle("m", turn(true, 0.35), c);
+  const fifth = budget.acquire("m");
+  budget.settle("m", turn(true, 0.05), 0.05);
+  assert.equal(await fifth, null, "0.75 spent + 0.35 next passes $1");
   assert.match(budget.stopped, /cap/);
-  for (const r of [a, b, c]) budget.settle("m", turn(true, 0.1), r);
-  assert.match(budget.summary(), /total: \$0\.3000/);
+});
+
+test("stops when nothing is in flight and the next turn does not fit", () => {
+  const budget = new RunBudget({ maxUsd: 0.2, guessUsd: () => 0.3 });
+  budget.plan("m", { jobs: 10 });
+  assert.equal(budget.take("m"), null);
+  assert.match(budget.stopped, /cap/);
 });
 
 test("prices later turns at the dearest one seen", () => {
@@ -29,6 +42,7 @@ test("prices later turns at the dearest one seen", () => {
   budget.plan("m", { jobs: 10 });
   budget.settle("m", turn(true, 0.6), budget.take("m"));
   assert.equal(budget.take("m"), null, "0.60 spent + 0.60 next > 1");
+  assert.match(budget.stopped, /cap/);
 });
 
 test("stops a model whose lower bound cannot reach the bar", () => {

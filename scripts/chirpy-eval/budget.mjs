@@ -31,6 +31,7 @@ export class RunBudget {
   #spent = 0;
   #reserved = 0;
   #models = new Map();
+  #waiting = [];
   stopped = null;
 
   /**
@@ -60,12 +61,26 @@ export class RunBudget {
     this.#checkLowerBound(model);
   }
 
-  /** Reserves money for one turn; null means do not start it. */
+  /**
+   * Reserves money for one turn; null means do not start it. When the turn
+   * only fails to fit beside turns still in flight, it waits for one of them
+   * to settle (and price later turns from real cost) before deciding.
+   */
+  async acquire(model) {
+    for (;;) {
+      const reservation = this.take(model);
+      if (reservation !== "wait") return reservation;
+      await new Promise((resolve) => this.#waiting.push(resolve));
+    }
+  }
+
+  /** acquire without waiting: a reservation, null, or "wait". */
   take(model) {
     const stats = this.#models.get(model);
     if (this.stopped || stats.stopped) return null;
     const estimate = stats.turns ? stats.dearest : this.#guess(model);
     if (this.#spent + this.#reserved + estimate > this.#maxUsd) {
+      if (this.#reserved > 0) return "wait";
       this.stopped = `the next turn could pass the $${this.#maxUsd} cap ($${this.#spent.toFixed(2)} spent)`;
       return null;
     }
@@ -84,6 +99,7 @@ export class RunBudget {
     stats.listUsd += attempt.listUsd ?? 0;
     stats.dearest = Math.max(stats.dearest, cost);
     stats.remaining--;
+    for (const resolve of this.#waiting.splice(0)) resolve();
     if (isProviderError(attempt)) {
       if ((attempt.calls ?? []).some((call) => call.status === 402))
         this.stopped ??= "Surplus answered 402: the balance ran out";

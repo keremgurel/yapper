@@ -138,7 +138,7 @@ for (const model of models) {
   await Promise.all(
     Array.from({ length: Math.min(concurrency, jobs.length) }, async () => {
       while (next < jobs.length) {
-        const reservation = budget.take(model);
+        const reservation = await budget.acquire(model);
         if (reservation == null) break;
         const job = jobs[next++];
         const attempt =
