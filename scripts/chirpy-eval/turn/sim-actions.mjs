@@ -6,8 +6,8 @@ import { uuidFrom } from "./sim-project.mjs";
  * executeBatch does at the edges that matter for scoring: one atomic edit
  * (any refusal rolls the whole call back and is reported on its step), a
  * stale revision refused, block text past maxLength refused with the Mac's
- * own words, and receipts that say what changed. Overlays, frames and masks
- * change the snapshot as they would on the Mac, so a read or a look after the
+ * own words, and receipts that say what changed. Overlays, frames, masks,
+ * deletes and trims change the snapshot as they would on the Mac, so a read or a look after the
  * edit sees it; actions the simulator does not model are reported as applied
  * and listed in appliedElsewhere.
  */
@@ -86,6 +86,10 @@ function execute(project, { action, arguments: args }, seed) {
       return setFrame(project, args);
     case "editor.masks.setRegion":
       return setMask(project, args, seed);
+    case "editor.timeline.delete":
+      return deleteItems(project, args.itemIDs);
+    case "editor.timeline.trim":
+      return trimItems(project, args);
     default:
       project.context.appliedElsewhere = [
         ...(project.context.appliedElsewhere ?? []),
@@ -147,6 +151,38 @@ function setMask(project, args, seed) {
   project.context.masks =
     index < 0 ? [...masks, mask] : masks.with(index, mask);
   return `${index < 0 ? "Added" : "Updated"} the mask "${args.label}".`;
+}
+
+function deleteItems(project, itemIDs) {
+  const ids = new Set(itemIDs.map((id) => id.toUpperCase()));
+  const has = (id) => ids.has(String(id).toUpperCase());
+  const ctx = project.context;
+  const before = (ctx.timelineItems ?? []).length + (ctx.overlays ?? []).length;
+  ctx.timelineItems = (ctx.timelineItems ?? []).filter((i) => !has(i.id));
+  ctx.overlays = ctx.overlays && ctx.overlays.filter((o) => !has(o.id));
+  ctx.hostedBlocks =
+    ctx.hostedBlocks && ctx.hostedBlocks.filter((b) => !has(b.overlayID));
+  const removed =
+    before - ctx.timelineItems.length - (ctx.overlays ?? []).length;
+  if (!removed) throw new Error("No timeline item matches those IDs.");
+  return `Deleted ${removed} item${removed === 1 ? "" : "s"}.`;
+}
+
+function trimItems(project, { itemIDs, edge, to }) {
+  const at = project.resolve(to, edge === "end" ? "end" : "start");
+  if (at == null) throw new Error("I could not find that moment.");
+  const ids = new Set(itemIDs.map((id) => id.toUpperCase()));
+  const key = edge === "end" ? "end" : "start";
+  let trimmed = 0;
+  for (const item of project.context.timelineItems ?? [])
+    if (ids.has(String(item.id).toUpperCase())) {
+      item[key] = round3(at);
+      trimmed++;
+    }
+  for (const block of project.context.hostedBlocks ?? [])
+    if (ids.has(String(block.overlayID).toUpperCase())) block[key] = round3(at);
+  if (!trimmed) throw new Error("No timeline item matches those IDs.");
+  return `Moved the ${key} of ${trimmed} item${trimmed === 1 ? "" : "s"} to ${round3(at)} s.`;
 }
 
 const round3 = (value) => Math.round(value * 1000) / 1000;
