@@ -114,7 +114,12 @@ export function textReply(content: string): ModelReply {
 }
 
 /** A model that answers from a script and records every request. */
-export function scripted(replies: Array<ModelReply | Error>) {
+/** A scripted model. Escalation is off unless a test names a model, so
+ * block placements run on the primary. */
+export function scripted(
+  replies: Array<ModelReply | Error>,
+  escalate?: string,
+) {
   const requests: ModelRequest[] = [];
   const deps: TurnDeps = {
     callModel: async (req) => {
@@ -125,7 +130,7 @@ export function scripted(replies: Array<ModelReply | Error>) {
       return next;
     },
     now: () => 1_000,
-    models: { primary: "claude-haiku-5.5", escalate: "claude-sonnet-5.5" },
+    models: { primary: "claude-haiku-5.5", escalate },
   };
   return { deps, requests };
 }

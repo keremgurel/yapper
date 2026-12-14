@@ -1,4 +1,6 @@
 import { record, validate, type PlanInput } from "../../protocol";
+import { checkRepeats } from "./act-repeats";
+import { checkBlockContent, type BlockContentEnv } from "./block-content";
 import { availableActions } from "./catalog";
 import { blockSpec } from "./recipe-catalog";
 
@@ -8,7 +10,10 @@ import { blockSpec } from "./recipe-catalog";
  * every action advertised by this build, arguments matching its schema,
  * workflows and app.* actions alone, no id that is not in the project, and
  * block text that fits each field (the Mac refuses longer text, and the
- * block never lands). The Mac still validates everything itself.
+ * block never lands). With the creator's request and spoken numbers it also
+ * refuses block text that says the wrong thing and acts that repeat
+ * themselves (block-content.ts, act-repeats.ts). The Mac still validates
+ * everything itself.
  */
 export interface ActCheck {
   ok: boolean;
@@ -24,6 +29,7 @@ export function checkAct(
   calls: unknown,
   catalog: PlanInput["catalog"],
   context: Record<string, unknown>,
+  env?: BlockContentEnv,
 ): ActCheck {
   const problems: string[] = [];
   const notes: string[] = [];
@@ -76,7 +82,11 @@ export function checkAct(
         );
     const block = blockFor(call, context);
     if (block) checkBlockText(call, block, where, problems, notes);
+    if (block && env)
+      problems.push(...checkBlockContent(call, block, env, where));
   });
+  if (env && !problems.length)
+    problems.push(...checkRepeats(calls as Call[], context, env.request));
   return { ok: problems.length === 0, problems, notes };
 }
 

@@ -37,6 +37,10 @@ export interface LoopState {
   step: number;
   model: string;
   escalated: boolean;
+  /** The creator's latest message, for the act checks. */
+  request?: string;
+  /** The turn writes a drawn block, so it runs on the escalation model. */
+  blockTurn?: boolean;
   messages: ChatMessage[];
   pending: PendingCall[];
   counts: TurnCounts;

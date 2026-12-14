@@ -249,11 +249,14 @@ describe("runTurnStep", () => {
 
   it("moves to the stronger model after two refused edits", async () => {
     const bad = { action: "editor.nothing", arguments: {} };
-    const { deps, requests } = scripted([
-      toolReply([{ name: "act", args: { actions: [bad] } }]),
-      toolReply([{ name: "act", args: { actions: [bad] } }]),
-      textReply("I could not do that."),
-    ]);
+    const { deps, requests } = scripted(
+      [
+        toolReply([{ name: "act", args: { actions: [bad] } }]),
+        toolReply([{ name: "act", args: { actions: [bad] } }]),
+        textReply("I could not do that."),
+      ],
+      "claude-sonnet-5.5",
+    );
     await runTurnStep(null, request(), deps);
     expect(requests.map((r) => r.model)).toEqual([
       "claude-haiku-5.5",
@@ -311,5 +314,41 @@ describe("runTurnStep", () => {
     const fourth = await later(third.state, 3);
     expect(fourth.response).toMatchObject({ status: "done", tone: "trouble" });
     expect(fourth.state.counts.failedCalls).toBe(3);
+  });
+
+  it("hands a turn that writes a block to the escalation model first", async () => {
+    const { deps, requests } = scripted(
+      [
+        toolReply([{ name: "act", args: { actions: [STAT_ROLL] }, id: "a1" }]),
+        toolReply([{ name: "act", args: { actions: [STAT_ROLL] }, id: "a2" }]),
+      ],
+      "claude-sonnet-5.5",
+    );
+    const { response } = await runTurnStep(null, request(), deps);
+    expect(requests.map((r) => r.model)).toEqual([
+      "claude-haiku-5.5",
+      "claude-sonnet-5.5",
+    ]);
+    expect(
+      requests[1].messages.find((m) => m.role === "tool")?.content,
+    ).toMatch(/written by the editor model/);
+    expect(response).toMatchObject({ status: "client" });
+    if (response.status !== "client") throw new Error();
+    expect(response.calls[0].id).toBe("a2");
+  });
+
+  it("starts a turn that names a block with / on the escalation model", async () => {
+    const { deps, requests } = scripted(
+      [textReply("Which moment?")],
+      "claude-sonnet-5.5",
+    );
+    await runTurnStep(
+      null,
+      request({
+        messages: [{ role: "user", content: "Use /stat-roll on 412 coffees" }],
+      }),
+      deps,
+    );
+    expect(requests[0].model).toBe("claude-sonnet-5.5");
   });
 });
