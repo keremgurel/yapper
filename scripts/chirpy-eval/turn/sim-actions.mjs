@@ -61,6 +61,8 @@ function execute(project, { action, arguments: args }, seed) {
   switch (action) {
     case "editor.styles.placeBlock":
       return placeBlock(project, args, seed);
+    case "editor.styles.composeBlock":
+      return composeBlock(project, args, seed);
     case "editor.styles.setBlock":
       return setBlock(project, args);
     case "editor.transcript.setWordRangesKept": {
@@ -235,6 +237,26 @@ function placeBlock(project, args, seed) {
     message: `Placed ${block.name} from ${placed.start.toFixed(1)} s to ${placed.end.toFixed(1)} s.`,
     overlayID,
   };
+}
+
+/** A composed block is a new recipe, so its fields are whatever the brief
+ * asked for: it is placed like its base, keeping the brief and the content
+ * as sent. */
+function composeBlock(project, args, seed) {
+  const placed = placeBlock(
+    project,
+    { ...args, styleID: args.baseStyleID, content: [], options: [] },
+    seed,
+  );
+  const block = project.context.hostedBlocks.find(
+    (b) => b.overlayID === placed.overlayID,
+  );
+  block.composedFrom = block.styleID;
+  block.brief = args.brief;
+  block.content = Object.fromEntries(
+    (args.content ?? []).map((pair) => [pair.field, pair.value]),
+  );
+  return { ...placed, message: `Composed ${placed.message.slice(7)}` };
 }
 
 function setBlock(project, args) {

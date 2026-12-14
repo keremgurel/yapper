@@ -5,9 +5,9 @@ import { record } from "../../protocol";
  * asked: the same call twice, a second mask on the same region, a sound on a
  * moment another call already marks, a block placed twice at one phrase. And
  * a transcription the project does not need, which costs the creator.
- * Against edits applied earlier in the turn only the same call and the same
- * sound count: setting a mask region or placing a look again is how the
- * loop revises.
+ * Against edits applied earlier in the turn only the same call, the same
+ * sound and a second editor.designOverlays count: setting a mask region or
+ * placing a look again is how the loop revises.
  */
 type Call = { action: string; arguments: Record<string, unknown> };
 
@@ -20,7 +20,9 @@ export function checkRepeats(
   const problems: string[] = [];
   const seen = new Map<string, number>();
   const applied = new Set(
-    earlier.flatMap(targets).filter((key) => /^(same|sound)\|/.test(key)),
+    earlier
+      .flatMap(targets)
+      .filter((key) => /^(same|sound|workflow)\|/.test(key)),
   );
   calls.forEach((call, index) => {
     const again = targets(call).find((key) => applied.has(key));
@@ -61,6 +63,7 @@ function targets({ action, arguments: a }: Call): string[] {
       keys.push(`sound|${a.effectID}|${stable(at)}`);
   if (action === "editor.styles.placeBlock")
     keys.push(`block|${a.styleID}|${stable(a.at)}`);
+  if (action === "editor.designOverlays") keys.push("workflow|designOverlays");
   return keys;
 }
 
@@ -72,6 +75,7 @@ function describe(key: string): string {
       mask: "the same mask region",
       sound: "the same sound at the same moment",
       block: "the same look at the same phrase",
+      workflow: "editor.designOverlays, which runs once per turn",
     }[kind] ?? "the same thing"
   );
 }
