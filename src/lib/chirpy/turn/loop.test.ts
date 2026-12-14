@@ -265,6 +265,34 @@ describe("runTurnStep", () => {
     ]);
   });
 
+  it("starts on the escalation model when the request names a phrase said twice", async () => {
+    const twice = context({
+      transcript: [
+        {
+          mediaID: IDS.media,
+          text: "0:So 1:the 2:coffee 3:is 4:ground. 5:Then 6:the 7:coffee 8:is 9:brewed.",
+        },
+      ],
+      speech: [],
+    });
+    const ask = (content: string) =>
+      request({ context: twice, messages: [{ role: "user", content }] });
+    const repeated = scripted([textReply("Which one?")], "gpt-6.2-sol");
+    await runTurnStep(
+      null,
+      ask('Zoom in when I say "the coffee"'),
+      repeated.deps,
+    );
+    expect(repeated.requests[0].model).toBe("gpt-6.2-sol");
+    const timed = scripted([textReply("Done.")], "gpt-6.2-sol");
+    await runTurnStep(
+      null,
+      ask('Zoom in when I say "the coffee" (0:02)'),
+      timed.deps,
+    );
+    expect(timed.requests[0].model).toBe("claude-haiku-5.5");
+  });
+
   it("keeps transcript text as data in the opening message", async () => {
     const { deps, requests } = scripted([textReply("Done.")]);
     await runTurnStep(

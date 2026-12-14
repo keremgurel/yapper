@@ -16,6 +16,8 @@ import { actionIndex } from "./tools/catalog";
 import { TOOL_DEFINITIONS } from "./tools/definitions";
 import { readTranscript } from "./tools/transcript";
 import type { ClientCall, TurnRequest, TurnResponse } from "./wire";
+import { namesRepeatedPhrase } from "./repeated-phrase";
+import { speechOnce } from "./tools/speech-texts";
 
 /**
  * One HTTP step of a Chirpy turn. Given the saved loop state (none on step
@@ -110,6 +112,15 @@ function openTurn(request: TurnRequest, deps: TurnDeps): LoopState {
   });
   state.request =
     (request.messages ?? []).findLast((m) => m.role === "user")?.content ?? "";
+  const escalate = deps.models.escalate;
+  if (
+    escalate &&
+    canEscalate(state, deps) &&
+    namesRepeatedPhrase(state.request, speechOnce(context))
+  ) {
+    state.model = escalate;
+    state.escalated = true;
+  }
   return state;
 }
 
