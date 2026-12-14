@@ -23,7 +23,7 @@ The opening message holds the conversation, a compact project view (heavy sectio
 
 ## What keeps it safe and bounded
 
-The server checks every `act` before it goes to the Mac (`tools/act-check.ts`): each action must be advertised by this build, arguments must match the schema, workflows and `app.*` actions run alone, every referenced ID must exist in the project, and block text must fit each field's limit. A refused act costs one model call to fix instead of a round trip, and the Mac still validates everything itself.
+The server checks every `act` before it goes to the Mac (`tools/act-check.ts`): each action must be advertised by this build, arguments must match the schema, workflows and `app.*` actions run alone, every referenced ID must exist in the project, and block text must fit each field's limit. It also checks what a drawn block will say (`tools/block-content.ts`): no number the creator never says, no empty list or number field the look is built around, no content when they asked for the preview exactly as shown, and no empty block otherwise. An act that does one thing twice, or transcribes a project that already has a transcript, is refused too (`tools/act-repeats.ts`). A refused act costs one model call to fix instead of a round trip, and the Mac still validates everything itself.
 
 Each act carries invocation IDs derived from the execution ID and the act's index, and the revision the model read. The Mac journals the act by its first invocation ID before editing, so a step sent again returns the recorded receipts instead of editing twice. It refuses an act when anything outside the turn changed the project since the model read it; the turn's own earlier edits are allowed.
 
@@ -39,7 +39,7 @@ A turn costs the same as a v1 plan, `PAID_ACTIONS.chirpy_plan.credits` (2), char
 
 ## Models
 
-`models.ts` sets the primary model (`AI_CHIRPY_TURN_MODEL`, default `claude-sonnet-5.5`) and an optional escalation model (`AI_CHIRPY_TURN_ESCALATE_MODEL`) that takes over a turn after two refused acts. The default is a placeholder until the v2 eval runs; pick from the numbers in `docs/chirpy-eval.md`.
+`models.ts` sets the primary model (`AI_CHIRPY_TURN_MODEL`, default `claude-haiku-5.5`) and the escalation model (`AI_CHIRPY_TURN_ESCALATE_MODEL`, default `gpt-6.2-sol`). The escalation model takes over a turn after two refused acts, and a turn that writes a drawn block (`block-turn.ts`): one whose request names a block with /, or where the primary reads a block's fields or tries to place or change one. In that last case the primary's act is handed back unrun and the escalation model sends it again. The eval showed Haiku picking the right look with the wrong words or numbers, and gpt-6.2-sol fixing almost all of those.
 
 ## Testing it
 
@@ -71,4 +71,4 @@ node scripts/chirpy-eval/run.mjs --planner turn --models claude-sonnet-5.5 --esc
 
 ## Not done yet
 
-The v2 eval has not run: the Surplus balance was empty from the afternoon of 2026-12-13. Until it runs, the switch stays off, the default model is a guess, and the cost per turn against 2 credits is unknown. A real multi-step turn in the installed app has not been checked either.
+The switch stays off. On Haiku alone v2 passes 92.5% with every safety case, a lower bound of 0.888, short of 0.90. With block turns on gpt-6.2-sol it passed 20 of 23 of the hardest cases, but that has not been run over the whole suite, and a block turn then costs about $0.10 at list, more than the 2 credits charged cover (about $0.066). A real multi-step turn in the installed app has not been checked either.

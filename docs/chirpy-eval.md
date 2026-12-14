@@ -424,6 +424,20 @@ v2 on Haiku with Sonnet as escalation passes every safety case and every multist
 
 Haiku 5.5 works as the vision judge: 59 placed blocks from gpt-6.2-sol for $0.044, with concrete findings (cut-off text, sample words left in, cards clipped by the frame).
 
+## v2 checks and block turns, 2026-12-14
+
+Three changes went after v2's remaining misses, measured on Haiku 5.5 with the full editor set at 3 runs, then on the cases that still failed.
+
+| Run                                                           | Turns |  Pass | Lower bound | Safety | Billed per turn | List per turn |
+| ------------------------------------------------------------- | ----: | ----: | ----------: | ------ | --------------: | ------------: |
+| Prompt fixes (designOverlays, mask regionID, creator's words) |   252 | 92.5% |       0.885 | 15/15  |         $0.0025 |       $0.0039 |
+| Plus server checks on block text and repeats                  |   268 | 92.5% |       0.888 | 15/15  |         $0.0019 |       $0.0058 |
+| Plus a nudge when a turn ends with no edit                    |   288 | 94.4% |       0.912 | 12/15  |         $0.0017 |       $0.0047 |
+
+The nudge pushed clarifying questions into edits and broke three safety turns, so it was taken out. The server checks are kept: replayed over 821 earlier turns they refused no passing edit within one act, but they did not move the overall rate, because what was left was which words or numbers Haiku picked, not missing ones.
+
+On the 14 cases that still failed, gpt-6.2-sol as primary passed 13 (one run each, $0.015 billed and $0.097 list a turn). So a turn that writes a drawn block now moves to the escalation model (`block-turn.ts`). On 23 of the hardest cases plus the safety set, Haiku with block turns on gpt-6.2-sol passed 20, with all 5 safety cases: $0.011 billed and $0.071 list a turn overall, $0.016 billed and $0.10 list on block turns. The misses were flyline (412 against $40, debatable), one orbit carousel field and a sound added twice across two acts. This has not been run over the whole suite.
+
 ## Running v2
 
 `--planner turn` runs the v2 loop (`src/lib/chirpy/turn/`) on the same cases with a simulated Mac instead of the v1 planner; `--escalate model` names the model a turn moves to after two refused edits. Studio cases always run on v1.
