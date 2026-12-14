@@ -22,6 +22,7 @@ export type ProviderSpendEndpoint =
   | "generate-canvas"
   | "chirpy-plan"
   | "chirpy-draft"
+  | "chirpy-review"
   | "brain-spin"
   | "brain-ingest"
   | "brain-voice-sample"
@@ -71,6 +72,9 @@ const ENDPOINT_POLICIES: Record<
   // A suggested line per overlay picked. Creators click through a gallery
   // picking and unpicking, so it gets room; each call is a fraction of a cent.
   "chirpy-draft": { capacity: 20, refillPerSecond: 120 / HOUR },
+  // At most two looks follow a plan that placed a block: the first, and one
+  // after its fix.
+  "chirpy-review": { capacity: 12, refillPerSecond: 120 / HOUR },
   "brain-spin": { capacity: 3, refillPerSecond: 12 / HOUR },
   "brain-ingest": { capacity: 4, refillPerSecond: 20 / HOUR },
   // Routing is infrastructure, not a feature: it rides along with a generation

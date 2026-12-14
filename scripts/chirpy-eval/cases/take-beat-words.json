@@ -1,0 +1,32 @@
+{
+  "id": "take-beat-words",
+  "from": "stand-in take comparison, sentence 6",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-comparison",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /beat-words when I say “Machines, a pool, people to spot you” (0:27)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "hooks.beat-words",
+      "lines": {
+        "field": "words",
+        "min": 3,
+        "max": 3
+      },
+      "words": ["machine", "pool", "spot|people"],
+      "anchor": {
+        "sentence": 6,
+        "text": "Machines, a pool, people to spot you.",
+        "start": 27.008,
+        "end": 30.244
+      }
+    }
+  }
+}

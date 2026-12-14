@@ -1,0 +1,30 @@
+{
+  "id": "take-pill-swap",
+  "from": "stand-in take comparison, sentence 0",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-comparison",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /pill-swap on my opening line, “Gym membership or a home gym”."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "hooks.pill-swap",
+      "words": ["gym"],
+      "fields": {
+        "words": "home"
+      },
+      "anchor": {
+        "sentence": 0,
+        "text": "Gym membership or a home gym?",
+        "start": 0.42,
+        "end": 2.756
+      }
+    }
+  }
+}

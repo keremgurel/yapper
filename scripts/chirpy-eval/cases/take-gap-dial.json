@@ -1,0 +1,30 @@
+{
+  "id": "take-gap-dial",
+  "from": "stand-in take comparison, sentence 9",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-comparison",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /gap-dial when I say “At home I train four times a week, because the barbell is ten steps…” (0:40)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "overlays.gap-dial",
+      "fields": {
+        "from": "^2$",
+        "to": "^4$"
+      },
+      "anchor": {
+        "sentence": 9,
+        "text": "At home I train four times a week, because the barbell is ten steps from my bed.",
+        "start": 40.784,
+        "end": 47.568
+      }
+    }
+  }
+}

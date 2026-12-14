@@ -1,0 +1,62 @@
+{
+  "id": "take-multi-comparison",
+  "from": "stand-in take comparison",
+  "tags": ["recipes", "takes", "multi"],
+  "catalog": "current",
+  "base": "take-comparison",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /versus when I say “The gym wins on variety” (0:24).\nUse /gap-dial when I say “At home I train four times a week, because the barbell is ten steps…” (0:40).\nUse /card-stack when I say “My home setup was a rack, a bench, a barbell and adjustable dumbbells…” (0:15)."
+    }
+  ],
+  "expect": {
+    "actions": [
+      "editor.styles.placeBlock",
+      "editor.styles.placeBlock",
+      "editor.styles.placeBlock"
+    ],
+    "recipes": [
+      {
+        "style": "cards.versus",
+        "fields": {
+          "leftDetail": "\\S",
+          "rightDetail": "\\S"
+        },
+        "anchor": {
+          "sentence": 5,
+          "text": "The gym wins on variety.",
+          "start": 24.54,
+          "end": 26.468
+        }
+      },
+      {
+        "style": "overlays.gap-dial",
+        "fields": {
+          "from": "^2$",
+          "to": "^4$"
+        },
+        "anchor": {
+          "sentence": 9,
+          "text": "At home I train four times a week, because the barbell is ten steps from my bed.",
+          "start": 40.784,
+          "end": 47.568
+        }
+      },
+      {
+        "style": "cards.card-stack",
+        "lines": {
+          "field": "cards",
+          "count": 4
+        },
+        "anchor": {
+          "sentence": 4,
+          "text": "My home setup was a rack, a bench, a barbell and adjustable dumbbells, about $1,200 once, bought used.",
+          "start": 15.524,
+          "end": 24
+        }
+      }
+    ]
+  }
+}

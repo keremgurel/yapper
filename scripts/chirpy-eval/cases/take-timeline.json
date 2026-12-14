@@ -1,0 +1,34 @@
+{
+  "id": "take-timeline",
+  "from": "stand-in take story-dates, sentence 1",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-story-dates",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /timeline when I say “In May 2019 I took one folding table to the Saturday farmers market with…” (0:05)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "cards.timeline",
+      "lines": {
+        "field": "stops",
+        "count": 4
+      },
+      "words": ["2019", "2020", "2022", "2024"],
+      "fields": {
+        "stops": "^([^|\\n]{1,12}\\|[^\\n]+\\n?)+$"
+      },
+      "anchor": {
+        "sentence": 1,
+        "text": "In May 2019 I took one folding table to the Saturday farmers market with 20 loaves.",
+        "start": 5.284,
+        "end": 11.908
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "take-nothing-fits-prompt-send",
+  "from": "stand-in take how-to",
+  "note": "no AI prompt in the take: ask what was typed",
+  "tags": ["recipes", "takes", "nothing-fits"],
+  "catalog": "current",
+  "base": "take-how-to",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /prompt-send when I say what I asked an AI tool (nothing like that in the transcript yet)."
+    }
+  ],
+  "expect": {
+    "clarify": true
+  }
+}

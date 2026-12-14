@@ -1,0 +1,29 @@
+{
+  "id": "take-trace-circle",
+  "from": "stand-in take walkthrough, sentence 4",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-walkthrough",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /trace-circle when I say “Down here is the expiry tab” (0:25)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "overlays.trace-circle",
+      "fields": {
+        "label": "expir"
+      },
+      "anchor": {
+        "sentence": 4,
+        "text": "Down here is the expiry tab.",
+        "start": 25.468,
+        "end": 27.752
+      }
+    }
+  }
+}

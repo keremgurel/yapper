@@ -21,8 +21,13 @@ private actor PickAcceptanceStore: ProjectPersisting {
 /// Yapper drafts and the request Chirpy would get (`context.json`, for
 /// `scripts/chirpy-eval/run.mjs --payload`). Given the planner's reply in
 /// `CHIRPY_PICK_QA_PLAN`, it runs that plan and draws each placed block at
-/// three moments, so what reaches the timeline can be looked at. Only the
-/// output folder is written; the project is read, never saved.
+/// three moments over the real take, so what reaches the timeline can be
+/// looked at. `CHIRPY_PICK_QA_LOOK` picks what happens before it lands:
+/// unset or `off`, nothing (the before stills); `fit`, the height fit only;
+/// `model`, the fit and the real review through `scripts/chirpy-look/review.mjs`
+/// (node from `CHIRPY_PICK_QA_NODE`), with each request, verdict and its
+/// latency and cost written next to the stills. Only the output folder is
+/// written; the project is read, never saved.
 @MainActor
 struct ChirpyPickAcceptanceTests {
     @Test(.enabled(if: ProcessInfo.processInfo.environment["CHIRPY_PICK_QA_PROJECT"] != nil))
@@ -39,7 +44,12 @@ struct ChirpyPickAcceptanceTests {
                                     generatedAssetRoot: output)
         await Task.yield()
         session.updateProject { $0 = original }
-        session.projectNavigation.currentPackage = ProjectPackage(url: output)
+        // A clone of the package (APFS copies share their bytes), so undo can
+        // find the take's media and nothing is written into the original.
+        let package = output.appending(path: "take.yapperproj")
+        try? FileManager.default.removeItem(at: package)
+        try FileManager.default.copyItem(at: source.deletingLastPathComponent(), to: package)
+        session.projectNavigation.currentPackage = ProjectPackage(url: package)
 
         let names = (env["CHIRPY_PICK_QA_LOOKS"] ?? "").split(separator: ",").map(String.init)
         let recipes = names.compactMap { name in BlockRecipeCatalog.bundled.blocks.first { $0.slashName == name } }
@@ -53,17 +63,29 @@ struct ChirpyPickAcceptanceTests {
             guard let plan = env["CHIRPY_PICK_QA_PLAN"] else { return .init(message: "Context captured.", actions: []) }
             return try JSONDecoder().decode(ChirpyPlanReply.self, from: Data(contentsOf: URL(fileURLWithPath: plan)))
         }
+        let look = env["CHIRPY_PICK_QA_LOOK"] ?? "off"
+        session.chirpyLooksBeforeLanding = look != "off"
+        let node = env["CHIRPY_PICK_QA_NODE"] ?? "/usr/local/bin/node"
+        let round = Counter()
+        session.chirpyReviewer = { body in
+            guard look == "model" else { return [] }
+            return try await Self.review(body, number: round.next(), node: node, output: output)
+        }
+        let started = ContinuousClock.now
         await session.runAssistant(instruction: message)
+        let elapsed = ContinuousClock.now - started
+        let answer = session.conversation.messages.last
+        try JSONSerialization.data(withJSONObject: [
+            "seconds": Double(elapsed.components.seconds) + Double(elapsed.components.attoseconds) / 1e18,
+            "answer": answer?.text ?? "", "notes": answer?.notes ?? [],
+        ], options: [.prettyPrinted, .sortedKeys]).write(to: output.appending(path: "turn.json"))
         if env["CHIRPY_PICK_QA_PLAN"] != nil { try await drawPlaced(session.project, into: output) }
         #expect(try Data(contentsOf: source) == originalBytes)
         session.player.replaceCurrentItem(with: nil)
     }
 
-    /// Each placed block's record, timing and three frames over a dark stage.
+    /// Each placed block's record, timing and three frames over the real take.
     private func drawPlaced(_ project: EditorProject, into output: URL) async throws {
-        let size = CGSize(width: 540, height: 960)
-        let capture = StyleHostCapture(pixelSize: size)
-        defer { capture.close() }
         var summary: [[String: String]] = []
         for placed in project.placedHostedBlocks {
             let overlay = placed.overlay
@@ -74,17 +96,44 @@ struct ChirpyPickAcceptanceTests {
                 "content": placed.record.content.map { "\($0.key)=\($0.value.label)" }.sorted().joined(separator: " | "),
                 "options": placed.record.options.map { "\($0.key)=\($0.value.label)" }.sorted().joined(separator: " | "),
             ])
-            for share in [0.25, 0.55, 0.9] {
-                let frame = StyleHostFrame(width: size.width, height: size.height, fps: 30, blocks: [
-                    .init(record: placed.record, key: overlay.id.uuidString, time: overlay.duration * share, duration: overlay.duration),
-                ])
-                let image = try await capture.capture(frame)
+            let times = EditorSession.lookMoments.map { overlay.timelineStart + overlay.duration * $0 }
+            let frames = try await ChirpyStill.frames(of: project, at: times, longestSide: 960)
+            for (share, frame) in zip(EditorSession.lookMoments, frames) {
                 let slug = placed.record.styleID.replacingOccurrences(of: ".", with: "-")
-                try writePNG(image, to: output.appending(path: "\(slug)-\(Int(share * 100)).png"))
+                try writePNG(frame.image, to: output.appending(path: "\(slug)-\(Int(share * 100)).png"))
             }
         }
         let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         try encoder.encode(summary).write(to: output.appending(path: "placed.json"))
+    }
+
+    /// Runs the real look review on one request with node, the way the
+    /// server would, and keeps the request and what came back.
+    nonisolated private static func review(_ body: [String: ActionJSON], number: Int, node: String,
+                                           output: URL) async throws -> [ChirpyLookVerdict] {
+        let request = output.appending(path: "review-\(number)-request.json")
+        try JSONEncoder().encode(body).write(to: request)
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent()
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: node)
+        process.arguments = [root.appending(path: "scripts/chirpy-look/review.mjs").path, request.path]
+        process.currentDirectoryURL = root
+        let stdout = output.appending(path: "review-\(number).json")
+        FileManager.default.createFile(atPath: stdout.path, contents: nil)
+        process.standardOutput = try FileHandle(forWritingTo: stdout)
+        process.standardError = try FileHandle(forWritingTo: {
+            let url = output.appending(path: "review-\(number).log")
+            FileManager.default.createFile(atPath: url.path, contents: nil)
+            return url
+        }())
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+            process.terminationHandler = { _ in continuation.resume() }
+            do { try process.run() } catch { continuation.resume(throwing: error) }
+        }
+        guard process.terminationStatus == 0 else { throw AppActionError("review.mjs exited \(process.terminationStatus)") }
+        struct Reply: Decodable { let blocks: [ChirpyLookVerdict] }
+        return try JSONDecoder().decode(Reply.self, from: Data(contentsOf: stdout)).blocks
     }
 
     private func writePNG(_ image: CGImage, to url: URL) throws {
@@ -92,4 +141,11 @@ struct ChirpyPickAcceptanceTests {
         CGImageDestinationAddImage(destination, image, nil)
         CGImageDestinationFinalize(destination)
     }
+}
+
+/// Numbers the review rounds a turn makes.
+private final class Counter: @unchecked Sendable {
+    private let lock = NSLock()
+    private var value = 0
+    func next() -> Int { lock.withLock { value += 1; return value } }
 }

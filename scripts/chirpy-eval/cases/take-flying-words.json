@@ -1,0 +1,29 @@
+{
+  "id": "take-flying-words",
+  "from": "stand-in take hot-take, sentence 0",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-hot-take",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /flying-words on my opening line, “Meal prep Sundays are ruining your week”."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "hooks.flying-words",
+      "fields": {
+        "title": "meal prep|sunday"
+      },
+      "anchor": {
+        "sentence": 0,
+        "text": "Meal prep Sundays are ruining your week.",
+        "start": 0.42,
+        "end": 3.476
+      }
+    }
+  }
+}

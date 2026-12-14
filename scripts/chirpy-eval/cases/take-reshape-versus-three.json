@@ -1,0 +1,20 @@
+{
+  "id": "take-reshape-versus-three",
+  "from": "stand-in take comparison",
+  "tags": ["recipes", "takes", "reshape"],
+  "catalog": "current",
+  "base": "take-comparison",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /versus to compare three options, not two: the gym, the home gym and the running club, when I say “I also tried a running club for a year” (0:48)."
+    }
+  ],
+  "expect": {
+    "reshape": {
+      "mention": ["\\bgym\\b", "home", "run|club"],
+      "orExplain": "\\btwo\\b|2 (options|sides|cards)"
+    }
+  }
+}

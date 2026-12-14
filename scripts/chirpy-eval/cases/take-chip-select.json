@@ -1,0 +1,36 @@
+{
+  "id": "take-chip-select",
+  "from": "stand-in take comparison, sentence 13",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-comparison",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /chip-select when I say “If your problem is getting out the door, buy the dumbbells” (1:01)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "cards.chip-select",
+      "lines": {
+        "field": "choices",
+        "min": 2,
+        "max": 3
+      },
+      "pick": {
+        "list": "choices",
+        "index": "picked",
+        "matches": "home|dumbbell"
+      },
+      "anchor": {
+        "sentence": 13,
+        "text": "If your problem is getting out the door, buy the dumbbells.",
+        "start": 61.256,
+        "end": 66.06
+      }
+    }
+  }
+}

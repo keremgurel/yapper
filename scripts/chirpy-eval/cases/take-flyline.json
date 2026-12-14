@@ -1,0 +1,30 @@
+{
+  "id": "take-flyline",
+  "from": "stand-in take stats, sentence 7",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-stats",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /flyline when I say “Since then I've bought 19 coffees in three months” (0:32)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "cards.flyline",
+      "fields": {
+        "fromValue": "412",
+        "toValue": "19"
+      },
+      "anchor": {
+        "sentence": 7,
+        "text": "Since then I've bought 19 coffees in three months.",
+        "start": 32.944,
+        "end": 36.764
+      }
+    }
+  }
+}

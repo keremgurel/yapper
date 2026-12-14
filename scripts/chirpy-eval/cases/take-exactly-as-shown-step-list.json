@@ -1,0 +1,29 @@
+{
+  "id": "take-exactly-as-shown-step-list",
+  "from": "stand-in take how-to",
+  "tags": ["recipes", "takes", "exact"],
+  "catalog": "current",
+  "base": "take-how-to",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /step-list exactly as shown in the preview, sample words and all, when I say “in five steps” (0:00)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipes": [
+      {
+        "style": "cards.step-list",
+        "exact": true,
+        "anchor": {
+          "sentence": 0,
+          "text": "Here's how to repot a houseplant without killing it, in five steps.",
+          "start": 0.42,
+          "end": 5.736
+        }
+      }
+    ]
+  }
+}

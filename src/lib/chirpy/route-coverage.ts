@@ -129,6 +129,7 @@ export const EXCLUDED_ROUTES: Record<string, ExclusionReason> = {
   "POST /api/submissions": "upload",
   "POST /api/brand/logos": "upload",
   "POST /api/chirpy/plan": "chirpy",
+  "POST /api/chirpy/review": "chirpy",
   "POST /api/chirpy/studio": "chirpy",
   "POST /api/chirpy/confirm": "chirpy",
   // Suggests the line a picked overlay opens Chirpy with; saves nothing.

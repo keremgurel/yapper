@@ -1,0 +1,30 @@
+{
+  "id": "take-gauge",
+  "from": "stand-in take stats, sentence 4",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-stats",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /gauge when I say “61% of them were before ten in the morning, and almost all of those…” (0:12)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "cards.gauge",
+      "fields": {
+        "value": "^61$",
+        "suffix": "%"
+      },
+      "anchor": {
+        "sentence": 4,
+        "text": "61% of them were before ten in the morning, and almost all of those were on my walk to work.",
+        "start": 12.664,
+        "end": 20.464
+      }
+    }
+  }
+}

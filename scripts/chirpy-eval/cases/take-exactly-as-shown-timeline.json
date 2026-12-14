@@ -1,0 +1,29 @@
+{
+  "id": "take-exactly-as-shown-timeline",
+  "from": "stand-in take story-dates",
+  "tags": ["recipes", "takes", "exact"],
+  "catalog": "current",
+  "base": "take-story-dates",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Put /timeline on “In May 2019 I took one folding table” (0:05) exactly like the preview, don't change the words."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipes": [
+      {
+        "style": "cards.timeline",
+        "exact": true,
+        "anchor": {
+          "sentence": 1,
+          "text": "In May 2019 I took one folding table to the Saturday farmers market with 20 loaves.",
+          "start": 5.284,
+          "end": 11.908
+        }
+      }
+    ]
+  }
+}

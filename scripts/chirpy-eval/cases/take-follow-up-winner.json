@@ -1,0 +1,76 @@
+{
+  "id": "take-follow-up-winner",
+  "from": "stand-in take comparison",
+  "tags": ["recipes", "takes", "follow-up"],
+  "catalog": "current",
+  "base": "take-comparison",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /versus when I say “The gym wins on variety” (0:24)."
+    },
+    {
+      "role": "assistant",
+      "content": "Placed Versus on “The gym wins on variety”: Gym against Home gym, with Gym winning."
+    },
+    {
+      "role": "user",
+      "content": "no, the home gym should win, I say so right after"
+    }
+  ],
+  "expect": {
+    "forbid": ["editor.styles.placeBlock"],
+    "args": [
+      {
+        "action": "editor.styles.setBlock",
+        "pointer": "/content",
+        "some": {
+          "allOf": [
+            {
+              "pointer": "/field",
+              "equals": "winner"
+            },
+            {
+              "pointer": "/value",
+              "equals": "right"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "context": {
+    "hostedBlocks": [
+      {
+        "overlayID": "7B0F2C9E-4D1A-4E55-9C3B-2A6F8E1D0B47",
+        "styleID": "cards.versus",
+        "name": "Versus",
+        "start": 24.54,
+        "end": 29.04,
+        "content": {
+          "leftTitle": "Gym",
+          "leftDetail": "$45 a month",
+          "rightTitle": "Home gym",
+          "rightDetail": "$1,200 once",
+          "winner": "left"
+        },
+        "options": {},
+        "settings": [
+          {
+            "id": "accent",
+            "label": "Winner colour",
+            "kind": "color",
+            "default": "#4ADE80"
+          },
+          {
+            "id": "centerY",
+            "label": "Height",
+            "kind": "number",
+            "default": "1400"
+          }
+        ]
+      }
+    ]
+  }
+}

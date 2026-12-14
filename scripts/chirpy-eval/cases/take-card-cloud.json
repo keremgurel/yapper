@@ -1,0 +1,29 @@
+{
+  "id": "take-card-cloud",
+  "from": "stand-in take story-dates, sentence 9",
+  "tags": ["recipes", "takes", "single"],
+  "catalog": "current",
+  "base": "take-story-dates",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /card-cloud when I say “That table is where all of it started” (0:52)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.styles.placeBlock"],
+    "recipe": {
+      "style": "overlays.card-cloud",
+      "fields": {
+        "title": "table|started|all of it|loaves|bread|bak"
+      },
+      "anchor": {
+        "sentence": 9,
+        "text": "That table is where all of it started.",
+        "start": 52.04,
+        "end": 55.14
+      }
+    }
+  }
+}
