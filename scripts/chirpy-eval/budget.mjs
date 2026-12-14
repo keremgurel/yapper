@@ -99,7 +99,7 @@ export class RunBudget {
     const total = stats.passes + stats.fails + stats.remaining;
     const best = wilsonLower(stats.passes + stats.remaining, total);
     if (best != null && best < this.#minLowerBound)
-      stats.stopped = `best possible lower bound ${best.toFixed(2)} is under ${this.#minLowerBound} (${stats.fails} failed)`;
+      stats.stopped = `best possible lower bound ${best.toFixed(3)} is under ${this.#minLowerBound} (${stats.fails} failed)`;
   }
 
   /** Whether a model was stopped early, and why. */
