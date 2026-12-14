@@ -1,7 +1,6 @@
 /**
  * Which models run a turn. The primary starts every turn; the escalation
- * model takes over a turn that writes a drawn block or after two refused
- * acts. Set from the eval numbers in docs/chirpy-eval.md; the env vars
+ * model takes over a turn after two refused acts. Set from the eval numbers in docs/chirpy-eval.md; the env vars
  * override them without a deploy of code.
  */
 export const TURN_MODELS = {

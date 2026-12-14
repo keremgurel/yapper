@@ -64,6 +64,7 @@ function actResult(
   const applied = receipts.some((r) => r.status === "applied");
   if (applied) {
     state.counts.appliedActs += 1;
+    rememberEdit(state, call);
     for (const r of receipts)
       if (typeof r.message === "string") state.applied.push(r.message);
   } else state.counts.refusals += 1;
@@ -101,4 +102,19 @@ function lookResult(result: ClientResult): {
       },
     ]),
   };
+}
+
+/** Keeps what an applied act did, so a later act cannot repeat it. An undo
+ * takes back the act before it. */
+function rememberEdit(state: LoopState, call: PendingCall) {
+  const actions = call.actions ?? [];
+  const edits = (state.appliedEdits ??= []);
+  const [only] = actions;
+  if (
+    actions.length === 1 &&
+    only.action === "editor.history.restore" &&
+    only.arguments.direction === "undo"
+  )
+    edits.pop();
+  else edits.push(actions);
 }

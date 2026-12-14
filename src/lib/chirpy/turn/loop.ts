@@ -1,5 +1,4 @@
 import { createHash } from "node:crypto";
-import { namesBlock, touchesBlock } from "./block-turn";
 import { openingContext, overlayImage } from "./context-view";
 import { dispatch } from "./dispatch";
 import { TURN_LIMITS } from "./limits";
@@ -111,7 +110,6 @@ function openTurn(request: TurnRequest, deps: TurnDeps): LoopState {
   });
   state.request =
     (request.messages ?? []).findLast((m) => m.role === "user")?.content ?? "";
-  state.blockTurn = namesBlock(state.request);
   return state;
 }
 
@@ -187,16 +185,6 @@ async function drive(
       );
     const calls: ClientCall[] = [];
     for (const toolCall of reply.toolCalls) {
-      const block = touchesBlock(toolCall);
-      if (block.reads || block.writes) state.blockTurn = true;
-      if (block.writes && canEscalate(state, deps)) {
-        state.messages.push({
-          role: "tool",
-          tool_call_id: toolCall.id,
-          content: BLOCK_HANDOFF,
-        });
-        continue;
-      }
       const result = await dispatch(toolCall, {
         state,
         context: request.context,
@@ -295,21 +283,17 @@ function turnSpent(state: LoopState, now: number): boolean {
   );
 }
 
-const BLOCK_HANDOFF =
-  "Not run, nothing changed: drawn blocks are written by the editor model, which takes over this turn now. Send the act again, with every field checked against the transcript.";
-
 const canEscalate = (state: LoopState, deps: TurnDeps) =>
   !state.escalated &&
   !!deps.models.escalate &&
   deps.models.escalate !== state.model;
 
 /** Hard turns go to the stronger model: repeated refusals mean the cheap
- * one is not getting the arguments right, and a turn that writes a drawn
- * block needs the creator's exact words and numbers (block-turn.ts). */
+ * one is not getting the arguments right. */
 function maybeEscalate(state: LoopState, deps: TurnDeps) {
   const escalate = deps.models.escalate;
   if (!escalate || !canEscalate(state, deps)) return;
-  if (state.counts.refusals >= 2 || state.blockTurn) {
+  if (state.counts.refusals >= 2) {
     state.model = escalate;
     state.escalated = true;
   }

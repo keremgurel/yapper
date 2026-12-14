@@ -14,6 +14,8 @@ export interface BlockContentEnv {
   request: string;
   /** Every number the speech or the request says, from spokenNumbers. */
   spoken: Set<string>;
+  /** Actions the app already applied this turn, for the repeat check. */
+  earlier?: Array<{ action: string; arguments: Record<string, unknown> }>;
 }
 
 type Call = { action: string; arguments: Record<string, unknown> };

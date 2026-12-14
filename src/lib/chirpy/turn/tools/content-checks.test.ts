@@ -132,6 +132,20 @@ describe("checkRepeats", () => {
     expect(checkRepeats([sound([4.2]), sound([11.8])], {}, "")).toEqual([]);
   });
 
+  it("refuses a sound an earlier act this turn already added", () => {
+    const pop = (time: number) => ({
+      action: "editor.audio.addAt",
+      arguments: { effectID: "pop", at: [{ kind: "time", time }] },
+    });
+    expect(checkRepeats([pop(4.2)], {}, "", [pop(4.2)]).join()).toMatch(
+      /already applied this turn/,
+    );
+    expect(checkRepeats([pop(11.8)], {}, "", [pop(4.2)])).toEqual([]);
+    const moved = structuredClone(mask);
+    (moved.arguments as Record<string, unknown>).rect = { x: 0.5 };
+    expect(checkRepeats([moved], {}, "", [mask])).toEqual([]);
+  });
+
   it("refuses a transcription the project does not need", () => {
     const transcribe = { action: "editor.transcribe", arguments: {} };
     const context = { transcript: [{ mediaID: "M", text: "0:Hi 1:there" }] };

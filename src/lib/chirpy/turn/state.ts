@@ -13,6 +13,8 @@ export interface PendingCall {
   /** Notes from the server's check, sent back with the receipts. */
   notes?: string[];
   actionCount?: number;
+  /** The actions an act sent, kept once the app applies them. */
+  actions?: Array<{ action: string; arguments: Record<string, unknown> }>;
 }
 
 export interface TurnCounts {
@@ -39,8 +41,11 @@ export interface LoopState {
   escalated: boolean;
   /** The creator's latest message, for the act checks. */
   request?: string;
-  /** The turn writes a drawn block, so it runs on the escalation model. */
-  blockTurn?: boolean;
+  /** Actions of each act the app applied this turn, oldest first; an undo
+   * takes the last one off. For the repeat check across acts. */
+  appliedEdits?: Array<
+    Array<{ action: string; arguments: Record<string, unknown> }>
+  >;
   messages: ChatMessage[];
   pending: PendingCall[];
   counts: TurnCounts;

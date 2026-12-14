@@ -101,6 +101,7 @@ function act(
   const check = checkAct(actions, catalog, context, {
     request,
     spoken: spokenNumbers([...speechTexts(context), request]),
+    earlier: (state.appliedEdits ?? []).flat(),
   });
   if (!check.ok) {
     state.counts.refusals += 1;
@@ -127,7 +128,13 @@ function act(
       invocationIDs: invocationIDs(state.executionID, index, typed.length),
       revision: Number(context.revision ?? 0),
     },
-    pending: { id, tool: "act", notes: check.notes, actionCount: typed.length },
+    pending: {
+      id,
+      tool: "act",
+      notes: check.notes,
+      actionCount: typed.length,
+      actions: typed,
+    },
   };
 }
 

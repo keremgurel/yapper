@@ -86,7 +86,9 @@ export function checkAct(
       problems.push(...checkBlockContent(call, block, env, where));
   });
   if (env && !problems.length)
-    problems.push(...checkRepeats(calls as Call[], context, env.request));
+    problems.push(
+      ...checkRepeats(calls as Call[], context, env.request, env.earlier),
+    );
   return { ok: problems.length === 0, problems, notes };
 }
 

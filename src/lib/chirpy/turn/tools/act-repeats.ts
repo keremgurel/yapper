@@ -5,6 +5,9 @@ import { record } from "../../protocol";
  * asked: the same call twice, a second mask on the same region, a sound on a
  * moment another call already marks, a block placed twice at one phrase. And
  * a transcription the project does not need, which costs the creator.
+ * Against edits applied earlier in the turn only the same call and the same
+ * sound count: setting a mask region or placing a look again is how the
+ * loop revises.
  */
 type Call = { action: string; arguments: Record<string, unknown> };
 
@@ -12,15 +15,26 @@ export function checkRepeats(
   calls: Call[],
   context: Record<string, unknown>,
   request: string,
+  earlier: Call[] = [],
 ): string[] {
   const problems: string[] = [];
   const seen = new Map<string, number>();
+  const applied = new Set(
+    earlier.flatMap(targets).filter((key) => /^(same|sound)\|/.test(key)),
+  );
   calls.forEach((call, index) => {
+    const again = targets(call).find((key) => applied.has(key));
+    if (again) {
+      problems.push(
+        `actions[${index}] repeats an edit already applied this turn (${describe(again)}). It is in the project now; do not send it again.`,
+      );
+      return;
+    }
     for (const key of targets(call)) {
-      const earlier = seen.get(key);
-      if (earlier !== undefined && earlier !== index) {
+      const first = seen.get(key);
+      if (first !== undefined && first !== index) {
         problems.push(
-          `actions[${index}] repeats actions[${earlier}] (${describe(key)}). Send it once; to change something an earlier act made, change it by its id.`,
+          `actions[${index}] repeats actions[${first}] (${describe(key)}). Send it once; to change something an earlier act made, change it by its id.`,
         );
         break;
       }

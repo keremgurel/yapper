@@ -18,7 +18,7 @@
       "lines": {
         "field": "cards",
         "min": 4,
-        "max": 4
+        "max": 5
       },
       "words": ["rack", "bench", "barbell", "dumbbell"],
       "anchor": {

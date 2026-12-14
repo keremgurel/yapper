@@ -17,7 +17,8 @@
       "style": "cards.timeline",
       "lines": {
         "field": "stops",
-        "count": 4
+        "min": 4,
+        "max": 5
       },
       "words": ["2019", "2020", "2022", "2024"],
       "fields": {
