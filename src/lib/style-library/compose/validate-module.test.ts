@@ -87,6 +87,23 @@ describe("checkBlockModule", () => {
     expect(result.problems.join(" ")).toContain(problem);
   });
 
+  it("refuses an escape typed into JSX text, which shows as typed", async () => {
+    const typed = good.replace(
+      "{item}</div>",
+      "{item}<span>\\u2192</span></div>",
+    );
+    const result = await checkBlockModule(typed);
+    expect(result).toEqual({
+      ok: false,
+      problems: [expect.stringContaining("\\u2192 as typed")],
+    });
+    const asCode = good.replace(
+      "{item}</div>",
+      '{item}<span>{"\\u2192"}</span><span>→</span></div>',
+    );
+    expect((await checkBlockModule(asCode)).ok).toBe(true);
+  });
+
   it("refuses a module with no component", async () => {
     const result = await checkBlockModule(`export const x = 1;`);
     expect(result.ok).toBe(false);

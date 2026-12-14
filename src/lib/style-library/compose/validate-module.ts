@@ -223,6 +223,13 @@ export async function checkBlockModule(source: string): Promise<ModuleCheck> {
     if (FORBIDDEN_ANYWHERE.has(value)) found.add(value);
   for (const name of found)
     problems.push(`It uses ${name}, which blocks may not.`);
+  // JSX text does not read escapes: `<span>\u2192</span>` shows the six
+  // characters, which compile to a doubled backslash.
+  const escaped = esm.match(/\\\\u[0-9a-fA-F]{4}/);
+  if (escaped)
+    problems.push(
+      `Its text shows ${escaped[0].slice(1)} as typed: JSX text does not read escapes, so write the character itself.`,
+    );
   if (!/\bexport\s+default\b|\bas\s+default\b/.test(esm))
     problems.push("It has no default export (the block's component).");
   if (problems.length) return { ok: false, problems };

@@ -191,6 +191,20 @@ struct ChirpyComposeTests {
         #expect(!frame.script(defining: [forged]).contains("alert"))
     }
 
+    @Test func aWrittenBlockPlacedWithNoSettingsDrawsWithItsDefaults() throws {
+        let source = try writtenBlock()
+        let bare = HostedBlockRecord(styleID: source.spec.id, version: 1, options: [:], content: [:], source: source)
+        let block = StyleHostFrame.Block(record: bare, key: "a", time: 1, duration: 3)
+        #expect(block.options["color"] == .text("#FF0000"))
+        #expect(block.options["centerY"] == .number(960))
+        let moved = HostedBlockRecord(styleID: source.spec.id, version: 1, options: ["centerY": .number(1400)],
+                                      content: [:], source: source)
+        #expect(StyleHostFrame.Block(record: moved, key: "a", time: 1, duration: 3).options["centerY"] == .number(1400))
+        // A library block's defaults stay with its definition in the host.
+        let library = HostedBlockRecord(styleID: "cards.card-stack", version: 1, options: [:], content: [:])
+        #expect(StyleHostFrame.Block(record: library, key: "b", time: 1, duration: 3).options.isEmpty)
+    }
+
     @Test func aWrittenBlockIsALookTarget() {
         let id = UUID()
         let receipt = AppActionResult(protocolVersion: 1, invocationID: UUID(), projectID: UUID(), revision: 1,

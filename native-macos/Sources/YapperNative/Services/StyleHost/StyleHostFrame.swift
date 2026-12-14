@@ -65,13 +65,20 @@ struct StyleHostFrame: Encodable, Equatable, Sendable {
 
 extension StyleHostFrame.Block {
     /// A placed block at a moment of the timeline. Content the creator left
-    /// empty shows the block's sample, so it never draws nothing.
+    /// empty shows the block's sample, so it never draws nothing. A written
+    /// block gets its spec's defaults under the settings the record has: a
+    /// library block's own definition fills them in inside the host, but a
+    /// written one only has what it is sent.
     init(record: HostedBlockRecord, key: String, time: Double, duration: Double) {
         let sample = record.spec?.sampleContent ?? [:]
         var content = sample.mapValues(HostedBlockValue.text)
         let filled = record.content.filter { _, value in value != .text("") }
         if !filled.isEmpty { content = filled }
-        self.init(key: key, styleId: record.styleID, options: record.options, content: content,
+        var options = record.options
+        if let written = record.source {
+            for field in written.spec.options where options[field.id] == nil { options[field.id] = field.default }
+        }
+        self.init(key: key, styleId: record.styleID, options: options, content: content,
                   time: max(0, time), durationS: duration, source: record.source)
     }
 }
