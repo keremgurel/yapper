@@ -215,6 +215,12 @@ final class EditorSession: ObservableObject {
     let actionSessionID = UUID()
     var assistantTask: Task<Void, Never>?
     var chirpyPlanner: (([String: ActionJSON]) async throws -> ChirpyPlanReply)?
+    /// Reviews how placed blocks look (`/api/chirpy/review`). Tests answer
+    /// with verdicts of their own.
+    var chirpyReviewer: (@Sendable ([String: ActionJSON]) async throws -> [ChirpyLookVerdict])?
+    /// Off, a plan's blocks land as the planner sent them, without the fit
+    /// or the review. The acceptance check turns it off for its before stills.
+    var chirpyLooksBeforeLanding = true
     /// Turns a sentence into a backdrop picture on disk. Tests answer with a
     /// file of their own instead of spending a credit.
     var backdropImageGenerator: (String) async throws -> URL = BackdropImageGenerator.generate

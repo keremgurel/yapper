@@ -169,17 +169,29 @@ extension EditorSession {
             }
             try conversation.begin(executionID)
             pendingStyleOffer = nil
-            let receipts = await appActions.executeBatch(reply.actions, projectID: projectID, revision: revision, in: self)
+            var receipts = await appActions.executeBatch(reply.actions, projectID: projectID, revision: revision, in: self)
             let offer = pendingStyleOffer
+            var look = ChirpyLookOutcome(receipts: receipts)
+            if chirpyLooksBeforeLanding, receipts.allSatisfy({ $0.status == .applied || $0.status == .unchanged }) {
+                // Blocks are looked at in the frame before Chirpy says it is done.
+                look = await lookBeforeLanding(calls: reply.actions, receipts: receipts, request: text, executionID: executionID)
+                receipts = look.receipts
+            }
             pendingStyleOffer = nil
             try conversation.finish(receipts, invocationID: executionID)
             let succeeded = receipts.allSatisfy { $0.status == .applied || $0.status == .unchanged }
+            if receipts.isEmpty {
+                // Everything the plan placed failed the look and was taken out.
+                conversation.answer(.chirpy("I couldn’t place that so it looks right.", notes: look.dropped, tone: .trouble))
+                return
+            }
             // Only execution receipts can announce success. A model's planned
             // changes are never presented as changes that actually happened.
             let messages = receipts.map(\.message)
             conversation.answer(.chirpy(succeeded ? ChirpyReceiptSummary.success(messages) : "I couldn’t complete that edit.",
-                notes: succeeded ? [] : ChirpyReceiptSummary.troubleNotes(messages), tone: succeeded ? .done : .trouble,
-                offer: succeeded ? offer : nil))
+                notes: succeeded ? look.notes + look.dropped : ChirpyReceiptSummary.troubleNotes(messages),
+                tone: succeeded ? (look.dropped.isEmpty ? .done : .trouble) : .trouble,
+                offer: succeeded && look.dropped.isEmpty ? offer : nil))
         } catch {
             if project.id == projectID {
                 conversation.answer(.chirpy((error is CancellationError || Task.isCancelled) ? "Request canceled." : error.localizedDescription, tone: .trouble))

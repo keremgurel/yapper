@@ -21,6 +21,7 @@ export type ProviderSpendEndpoint =
   | "generate-script"
   | "generate-canvas"
   | "chirpy-plan"
+  | "chirpy-review"
   | "brain-spin"
   | "brain-ingest"
   | "brain-voice-sample"
@@ -67,6 +68,9 @@ const ENDPOINT_POLICIES: Record<
   // while shaping a piece, so it gets more room than a full script.
   "generate-canvas": { capacity: 6, refillPerSecond: 40 / HOUR },
   "chirpy-plan": { capacity: 6, refillPerSecond: 60 / HOUR },
+  // At most two looks follow a plan that placed a block: the first, and one
+  // after its fix.
+  "chirpy-review": { capacity: 12, refillPerSecond: 120 / HOUR },
   "brain-spin": { capacity: 3, refillPerSecond: 12 / HOUR },
   "brain-ingest": { capacity: 4, refillPerSecond: 20 / HOUR },
   // Routing is infrastructure, not a feature: it rides along with a generation

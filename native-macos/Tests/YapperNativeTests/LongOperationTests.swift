@@ -187,7 +187,11 @@ struct LongOperationTests {
         let request = Task { @MainActor in
             await session.runAssistant(instruction: "transcribe my video")
         }
-        for _ in 0 ..< 100 where session.activeOperation?.operation != .transcribing {
+        // The turn reads the edit (and looks for a moment still) before the
+        // workflow starts, so under a loaded full suite a fixed number of
+        // yields was not always enough. Wait on the clock instead.
+        let deadline = ContinuousClock.now + .seconds(2)
+        while session.activeOperation?.operation != .transcribing, ContinuousClock.now < deadline {
             await Task.yield()
         }
         #expect(session.hasTrackedTranscription)
