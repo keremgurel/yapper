@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { RunBudget } from "./budget.mjs";
+
+// node --test scripts/chirpy-eval/budget.test.mjs
+
+const turn = (pass, settledUsd, extra = {}) => ({
+  pass,
+  settledUsd,
+  listUsd: settledUsd * 2,
+  calls: [{ status: 200 }],
+  ...extra,
+});
+
+test("stops before the cap counting turns in flight", () => {
+  const budget = new RunBudget({ maxUsd: 1, guessUsd: () => 0.3 });
+  budget.plan("m", { jobs: 10 });
+  const a = budget.take("m");
+  const b = budget.take("m");
+  const c = budget.take("m");
+  assert.equal(budget.take("m"), null, "a fourth 0.30 turn would pass $1");
+  assert.match(budget.stopped, /cap/);
+  for (const r of [a, b, c]) budget.settle("m", turn(true, 0.1), r);
+  assert.match(budget.summary(), /total: \$0\.3000/);
+});
+
+test("prices later turns at the dearest one seen", () => {
+  const budget = new RunBudget({ maxUsd: 1, guessUsd: () => 0.01 });
+  budget.plan("m", { jobs: 10 });
+  budget.settle("m", turn(true, 0.6), budget.take("m"));
+  assert.equal(budget.take("m"), null, "0.60 spent + 0.60 next > 1");
+});
+
+test("stops a model whose lower bound cannot reach the bar", () => {
+  const budget = new RunBudget({ minLowerBound: 0.9, guessUsd: () => 0 });
+  budget.plan("weak", { jobs: 40 });
+  budget.plan("strong", { jobs: 40 });
+  for (let i = 0; i < 6; i++)
+    budget.settle("weak", turn(false, 0), budget.take("weak"));
+  assert.match(budget.modelStopped("weak"), /lower bound/);
+  assert.equal(budget.take("weak"), null);
+  budget.settle("strong", turn(true, 0), budget.take("strong"));
+  assert.equal(budget.modelStopped("strong"), null);
+  assert.equal(budget.stopped, null, "one weak model does not stop the run");
+});
+
+test("counts turns kept by --resume, but not provider errors", () => {
+  const budget = new RunBudget({ minLowerBound: 0.9 });
+  const prior = [
+    ...Array.from({ length: 8 }, () => turn(false, 0)),
+    ...Array.from({ length: 30 }, () => turn(false, 0, { error: "ai_402" })),
+  ];
+  budget.plan("m", { prior, jobs: 30 });
+  assert.match(budget.modelStopped("m"), /8 failed/);
+});
+
+test("a 402 stops the whole run and is not a failure", () => {
+  const budget = new RunBudget({ minLowerBound: 0.9 });
+  budget.plan("m", { jobs: 100 });
+  budget.settle(
+    "m",
+    turn(false, 0, { error: "ai_402", calls: [{ status: 402 }] }),
+    budget.take("m"),
+  );
+  assert.match(budget.stopped, /402/);
+  assert.equal(budget.modelStopped("m"), null);
+});

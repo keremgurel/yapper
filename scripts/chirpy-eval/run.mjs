@@ -6,6 +6,7 @@ import { installFetchCapture } from "./capture.mjs";
 import { loadCases } from "./cases.mjs";
 import { loadEvalEnv, ROOT } from "./env.mjs";
 import { loadPlanner } from "./load-planner.mjs";
+import { RunBudget } from "./budget.mjs";
 import { markdownReport } from "./report.mjs";
 import { catalog } from "./surplus.mjs";
 import { list, parseArgs, stamp } from "./cli.mjs";
@@ -18,7 +19,8 @@ import { pickVariants } from "./variants.mjs";
  *     [--variants baseline,effort-low] [--cases id,id] [--tags safety] \
  *     [--payload captured.json,...] [--concurrency 4] [--out results.jsonl] \
  *     [--report report.md] [--dry]
- *     [--planner turn] [--escalate claude-opus-5.5] [--resume]
+ *     [--planner turn] [--escalate claude-opus-5.5] [--resume] \
+ *     [--max-usd 5] [--min-lb 0.9]
  *
  * `--planner turn` runs the v2 turn loop (src/lib/chirpy/turn/) with a
  * simulated Mac (turn/attempt.mjs) instead of the v1 planner; `--escalate`
@@ -29,6 +31,11 @@ import { pickVariants } from "./variants.mjs";
  * attempts inside a model run concurrently, run-major, so repeats of a case
  * are spread out. Every attempt is appended to the JSONL as it finishes, so
  * a killed run keeps what it measured; report.mjs re-renders any JSONL.
+ *
+ * --max-usd (default 5) is a hard cap on what this run spends: a turn starts
+ * only if it fits under the cap at the dearest price seen so far. --min-lb
+ * drops a model once its Wilson lower bound cannot reach that bar. The run
+ * stops on the first 402 and prints spend per model at the end.
  */
 const args = parseArgs();
 
@@ -37,6 +44,8 @@ const models = list(args.models ?? "gpt-5.4");
 const variants = pickVariants(list(args.variants ?? "baseline"));
 const runs = Number(args.runs ?? 1);
 const concurrency = Number(args.concurrency ?? 4);
+const maxUsd = Number(args["max-usd"] ?? 5);
+const minLowerBound = Number(args["min-lb"] ?? 0);
 const out =
   args.out ?? path.join(ROOT, `scripts/chirpy-eval/results/${stamp()}.jsonl`);
 const { cases, skipped } = await loadCases({
@@ -86,7 +95,27 @@ if (args.resume === "true")
     attempts.map((attempt) => JSON.stringify(attempt) + "\n").join(""),
   );
 const finished = new Set(attempts.map(jobKey));
+const selected = new Set(cases.map((testCase) => testCase.id));
+// A first turn before any has finished is priced as an uncached opening
+// (about 45k prompt and 3k output tokens), times four calls for the loop.
+const budget = new RunBudget({
+  maxUsd,
+  minLowerBound,
+  guessUsd: (model) => {
+    const price = prices.get(model);
+    if (!price) return 0.25;
+    const opening = 45_000 * price.prompt + 3_000 * price.completion;
+    return args.planner === "turn" ? opening * 4 : opening;
+  },
+});
+console.error(
+  `spend cap $${maxUsd}` +
+    (minLowerBound
+      ? `, dropping models below lower bound ${minLowerBound}`
+      : ""),
+);
 for (const model of models) {
+  if (budget.stopped) break;
   process.env.AI_CHIRPY_MODEL = model;
   process.env.AI_CHIRPY_STUDIO_MODEL = model;
   const jobs = [];
@@ -99,10 +128,18 @@ for (const model of models) {
           )
         )
           jobs.push({ testCase, variant, run });
+  budget.plan(model, {
+    prior: attempts.filter(
+      (attempt) => attempt.model === model && selected.has(attempt.case),
+    ),
+    jobs: jobs.length,
+  });
   let next = 0;
   await Promise.all(
     Array.from({ length: Math.min(concurrency, jobs.length) }, async () => {
       while (next < jobs.length) {
+        const reservation = budget.take(model);
+        if (reservation == null) break;
         const job = jobs[next++];
         const attempt =
           args.planner === "turn" && !job.testCase.tags.includes("studio")
@@ -114,6 +151,7 @@ for (const model of models) {
                 ...job,
               })
             : await runAttempt({ planner, model, prices, ...job });
+        budget.settle(model, attempt, reservation);
         attempts.push(attempt);
         await fs.appendFile(out, JSON.stringify(attempt) + "\n");
         console.error(
@@ -131,6 +169,7 @@ for (const model of models) {
 
 const report = markdownReport(attempts);
 console.log(report);
+console.error(budget.summary());
 console.error(`results: ${path.relative(process.cwd(), path.resolve(out))}`);
 if (args.report) await fs.writeFile(args.report, report);
 
