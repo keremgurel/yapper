@@ -65,3 +65,10 @@ test("a 402 stops the whole run and is not a failure", () => {
   assert.match(budget.stopped, /402/);
   assert.equal(budget.modelStopped("m"), null);
 });
+
+test("drops the priced guess once a real turn has finished", () => {
+  const budget = new RunBudget({ maxUsd: 1, guessUsd: () => 0.6 });
+  budget.plan("m", { jobs: 10 });
+  budget.settle("m", turn(true, 0.01), budget.take("m"));
+  for (let i = 0; i < 5; i++) assert.notEqual(budget.take("m"), null);
+});

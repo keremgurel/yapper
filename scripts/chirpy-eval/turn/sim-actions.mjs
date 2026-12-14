@@ -6,8 +6,10 @@ import { uuidFrom } from "./sim-project.mjs";
  * executeBatch does at the edges that matter for scoring: one atomic edit
  * (any refusal rolls the whole call back and is reported on its step), a
  * stale revision refused, block text past maxLength refused with the Mac's
- * own words, and receipts that say what changed. Actions the simulator does
- * not model are reported as applied without changing the snapshot.
+ * own words, and receipts that say what changed. Overlays, frames and masks
+ * change the snapshot as they would on the Mac, so a read or a look after the
+ * edit sees it; actions the simulator does not model are reported as applied
+ * and listed in appliedElsewhere.
  */
 export function runAct(project, call, executionSeed) {
   if (call.revision !== project.context.revision)
@@ -78,6 +80,12 @@ function execute(project, { action, arguments: args }, seed) {
         ...args.style,
       };
       return "Caption style saved.";
+    case "editor.overlays.add":
+      return addOverlay(project, args, seed);
+    case "editor.overlays.setFrame":
+      return setFrame(project, args);
+    case "editor.masks.setRegion":
+      return setMask(project, args, seed);
     default:
       project.context.appliedElsewhere = [
         ...(project.context.appliedElsewhere ?? []),
@@ -86,6 +94,62 @@ function execute(project, { action, arguments: args }, seed) {
       return `${action} applied.`;
   }
 }
+
+function addOverlay(project, args, seed) {
+  const media = (project.context.media ?? []).find(
+    (m) => m.id === args.mediaID,
+  );
+  if (!media) throw new Error("That file is not in this project.");
+  const start = project.resolve(args.at);
+  if (start == null)
+    throw new Error("I could not find that moment in the speech.");
+  const overlay = {
+    id: uuidFrom(seed),
+    mediaID: args.mediaID,
+    timelineStart: round3(start),
+    duration: args.duration ?? 3,
+    x: 0,
+    y: 0,
+    width: 1,
+    height: 1,
+    track: 0,
+  };
+  project.context.overlays = [...(project.context.overlays ?? []), overlay];
+  media.usedAsOverlay = true;
+  return {
+    message: `Placed ${media.name ?? "the file"} at ${overlay.timelineStart} s.`,
+    overlayID: overlay.id,
+  };
+}
+
+function setFrame(project, args) {
+  const overlays = project.context.overlays ?? [];
+  const targets = args.all
+    ? overlays
+    : overlays.filter((o) => args.overlayIDs.includes(o.id));
+  if (!targets.length) throw new Error("No overlay matches those IDs.");
+  for (const overlay of targets) {
+    if (args.fit === "full")
+      Object.assign(overlay, { x: 0, y: 0, width: 1, height: 1 });
+    for (const key of ["x", "y", "width", "height", "rotation"])
+      if (args[key] != null) overlay[key] = args[key];
+  }
+  return `Changed the frame of ${targets.length} overlay${targets.length === 1 ? "" : "s"}.`;
+}
+
+function setMask(project, args, seed) {
+  if (!(project.context.overlays ?? []).some((o) => o.id === args.overlayID))
+    throw new Error("No overlay matches that ID.");
+  const masks = project.context.masks ?? [];
+  const regionID = args.regionID ?? uuidFrom(seed);
+  const mask = { ...args, regionID };
+  const index = masks.findIndex((m) => m.regionID === regionID);
+  project.context.masks =
+    index < 0 ? [...masks, mask] : masks.with(index, mask);
+  return `${index < 0 ? "Added" : "Updated"} the mask "${args.label}".`;
+}
+
+const round3 = (value) => Math.round(value * 1000) / 1000;
 
 function placeBlock(project, args, seed) {
   const block = blockSpec(args.styleID);

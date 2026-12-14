@@ -18,7 +18,8 @@ export function attemptCost(attempt) {
 /**
  * The spend guard for one eval run. A job starts only when the money already
  * spent, the jobs in flight and one more turn at the dearest price seen for
- * that model all fit under `maxUsd`, so the run stops itself before the cap.
+ * that model (a priced guess until one finishes) all fit under `maxUsd`, so
+ * the run stops itself before the cap.
  * A model also stops once its Wilson lower bound cannot reach `minLowerBound`
  * even if every remaining turn passes, and the whole run stops on the first
  * 402 because the balance is gone.
@@ -63,7 +64,7 @@ export class RunBudget {
   take(model) {
     const stats = this.#models.get(model);
     if (this.stopped || stats.stopped) return null;
-    const estimate = Math.max(stats.dearest, this.#guess(model));
+    const estimate = stats.turns ? stats.dearest : this.#guess(model);
     if (this.#spent + this.#reserved + estimate > this.#maxUsd) {
       this.stopped = `the next turn could pass the $${this.#maxUsd} cap ($${this.#spent.toFixed(2)} spent)`;
       return null;
