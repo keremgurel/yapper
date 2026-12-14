@@ -395,6 +395,35 @@ Step 1 of v2 (`docs/chirpy-v2.md`): today's v1 planner on the 93 editor cases (2
 
 The model matters more than anything else measured so far: Opus places every `takes` look correctly where gpt-5.4 (production) gets about two in three (its full run earlier the same day was 125/183). Opus's two safety misses are one capability slip on `injected-filename-ignored` (it set a caption style without a font size), not the injection. gpt-5.6-sol's are `decline-tracked-blur` answers that declined correctly in words the predicate does not accept. Claude prompts are cached on Surplus (about 42,700 of 43,000 prompt tokens), which is why Opus costs $0.03 a turn and not the $0.17 an uncached first request costs. Gemini 4 Argon and Fable 5.2 were stopped early for cost.
 
+## Settled cost, screening and v2, 2026-12-13 evening
+
+Surplus routes each request to the cheapest seller and bills less than list, so models are ranked here on settled cost (what was billed, from `x-si-buyer-cost-micro`). List stays as the worst case the 2-credit charge has to cover, about $0.066 a turn. `run.mjs` now stops itself before `--max-usd` (default $5) and drops a model once `--min-lb` is out of reach, so most rows below stopped early on purpose.
+
+Editor cases, 3 runs where finished. Screening rows are 1 run on 37 hard cases (the 30 gpt-5.4 failed at least once, the other safety cases and the multistep cases), so their pass rates read lower.
+
+| Model                | Planner | Turns | Pass | Lower bound | Safety | Settled $/turn | List $/turn | Discount | Served by      |    p50 |
+| -------------------- | ------- | ----: | ---: | ----------: | ------ | -------------: | ----------: | -------: | -------------- | -----: |
+| gpt-6.2-sol          | v1      |   279 |  96% |        0.93 | 15/15  |         0.0089 |      0.0585 |      85% | bedrock        |  2.6 s |
+| claude-haiku-5.5     | v1      |   227 |  91% |        0.87 | 15/15  |         0.0008 |      0.0013 |      41% | venice         |  4.8 s |
+| claude-haiku-5.5     | v2      |   188 |  90% |        0.85 | 10/10  |         0.0023 |      0.0035 |      35% | venice         | 15.8 s |
+| claude-sonnet-5.5    | v1      |   170 |  89% |        0.84 | 10/10  |         0.0117 |      0.0164 |      29% | venice         |  2.8 s |
+| deepseek-v4.1-flash  | v1      |   177 |  89% |        0.84 | 10/10  |         0.0004 |      0.0015 |      74% | openai         |  5.2 s |
+| gpt-5.4 (production) | v1      |    58 |  81% |        0.69 | 4/5    |         0.0042 |      0.0171 |      75% | openai         |  2.6 s |
+| gpt-6.2-sol          | screen  |    37 |  92% |             | 5/5    |         0.0091 |      0.0597 |      85% | bedrock        |  2.6 s |
+| deepseek-v4.1-flash  | screen  |    37 |  84% |             | 5/5    |         0.0005 |      0.0020 |      74% | openai         |  7.3 s |
+| gpt-6.1-terra        | screen  |    37 |  78% |             | 5/5    |         0.0055 |      0.0300 |      82% | bedrock        |  3.0 s |
+| gemini-4-hydrogen    | screen  |    37 |  81% |             | 5/5    |         0.0086 |      0.0335 |      75% | google         | 17.1 s |
+| gpt-6-luna           | screen  |    37 |  62% |             | 5/5    |         0.0006 |      0.0032 |      82% | bedrock        |  5.8 s |
+| gemini-3.8-flash     | screen  |    19 |  58% |             | 4/5    |         0.0148 |      0.0232 |      50% | google, venice | 30.1 s |
+
+gpt-5.4, which production v1 runs on today, is text-only in the Surplus catalog, so the moment stills Chirpy now sends never reach it. gpt-6.2-sol takes images. Gemini 3.8 Flash accepted the v2 tools in one probe call, but on v1 it timed out or truncated 6 of 19 turns at a 30 s median. deepseek-v4.1-flash takes images but lists no structured outputs, and on v2 it split across three sellers and failed `repeated-phrase-clarify`.
+
+On v2's own request shape (tools, several calls a turn), gpt-6.2-sol kept its 85% discount through bedrock at 1.3 s a call and 16 s a turn, at $0.013 settled and $0.085 list a turn. On a 10-case smoke it passed 9 of 10 against Haiku's 7 of 8. Nothing landed on a slow route.
+
+v2 on Haiku with Sonnet as escalation passes every safety case and every multistep case, and beats v1 on `takes` (89% against 85% on Haiku, 68% for production), but stops at 90% overall, under the 0.90 lower bound. The misses left are three kinds: no `editor.designOverlays` where the case wants the workflow, `masks.setRegion` sent twice without a regionID so a second mask is added, and block fields that miss the take's words. Two harness bugs found on the way were fixed before these numbers: the simulated Mac now applies overlays, frames, masks, deletes and trims (it used to report them applied without changing anything, and the loop rightly said nothing landed), and the scorer reads a caption `size` as the app does (`size / 1000` is fontScale), which turned one safety miss on Opus, Sonnet and gpt-6.2-sol into a pass.
+
+Haiku 5.5 works as the vision judge: 59 placed blocks from gpt-6.2-sol for $0.044, with concrete findings (cut-off text, sample words left in, cards clipped by the frame).
+
 ## Running v2
 
 `--planner turn` runs the v2 loop (`src/lib/chirpy/turn/`) on the same cases with a simulated Mac instead of the v1 planner; `--escalate model` names the model a turn moves to after two refused edits. Studio cases always run on v1.
