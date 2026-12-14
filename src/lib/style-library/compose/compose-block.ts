@@ -24,13 +24,17 @@ export type ComposeResult =
     }
   | { ok: false; problems: string[] };
 
+/** Picked on three briefs (2026-12-13): gpt-6.2-sol wrote all three in
+ * 18 to 28 s for under a cent settled; claude-sonnet-5.5 also wrote all three
+ * at about five times the cost; claude-opus-4.8 wrote one in 81 s, timed out
+ * on two, and cost $0.14 settled. */
 export const COMPOSE_MODEL = () =>
-  process.env.AI_CHIRPY_COMPOSE_MODEL ?? "claude-opus-4.8";
+  process.env.AI_CHIRPY_COMPOSE_MODEL ?? "gpt-6.2-sol";
 
 /** All the time one compose may take, inside the route's 240 s. A whole
- * block takes the default model 80 s or more (it thinks before it writes,
- * and the gateway ignores reasoning budgets), so the first try gets most of
- * it and a repair runs only when enough is left. */
+ * block took the default model up to 28 s and a slower one 80 s or more (it
+ * thinks before it writes, and the gateway ignores reasoning budgets), so the
+ * first try gets most of it and a repair runs only when enough is left. */
 export const COMPOSE_DEADLINE_MS = 220_000;
 const FIRST_TRY_MS = 200_000;
 const MIN_REPAIR_MS = 45_000;
