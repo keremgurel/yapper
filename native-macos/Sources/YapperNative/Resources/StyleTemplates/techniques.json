@@ -453,7 +453,8 @@
       "scope": {
         "kind": "moment",
         "moment": "story",
-        "when": "give the background before the point"
+        "when": "give the background before the point",
+        "listen": ["used", "started", "before", "back"]
       },
       "read": [
         "The setup: the context sentences before the turn or the result.",
@@ -499,10 +500,7 @@
       "useWhen": "The take walks through steps, tips or reasons in order.",
       "gives": "Viewers can see where they are in the list, and they stay for the next number.",
       "scope": {
-        "kind": "moment",
-        "moment": "list",
-        "when": "go through my points",
-        "listen": ["step", "first", "second", "third", "tip", "reason"]
+        "kind": "whole"
       },
       "read": [
         "The first words of each point: step one, first, number two, the next one.",

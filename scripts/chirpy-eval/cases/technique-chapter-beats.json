@@ -8,7 +8,7 @@
   "messages": [
     {
       "role": "user",
-      "content": "Use /chapter-beats when I say “Step one, pick a pot only two inches wider than the old one” (0:06)."
+      "content": "Use /chapter-beats on the whole video."
     }
   ],
   "expect": {

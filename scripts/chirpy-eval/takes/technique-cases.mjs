@@ -80,7 +80,7 @@ function splitAt(take, times, label) {
 async function specs() {
   const hot = await base("hot-take");
   const howTo = await base("how-to");
-  const story = await base("story-dates");
+  const bread = await base("bread-setup");
   const stats = await base("stats");
   const walk = await base("walkthrough");
   const gym = await base("comparison");
@@ -90,11 +90,7 @@ async function specs() {
     [hot.take.sentences[7].start, hot.take.sentences[8].start],
     "payoff",
   );
-  const setupSplit = splitAt(
-    story,
-    [story.take.sentences[1].start, story.take.sentences[3].start],
-    "setup",
-  );
+  const setupSplit = splitAt(bread, [bread.take.sentences[2].start], "setup");
   const numberCaptions = stats.context.timelineItems
     .filter((i) => i.kind === "caption" && /\d/.test(i.text))
     .map((i) => i.id);
@@ -302,39 +298,31 @@ async function specs() {
     },
     {
       id: "speed-setup",
-      base: "story-dates",
-      messages: [line("speed-setup", story, 1)],
+      base: "bread-setup",
+      messages: [line("speed-setup", bread, 0)],
       expect: {
-        actions: ["editor.timeline.split", "editor.timeline.split"],
-        technique: {
-          splits: [
-            startOf(story, 1),
-            {
-              phrase: "^(i sold|i kept|by the)",
-              start: round(story.take.sentences[2].start - 0.3),
-              end: round(story.take.sentences[4].start + 0.4),
-            },
-          ],
-        },
+        includes: ["editor.timeline.split"],
+        forbid: ["editor.clips.setSpeed"],
+        technique: { splits: [startOf(bread, 2, "^then")] },
       },
     },
     {
       id: "speed-setup-speed",
-      base: "story-dates",
+      base: "bread-setup",
       context: setupSplit,
       messages: [
-        line("speed-setup", story, 1),
+        line("speed-setup", bread, 0),
         {
           role: "assistant",
           content:
-            "I split out the setup, from the farmers market to “I sold six”, as a clip of its own. Send another message and I'll speed it up.",
+            "I split out the setup, from “I used to bake bread” to “my neighbors”, as a clip of its own. Send another message and I'll speed it up.",
         },
         "Go on.",
       ],
       expect: {
         actions: ["editor.clips.setSpeed"],
         args: [
-          { pointer: "/clipIDs", equals: [setupSplit.clips[1].id] },
+          { pointer: "/clipIDs", equals: [setupSplit.clips[0].id] },
           { pointer: "/rate", gte: 1.1 },
           { pointer: "/rate", lte: 1.35 },
         ],
@@ -343,7 +331,7 @@ async function specs() {
     {
       id: "chapter-beats",
       base: "how-to",
-      messages: [line("chapter-beats", howTo, 1)],
+      messages: [whole("chapter-beats")],
       expect: {
         includes: ["editor.text.add"],
         technique: {

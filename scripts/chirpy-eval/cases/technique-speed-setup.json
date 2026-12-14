@@ -1,29 +1,25 @@
 {
   "id": "technique-speed-setup",
-  "from": "stand-in take story-dates",
+  "from": "stand-in take bread-setup",
   "tags": ["techniques"],
   "catalog": "current",
-  "base": "take-story-dates",
+  "base": "take-bread-setup",
   "namedRecipes": true,
   "messages": [
     {
       "role": "user",
-      "content": "Use /speed-setup when I say “In May 2019 I took one folding table to the Saturday farmers market with 20 loaves” (0:05)."
+      "content": "Use /speed-setup when I say “I used to bake bread in my apartment kitchen after work” (0:00)."
     }
   ],
   "expect": {
-    "actions": ["editor.timeline.split", "editor.timeline.split"],
+    "includes": ["editor.timeline.split"],
+    "forbid": ["editor.clips.setSpeed"],
     "technique": {
       "splits": [
         {
-          "phrase": "^in may",
-          "start": 4.984,
-          "end": 5.684
-        },
-        {
-          "phrase": "^(i sold|i kept|by the)",
-          "start": 12.148,
-          "end": 16.456
+          "phrase": "^then",
+          "start": 9.856,
+          "end": 10.556
         }
       ]
     }

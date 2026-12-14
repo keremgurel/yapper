@@ -6,6 +6,10 @@
  *
  * Markup as in scripts.mjs, plus `|` for a pause in the middle of a
  * sentence (the speaker lost the thread) and `||` for a long pause.
+ *
+ * `bread-setup` is clean: its background lines carry no figure or name,
+ * because /speed-setup never speeds a line with one in it, and every
+ * background line of the bakery story has a date or a count.
  */
 export const ROUGH_TAKES = [
   {
@@ -37,5 +41,11 @@ export const ROUGH_TAKES = [
     name: "Coffee year with a sign-off (stand-in)",
     file: "coffee-signoff.mp4",
     script: `I tracked every coffee I bought for a whole year, and the numbers are embarrassing. 412 coffees. $2,163. So in January I bought a $40 grinder and a pour over cone. Since then I've bought 19 coffees in three months. If you think it's only a few dollars, write it down for 30 days. The number will surprise you. Thanks for watching, see you next time, bye.`,
+  },
+  {
+    id: "bread-setup",
+    name: "Bread hobby story (stand-in)",
+    file: "bread-setup.mp4",
+    script: `I used to bake bread in my apartment kitchen after work. Every weekend I gave the loaves away to my neighbors. Then a neighbor knocked and asked if she could pay me. That question turned a hobby into a bakery. Today we bake 400 loaves every Saturday.`,
   },
 ];

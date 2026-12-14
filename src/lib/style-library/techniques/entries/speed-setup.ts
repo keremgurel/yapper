@@ -14,6 +14,7 @@ export const speedSetup = defineTechnique({
     kind: "moment",
     moment: "story",
     when: "give the background before the point",
+    listen: ["used", "started", "before", "back"],
   },
   read: [
     "The setup: the context sentences before the turn or the result.",

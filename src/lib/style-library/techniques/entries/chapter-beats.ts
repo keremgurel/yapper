@@ -8,12 +8,7 @@ export const chapterBeats = defineTechnique({
   useWhen: "The take walks through steps, tips or reasons in order.",
   gives:
     "Viewers can see where they are in the list, and they stay for the next number.",
-  scope: {
-    kind: "moment",
-    moment: "list",
-    when: "go through my points",
-    listen: ["step", "first", "second", "third", "tip", "reason"],
-  },
+  scope: { kind: "whole" },
   read: [
     "The first words of each point: step one, first, number two, the next one.",
     "Where the next point starts, or where the list ends, which is where each label ends.",
