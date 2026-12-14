@@ -27,14 +27,25 @@ export type ComposeResult =
 export const COMPOSE_MODEL = () =>
   process.env.AI_CHIRPY_COMPOSE_MODEL ?? "claude-opus-4.8";
 
+/** All the time one compose may take, inside the route's 240 s. A whole
+ * block takes the default model 80 s or more (it thinks before it writes,
+ * and the gateway ignores reasoning budgets), so the first try gets most of
+ * it and a repair runs only when enough is left. */
+export const COMPOSE_DEADLINE_MS = 220_000;
+const FIRST_TRY_MS = 200_000;
+const MIN_REPAIR_MS = 45_000;
+
 /**
  * Writes a block from a recipe and a brief: one model call, checked, and one
- * more with the problems if the first module or its fields were refused.
+ * more with the problems if the first module or its fields were refused and
+ * there is time left. Running out of time is a refusal that says so.
  */
 export async function composeBlock(
   input: ComposeInput,
   signal?: AbortSignal,
+  now: () => number = Date.now,
 ): Promise<ComposeResult> {
+  const deadline = now() + COMPOSE_DEADLINE_MS;
   const source = await baseSource(input.baseStyleID);
   if (!source)
     return { ok: false, problems: [`No recipe ${input.baseStyleID}.`] };
@@ -51,6 +62,8 @@ export async function composeBlock(
   let problems: string[] = [];
   let last = "";
   for (let attempt = 0; attempt < 2; attempt++) {
+    const left = deadline - now();
+    if (attempt > 0 && left < MIN_REPAIR_MS) break;
     const reply = await callSceneModel({
       model: COMPOSE_MODEL(),
       system: COMPOSE_SYSTEM,
@@ -60,10 +73,21 @@ export async function composeBlock(
           ? user
           : `${user}\n\nYour answer:\n${last}\n\n${COMPOSE_REPAIR(problems)}`,
       maxCompletionTokens: 16_000,
-      timeoutMs: attempt === 0 ? 120_000 : 90_000,
+      timeoutMs: Math.min(left, FIRST_TRY_MS),
       signal,
       keyScope: "chirpy",
+    }).catch((error: unknown) => {
+      if (signal?.aborted || !isTimeout(error)) throw error;
+      return null;
     });
+    if (!reply)
+      return {
+        ok: false,
+        problems: [
+          ...problems,
+          "Writing the block took too long. Ask for a simpler change, or fewer moving parts.",
+        ],
+      };
     last = reply.content.slice(0, 60_000);
     const raw = extractJsonObject(reply.content);
     const spec = checkBlockSpec(raw);
@@ -87,4 +111,12 @@ export async function composeBlock(
       };
   }
   return { ok: false, problems };
+}
+
+function isTimeout(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    (error as { code?: unknown }).code === "timeout"
+  );
 }
