@@ -71,4 +71,4 @@ node scripts/chirpy-eval/run.mjs --planner turn --models claude-sonnet-5.5 --esc
 
 ## Not done yet
 
-The switch stays off. On Haiku alone v2 passes 92.5% with every safety case, a lower bound of 0.888, short of 0.90. With block turns on gpt-6.2-sol it passed 20 of 23 of the hardest cases, but that has not been run over the whole suite, and a block turn then costs about $0.10 at list, more than the 2 credits charged cover (about $0.066). A real multi-step turn in the installed app has not been checked either.
+The switch stays off. On Haiku alone v2 passes 92.5% with every safety case, a lower bound of 0.888, short of 0.90. With block turns on gpt-6.2-sol it reaches 93.9%, a lower bound of 0.8996, still short, and a block turn then costs about $0.10 at list, more than the 2 credits charged cover (about $0.066). A real multi-step turn in the installed app has not been checked either.

@@ -30,6 +30,9 @@ export class RunBudget {
   #guess;
   #spent = 0;
   #reserved = 0;
+  /** Turns holding a reservation. A count, so float residue in #reserved
+   * never looks like a turn still in flight. */
+  #inFlight = 0;
   #models = new Map();
   #waiting = [];
   stopped = null;
@@ -80,11 +83,12 @@ export class RunBudget {
     if (this.stopped || stats.stopped) return null;
     const estimate = stats.turns ? stats.dearest : this.#guess(model);
     if (this.#spent + this.#reserved + estimate > this.#maxUsd) {
-      if (this.#reserved > 0) return "wait";
+      if (this.#inFlight > 0) return "wait";
       this.stopped = `the next turn could pass the $${this.#maxUsd} cap ($${this.#spent.toFixed(2)} spent)`;
       return null;
     }
     this.#reserved += estimate;
+    this.#inFlight++;
     return estimate;
   }
 
@@ -93,6 +97,8 @@ export class RunBudget {
     const stats = this.#models.get(model);
     const cost = attemptCost(attempt);
     this.#reserved -= reservation;
+    this.#inFlight--;
+    if (!this.#inFlight) this.#reserved = 0;
     this.#spent += cost;
     stats.turns++;
     stats.settledUsd += cost;
