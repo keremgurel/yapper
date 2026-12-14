@@ -226,6 +226,14 @@ final class EditorSession: ObservableObject {
     /// Off, a plan's blocks land as the planner sent them, without the fit
     /// or the review. The acceptance check turns it off for its before stills.
     var chirpyLooksBeforeLanding = true
+    /// Posts a step of a v2 turn. Tests answer for the server; setting it
+    /// also routes the session's requests through the turn loop.
+    var chirpyTurnPoster: (([String: ActionJSON]) async throws -> ChirpyTurnReply)?
+    /// Which Chirpy answers: v2 when a test set its poster or the switch is
+    /// on, v1 when a test set the v1 planner.
+    var usesChirpyAgentLoop: Bool {
+        chirpyTurnPoster != nil || (chirpyPlanner == nil && ChirpyAgentLoop.isOn)
+    }
     /// Turns a sentence into a backdrop picture on disk. Tests answer with a
     /// file of their own instead of spending a credit.
     var backdropImageGenerator: (String) async throws -> URL = BackdropImageGenerator.generate

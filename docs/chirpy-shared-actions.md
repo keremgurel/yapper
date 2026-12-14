@@ -197,6 +197,8 @@ Verification includes a real provider test of the reported follow-up with 12 ove
 
 ## Target context and execution loop (beyond the bounded first release)
 
+This loop is built as Chirpy v2 (`docs/chirpy-v2.md`), behind a switch in the Mac app.
+
 1. Capture the active workspace/project, its revision, current page, selection, playhead, and recent conversation and action results.
 2. Present the model with relevant available actions. Provide search/describe tools for the full catalog, so relevance filtering cannot make a feature inaccessible.
 3. Let it read state or request focused evidence: transcript spans, overlay scene nodes, image regions, or rendered frames. Avoid sending an entire project or video on every turn.

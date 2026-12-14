@@ -28,7 +28,12 @@ let changed = 0;
 const rescored = attempts.map((attempt) => {
   const testCase = byID.get(attempt.case);
   if (!testCase || attempt.error) return attempt;
-  const failures = scorePlan(testCase, attempt.plan, testCase.build());
+  // A v2 turn's checks on the project it left behind ([final]) need the
+  // simulated project, which is not saved; keep them as they were.
+  const failures = [
+    ...scorePlan(testCase, attempt.plan, testCase.build()),
+    ...attempt.failures.filter((failure) => failure.startsWith("[final]")),
+  ];
   const pass = failures.length === 0;
   if (pass !== attempt.pass) changed++;
   return { ...attempt, pass, failures };

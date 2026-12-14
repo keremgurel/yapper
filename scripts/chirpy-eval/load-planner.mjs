@@ -26,11 +26,14 @@ export async function loadPlanner() {
   const planner = await load("src/lib/chirpy/planner.ts");
   const protocol = await load("src/lib/chirpy/protocol.ts");
   const studio = await load("src/lib/chirpy/studio/planner.ts");
+  const loop = await load("src/lib/chirpy/turn/loop.ts");
+  const model = await load("src/lib/chirpy/turn/model.ts");
   return {
     planChirpy: planner.planChirpy,
     planStudio: studio.planStudio,
     system: planner.CHIRPY_SYSTEM,
     parsePlanInput: protocol.parsePlanInput,
     validate: protocol.validate,
+    turn: { runTurnStep: loop.runTurnStep, callTurnModel: model.callTurnModel },
   };
 }

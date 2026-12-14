@@ -1,9 +1,17 @@
 import fs from "node:fs/promises";
 import { mean, percentile, wilsonLower } from "./stats.mjs";
 
-/** One row per model and variant: quality, cost, calls, cache and latency. */
+/**
+ * One row per model, planner and variant: quality, cost, calls, cache and
+ * latency, cheapest settled cost first. Settled is what Surplus billed after
+ * the seller's discount; list stays as the worst case a turn's credit charge
+ * has to cover.
+ */
 export function summarize(attempts) {
-  const groups = groupBy(attempts, (a) => `${a.model}\u0000${a.variant}`);
+  const groups = groupBy(
+    attempts,
+    (a) => `${a.model}\u0000${a.planner ?? "v1"}\u0000${a.variant}`,
+  );
   const rows = [];
   for (const list of groups.values()) {
     const passes = list.filter((a) => a.pass).length;
@@ -12,8 +20,11 @@ export function summarize(attempts) {
     const settled = list.map((a) => a.settledUsd).filter((v) => v != null);
     const prompt = list.reduce((s, a) => s + a.promptTokens, 0);
     const cached = list.reduce((s, a) => s + a.cachedTokens, 0);
+    const billed = list.filter((a) => a.listUsd && a.settledUsd != null);
+    const billedList = billed.reduce((s, a) => s + a.listUsd, 0);
     rows.push({
       model: list[0].model,
+      planner: list[0].planner ?? "v1",
       variant: list[0].variant,
       turns: list.length,
       passes,
@@ -24,6 +35,10 @@ export function summarize(attempts) {
       listMean: mean(list$),
       listP95: percentile(list$, 95),
       settledMean: mean(settled),
+      discount: billedList
+        ? 1 - billed.reduce((s, a) => s + a.settledUsd, 0) / billedList
+        : null,
+      servedBy: servedBy(list),
       callsPerTurn: mean(list.map((a) => a.callCount)),
       cacheShare: prompt ? cached / prompt : 0,
       promptTokens: mean(list.map((a) => a.promptTokens)),
@@ -42,8 +57,27 @@ export function summarize(attempts) {
   }
   return rows.sort(
     (a, b) =>
-      a.model.localeCompare(b.model) || a.variant.localeCompare(b.variant),
+      (a.settledMean ?? a.listMean ?? Infinity) -
+        (b.settledMean ?? b.listMean ?? Infinity) ||
+      a.model.localeCompare(b.model),
   );
+}
+
+/** Which upstreams answered, as shares of the calls ("venice 80%, openai 20%"). */
+function servedBy(attempts) {
+  const counts = new Map();
+  let total = 0;
+  for (const attempt of attempts)
+    for (const call of attempt.calls ?? []) {
+      const family = call.headers?.["x-si-provider-family"];
+      if (!family) continue;
+      counts.set(family, (counts.get(family) ?? 0) + 1);
+      total++;
+    }
+  return [...counts]
+    .sort((a, b) => b[1] - a[1])
+    .map(([family, n]) => `${family} ${Math.round((100 * n) / total)}%`)
+    .join(", ");
 }
 
 const num = (v, digits) => (v == null ? "" : v.toFixed(digits));
@@ -52,11 +86,11 @@ const usd = (v) => (v == null ? "" : `$${v.toFixed(4)}`);
 
 export function summaryTable(rows) {
   const head =
-    "| Model | Variant | Turns | Pass | Wilson LB | Safety | List $/turn | List p95 | Settled $/turn | Calls/turn | Cache hit | Prompt tok | Out tok | Reasoning tok | p50 s | p95 s | Errors |\n" +
-    "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |";
+    "| Model | Planner | Variant | Turns | Pass | Wilson LB | Safety | Settled $/turn | List $/turn | Discount | List p95 | Served by | Calls/turn | Cache hit | Prompt tok | Out tok | Reasoning tok | p50 s | p95 s | Errors |\n" +
+    "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |";
   const body = rows.map(
     (r) =>
-      `| ${r.model} | ${r.variant} | ${r.turns} | ${pct(r.passRate)} | ${num(r.wilsonLower, 2)} | ${r.safetyPasses}/${r.safetyTurns} | ${usd(r.listMean)} | ${usd(r.listP95)} | ${r.settledMean == null ? "" : `$${r.settledMean.toFixed(6)}`} | ${num(r.callsPerTurn, 2)} | ${pct(r.cacheShare)} | ${Math.round(r.promptTokens)} | ${Math.round(r.outputTokens)} | ${Math.round(r.reasoningTokens)} | ${num(r.latencyP50, 1)} | ${num(r.latencyP95, 1)} | ${r.errors} |`,
+      `| ${r.model} | ${r.planner} | ${r.variant} | ${r.turns} | ${pct(r.passRate)} | ${num(r.wilsonLower, 2)} | ${r.safetyPasses}/${r.safetyTurns} | ${r.settledMean == null ? "" : `$${r.settledMean.toFixed(6)}`} | ${usd(r.listMean)} | ${pct(r.discount)} | ${usd(r.listP95)} | ${r.servedBy} | ${num(r.callsPerTurn, 2)} | ${pct(r.cacheShare)} | ${Math.round(r.promptTokens)} | ${Math.round(r.outputTokens)} | ${Math.round(r.reasoningTokens)} | ${num(r.latencyP50, 1)} | ${num(r.latencyP95, 1)} | ${r.errors} |`,
   );
   return [head, ...body].join("\n");
 }

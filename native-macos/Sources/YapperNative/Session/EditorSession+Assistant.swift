@@ -52,7 +52,9 @@ extension EditorSession {
             return
         }
 
-        let task = Task { @MainActor in await self.runContextualAssistant(text) }
+        let task = Task { @MainActor in
+            if self.usesChirpyAgentLoop { await self.runChirpyTurn(text) } else { await self.runContextualAssistant(text) }
+        }
         assistantTask = task
         defer { assistantTask = nil }
         await withTaskCancellationHandler { await task.value } onCancel: { task.cancel() }

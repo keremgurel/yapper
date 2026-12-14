@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { MULTI_STEP_TAKES } from "./multi-step.mjs";
 import { ROUGH_TAKES } from "./rough.mjs";
 import { TAKES } from "./scripts.mjs";
 
@@ -23,7 +24,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const BASES = path.join(HERE, "..", "bases");
 
 const main = async () => {
-  for (const take of [...TAKES, ...ROUGH_TAKES]) {
+  for (const take of [...TAKES, ...ROUGH_TAKES, ...MULTI_STEP_TAKES]) {
     const base = buildBase(take);
     const file = path.join(BASES, `take-${take.id}.json`);
     await fs.writeFile(file, JSON.stringify(base, null, 1) + "\n");

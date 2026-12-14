@@ -64,7 +64,8 @@ export function scorePlan(testCase, plan, input) {
         : plan.actions.find((item) => item.action === action);
     if (!call)
       failures.push(`no action ${action} to check ${predicate.pointer ?? ""}`);
-    else failures.push(...check(call.arguments, predicate, call.action));
+    else
+      failures.push(...check(appliedArguments(call), predicate, call.action));
   }
   if (expect.recipe || expect.recipes || expect.setBlock || expect.reshape)
     failures.push(...recipeFailures(expect, plan, input));
@@ -72,6 +73,20 @@ export function scorePlan(testCase, plan, input) {
     failures.push(...techniqueFailures(expect.technique, plan));
   failures.push(...inventedIds(plan, input));
   return failures;
+}
+
+/**
+ * Arguments as the app applies them: a text style's size (what the inspector
+ * shows) sets fontScale to size / 1000 and wins over it, so a check on
+ * fontScale reads the size the model sent either way.
+ */
+function appliedArguments(call) {
+  const size = call.arguments?.style?.size;
+  if (typeof size !== "number") return call.arguments;
+  return {
+    ...call.arguments,
+    style: { ...call.arguments.style, fontScale: size / 1000 },
+  };
 }
 
 /**

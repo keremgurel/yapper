@@ -66,6 +66,7 @@ export function routingHeaders(headers) {
     "x-si-cache-served-by-warm",
     "x-si-adapted-params",
     "x-si-buyer-cost-micro",
+    "x-si-list-cost-micro",
   ];
   return Object.fromEntries(
     keep.map((name) => [name, headers.get(name)]).filter(([, v]) => v != null),

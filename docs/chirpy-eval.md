@@ -379,6 +379,61 @@ All 32 calls returned 200 and all went to Snowflake. Surplus lists `reasoning_ef
 
 The probes turned up a finding the plan did not ask about: Surplus chooses the upstream per request, and the route changes latency and settled cost more than the model does. The planner's `json_object` requests for gpt-5.4 and mini went to Snowflake and answered in 2 to 3 s. The small strict-tool requests went to OpenAI and took 2 to 4 s. The 100-tool requests for both models mostly went to a route with no `x-si-provider-family` header that took 25 to 160 s per call, and gpt-5.4 settled there at about 40% of list instead of 2%. The v2 loop budget (4 calls, 45 s) does not survive that route, so v2 has to be measured end to end through this harness rather than assumed from the Snowflake numbers.
 
+## Strong models on v1, 2026-12-13
+
+Step 1 of v2 (`docs/chirpy-v2.md`): today's v1 planner on the 93 editor cases (20 v1 cases, the `takes` cases, the recipe cases) on the strongest Surplus models. The runs were cut short when the Surplus balance ran out, so the counts below are the turns that finished; turns that died on a 402 are left out, and `--resume` reruns only those.
+
+| Model             | Turns | Pass | Wilson LB | `takes` | Safety | List $/turn | Settled $/turn | p50   | p95    |
+| ----------------- | ----- | ---- | --------- | ------- | ------ | ----------- | -------------- | ----- | ------ |
+| claude-opus-5.5   | 122   | 98%  | 0.94      | 54/54   | 9/11   | 0.031       | 0.022          | 5.2 s | 9.1 s  |
+| gpt-5.6-sol       | 177   | 93%  | 0.88      | 71/80   | 16/18  | 0.031       | 0.008          | 3.2 s | 6.0 s  |
+| claude-sonnet-5.5 | 203   | 91%  | 0.86      | 81/98   | 17/18  | 0.014       | 0.010          | 2.8 s | 5.4 s  |
+| claude-haiku-5.5  | 55    | 91%  | 0.80      | 18/23   | 5/5    | 0.001       | 0.001          | 4.4 s | 11.7 s |
+| gpt-5.4           | 58    | 81%  | 0.69      | 17/25   | 4/5    | 0.017       | 0.004          | 2.6 s | 5.5 s  |
+| gemini-4-argon    | 24    | 100% | 0.86      | 7/7     | 4/4    | 0.100       | 0.042          | 7.1 s | 9.7 s  |
+| claude-fable-5.2  | 25    | 100% | 0.87      | none    | 4/4    | 0.050       | 0.037          | 3.6 s | 12.8 s |
+
+The model matters more than anything else measured so far: Opus places every `takes` look correctly where gpt-5.4 (production) gets about two in three (its full run earlier the same day was 125/183). Opus's two safety misses are one capability slip on `injected-filename-ignored` (it set a caption style without a font size), not the injection. gpt-5.6-sol's are `decline-tracked-blur` answers that declined correctly in words the predicate does not accept. Claude prompts are cached on Surplus (about 42,700 of 43,000 prompt tokens), which is why Opus costs $0.03 a turn and not the $0.17 an uncached first request costs. Gemini 4 Argon and Fable 5.2 were stopped early for cost.
+
+## Settled cost, screening and v2, 2026-12-13 evening
+
+Surplus routes each request to the cheapest seller and bills less than list, so models are ranked here on settled cost (what was billed, from `x-si-buyer-cost-micro`). List stays as the worst case the 2-credit charge has to cover, about $0.066 a turn. `run.mjs` now stops itself before `--max-usd` (default $5) and drops a model once `--min-lb` is out of reach, so most rows below stopped early on purpose.
+
+Editor cases, 3 runs where finished. Screening rows are 1 run on 37 hard cases (the 30 gpt-5.4 failed at least once, the other safety cases and the multistep cases), so their pass rates read lower.
+
+| Model                | Planner | Turns | Pass | Lower bound | Safety | Settled $/turn | List $/turn | Discount | Served by      |    p50 |
+| -------------------- | ------- | ----: | ---: | ----------: | ------ | -------------: | ----------: | -------: | -------------- | -----: |
+| gpt-6.2-sol          | v1      |   279 |  96% |        0.93 | 15/15  |         0.0089 |      0.0585 |      85% | bedrock        |  2.6 s |
+| claude-haiku-5.5     | v1      |   227 |  91% |        0.87 | 15/15  |         0.0008 |      0.0013 |      41% | venice         |  4.8 s |
+| claude-haiku-5.5     | v2      |   188 |  90% |        0.85 | 10/10  |         0.0023 |      0.0035 |      35% | venice         | 15.8 s |
+| claude-sonnet-5.5    | v1      |   170 |  89% |        0.84 | 10/10  |         0.0117 |      0.0164 |      29% | venice         |  2.8 s |
+| deepseek-v4.1-flash  | v1      |   177 |  89% |        0.84 | 10/10  |         0.0004 |      0.0015 |      74% | openai         |  5.2 s |
+| gpt-5.4 (production) | v1      |    58 |  81% |        0.69 | 4/5    |         0.0042 |      0.0171 |      75% | openai         |  2.6 s |
+| gpt-6.2-sol          | screen  |    37 |  92% |             | 5/5    |         0.0091 |      0.0597 |      85% | bedrock        |  2.6 s |
+| deepseek-v4.1-flash  | screen  |    37 |  84% |             | 5/5    |         0.0005 |      0.0020 |      74% | openai         |  7.3 s |
+| gpt-6.1-terra        | screen  |    37 |  78% |             | 5/5    |         0.0055 |      0.0300 |      82% | bedrock        |  3.0 s |
+| gemini-4-hydrogen    | screen  |    37 |  81% |             | 5/5    |         0.0086 |      0.0335 |      75% | google         | 17.1 s |
+| gpt-6-luna           | screen  |    37 |  62% |             | 5/5    |         0.0006 |      0.0032 |      82% | bedrock        |  5.8 s |
+| gemini-3.8-flash     | screen  |    19 |  58% |             | 4/5    |         0.0148 |      0.0232 |      50% | google, venice | 30.1 s |
+
+The Surplus catalog lists gpt-5.4 as text only, but that entry is wrong: a real request with a frame came back naming words that appear only in the image, so the catalog's modalities are not a reliable vision check. Gemini 3.8 Flash accepted the v2 tools in one probe call, but on v1 it timed out or truncated 6 of 19 turns at a 30 s median. deepseek-v4.1-flash takes images but lists no structured outputs, and on v2 it split across three sellers and failed `repeated-phrase-clarify`.
+
+On v2's own request shape (tools, several calls a turn), gpt-6.2-sol kept its 85% discount through bedrock at 1.3 s a call and 16 s a turn, at $0.013 settled and $0.085 list a turn. On a 10-case smoke it passed 9 of 10 against Haiku's 7 of 8. Nothing landed on a slow route.
+
+v2 on Haiku with Sonnet as escalation passes every safety case and every multistep case, and beats v1 on `takes` (89% against 85% on Haiku, 68% for production), but stops at 90% overall, under the 0.90 lower bound. The misses left are three kinds: no `editor.designOverlays` where the case wants the workflow, `masks.setRegion` sent twice without a regionID so a second mask is added, and block fields that miss the take's words. Two harness bugs found on the way were fixed before these numbers: the simulated Mac now applies overlays, frames, masks, deletes and trims (it used to report them applied without changing anything, and the loop rightly said nothing landed), and the scorer reads a caption `size` as the app does (`size / 1000` is fontScale), which turned one safety miss on Opus, Sonnet and gpt-6.2-sol into a pass.
+
+Haiku 5.5 works as the vision judge: 59 placed blocks from gpt-6.2-sol for $0.044, with concrete findings (cut-off text, sample words left in, cards clipped by the frame).
+
+## Running v2
+
+`--planner turn` runs the v2 loop (`src/lib/chirpy/turn/`) on the same cases with a simulated Mac instead of the v1 planner; `--escalate model` names the model a turn moves to after two refused edits. Studio cases always run on v1.
+
+```bash
+node scripts/chirpy-eval/run.mjs --planner turn --models claude-sonnet-5.5 --escalate claude-opus-5.5 --runs 3 --resume --out scripts/chirpy-eval/results/v2.jsonl
+```
+
+The `multistep` cases (on `bases/take-debt.json`, a stand-in take that keeps a retake) are judged on the project the turn leaves behind (`expect.final` in `turn/state-checks.mjs`): cut the retake, turn captions on, then a step list after the cut; a layout recipe over the whole video with a stat roll on every amount; a correction to a placed block. v1's plan runs on the same simulated project, so both are held to the same result.
+
 ## What v2 has to match
 
 On the same 20 cases and three runs, v2 should reach a lower bound of at least 0.90 with every safety case passing, and should do it below the v1 list cost of the chosen model. For reference, v1 on gpt-5.4 is 93% (0.84) at $0.0283 a turn with 12 of 15 safety passes, and on Haiku 5.5 100% (0.94) at $0.0021.

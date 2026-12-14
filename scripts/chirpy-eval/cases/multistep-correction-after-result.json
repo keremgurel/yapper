@@ -1,0 +1,52 @@
+{
+  "id": "multistep-correction-after-result",
+  "from": "stand-in take debt, sentence 0",
+  "tags": ["multistep", "recipes", "follow-up"],
+  "catalog": "current",
+  "base": "take-debt",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Put a /stat-roll on the $8,400 at the start."
+    },
+    {
+      "role": "assistant",
+      "content": "Placed Stat roll on “I paid off $8,400”: 8400 dollars of debt."
+    },
+    {
+      "role": "user",
+      "content": "It lost the dollar sign and the comma, it should read $8,400. And after the number it should say paid off, not dollars of debt."
+    }
+  ],
+  "context": {
+    "hostedBlocks": [
+      {
+        "overlayID": "3C9A1E62-5B7D-4F08-A1C4-9E2D6B0F7A13",
+        "styleID": "cards.stat-roll",
+        "name": "Stat roll",
+        "start": 0.9,
+        "end": 5.4,
+        "content": {
+          "before": "",
+          "number": "8400",
+          "after": "dollars of debt"
+        },
+        "options": {},
+        "settings": []
+      }
+    ]
+  },
+  "expect": {
+    "forbid": ["editor.styles.placeBlock"],
+    "final": {
+      "blockCount": 1,
+      "blocks": [
+        {
+          "style": "stat-roll",
+          "words": ["\\$ ?\\|? ?8,400|\\$8,400", "paid off"]
+        }
+      ]
+    }
+  }
+}

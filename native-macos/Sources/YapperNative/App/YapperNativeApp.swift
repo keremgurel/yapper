@@ -60,6 +60,7 @@ struct YapperNativeApp: App {
     @StateObject private var session: EditorSession
     @AppStorage("studioColorScheme") private var themeRaw = StudioTheme.dark.rawValue
     @AppStorage(PreviewGuides.storageKey) private var showsGuides = false
+    @AppStorage(ChirpyAgentLoop.storageKey) private var chirpyAgentLoop = ChirpyAgentLoop.defaultOn
 
     init() {
         OverlayScrollers.enforce()
@@ -126,6 +127,7 @@ struct YapperNativeApp: App {
             CommandGroup(after: .toolbar) {
                 Toggle("Show guides", isOn: $showsGuides)
                     .keyboardShortcut("'", modifiers: [.command])
+                Toggle("Chirpy checks its work", isOn: $chirpyAgentLoop)
                 Divider()
 
                 Button("Audio library") {
