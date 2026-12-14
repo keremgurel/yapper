@@ -39,7 +39,7 @@ A turn costs the same as a v1 plan, `PAID_ACTIONS.chirpy_plan.credits` (2), char
 
 ## Models
 
-`models.ts` sets the primary model (`AI_CHIRPY_TURN_MODEL`, default `claude-haiku-5.5`) and the escalation model (`AI_CHIRPY_TURN_ESCALATE_MODEL`, default `gpt-6.2-sol`). The escalation model takes over a turn after two refused acts. That is rare, and every turn that escalated in the eval passed. Sending every turn that writes a drawn block to gpt-6.2-sol was tried and taken out: it cost about seven times as much on those turns for no clear gain (see `docs/chirpy-eval.md`).
+`models.ts` sets the primary model (`AI_CHIRPY_TURN_MODEL`, default `claude-haiku-5.5`) and the escalation model (`AI_CHIRPY_TURN_ESCALATE_MODEL`, default `gpt-6.2-sol`). The escalation model takes over a turn after two refused acts. That is rare, and every turn that escalated in the eval passed. A turn also starts on it when the request points at a phrase the creator says more than once and gives no time or line to tell which (`repeated-phrase.ts`): the stronger model asks which one, where Haiku sometimes picks one. In the eval only the case built for this fires it. Sending every turn that writes a drawn block to gpt-6.2-sol was tried and taken out: it cost about seven times as much on those turns for no clear gain (see `docs/chirpy-eval.md`).
 
 ## Testing it
 
