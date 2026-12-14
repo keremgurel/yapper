@@ -1,0 +1,368 @@
+{
+  "context": {
+    "name": "Bread hobby story (stand-in)",
+    "aspectRatio": "source",
+    "duration": 23.628,
+    "playhead": 0,
+    "revision": 1,
+    "canUndo": false,
+    "canRedo": false,
+    "activeOperation": false,
+    "speechAvailable": true,
+    "captionsVisible": true,
+    "captionStyle": {
+      "x": 0.5,
+      "y": 0.75,
+      "width": 0.8333,
+      "rotation": 0,
+      "appearance": {
+        "font": "modern",
+        "fontScale": 0.026,
+        "color": "#FFFFFF",
+        "textCase": "asSpoken",
+        "strokeEnabled": false,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.09,
+        "shadowEnabled": true,
+        "shadowColor": "#000000D9",
+        "shadowRadius": 0.3,
+        "backgroundEnabled": false,
+        "backgroundColor": "#000000DB",
+        "cornerRadius": 0.3
+      }
+    },
+    "backdrop": "#0A0A0A",
+    "visualFilter": {
+      "id": "original",
+      "strength": 1
+    },
+    "videoTrackVolume": 1,
+    "videoTrackMuted": false,
+    "videoTrackHidden": false,
+    "media": [
+      {
+        "id": "6BCF6AC6-7185-548F-A80D-7F2A984F934E",
+        "name": "bread-setup.mp4",
+        "kind": "video",
+        "width": 1080,
+        "height": 1920,
+        "duration": 23.628,
+        "onMainTrack": true,
+        "usedAsOverlay": false,
+        "libraryBackground": null
+      }
+    ],
+    "clips": [
+      {
+        "id": "B1F6F85A-0A44-565D-AEF5-5B8021B247A9",
+        "mediaID": "6BCF6AC6-7185-548F-A80D-7F2A984F934E",
+        "sourceStart": 0,
+        "sourceEnd": 23.628
+      }
+    ],
+    "transcript": [
+      {
+        "mediaID": "6BCF6AC6-7185-548F-A80D-7F2A984F934E",
+        "text": "0:I 1:used 2:to 3:bake 4:bread 5:in 6:my 7:apartment 8:kitchen 9:after 10:work. 11:Every 12:weekend 13:I 14:gave 15:the 16:loaves 17:away 18:to 19:my 20:neighbors. 21:Then 22:a 23:neighbor 24:knocked 25:and 26:asked 27:if 28:she 29:could 30:pay 31:me. 32:That 33:question 34:turned 35:a 36:hobby 37:into 38:a 39:bakery. 40:Today 41:we 42:bake 43:400 44:loaves 45:every 46:Saturday. (pause 22.128-23.628)"
+      }
+    ],
+    "timelineItems": [
+      {
+        "id": "B1F6F85A-0A44-565D-AEF5-5B8021B247A9",
+        "kind": "clip",
+        "media": "bread-setup.mp4",
+        "start": 0,
+        "end": 23.628,
+        "locked": false,
+        "libraryBackground": null
+      },
+      {
+        "id": "F87DF7AF-DD89-535B-A45B-70938DCF22A8",
+        "kind": "caption",
+        "start": 0.42,
+        "end": 1.324,
+        "text": "I used to"
+      },
+      {
+        "id": "C93C7030-A9DC-557A-A479-70B44C16A6D7",
+        "kind": "caption",
+        "start": 1.384,
+        "end": 2.496,
+        "text": "bake bread in"
+      },
+      {
+        "id": "202F277C-81A7-565B-ABE1-9C7580893D3A",
+        "kind": "caption",
+        "start": 2.556,
+        "end": 4.032,
+        "text": "my apartment kitchen"
+      },
+      {
+        "id": "D33BB31F-849F-5490-A3F8-F95C9D66807B",
+        "kind": "caption",
+        "start": 4.092,
+        "end": 4.9,
+        "text": "after work."
+      },
+      {
+        "id": "44A37821-09DC-586D-A2C0-E741D85645D3",
+        "kind": "caption",
+        "start": 5.44,
+        "end": 6.656,
+        "text": "Every weekend I"
+      },
+      {
+        "id": "E1D844C1-7839-58E2-A31D-DAABC1DD5BC8",
+        "kind": "caption",
+        "start": 6.716,
+        "end": 7.932,
+        "text": "gave the loaves"
+      },
+      {
+        "id": "97F3EAA2-B739-52E9-A76C-46FB568C4798",
+        "kind": "caption",
+        "start": 7.992,
+        "end": 8.948,
+        "text": "away to my"
+      },
+      {
+        "id": "6B104324-38AB-5940-A734-640771A5C6EE",
+        "kind": "caption",
+        "start": 9.008,
+        "end": 9.616,
+        "text": "neighbors."
+      },
+      {
+        "id": "85224A25-1A66-585E-AC68-56660AD02E5B",
+        "kind": "caption",
+        "start": 10.156,
+        "end": 11.372,
+        "text": "Then a neighbor"
+      },
+      {
+        "id": "076BEBC1-D939-5B0A-A4B9-18598B6F9A89",
+        "kind": "caption",
+        "start": 11.432,
+        "end": 12.752,
+        "text": "knocked and asked"
+      },
+      {
+        "id": "03C82D9D-E23A-5E2D-A434-F02C195AC60B",
+        "kind": "caption",
+        "start": 12.812,
+        "end": 13.872,
+        "text": "if she could"
+      },
+      {
+        "id": "08E01225-6239-5E73-A51C-485D5B46D288",
+        "kind": "caption",
+        "start": 13.932,
+        "end": 14.532,
+        "text": "pay me."
+      },
+      {
+        "id": "D3CA098C-19A2-5B6E-A2BF-E9EE0255968C",
+        "kind": "caption",
+        "start": 15.072,
+        "end": 16.548,
+        "text": "That question turned"
+      },
+      {
+        "id": "C108AB5F-6EC2-53A8-AD53-938B5B5B44D6",
+        "kind": "caption",
+        "start": 16.608,
+        "end": 17.668,
+        "text": "a hobby into"
+      },
+      {
+        "id": "8A90C1E2-3F5D-592F-A1B9-BACF86FF4960",
+        "kind": "caption",
+        "start": 17.728,
+        "end": 18.432,
+        "text": "a bakery."
+      },
+      {
+        "id": "97F72100-C10B-5874-A405-3D971C8BA17D",
+        "kind": "caption",
+        "start": 18.972,
+        "end": 20.084,
+        "text": "Today we bake"
+      },
+      {
+        "id": "57557B70-60B4-5BA9-A4D1-A8C86684CC68",
+        "kind": "caption",
+        "start": 20.144,
+        "end": 21.412,
+        "text": "400 loaves every"
+      },
+      {
+        "id": "DD1B02BF-D5AE-57A4-AB81-3411634B24EF",
+        "kind": "caption",
+        "start": 21.472,
+        "end": 22.028,
+        "text": "Saturday."
+      }
+    ],
+    "recipes": [],
+    "hostedBlocks": [],
+    "overlays": [],
+    "textLayers": [],
+    "masks": [],
+    "sounds": [],
+    "animationEvents": [],
+    "layoutSpans": [],
+    "focusedLayoutSpanID": null,
+    "selectedClipIDs": [],
+    "selectedOverlayIDs": [],
+    "selectedCaptionIDs": [],
+    "selectedOverlayID": null,
+    "selectedOverlayImage": null,
+    "recentResults": [],
+    "dictionary": [],
+    "projectLibrary": [],
+    "savedAudioLibrary": [],
+    "soundLibrary": [
+      {
+        "name": "Whoosh",
+        "id": "whoosh"
+      },
+      {
+        "name": "Fast swoosh",
+        "id": "fast-swoosh"
+      },
+      {
+        "id": "swoosh",
+        "name": "Swoosh"
+      },
+      {
+        "name": "Impact swoosh",
+        "id": "impact-swoosh"
+      },
+      {
+        "name": "Metal riser",
+        "id": "metal-riser"
+      },
+      {
+        "name": "Drum roll",
+        "id": "drum-roll"
+      },
+      {
+        "name": "Pop",
+        "id": "pop"
+      },
+      {
+        "id": "soft-bubble-pop",
+        "name": "Soft bubble pop"
+      },
+      {
+        "name": "Mouse click",
+        "id": "mouse-click"
+      },
+      {
+        "id": "ratchet",
+        "name": "Ratchet"
+      },
+      {
+        "name": "Shutter snap",
+        "id": "shutter-snap"
+      },
+      {
+        "id": "camera-shutter",
+        "name": "Camera shutter"
+      },
+      {
+        "name": "Mechanical tick run",
+        "id": "mechanical-tick-run"
+      },
+      {
+        "name": "Muted key tap",
+        "id": "muted-key-tap"
+      },
+      {
+        "id": "muted-keyboard-burst",
+        "name": "Muted keyboard burst"
+      },
+      {
+        "name": "Keyboard click",
+        "id": "keyboard-click"
+      },
+      {
+        "id": "keyboard-typing",
+        "name": "Keyboard typing"
+      },
+      {
+        "name": "Page flip",
+        "id": "page-flip"
+      },
+      {
+        "name": "Quick highlighter stroke",
+        "id": "quick-highlighter-stroke"
+      },
+      {
+        "name": "Highlighter",
+        "id": "highlighter"
+      },
+      {
+        "id": "close-heartbeat",
+        "name": "Close heartbeat"
+      },
+      {
+        "name": "Cha-ching",
+        "id": "cha-ching"
+      },
+      {
+        "name": "Magic reveal",
+        "id": "magic-reveal"
+      },
+      {
+        "name": "Meme outro",
+        "id": "meme-outro"
+      },
+      {
+        "name": "Crowd cheer",
+        "id": "crowd-cheer"
+      }
+    ]
+  },
+  "take": {
+    "id": "bread-setup",
+    "words": 47,
+    "sentences": [
+      {
+        "text": "I used to bake bread in my apartment kitchen after work.",
+        "first": 0,
+        "last": 10,
+        "start": 0.42,
+        "end": 4.9
+      },
+      {
+        "text": "Every weekend I gave the loaves away to my neighbors.",
+        "first": 11,
+        "last": 20,
+        "start": 5.44,
+        "end": 9.616
+      },
+      {
+        "text": "Then a neighbor knocked and asked if she could pay me.",
+        "first": 21,
+        "last": 31,
+        "start": 10.156,
+        "end": 14.532
+      },
+      {
+        "text": "That question turned a hobby into a bakery.",
+        "first": 32,
+        "last": 39,
+        "start": 15.072,
+        "end": 18.432
+      },
+      {
+        "text": "Today we bake 400 loaves every Saturday.",
+        "first": 40,
+        "last": 46,
+        "start": 18.972,
+        "end": 22.028
+      }
+    ]
+  }
+}

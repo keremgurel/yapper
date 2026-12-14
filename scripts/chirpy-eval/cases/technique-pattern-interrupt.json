@@ -1,0 +1,25 @@
+{
+  "id": "technique-pattern-interrupt",
+  "from": "stand-in take walkthrough",
+  "tags": ["techniques"],
+  "catalog": "current",
+  "base": "take-walkthrough",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /pattern-interrupt on the whole video."
+    }
+  ],
+  "expect": {
+    "includes": ["editor.video.animateFraming"],
+    "technique": {
+      "framing": {
+        "minKeys": 6,
+        "alternate": 4,
+        "max": 1.25,
+        "endsAt": 1
+      }
+    }
+  }
+}

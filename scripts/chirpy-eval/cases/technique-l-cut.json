@@ -1,0 +1,82 @@
+{
+  "id": "technique-l-cut",
+  "from": "stand-in take walkthrough",
+  "tags": ["techniques"],
+  "catalog": "current",
+  "base": "take-walkthrough",
+  "append": {
+    "media": [
+      {
+        "id": "82F2F4AC-9CC7-592B-A9BA-04B51F34B9AE",
+        "name": "larderly-barcode-scan.mp4",
+        "kind": "video",
+        "width": 1080,
+        "height": 1920,
+        "duration": 6.2,
+        "onMainTrack": false,
+        "usedAsOverlay": false,
+        "libraryBackground": null
+      }
+    ]
+  },
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /l-cut with @larderly-barcode-scan.mp4 when I say “Tap the plus in the corner and point your camera at a barcode, and it fills in the name and the size for you” (0:15)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.overlays.add"],
+    "args": [
+      {
+        "pointer": "/mediaID",
+        "equals": "82F2F4AC-9CC7-592B-A9BA-04B51F34B9AE"
+      },
+      {
+        "pointer": "",
+        "anyOf": [
+          {
+            "pointer": "/duration",
+            "absent": true
+          },
+          {
+            "pointer": "/duration",
+            "lte": 5.5
+          }
+        ]
+      },
+      {
+        "pointer": "/at",
+        "anyOf": [
+          {
+            "allOf": [
+              {
+                "pointer": "/kind",
+                "equals": "phrase"
+              },
+              {
+                "pointer": "/phrase",
+                "matches": "tap the plus|point your camera|barcode",
+                "flags": "i"
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "pointer": "/time",
+                "gte": 15
+              },
+              {
+                "pointer": "/time",
+                "lte": 16
+              }
+            ]
+          }
+        ],
+        "note": "the cutaway starts on the line that names it"
+      }
+    ]
+  }
+}

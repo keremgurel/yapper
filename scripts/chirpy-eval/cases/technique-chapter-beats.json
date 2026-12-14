@@ -1,0 +1,50 @@
+{
+  "id": "technique-chapter-beats",
+  "from": "stand-in take how-to",
+  "tags": ["techniques"],
+  "catalog": "current",
+  "base": "take-how-to",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /chapter-beats on the whole video."
+    }
+  ],
+  "expect": {
+    "includes": ["editor.text.add"],
+    "technique": {
+      "texts": {
+        "moments": [
+          {
+            "phrase": "step one",
+            "start": 5.976,
+            "end": 6.676
+          },
+          {
+            "phrase": "step two",
+            "start": 18.184,
+            "end": 18.884
+          },
+          {
+            "phrase": "step three",
+            "start": 25.832,
+            "end": 26.532
+          },
+          {
+            "phrase": "step four",
+            "start": 32.724,
+            "end": 33.424
+          },
+          {
+            "phrase": "step five",
+            "start": 39.552,
+            "end": 40.252
+          }
+        ],
+        "text": "^\\s*[1-5]\\b",
+        "maxLength": 32
+      }
+    }
+  }
+}

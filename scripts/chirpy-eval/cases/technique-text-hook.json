@@ -1,0 +1,49 @@
+{
+  "id": "technique-text-hook",
+  "from": "stand-in take comparison",
+  "tags": ["techniques"],
+  "catalog": "current",
+  "base": "take-comparison",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /text-hook on my opening line, “Gym membership or a home gym?” (0:00)."
+    }
+  ],
+  "expect": {
+    "actions": ["editor.text.add"],
+    "args": [
+      {
+        "action": "editor.text.add",
+        "pointer": "/asHook",
+        "equals": true
+      },
+      {
+        "action": "editor.text.add",
+        "pointer": "/text",
+        "matches": "^(?!\\s*gym membership or a home gym\\??\\s*$).{3,48}$",
+        "flags": "i",
+        "note": "a hook of its own, not the first sentence again"
+      },
+      {
+        "action": "editor.text.add",
+        "pointer": "",
+        "anyOf": [
+          {
+            "pointer": "/at",
+            "absent": true
+          },
+          {
+            "pointer": "/at/kind",
+            "equals": "speechStart"
+          },
+          {
+            "pointer": "/at/time",
+            "lte": 0.5
+          }
+        ]
+      }
+    ]
+  }
+}

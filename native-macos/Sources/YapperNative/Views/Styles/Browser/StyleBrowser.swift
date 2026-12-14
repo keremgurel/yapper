@@ -118,6 +118,8 @@ struct StyleBrowser: View {
                 )
             case let .block(block):
                 BlockRecipeDetail(recipe: recipe, block: block, use: usePicked, mention: { mention([recipe]) })
+            case let .technique(technique):
+                TechniqueRecipeDetail(recipe: recipe, technique: technique, use: usePicked)
             }
         case let .background(background):
             BackgroundDetail(session: session, background: background, use: usePicked)
@@ -154,13 +156,17 @@ struct StyleBrowser: View {
     }
 
     /// Closes the browser and starts a message to Chirpy with the looks named.
-    /// Overlays get a line each naming the moment of the video they fit;
-    /// anything else is named as it is, for the creator to finish.
+    /// Overlays and techniques get a line each naming where in the video they
+    /// go; anything else is named as it is, for the creator to finish.
     private func mention(_ recipes: [StyleRecipe]) {
         let overlays = recipes.compactMap(\.overlay)
-        let rest = recipes.filter { $0.overlay == nil }
+        let techniques = recipes.compactMap(\.technique)
+        let rest = recipes.filter { $0.overlay == nil && $0.technique == nil }
         close()
-        if overlays.isEmpty {
+        if !techniques.isEmpty { session.askChirpy(aboutTechniques: techniques) }
+        if overlays.isEmpty, !techniques.isEmpty {
+            if !rest.isEmpty { session.askChirpy(about: [], alsoNaming: RecipeClipboard.text(rest)) }
+        } else if overlays.isEmpty {
             StudioWebCommands.shared.openAssistant(prompt: RecipeClipboard.text(rest) + " ")
         } else {
             session.askChirpy(about: overlays, alsoNaming: rest.isEmpty ? nil : RecipeClipboard.text(rest))

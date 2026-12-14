@@ -1,0 +1,27 @@
+{
+  "id": "technique-speed-setup",
+  "from": "stand-in take bread-setup",
+  "tags": ["techniques"],
+  "catalog": "current",
+  "base": "take-bread-setup",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /speed-setup when I say “I used to bake bread in my apartment kitchen after work” (0:00)."
+    }
+  ],
+  "expect": {
+    "includes": ["editor.timeline.split"],
+    "forbid": ["editor.clips.setSpeed"],
+    "technique": {
+      "splits": [
+        {
+          "phrase": "^then",
+          "start": 9.856,
+          "end": 10.556
+        }
+      ]
+    }
+  }
+}

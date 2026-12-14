@@ -16,8 +16,8 @@ private actor PickAcceptanceStore: ProjectPersisting {
     }
 }
 
-/// Opt-in check of picked overlays on a real take. It picks the looks named in
-/// `CHIRPY_PICK_QA_LOOKS` the way the Styles tab does, writes the message
+/// Opt-in check of picked overlays and techniques on a real take. It picks the
+/// looks and techniques named in `CHIRPY_PICK_QA_LOOKS` the way the Styles tab does, writes the message
 /// Yapper drafts and the request Chirpy would get (`context.json`, for
 /// `scripts/chirpy-eval/run.mjs --payload`). Given the planner's reply in
 /// `CHIRPY_PICK_QA_PLAN`, it runs that plan and draws each placed block at
@@ -53,8 +53,10 @@ struct ChirpyPickAcceptanceTests {
 
         let names = (env["CHIRPY_PICK_QA_LOOKS"] ?? "").split(separator: ",").map(String.init)
         let recipes = names.compactMap { name in BlockRecipeCatalog.bundled.blocks.first { $0.slashName == name } }
-        #expect(recipes.count == names.count, "unknown look in \(names)")
-        session.askChirpy(about: recipes)
+        let techniques = names.compactMap { TechniqueCatalog.bundled.technique($0) }
+        #expect(recipes.count + techniques.count == names.count, "unknown look in \(names)")
+        if !recipes.isEmpty { session.askChirpy(about: recipes) }
+        if !techniques.isEmpty { session.askChirpy(aboutTechniques: techniques) }
         let message = env["CHIRPY_PICK_QA_MESSAGE"] ?? session.chirpyDraftText
         try message.write(to: output.appending(path: "message.txt"), atomically: true, encoding: .utf8)
 

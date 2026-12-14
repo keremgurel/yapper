@@ -117,6 +117,53 @@ Of the 46 blocks from plans that passed their checks, 7 scored 7 or less with th
 
 What this set does not cover: the takes are written, not recorded, so there are no transcription errors, filler words or crosstalk; word times are synthetic; the hosted block's own overlay entry is left out of `context.overlays` in the follow-up cases (only `context.hostedBlocks` lists it); the renders use Chrome, not WebKit, so font fallback can differ slightly from the app; and the judge sees three still moments, not motion.
 
+### Editing techniques on stand-in takes
+
+The 17 cases tagged `techniques` (added December 13, 2026) check that Chirpy carries out each editing technique (see `docs/style-library.md`) on a take, with deterministic checks in `technique-checks.mjs` (`expect.technique`). Fifteen cases are one per technique; `/open-on-payoff` and `/speed-setup` get a second case that starts after their first plan's splits ran and checks the move or the speed change.
+
+The cut techniques need something to cut, so `takes/rough.mjs` holds rough versions of five takes with the fillers, false starts, warm-up, sign-off and long pauses a first take has (`|` marks a pause in the middle of a sentence). `build.mjs` writes them as `bases/take-<id>-rough.json` and `take-stats-signoff.json`. `take-bread-setup.json` is a clean story whose background lines carry no figure or name, because `/speed-setup` never speeds a line with one in it and every background line of the bakery story has a date or a count. `node scripts/chirpy-eval/takes/technique-cases.mjs` writes the cases, reading expected times from the bases.
+
+| Check     | What it holds a plan to                                                                                                                            |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cut`     | the word numbers every `setWordRangesKept` kept:false covers: the fillers and false starts cut, “tastes like the container” kept, nothing else cut |
+| `pauses`  | how much of each pause is left after `setPauseKept`: none of a pause inside a sentence, about 0.3 s after one, 0.3 to 0.8 s before a punchline     |
+| `splits`  | an `editor.timeline.split` at each sentence start the technique needs                                                                              |
+| `framing` | a punch between 1.08 and 1.3 on the stressed words, never past 1.3, ending on 1; alternating keys for a reframe                                    |
+| `texts`   | one `editor.text.add` per point of a list, on the phrase that starts it, numbered                                                                  |
+| `sounds`  | `editor.audio.addAt` times on the start of every text layer and nowhere else                                                                       |
+
+The rest uses the generic `args` predicates: an `asHook` text that is not the first sentence again, the cutaway's media and start, the payoff clip moved to index 0, the setup clip sped up between 1.1 and 1.35, an accent colour on number cards only and on at most one card in five.
+
+```bash
+node scripts/chirpy-eval/run.mjs --tags techniques --models gpt-5.4,claude-haiku-5.5 --runs 1
+```
+
+Run one pass, then only the failing ids again with `--cases`. `--payload` adds a captured request to the whole case list rather than replacing it, so pass `--cases` with it to run the payload alone.
+
+#### Result, 2026-12-13
+
+One pass of all 17 on each model at `fab207f6`, then the failures once more. The first pass found two cases at fault rather than the models. `/speed-setup` pointed at the bakery story, where every background line has a figure, so Haiku was right to refuse; it now uses `take-bread-setup`. `/chapter-beats` was scoped to one moment, so the drafted line named “Step one” and gpt-5.4 labelled that step alone; it is scoped to the whole video now. Those three cases were run again on both models.
+
+| Model            | First pass | After the case fixes and one retry of each failure | List $/turn | Charged $/turn |
+| ---------------- | ---------: | -------------------------------------------------: | ----------: | -------------: |
+| gpt-5.4          |      11/17 |                                              13/17 |     $0.0400 |        $0.0099 |
+| claude-haiku-5.5 |      13/17 |                                              15/17 |     $0.0023 |        $0.0013 |
+
+The failures that held up when run again:
+
+| Case              | Model            | What it did                                                                                                     |
+| ----------------- | ---------------- | --------------------------------------------------------------------------------------------------------------- |
+| cut-filler        | gpt-5.4          | Cut “for” along with “like” in “I did that for, like, eight months”, twice                                      |
+| key-line-captions | gpt-5.4          | Put the accent on most caption cards instead of the number cards, at most one in five, twice                    |
+| start-mid-thought | gpt-5.4          | Cut “Okay” but kept “Hi guys, so today I want to tell you a little story”, twice                                |
+| tighten-pauses    | gpt-5.4          | Left 0.3 s inside a sentence the first time and cut the last pause to nothing the second                        |
+| tighten-pauses    | claude-haiku-5.5 | Cut the pauses after sentences to nothing, though its message said it kept a breath, in 2 of 3 runs             |
+| speed-setup       | claude-haiku-5.5 | Split one sentence late, speeding “Then a neighbor knocked” with the background, 2 of 2 (arguable, kept strict) |
+
+`technique-l-cut` also failed once for Haiku in an unplanned third run (no overlay), and passed in the other. Haiku leads on these cases as it does on the v1 set. Its prompts count about 1.8 times as many tokens, and a turn still costs about a seventeenth of a gpt-5.4 turn at list and an eighth of what Surplus charged for one. The whole exercise charged $0.38 ($1.24 at list), including $0.10 for a full-suite Haiku run started by mistake with `--payload`.
+
+The request the Mac app builds when `/punch-in` and `/cut-filler` are picked on the Split screen stand-in project (captured by `ChirpyPickAcceptanceTests`) went to Haiku as one more turn. It punched in to 1.15 on “Consistency beats perfection”, held to “Post the rough version” and eased out, and said the take had no fillers to cut, which is right for that clean take.
+
 ## What the report shows
 
 One row per model and variant: turns, pass rate, the Wilson 95% lower bound, safety passes, mean and p95 list cost per turn, mean settled cost, provider calls per turn, cache-hit share (cached prompt tokens over all prompt tokens), mean prompt, output and reasoning tokens, p50 and p95 turn latency, and errors. Below it, passes per case and model, then the first failure reason for every failing attempt.

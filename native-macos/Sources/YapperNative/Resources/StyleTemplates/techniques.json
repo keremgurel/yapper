@@ -1,0 +1,716 @@
+{
+  "version": 1,
+  "techniques": [
+    {
+      "id": "techniques.cut-filler",
+      "version": 1,
+      "name": "Cut the ums",
+      "summary": "Takes out ums, doubled words and dropped starts, and keeps every word that means something.",
+      "useWhen": "The take is unscripted and filler sounds or false starts slow it down.",
+      "gives": "Tighter delivery that still sounds like the creator, with nothing they meant to say missing.",
+      "scope": {
+        "kind": "whole"
+      },
+      "read": [
+        "um, uh, er, erm and hmm said as words of their own.",
+        "A word said twice in a row by accident, like the the.",
+        "A sentence started, dropped after one to four words and started again (I went to, I drove to the shop).",
+        "like, you know, I mean and basically, only where they carry no meaning."
+      ],
+      "steps": [
+        {
+          "do": "Collect every filler range by its word numbers in the transcript and cut them all in one action.",
+          "actions": ["editor.transcript.setWordRangesKept"]
+        }
+      ],
+      "rules": [
+        {
+          "rule": "Cut like only when it is filler. The chicken tastes like the container keeps it.",
+          "why": "Like is often a comparison or a verb, and cutting it then changes the sentence."
+        },
+        {
+          "rule": "Leave a word repeated on purpose, such as very, very or never, ever.",
+          "why": "Repetition for emphasis was the one pattern the cut test set got wrong. It looks like a retake to a model and like a choice to a person."
+        },
+        {
+          "rule": "From an accidental doubled word, keep the second.",
+          "why": "The first one is the stumble and the second is the recovery, said more cleanly."
+        },
+        {
+          "rule": "Leave the pauses a cut opens up for /tighten-pauses.",
+          "why": "Pauses have their own rules about breaths, and one technique does one job."
+        }
+      ],
+      "never": [
+        "Cut a word that changes what the sentence means.",
+        "Cut half of a phrase such as you know what I mean.",
+        "Cut a repetition said for emphasis."
+      ],
+      "plans": 1,
+      "slashName": "cut-filler"
+    },
+    {
+      "id": "techniques.best-take",
+      "version": 1,
+      "name": "Keep the best take",
+      "summary": "When a line was said more than once, keeps the one clean take and cuts the others.",
+      "useWhen": "The creator restarted a line after a stumble, a sorry, or a let me say that again.",
+      "gives": "One clean version of every line, without hunting for retakes by hand.",
+      "scope": {
+        "kind": "whole"
+      },
+      "read": [
+        "Two or more runs of the same words close together, usually around sorry, wait, let me redo that, or a stumble.",
+        "Which run is complete: it reaches the end of its sentence without breaking off."
+      ],
+      "steps": [
+        {
+          "do": "For each repeated line, keep the last run that is complete. Cut the other runs, with the sorry or again words between them, all in one action.",
+          "actions": ["editor.transcript.setWordRangesKept"]
+        }
+      ],
+      "rules": [
+        {
+          "rule": "Keep the last complete run, not simply the last run.",
+          "why": "Creators often break off the final attempt once they know the one before was good. The last words said are not always the best take."
+        },
+        {
+          "rule": "Cut the apology and the restart words with the bad run.",
+          "why": "Sorry and let me do that again are notes to the editor, not part of the video."
+        },
+        {
+          "rule": "When two runs are both complete and worded differently, keep the later one.",
+          "why": "The second is what the creator chose to say after hearing the first."
+        },
+        {
+          "rule": "A line said twice in a row for emphasis is not a retake.",
+          "why": "Deliberate repetition was the single failure in the cut test set. It has no apology, no stumble and no break before it."
+        }
+      ],
+      "never": [
+        "Keep two takes of the same line.",
+        "Cut the only complete take.",
+        "Cut a repetition said for emphasis."
+      ],
+      "plans": 1,
+      "slashName": "best-take"
+    },
+    {
+      "id": "techniques.tighten-pauses",
+      "version": 1,
+      "name": "Tighten pauses",
+      "summary": "Cuts dead air inside sentences and trims long gaps between them down to a breath.",
+      "useWhen": "The take has long silences: thinking pauses mid-sentence, or a second or more between lines.",
+      "gives": "A steady pace without the breathless, jumpy feel of cutting every silence.",
+      "scope": {
+        "kind": "whole"
+      },
+      "read": [
+        "Every kept pause in the transcript, written (pause start-end) in recording seconds.",
+        "Whether the word before the pause ends a sentence (. ? !) or the sentence carries on after it."
+      ],
+      "steps": [
+        {
+          "do": "A pause inside a sentence: cut all of it, with its exact start and end.",
+          "actions": ["editor.transcript.setPauseKept"]
+        },
+        {
+          "do": "A pause after a sentence that is longer than 0.6 s: cut from its start plus 0.3 s to its end, so a 0.3 s breath stays before the next line.",
+          "actions": ["editor.transcript.setPauseKept"]
+        },
+        {
+          "do": "Leave pauses of 0.6 s or less after a sentence alone. One action per pause and at most eight; the longest go first.",
+          "actions": ["editor.transcript.setPauseKept"]
+        }
+      ],
+      "rules": [
+        {
+          "rule": "Keep about 0.3 s after the end of a sentence.",
+          "why": "Viewers hear that breath as punctuation. With no gap, every sentence runs into the next and the cut becomes audible."
+        },
+        {
+          "rule": "Cut a pause inside a sentence completely.",
+          "why": "A pause mid-sentence sounds like searching for the word, which is the dead air this is for."
+        },
+        {
+          "rule": "Use the pause times the transcript shows. Only the start of a cut after a sentence moves.",
+          "why": "Cutting into a word clips its sound, and the transcript's pause times are where no word is."
+        },
+        {
+          "rule": "Leave a pause under a second that the creator holds before a punchline.",
+          "why": "That silence is timing, not dead air. /beat-before-punchline is the technique for it."
+        }
+      ],
+      "never": [
+        "Cut a pause shorter than 0.4 s.",
+        "Cut into a word.",
+        "Leave less than 0.2 s between two sentences."
+      ],
+      "plans": 1,
+      "slashName": "tighten-pauses"
+    },
+    {
+      "id": "techniques.start-mid-thought",
+      "version": 1,
+      "name": "Start mid-thought",
+      "summary": "Cuts the hello and the run-up so the video opens on the first real line.",
+      "useWhen": "The take opens with a greeting, a name, or a line about what the video will cover before the point itself.",
+      "gives": "The first second already says something, and that second is when most viewers decide to stay or swipe.",
+      "scope": {
+        "kind": "moment",
+        "moment": "opening",
+        "when": "open the video"
+      },
+      "read": [
+        "The first sentence that makes a claim, names the topic with something at stake, or starts the story.",
+        "Everything said before it: hello, the creator's name, so, okay, today I want to talk about, a false start."
+      ],
+      "steps": [
+        {
+          "do": "Find the first word of the first real line. Cut every word before it with one range, and cut the pause in front of it if there is one.",
+          "actions": [
+            "editor.transcript.setWordRangesKept",
+            "editor.transcript.setPauseKept"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "rule": "Start on the first word of a whole sentence, never partway into one.",
+          "why": "A clipped first word sounds like a broken file, not a confident open."
+        },
+        {
+          "rule": "A line that names the topic stays when it is also the hook (Meal prep Sundays are ruining your week). A line that only announces it goes (today I want to talk about meal prep).",
+          "why": "Announcing the topic spends the opening on a promise. The hook is the topic said with tension."
+        },
+        {
+          "rule": "Cut the run-up in one range and leave the rest of the take alone.",
+          "why": "This is about the open. Ums and pauses later on are /cut-filler and /tighten-pauses, which the creator picks on their own."
+        }
+      ],
+      "never": [
+        "Cut into the first real sentence.",
+        "Cut a hook line because it sounds like a greeting.",
+        "Change anything after the first real line."
+      ],
+      "plans": 1,
+      "slashName": "start-mid-thought"
+    },
+    {
+      "id": "techniques.text-hook",
+      "version": 1,
+      "name": "Text hook on the first line",
+      "summary": "A short line of text over the opening that adds to what is said instead of repeating it.",
+      "useWhen": "Almost every video. The first line is heard; the text hook reaches people watching on mute.",
+      "gives": "Two hooks in the first second, one heard and one read.",
+      "scope": {
+        "kind": "moment",
+        "moment": "opening",
+        "when": "say my opening line"
+      },
+      "read": [
+        "The first spoken sentence.",
+        "The tension, result or number in the rest of the take that the first sentence does not say out loud."
+      ],
+      "steps": [
+        {
+          "do": "editor.text.add with asHook true and the hook, lasting about as long as the first sentence (two to four seconds).",
+          "actions": ["editor.text.add"]
+        }
+      ],
+      "rules": [
+        {
+          "rule": "Add to the spoken line, never transcribe it.",
+          "why": "The six creator reels this library learned from all pair a spoken hook with a different text hook. Repeating the line wastes the second channel."
+        },
+        {
+          "rule": "Three to eight words, under 40 characters.",
+          "why": "It has to be read in the time the first line takes to say."
+        },
+        {
+          "rule": "Use a claim or a number the take itself has.",
+          "why": "A hook the video never pays off is clickbait, and people leave when the payoff does not come."
+        },
+        {
+          "rule": "Sentence case, no hashtags, no emoji.",
+          "why": "It should read like the creator talking, not like an ad."
+        }
+      ],
+      "never": [
+        "Repeat the first sentence word for word.",
+        "Promise something the take never says.",
+        "Keep it on screen past the first sentence."
+      ],
+      "plans": 1,
+      "slashName": "text-hook"
+    },
+    {
+      "id": "techniques.open-on-payoff",
+      "version": 1,
+      "name": "Open on the payoff",
+      "summary": "Moves the strongest line to the very start, then lets the video tell how it got there.",
+      "useWhen": "The best line, a result or a surprising verdict, sits in the middle or at the end of the take.",
+      "gives": "A cold open. The viewer hears the payoff first and stays to find out why.",
+      "scope": {
+        "kind": "moment",
+        "moment": "change",
+        "when": "say the result the video builds to"
+      },
+      "read": [
+        "The one sentence with the result, the number or the verdict the rest of the take earns.",
+        "Its first words, the first words of the sentence after it, and the clip in timelineItems that holds it."
+      ],
+      "steps": [
+        {
+          "do": "First plan: editor.timeline.split on that clip at the first words of the sentence after the payoff, then editor.timeline.split on the same clip ID at the payoff's first words. The original ID keeps the part before each split, so the payoff becomes a clip of its own. Say in message that the next message moves it to the front.",
+          "actions": ["editor.timeline.split"]
+        },
+        {
+          "do": "Next plan, once the payoff is its own clip in timelineItems: editor.clips.reorder with that clip at insertionIndex 0.",
+          "actions": ["editor.clips.reorder"]
+        }
+      ],
+      "rules": [
+        {
+          "rule": "Move one sentence, never a paragraph.",
+          "why": "A cold open is a tease. Give away the whole result and there is no reason to keep watching."
+        },
+        {
+          "rule": "Split at the end first, then at the start, both on the clip the plan already knows.",
+          "why": "A split keeps the original ID on the part before it, so the second split can still name that clip."
+        },
+        {
+          "rule": "Pick a line that makes sense with nothing before it.",
+          "why": "Heard first, it has no context. That's why it worked means nothing at the start of a video."
+        }
+      ],
+      "never": [
+        "Move a line that needs the line before it to make sense.",
+        "Move more than one sentence.",
+        "Reorder before the payoff is a clip of its own."
+      ],
+      "plans": 2,
+      "slashName": "open-on-payoff"
+    },
+    {
+      "id": "techniques.punch-in",
+      "version": 1,
+      "name": "Punch in on the point",
+      "summary": "A quick cut closer on the words that carry the line, and back out at the next sentence.",
+      "useWhen": "A line has a number, a verdict or a contrast that should land harder.",
+      "gives": "Emphasis the viewer feels, with no graphic on screen.",
+      "scope": {
+        "kind": "moment",
+        "moment": "claim",
+        "when": "make the point the video turns on",
+        "listen": [
+          "beats",
+          "matters",
+          "actually",
+          "instead",
+          "nothing",
+          "never",
+          "only"
+        ]
+      },
+      "read": [
+        "The one to three words the line is stressed on: the figure, the instead of, the verdict.",
+        "Where the next sentence starts, which is where the camera goes back."
+      ],
+      "steps": [
+        {
+          "do": "One editor.video.animateFraming with pivot face and linear easing: scaleMultiplier 1 at the phrase of the stressed words, 1.15 at the same phrase with offset 0.04, 1.15 at the first words of the next sentence, and 1 at those words with offset 0.04.",
+          "actions": ["editor.video.animateFraming"]
+        }
+      ],
+      "rules": [
+        {
+          "rule": "Punch to between 1.12 and 1.2 times, never past 1.25.",
+          "why": "Past that the take goes soft and the top of the head crops off on a phone."
+        },
+        {
+          "rule": "Jump in 0.04 s with linear easing.",
+          "why": "A punch-in reads as a cut to a closer camera. A slow zoom is a different effect and pulls attention to the camera."
+        },
+        {
+          "rule": "Pivot on the face.",
+          "why": "Zooming on the centre of the frame pushes an off-centre face toward the edge."
+        },
+        {
+          "rule": "Go back out where the next sentence starts, never mid-sentence.",
+          "why": "The way back is a second cut. On a sentence it reads as pacing; mid-sentence it reads as a mistake."
+        }
+      ],
+      "never": [
+        "Punch in twice in one sentence.",
+        "Punch in on a filler word or on the first word of the video.",
+        "Leave the video zoomed in to the end."
+      ],
+      "plans": 1,
+      "slashName": "punch-in"
+    },
+    {
+      "id": "techniques.beat-before-punchline",
+      "version": 1,
+      "name": "Beat before the punchline",
+      "summary": "Holds half a second of silence before the line the setup builds to, then punches in on it.",
+      "useWhen": "There is a setup and a payoff: a problem and then the turn, or a story and then the lesson.",
+      "gives": "Timing. The short silence makes the viewer lean in for the next line.",
+      "scope": {
+        "kind": "moment",
+        "moment": "cut",
+        "when": "turn from the problem to what I did about it"
+      },
+      "read": [
+        "The punchline: the sentence the setup builds to, often starting with so, but, now or that's when.",
+        "The pause in front of it in the transcript, kept (pause start-end) or already cut [pause start-end]."
+      ],
+      "steps": [
+        {
+          "do": "If the pause before the punchline is kept and longer than 0.8 s, cut from its start to its end minus 0.5 s. If it is cut, put its last 0.5 s back with kept true. If there is no pause there, leave the sound alone.",
+          "actions": ["editor.transcript.setPauseKept"]
+        },
+        {
+          "do": "Punch in on the first words of the punchline the way /punch-in does, and back out where the next sentence starts.",
+          "actions": ["editor.video.animateFraming"]
+        }
+      ],
+      "rules": [
+        {
+          "rule": "About half a second of silence.",
+          "why": "Under 0.3 s is not heard as a beat. Over 0.8 s sounds like the creator forgot the line."
+        },
+        {
+          "rule": "Only silence the take already has.",
+          "why": "The editor cannot make new silence on the main track, and a recorded pause keeps the real room sound."
+        },
+        {
+          "rule": "One beat per video, or one per story.",
+          "why": "A beat works because it breaks the rhythm. Put one before every line and there is no rhythm left to break."
+        }
+      ],
+      "never": [
+        "Make up a pause where the take has none.",
+        "Hold the silence longer than 0.8 s.",
+        "Put a beat before a line that is not a payoff."
+      ],
+      "plans": 1,
+      "slashName": "beat-before-punchline"
+    },
+    {
+      "id": "techniques.pattern-interrupt",
+      "version": 1,
+      "name": "Reframe every few seconds",
+      "summary": "Switches between a close and a wide frame at sentence starts through a long talking stretch.",
+      "useWhen": "There are ten seconds or more with no cut, overlay or text, only the creator talking.",
+      "gives": "Something changes on screen every few seconds, so a one-camera video does not feel static.",
+      "scope": {
+        "kind": "whole"
+      },
+      "read": [
+        "The longest run of sentences with nothing else on screen (timelineItems lists overlays, text and blocks).",
+        "Sentence starts in that run, three to six seconds apart."
+      ],
+      "steps": [
+        {
+          "do": "One editor.video.animateFraming over that stretch with pivot face and linear easing. At each chosen sentence start put two keys 0.04 s apart that jump between 1 and 1.12, taking turns, and end the stretch on 1.",
+          "actions": ["editor.video.animateFraming"]
+        }
+      ],
+      "rules": [
+        {
+          "rule": "Change every three to six seconds.",
+          "why": "Faster feels like a music video and fights the words. Slower lets the frame go stale again."
+        },
+        {
+          "rule": "Use two framings only, 1 and about 1.12.",
+          "why": "Two framings read as two cameras. More sizes read as random zooming."
+        },
+        {
+          "rule": "Change where a sentence starts.",
+          "why": "A cut on a new thought feels motivated. A cut mid-phrase feels like a glitch."
+        },
+        {
+          "rule": "End the stretch on the original framing.",
+          "why": "Whatever comes after it was framed at 1."
+        }
+      ],
+      "never": [
+        "Reframe under an overlay, a text hook or a block already on screen.",
+        "Use more than 32 keys.",
+        "Zoom past 1.25."
+      ],
+      "plans": 1,
+      "slashName": "pattern-interrupt"
+    },
+    {
+      "id": "techniques.speed-setup",
+      "version": 1,
+      "name": "Speed through the setup",
+      "summary": "Plays the background part of a story a little faster so the video reaches the point sooner.",
+      "useWhen": "A story or explanation has a stretch of context before the part people came for.",
+      "gives": "A shorter video without losing a word, and a change of pace that says the important part is next.",
+      "scope": {
+        "kind": "moment",
+        "moment": "story",
+        "when": "give the background before the point",
+        "listen": ["used", "started", "before", "back"]
+      },
+      "read": [
+        "The setup: the context sentences before the turn or the result.",
+        "Where the turn starts, which is where normal speed comes back."
+      ],
+      "steps": [
+        {
+          "do": "First plan: editor.timeline.split on the clip at the first words of the turn, then editor.timeline.split on the same clip ID at the first words of the setup, so the setup is a clip of its own. Say in message that the next message speeds it up.",
+          "actions": ["editor.timeline.split"]
+        },
+        {
+          "do": "Next plan, once the setup is its own clip in timelineItems: editor.clips.setSpeed on it at 1.2 (between 1.15 and 1.3).",
+          "actions": ["editor.clips.setSpeed"]
+        }
+      ],
+      "rules": [
+        {
+          "rule": "Between 1.15 and 1.3 times.",
+          "why": "With pitch kept, speech stays natural up to about 1.3. Past that it sounds sped up, which is a different joke."
+        },
+        {
+          "rule": "Never the hook, the punchline or a number.",
+          "why": "Those are the words the viewer has to catch. Speed is for what they can half hear."
+        },
+        {
+          "rule": "Whole sentences only.",
+          "why": "A speed change mid-sentence is heard as a jump."
+        }
+      ],
+      "never": [
+        "Speed up past 1.35.",
+        "Speed up a line with a number, a name or the payoff in it.",
+        "Change speed in the middle of a sentence."
+      ],
+      "plans": 2,
+      "slashName": "speed-setup"
+    },
+    {
+      "id": "techniques.chapter-beats",
+      "version": 1,
+      "name": "Chapter beats",
+      "summary": "A numbered label comes on as each point of a list starts.",
+      "useWhen": "The take walks through steps, tips or reasons in order.",
+      "gives": "Viewers can see where they are in the list, and they stay for the next number.",
+      "scope": {
+        "kind": "whole"
+      },
+      "read": [
+        "The first words of each point: step one, first, number two, the next one.",
+        "Where the next point starts, or where the list ends, which is where each label ends."
+      ],
+      "steps": [
+        {
+          "do": "One editor.text.add per point, at the phrase that starts it: the number and two to four words of the point (1  Smaller pot), lasting until the next point starts, with the same style and position for every label, near the top (y about 0.14).",
+          "actions": ["editor.text.add"]
+        }
+      ],
+      "rules": [
+        {
+          "rule": "The number and a few words, never the whole sentence.",
+          "why": "The label is a signpost. The captions already carry the sentence."
+        },
+        {
+          "rule": "Every label the same size, place and style.",
+          "why": "The sameness is what makes it read as a list the viewer can follow."
+        },
+        {
+          "rule": "Each label ends where the next point begins.",
+          "why": "Two labels on screen at once make the count unreadable."
+        },
+        {
+          "rule": "Seven points at most.",
+          "why": "A plan holds eight actions, and lists longer than seven lose people anyway."
+        }
+      ],
+      "never": [
+        "Label the intro or the outro.",
+        "Let two labels overlap.",
+        "Make up a point the take does not have."
+      ],
+      "plans": 1,
+      "slashName": "chapter-beats"
+    },
+    {
+      "id": "techniques.l-cut",
+      "version": 1,
+      "name": "Cutaway over the voice",
+      "summary": "Your clip covers the picture while you keep talking: it lands on the word it shows and leaves a beat after the sentence.",
+      "useWhen": "The creator has a clip or screenshot of what they describe and wants it over that line.",
+      "gives": "The L-cut feel of a produced video, where the voice carries the picture across the cut.",
+      "scope": {
+        "kind": "moment",
+        "moment": "product",
+        "when": "describe what my clip shows"
+      },
+      "read": [
+        "The imported clip or picture and what its name or the creator says it shows.",
+        "The words that name that thing, and where their sentence ends."
+      ],
+      "steps": [
+        {
+          "do": "editor.overlays.add with the clip's mediaID, at the phrase that names it with offset -0.2, until the first words of the next sentence with offset 0.3. Keep it under five seconds.",
+          "actions": ["editor.overlays.add"]
+        }
+      ],
+      "rules": [
+        {
+          "rule": "Land the picture 0.2 s before the word.",
+          "why": "The eye is slower than the ear. A picture that arrives with the word feels late."
+        },
+        {
+          "rule": "Run 0.3 s into the next sentence.",
+          "why": "The voice moving on before the picture does is what makes it an L-cut, and it hides the cut back to the face."
+        },
+        {
+          "rule": "Under five seconds.",
+          "why": "A talking-head video lives on the face. Long cutaways turn it into a slideshow."
+        }
+      ],
+      "never": [
+        "Use a file that is not in the project's media.",
+        "Cover the punchline with a cutaway.",
+        "Use the take itself as the cutaway."
+      ],
+      "plans": 1,
+      "slashName": "l-cut"
+    },
+    {
+      "id": "techniques.sound-on-beats",
+      "version": 1,
+      "name": "Sound on the beats",
+      "summary": "A soft pop or whoosh under each thing that comes on screen, so nothing appears in silence.",
+      "useWhen": "The edit has text, labels, blocks or cutaways coming on, and they appear without a sound.",
+      "gives": "On-screen moments that feel finished, the way sound design makes an edit feel produced.",
+      "scope": {
+        "kind": "whole"
+      },
+      "read": [
+        "The start of every text layer, block and overlay in timelineItems.",
+        "The sounds in soundLibrary: a pop for text and labels, a whoosh for a cutaway or a full-screen moment."
+      ],
+      "steps": [
+        {
+          "do": "One editor.audio.addAt per sound, with time anchors at the starts of the items it goes under: one call for the pops, one for the whooshes.",
+          "actions": ["editor.audio.addAt"]
+        }
+      ],
+      "rules": [
+        {
+          "rule": "Soft and short: pop or soft-bubble-pop under text, whoosh or swoosh under a cutaway.",
+          "why": "Sound under an edit should be felt, not noticed. Risers and impacts are for a reveal the creator asks for."
+        },
+        {
+          "rule": "At most one sound every two seconds.",
+          "why": "A sound on everything stops meaning anything and tires the ear."
+        },
+        {
+          "rule": "Exactly on the item's start.",
+          "why": "A sound a few frames off reads as out of sync."
+        }
+      ],
+      "never": [
+        "Put a sound on every caption.",
+        "Put two sounds on the same moment.",
+        "Use a sound that is not in soundLibrary."
+      ],
+      "plans": 1,
+      "slashName": "sound-on-beats"
+    },
+    {
+      "id": "techniques.key-line-captions",
+      "version": 1,
+      "name": "Colour the key line",
+      "summary": "Turns the caption cards that hold the key numbers or words to one accent colour.",
+      "useWhen": "Captions are on and a few lines carry the numbers or claims the video is about.",
+      "gives": "The eye goes to the line that matters, even with the sound off.",
+      "scope": {
+        "kind": "whole"
+      },
+      "read": [
+        "The caption cards in timelineItems and their text.",
+        "The cards that hold a number, a result or the verdict, at most one card in five."
+      ],
+      "steps": [
+        {
+          "do": "One editor.captions.setStyle with applyToAll false, captionIDs of those cards, and color set to the accent: #FFD43B unless the creator names a colour.",
+          "actions": ["editor.captions.setStyle"]
+        }
+      ],
+      "rules": [
+        {
+          "rule": "One accent colour.",
+          "why": "Two highlight colours make the viewer wonder what the difference means."
+        },
+        {
+          "rule": "At most one card in five.",
+          "why": "Highlight everything and nothing stands out."
+        },
+        {
+          "rule": "The whole card changes colour.",
+          "why": "The editor styles a caption card, not single words in it, so the card with the number is the unit."
+        }
+      ],
+      "never": [
+        "Colour every card.",
+        "Change the caption font or size.",
+        "Colour a card with no number, result or claim in it."
+      ],
+      "plans": 1,
+      "slashName": "key-line-captions"
+    },
+    {
+      "id": "techniques.loop-ending",
+      "version": 1,
+      "name": "Loop ending",
+      "summary": "Cuts the sign-off so the last line runs straight back into the first when the video replays.",
+      "useWhen": "The video ends with an outro after the last real line: that's it, follow for more, thanks for watching.",
+      "gives": "Replays that feel seamless, and replays count as watch time.",
+      "scope": {
+        "kind": "whole"
+      },
+      "read": [
+        "The first sentence of the video.",
+        "The last line that makes sense said right before that first sentence.",
+        "Everything after that line: sign-offs, that's it, follow for more, thanks."
+      ],
+      "steps": [
+        {
+          "do": "Cut every word after the loop line in one range, and the pause after it.",
+          "actions": [
+            "editor.transcript.setWordRangesKept",
+            "editor.transcript.setPauseKept"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "rule": "End on a whole line that sets up or answers the opening.",
+          "why": "On a replay the last words are heard right before the first. When they lead into it, people often watch twice before they notice."
+        },
+        {
+          "rule": "Cut the pause at the very end too.",
+          "why": "A gap at the end is where the loop breaks."
+        },
+        {
+          "rule": "Keep a call to action that names something specific (comment pantry and I will send it) unless the creator asks to cut it.",
+          "why": "That line is the reason some videos exist, and a loop is not worth losing it."
+        }
+      ],
+      "never": [
+        "Cut into the loop line itself.",
+        "Cut anything before the closing lines.",
+        "Add words that were never said."
+      ],
+      "plans": 1,
+      "slashName": "loop-ending"
+    }
+  ]
+}

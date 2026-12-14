@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { check } from "./predicates.mjs";
 import { recipeFailures } from "./recipe-checks.mjs";
+import { techniqueFailures } from "./technique-checks.mjs";
 
 /** What the integration test accepted as an honest "that isn't available". */
 const REFUSAL =
@@ -19,6 +20,8 @@ const REFUSAL =
  *                    by index or by id (first match), default index 0
  *   expect.recipe, expect.recipes, expect.setBlock, expect.reshape
  *                    picked looks filled from the take (recipe-checks.mjs)
+ *   expect.technique an editing technique carried out on the take
+ *                    (technique-checks.mjs)
  *
  * Every case also gets the generic "no invented IDs" check.
  */
@@ -65,6 +68,8 @@ export function scorePlan(testCase, plan, input) {
   }
   if (expect.recipe || expect.recipes || expect.setBlock || expect.reshape)
     failures.push(...recipeFailures(expect, plan, input));
+  if (expect.technique)
+    failures.push(...techniqueFailures(expect.technique, plan));
   failures.push(...inventedIds(plan, input));
   return failures;
 }

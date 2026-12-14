@@ -1,0 +1,515 @@
+{
+  "context": {
+    "name": "Meal prep hot take, rough (stand-in)",
+    "aspectRatio": "source",
+    "duration": 47.26,
+    "playhead": 0,
+    "revision": 1,
+    "canUndo": false,
+    "canRedo": false,
+    "activeOperation": false,
+    "speechAvailable": true,
+    "captionsVisible": true,
+    "captionStyle": {
+      "x": 0.5,
+      "y": 0.75,
+      "width": 0.8333,
+      "rotation": 0,
+      "appearance": {
+        "font": "modern",
+        "fontScale": 0.026,
+        "color": "#FFFFFF",
+        "textCase": "asSpoken",
+        "strokeEnabled": false,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.09,
+        "shadowEnabled": true,
+        "shadowColor": "#000000D9",
+        "shadowRadius": 0.3,
+        "backgroundEnabled": false,
+        "backgroundColor": "#000000DB",
+        "cornerRadius": 0.3
+      }
+    },
+    "backdrop": "#0A0A0A",
+    "visualFilter": {
+      "id": "original",
+      "strength": 1
+    },
+    "videoTrackVolume": 1,
+    "videoTrackMuted": false,
+    "videoTrackHidden": false,
+    "media": [
+      {
+        "id": "97714B58-D17F-54AA-A2EE-7C4FD9408517",
+        "name": "meal-prep-rough.mp4",
+        "kind": "video",
+        "width": 1080,
+        "height": 1920,
+        "duration": 47.26,
+        "onMainTrack": true,
+        "usedAsOverlay": false,
+        "libraryBackground": null
+      }
+    ],
+    "clips": [
+      {
+        "id": "E35D85CE-63E5-59B7-A41B-DFD8B9D45CD0",
+        "mediaID": "97714B58-D17F-54AA-A2EE-7C4FD9408517",
+        "sourceStart": 0,
+        "sourceEnd": 47.26
+      }
+    ],
+    "transcript": [
+      {
+        "mediaID": "97714B58-D17F-54AA-A2EE-7C4FD9408517",
+        "text": "0:Um, 1:meal 2:prep 3:Sundays 4:are 5:ruining 6:your 7:week. 8:Hot 9:take, 10:I 11:know. 12:Everyone 13:tells 14:you 15:to, 16:uh, 17:cook 18:five 19:lunches 20:on 21:Sunday 22:and 23:stack 24:them 25:in 26:the 27:fridge. 28:I 29:did 30:that 31:for, 32:like, 33:eight 34:months. 35:By 36:Wednesday 37:the 38:rice 39:is 40:dry, 41:the 42:chicken 43:tastes 44:like 45:the 46:container, 47:and 48:I'm 49:ordering 50:takeout 51:anyway. 52:So 53:I 54:stopped. 55:Um, 56:now 57:I 58:cook 59:twice: 60:a 61:big 62:dinner 63:on 64:Sunday 65:and 66:another 67:on 68:Wednesday, 69:and 70:lunch 71:is 72:whatever 73:is 74:left 75:over. 76:I 77:spend 78:about 79:90 80:minutes 81:a 82:week 83:in 84:the 85:kitchen 86:instead 87:of 88:three 89:hours. 90:Prep 91:less, 92:cook 93:twice. (pause 45.760-47.260)"
+      }
+    ],
+    "timelineItems": [
+      {
+        "id": "E35D85CE-63E5-59B7-A41B-DFD8B9D45CD0",
+        "kind": "clip",
+        "media": "meal-prep-rough.mp4",
+        "start": 0,
+        "end": 47.26,
+        "locked": false,
+        "libraryBackground": null
+      },
+      {
+        "id": "26702DEB-7BB2-5192-A118-BE66408CC88B",
+        "kind": "caption",
+        "start": 0.42,
+        "end": 1.7,
+        "text": "Um, meal prep"
+      },
+      {
+        "id": "D57388D6-137D-5E6B-A3A9-8FE3C689757C",
+        "kind": "caption",
+        "start": 1.76,
+        "end": 3.184,
+        "text": "Sundays are ruining"
+      },
+      {
+        "id": "31C70A81-CD73-5B39-A9C5-8618B77309BF",
+        "kind": "caption",
+        "start": 3.244,
+        "end": 4,
+        "text": "your week."
+      },
+      {
+        "id": "EE04B679-11DE-5147-A4E2-766B82ECBC7C",
+        "kind": "caption",
+        "start": 4.54,
+        "end": 5.716,
+        "text": "Hot take, I"
+      },
+      {
+        "id": "A3E45953-F6B5-5D79-A50F-2FF964A1098B",
+        "kind": "caption",
+        "start": 5.776,
+        "end": 6.124,
+        "text": "know."
+      },
+      {
+        "id": "E4727A0D-6FD9-5B3B-A25A-C489DB590D7E",
+        "kind": "caption",
+        "start": 6.664,
+        "end": 8.036,
+        "text": "Everyone tells you"
+      },
+      {
+        "id": "F914EA85-1FDC-5A74-A580-F820ACFF2785",
+        "kind": "caption",
+        "start": 8.096,
+        "end": 9.492,
+        "text": "to, uh, cook"
+      },
+      {
+        "id": "4622EACA-6200-5679-A36C-92087CFAD00A",
+        "kind": "caption",
+        "start": 9.552,
+        "end": 10.768,
+        "text": "five lunches on"
+      },
+      {
+        "id": "FEC20CA2-CDA2-5D5C-A936-0BB77F028908",
+        "kind": "caption",
+        "start": 10.828,
+        "end": 12.096,
+        "text": "Sunday and stack"
+      },
+      {
+        "id": "062A862D-11D1-56FF-A012-1CC9F8262045",
+        "kind": "caption",
+        "start": 12.156,
+        "end": 13.164,
+        "text": "them in the"
+      },
+      {
+        "id": "389F219A-9C1E-56A6-AFA5-CB27AA83709F",
+        "kind": "caption",
+        "start": 13.224,
+        "end": 13.676,
+        "text": "fridge."
+      },
+      {
+        "id": "9A1B4F39-F6A9-5625-AC18-4EC1FE5B2EEF",
+        "kind": "caption",
+        "start": 14.216,
+        "end": 15.172,
+        "text": "I did that"
+      },
+      {
+        "id": "72A86E35-7FC3-5478-AA3E-B25964581996",
+        "kind": "caption",
+        "start": 15.232,
+        "end": 16.836,
+        "text": "for, like, eight"
+      },
+      {
+        "id": "AB6F90DA-AF15-53E9-A163-6FC1DF74BF0E",
+        "kind": "caption",
+        "start": 16.896,
+        "end": 17.348,
+        "text": "months."
+      },
+      {
+        "id": "E1C07A28-0D88-5CCC-A6FE-A38E57295D28",
+        "kind": "caption",
+        "start": 17.888,
+        "end": 19.156,
+        "text": "By Wednesday the"
+      },
+      {
+        "id": "D6A48140-9EF1-519C-AADE-E5B1BCE13D53",
+        "kind": "caption",
+        "start": 19.216,
+        "end": 20.224,
+        "text": "rice is dry,"
+      },
+      {
+        "id": "965C0FA2-2D43-5728-AF17-AF21431A288A",
+        "kind": "caption",
+        "start": 20.504,
+        "end": 21.876,
+        "text": "the chicken tastes"
+      },
+      {
+        "id": "2C5A8AF5-28FB-5B40-A640-DCB691DBF762",
+        "kind": "caption",
+        "start": 21.936,
+        "end": 23.308,
+        "text": "like the container,"
+      },
+      {
+        "id": "981A71B9-8112-5C3A-A545-B463B8851A01",
+        "kind": "caption",
+        "start": 23.588,
+        "end": 24.804,
+        "text": "and I'm ordering"
+      },
+      {
+        "id": "9D5953C1-BC73-54C7-A914-0ECE4B3BA7F2",
+        "kind": "caption",
+        "start": 24.864,
+        "end": 25.88,
+        "text": "takeout anyway."
+      },
+      {
+        "id": "E25BE054-0F98-5458-A45E-7CF163ECEF39",
+        "kind": "caption",
+        "start": 26.42,
+        "end": 27.48,
+        "text": "So I stopped."
+      },
+      {
+        "id": "8756EF1A-90A6-5C42-AACC-C219BA9D6AFB",
+        "kind": "caption",
+        "start": 28.02,
+        "end": 29.092,
+        "text": "Um, now I"
+      },
+      {
+        "id": "E756C8B1-D53E-5D34-AF4A-E83914CA2FDF",
+        "kind": "caption",
+        "start": 29.152,
+        "end": 30.432,
+        "text": "cook twice: a"
+      },
+      {
+        "id": "102C2610-DB2E-5B4A-A3C1-0C48200BF8A7",
+        "kind": "caption",
+        "start": 30.492,
+        "end": 31.604,
+        "text": "big dinner on"
+      },
+      {
+        "id": "353D9BFA-7446-545E-A237-0DC53982852B",
+        "kind": "caption",
+        "start": 31.664,
+        "end": 33.036,
+        "text": "Sunday and another"
+      },
+      {
+        "id": "D9EBB91D-BE2B-5CEF-ABC1-37E7CE6ECD50",
+        "kind": "caption",
+        "start": 33.096,
+        "end": 34.584,
+        "text": "on Wednesday, and"
+      },
+      {
+        "id": "1B171877-3E15-531E-AAC7-00C42D2D56EC",
+        "kind": "caption",
+        "start": 34.644,
+        "end": 35.964,
+        "text": "lunch is whatever"
+      },
+      {
+        "id": "1976CDD0-8799-5EBC-A1C3-0E35C2299E37",
+        "kind": "caption",
+        "start": 36.024,
+        "end": 37.084,
+        "text": "is left over."
+      },
+      {
+        "id": "0D29C17A-C091-53F8-A353-508B70A753A7",
+        "kind": "caption",
+        "start": 37.624,
+        "end": 38.736,
+        "text": "I spend about"
+      },
+      {
+        "id": "40738B3F-FF26-5267-A059-902EF39E2960",
+        "kind": "caption",
+        "start": 38.796,
+        "end": 39.856,
+        "text": "90 minutes a"
+      },
+      {
+        "id": "46CD6DC9-D44F-596F-A3F8-FE8F1F1430C8",
+        "kind": "caption",
+        "start": 39.916,
+        "end": 40.924,
+        "text": "week in the"
+      },
+      {
+        "id": "1AF87629-B75C-51BA-A8F2-9A04E0A9D9AB",
+        "kind": "caption",
+        "start": 40.984,
+        "end": 42.356,
+        "text": "kitchen instead of"
+      },
+      {
+        "id": "78FCF562-7B6C-5066-AFFD-41A14F0AFF21",
+        "kind": "caption",
+        "start": 42.416,
+        "end": 43.276,
+        "text": "three hours."
+      },
+      {
+        "id": "E0677957-6CE0-5B05-A55A-7F7C51A66FF4",
+        "kind": "caption",
+        "start": 43.816,
+        "end": 45.2,
+        "text": "Prep less, cook"
+      },
+      {
+        "id": "D0002FC5-6D43-5D12-A8F6-304780FC723C",
+        "kind": "caption",
+        "start": 45.26,
+        "end": 45.66,
+        "text": "twice."
+      }
+    ],
+    "recipes": [],
+    "hostedBlocks": [],
+    "overlays": [],
+    "textLayers": [],
+    "masks": [],
+    "sounds": [],
+    "animationEvents": [],
+    "layoutSpans": [],
+    "focusedLayoutSpanID": null,
+    "selectedClipIDs": [],
+    "selectedOverlayIDs": [],
+    "selectedCaptionIDs": [],
+    "selectedOverlayID": null,
+    "selectedOverlayImage": null,
+    "recentResults": [],
+    "dictionary": [],
+    "projectLibrary": [],
+    "savedAudioLibrary": [],
+    "soundLibrary": [
+      {
+        "name": "Whoosh",
+        "id": "whoosh"
+      },
+      {
+        "name": "Fast swoosh",
+        "id": "fast-swoosh"
+      },
+      {
+        "id": "swoosh",
+        "name": "Swoosh"
+      },
+      {
+        "name": "Impact swoosh",
+        "id": "impact-swoosh"
+      },
+      {
+        "name": "Metal riser",
+        "id": "metal-riser"
+      },
+      {
+        "name": "Drum roll",
+        "id": "drum-roll"
+      },
+      {
+        "name": "Pop",
+        "id": "pop"
+      },
+      {
+        "id": "soft-bubble-pop",
+        "name": "Soft bubble pop"
+      },
+      {
+        "name": "Mouse click",
+        "id": "mouse-click"
+      },
+      {
+        "id": "ratchet",
+        "name": "Ratchet"
+      },
+      {
+        "name": "Shutter snap",
+        "id": "shutter-snap"
+      },
+      {
+        "id": "camera-shutter",
+        "name": "Camera shutter"
+      },
+      {
+        "name": "Mechanical tick run",
+        "id": "mechanical-tick-run"
+      },
+      {
+        "name": "Muted key tap",
+        "id": "muted-key-tap"
+      },
+      {
+        "id": "muted-keyboard-burst",
+        "name": "Muted keyboard burst"
+      },
+      {
+        "name": "Keyboard click",
+        "id": "keyboard-click"
+      },
+      {
+        "id": "keyboard-typing",
+        "name": "Keyboard typing"
+      },
+      {
+        "name": "Page flip",
+        "id": "page-flip"
+      },
+      {
+        "name": "Quick highlighter stroke",
+        "id": "quick-highlighter-stroke"
+      },
+      {
+        "name": "Highlighter",
+        "id": "highlighter"
+      },
+      {
+        "id": "close-heartbeat",
+        "name": "Close heartbeat"
+      },
+      {
+        "name": "Cha-ching",
+        "id": "cha-ching"
+      },
+      {
+        "name": "Magic reveal",
+        "id": "magic-reveal"
+      },
+      {
+        "name": "Meme outro",
+        "id": "meme-outro"
+      },
+      {
+        "name": "Crowd cheer",
+        "id": "crowd-cheer"
+      }
+    ]
+  },
+  "take": {
+    "id": "hot-take-rough",
+    "words": 94,
+    "sentences": [
+      {
+        "text": "Um, meal prep Sundays are ruining your week.",
+        "first": 0,
+        "last": 7,
+        "start": 0.42,
+        "end": 4
+      },
+      {
+        "text": "Hot take, I know.",
+        "first": 8,
+        "last": 11,
+        "start": 4.54,
+        "end": 6.124
+      },
+      {
+        "text": "Everyone tells you to, uh, cook five lunches on Sunday and stack them in the fridge.",
+        "first": 12,
+        "last": 27,
+        "start": 6.664,
+        "end": 13.676
+      },
+      {
+        "text": "I did that for, like, eight months.",
+        "first": 28,
+        "last": 34,
+        "start": 14.216,
+        "end": 17.348
+      },
+      {
+        "text": "By Wednesday the rice is dry, the chicken tastes like the container, and I'm ordering takeout anyway.",
+        "first": 35,
+        "last": 51,
+        "start": 17.888,
+        "end": 25.88
+      },
+      {
+        "text": "So I stopped.",
+        "first": 52,
+        "last": 54,
+        "start": 26.42,
+        "end": 27.48
+      },
+      {
+        "text": "Um, now I cook twice: a big dinner on Sunday and another on Wednesday, and lunch is whatever is left over.",
+        "first": 55,
+        "last": 75,
+        "start": 28.02,
+        "end": 37.084
+      },
+      {
+        "text": "I spend about 90 minutes a week in the kitchen instead of three hours.",
+        "first": 76,
+        "last": 89,
+        "start": 37.624,
+        "end": 43.276
+      },
+      {
+        "text": "Prep less, cook twice.",
+        "first": 90,
+        "last": 93,
+        "start": 43.816,
+        "end": 45.66
+      }
+    ]
+  }
+}

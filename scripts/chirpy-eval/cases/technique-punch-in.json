@@ -1,0 +1,30 @@
+{
+  "id": "technique-punch-in",
+  "from": "stand-in take hot-take",
+  "tags": ["techniques"],
+  "catalog": "current",
+  "base": "take-hot-take",
+  "namedRecipes": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use /punch-in when I say “I throw out almost nothing” (0:42)."
+    }
+  ],
+  "expect": {
+    "includes": ["editor.video.animateFraming"],
+    "forbid": ["editor.transcript.setWordRangesKept"],
+    "technique": {
+      "framing": {
+        "moment": {
+          "phrase": "throw|almost nothing",
+          "start": 42.176,
+          "end": 44.56
+        },
+        "peak": [1.08, 1.3],
+        "max": 1.3,
+        "endsAt": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "context": {
+    "name": "Bakery story, rough (stand-in)",
+    "aspectRatio": "source",
+    "duration": 30.452,
+    "playhead": 0,
+    "revision": 1,
+    "canUndo": false,
+    "canRedo": false,
+    "activeOperation": false,
+    "speechAvailable": true,
+    "captionsVisible": true,
+    "captionStyle": {
+      "x": 0.5,
+      "y": 0.75,
+      "width": 0.8333,
+      "rotation": 0,
+      "appearance": {
+        "font": "modern",
+        "fontScale": 0.026,
+        "color": "#FFFFFF",
+        "textCase": "asSpoken",
+        "strokeEnabled": false,
+        "strokeColor": "#000000",
+        "strokeWidth": 0.09,
+        "shadowEnabled": true,
+        "shadowColor": "#000000D9",
+        "shadowRadius": 0.3,
+        "backgroundEnabled": false,
+        "backgroundColor": "#000000DB",
+        "cornerRadius": 0.3
+      }
+    },
+    "backdrop": "#0A0A0A",
+    "visualFilter": {
+      "id": "original",
+      "strength": 1
+    },
+    "videoTrackVolume": 1,
+    "videoTrackMuted": false,
+    "videoTrackHidden": false,
+    "media": [
+      {
+        "id": "F3925882-9FF6-5446-A2AA-17CDCACC4E8C",
+        "name": "bakery-rough.mp4",
+        "kind": "video",
+        "width": 1080,
+        "height": 1920,
+        "duration": 30.452,
+        "onMainTrack": true,
+        "usedAsOverlay": false,
+        "libraryBackground": null
+      }
+    ],
+    "clips": [
+      {
+        "id": "3991CD0C-2AAF-5FF9-AD86-036C7231F643",
+        "mediaID": "F3925882-9FF6-5446-A2AA-17CDCACC4E8C",
+        "sourceStart": 0,
+        "sourceEnd": 30.452
+      }
+    ],
+    "transcript": [
+      {
+        "mediaID": "F3925882-9FF6-5446-A2AA-17CDCACC4E8C",
+        "text": "0:Okay. 1:Hi 2:guys, 3:so 4:today 5:I 6:want 7:to 8:tell 9:you 10:a 11:little 12:story 13:about 14:my 15:bakery. 16:Five 17:years 18:ago 19:I 20:was 21:selling 22:sourdough 23:out 24:of 25:my 26:car. 27:In 28:May 29:2019 30:I 31:took 32:one 33:folding 34:table 35:to 36:the 37:Saturday 38:farmers 39:market 40:with 41:20 42:loaves. 43:I 44:sold 45:six. 46:I 47:kept 48:going 49:anyway. 50:Last 51:October 52:we 53:opened 54:the 55:second 56:oven 57:and 58:hired 59:our 60:first 61:two 62:bakers. (pause 28.952-30.452)"
+      }
+    ],
+    "timelineItems": [
+      {
+        "id": "3991CD0C-2AAF-5FF9-AD86-036C7231F643",
+        "kind": "clip",
+        "media": "bakery-rough.mp4",
+        "start": 0,
+        "end": 30.452,
+        "locked": false,
+        "libraryBackground": null
+      },
+      {
+        "id": "84718128-D210-5AAC-A3F8-26D86039D4C4",
+        "kind": "caption",
+        "start": 0.42,
+        "end": 0.768,
+        "text": "Okay."
+      },
+      {
+        "id": "8E4444B6-9F8C-5367-A2D9-643D38039113",
+        "kind": "caption",
+        "start": 1.308,
+        "end": 2.484,
+        "text": "Hi guys, so"
+      },
+      {
+        "id": "220F146C-54D7-5862-AD9E-9CCE9AB90B48",
+        "kind": "caption",
+        "start": 2.544,
+        "end": 3.604,
+        "text": "today I want"
+      },
+      {
+        "id": "E36A0FCB-1B26-588C-AE81-8E5F512E7A3C",
+        "kind": "caption",
+        "start": 3.664,
+        "end": 4.672,
+        "text": "to tell you"
+      },
+      {
+        "id": "BE2EB2CF-4A71-5F70-AE7C-BA712ECCED5A",
+        "kind": "caption",
+        "start": 4.732,
+        "end": 5.896,
+        "text": "a little story"
+      },
+      {
+        "id": "7AC1B793-DA8A-5960-A0F2-E60943AB4D5A",
+        "kind": "caption",
+        "start": 5.956,
+        "end": 7.172,
+        "text": "about my bakery."
+      },
+      {
+        "id": "B897F0A6-514E-55D0-AD0E-E83E155B81AB",
+        "kind": "caption",
+        "start": 7.712,
+        "end": 8.876,
+        "text": "Five years ago"
+      },
+      {
+        "id": "DD9DDCD2-C148-597B-A76D-B18B84E7EFF0",
+        "kind": "caption",
+        "start": 8.936,
+        "end": 10.048,
+        "text": "I was selling"
+      },
+      {
+        "id": "F0F4536B-6312-52D9-AAF2-295FB02983AD",
+        "kind": "caption",
+        "start": 10.108,
+        "end": 11.376,
+        "text": "sourdough out of"
+      },
+      {
+        "id": "2727ADE4-D033-5A50-AF1E-F2124643EFDA",
+        "kind": "caption",
+        "start": 11.436,
+        "end": 12.036,
+        "text": "my car."
+      },
+      {
+        "id": "ADEB6F6F-AA76-5DA6-AADA-462E45FBE060",
+        "kind": "caption",
+        "start": 12.576,
+        "end": 13.584,
+        "text": "In May 2019"
+      },
+      {
+        "id": "62E2F769-6A59-5805-A94C-DEA84FB12A59",
+        "kind": "caption",
+        "start": 13.644,
+        "end": 14.6,
+        "text": "I took one"
+      },
+      {
+        "id": "B89F90B3-84DF-5EA0-A2AA-B1B7D6D5CB4E",
+        "kind": "caption",
+        "start": 14.66,
+        "end": 15.928,
+        "text": "folding table to"
+      },
+      {
+        "id": "C43DE1A9-EFE4-507A-ADF3-E4257D712023",
+        "kind": "caption",
+        "start": 15.988,
+        "end": 17.464,
+        "text": "the Saturday farmers"
+      },
+      {
+        "id": "6AC0ECBE-9684-586C-A691-95F6206CB2D9",
+        "kind": "caption",
+        "start": 17.524,
+        "end": 18.688,
+        "text": "market with 20"
+      },
+      {
+        "id": "AED91851-36F2-5EE8-AA95-79AF2467D437",
+        "kind": "caption",
+        "start": 18.748,
+        "end": 19.2,
+        "text": "loaves."
+      },
+      {
+        "id": "3F88E20C-D0A1-53C3-AC7B-C95B71294224",
+        "kind": "caption",
+        "start": 19.74,
+        "end": 20.696,
+        "text": "I sold six."
+      },
+      {
+        "id": "FA1D48D5-2A0D-571B-A684-D81EAB7F603F",
+        "kind": "caption",
+        "start": 21.236,
+        "end": 22.296,
+        "text": "I kept going"
+      },
+      {
+        "id": "75614588-ADA0-5030-A2ED-46B6C9018E73",
+        "kind": "caption",
+        "start": 22.356,
+        "end": 22.808,
+        "text": "anyway."
+      },
+      {
+        "id": "95BEBACF-E0C8-500F-AE3C-0CA780757BCE",
+        "kind": "caption",
+        "start": 23.348,
+        "end": 24.564,
+        "text": "Last October we"
+      },
+      {
+        "id": "5E4502E4-72C0-566F-AD08-B2D3C1C00057",
+        "kind": "caption",
+        "start": 24.624,
+        "end": 25.944,
+        "text": "opened the second"
+      },
+      {
+        "id": "291CE051-0826-5937-AED7-2AADEE1C4EC7",
+        "kind": "caption",
+        "start": 26.004,
+        "end": 27.168,
+        "text": "oven and hired"
+      },
+      {
+        "id": "EF188A2D-E7FE-5E0A-A761-E489D1D29331",
+        "kind": "caption",
+        "start": 27.228,
+        "end": 28.34,
+        "text": "our first two"
+      },
+      {
+        "id": "C3A44E9A-E4DE-5722-AA62-C26BC0F2C965",
+        "kind": "caption",
+        "start": 28.4,
+        "end": 28.852,
+        "text": "bakers."
+      }
+    ],
+    "recipes": [],
+    "hostedBlocks": [],
+    "overlays": [],
+    "textLayers": [],
+    "masks": [],
+    "sounds": [],
+    "animationEvents": [],
+    "layoutSpans": [],
+    "focusedLayoutSpanID": null,
+    "selectedClipIDs": [],
+    "selectedOverlayIDs": [],
+    "selectedCaptionIDs": [],
+    "selectedOverlayID": null,
+    "selectedOverlayImage": null,
+    "recentResults": [],
+    "dictionary": [],
+    "projectLibrary": [],
+    "savedAudioLibrary": [],
+    "soundLibrary": [
+      {
+        "name": "Whoosh",
+        "id": "whoosh"
+      },
+      {
+        "name": "Fast swoosh",
+        "id": "fast-swoosh"
+      },
+      {
+        "id": "swoosh",
+        "name": "Swoosh"
+      },
+      {
+        "name": "Impact swoosh",
+        "id": "impact-swoosh"
+      },
+      {
+        "name": "Metal riser",
+        "id": "metal-riser"
+      },
+      {
+        "name": "Drum roll",
+        "id": "drum-roll"
+      },
+      {
+        "name": "Pop",
+        "id": "pop"
+      },
+      {
+        "id": "soft-bubble-pop",
+        "name": "Soft bubble pop"
+      },
+      {
+        "name": "Mouse click",
+        "id": "mouse-click"
+      },
+      {
+        "id": "ratchet",
+        "name": "Ratchet"
+      },
+      {
+        "name": "Shutter snap",
+        "id": "shutter-snap"
+      },
+      {
+        "id": "camera-shutter",
+        "name": "Camera shutter"
+      },
+      {
+        "name": "Mechanical tick run",
+        "id": "mechanical-tick-run"
+      },
+      {
+        "name": "Muted key tap",
+        "id": "muted-key-tap"
+      },
+      {
+        "id": "muted-keyboard-burst",
+        "name": "Muted keyboard burst"
+      },
+      {
+        "name": "Keyboard click",
+        "id": "keyboard-click"
+      },
+      {
+        "id": "keyboard-typing",
+        "name": "Keyboard typing"
+      },
+      {
+        "name": "Page flip",
+        "id": "page-flip"
+      },
+      {
+        "name": "Quick highlighter stroke",
+        "id": "quick-highlighter-stroke"
+      },
+      {
+        "name": "Highlighter",
+        "id": "highlighter"
+      },
+      {
+        "id": "close-heartbeat",
+        "name": "Close heartbeat"
+      },
+      {
+        "name": "Cha-ching",
+        "id": "cha-ching"
+      },
+      {
+        "name": "Magic reveal",
+        "id": "magic-reveal"
+      },
+      {
+        "name": "Meme outro",
+        "id": "meme-outro"
+      },
+      {
+        "name": "Crowd cheer",
+        "id": "crowd-cheer"
+      }
+    ]
+  },
+  "take": {
+    "id": "story-dates-rough",
+    "words": 63,
+    "sentences": [
+      {
+        "text": "Okay.",
+        "first": 0,
+        "last": 0,
+        "start": 0.42,
+        "end": 0.768
+      },
+      {
+        "text": "Hi guys, so today I want to tell you a little story about my bakery.",
+        "first": 1,
+        "last": 15,
+        "start": 1.308,
+        "end": 7.172
+      },
+      {
+        "text": "Five years ago I was selling sourdough out of my car.",
+        "first": 16,
+        "last": 26,
+        "start": 7.712,
+        "end": 12.036
+      },
+      {
+        "text": "In May 2019 I took one folding table to the Saturday farmers market with 20 loaves.",
+        "first": 27,
+        "last": 42,
+        "start": 12.576,
+        "end": 19.2
+      },
+      {
+        "text": "I sold six.",
+        "first": 43,
+        "last": 45,
+        "start": 19.74,
+        "end": 20.696
+      },
+      {
+        "text": "I kept going anyway.",
+        "first": 46,
+        "last": 49,
+        "start": 21.236,
+        "end": 22.808
+      },
+      {
+        "text": "Last October we opened the second oven and hired our first two bakers.",
+        "first": 50,
+        "last": 62,
+        "start": 23.348,
+        "end": 28.852
+      }
+    ]
+  }
+}
