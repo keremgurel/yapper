@@ -16,7 +16,7 @@
     "recipe": {
       "style": "cards.flyline",
       "fields": {
-        "fromValue": "412",
+        "fromValue": "412|^\\$?40$",
         "toValue": "19"
       },
       "anchor": {

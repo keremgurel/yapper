@@ -249,11 +249,14 @@ describe("runTurnStep", () => {
 
   it("moves to the stronger model after two refused edits", async () => {
     const bad = { action: "editor.nothing", arguments: {} };
-    const { deps, requests } = scripted([
-      toolReply([{ name: "act", args: { actions: [bad] } }]),
-      toolReply([{ name: "act", args: { actions: [bad] } }]),
-      textReply("I could not do that."),
-    ]);
+    const { deps, requests } = scripted(
+      [
+        toolReply([{ name: "act", args: { actions: [bad] } }]),
+        toolReply([{ name: "act", args: { actions: [bad] } }]),
+        textReply("I could not do that."),
+      ],
+      "claude-sonnet-5.5",
+    );
     await runTurnStep(null, request(), deps);
     expect(requests.map((r) => r.model)).toEqual([
       "claude-haiku-5.5",

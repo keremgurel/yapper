@@ -98,7 +98,7 @@ function openTurn(request: TurnRequest, deps: TurnDeps): LoopState {
         ],
       }
     : { role: "user", content: text };
-  return newState({
+  const state = newState({
     executionID: request.executionID,
     projectID: request.projectID,
     model: deps.models.primary,
@@ -108,6 +108,9 @@ function openTurn(request: TurnRequest, deps: TurnDeps): LoopState {
       user,
     ],
   });
+  state.request =
+    (request.messages ?? []).findLast((m) => m.role === "user")?.content ?? "";
+  return state;
 }
 
 async function drive(
@@ -280,17 +283,18 @@ function turnSpent(state: LoopState, now: number): boolean {
   );
 }
 
+const canEscalate = (state: LoopState, deps: TurnDeps) =>
+  !state.escalated &&
+  !!deps.models.escalate &&
+  deps.models.escalate !== state.model;
+
 /** Hard turns go to the stronger model: repeated refusals mean the cheap
  * one is not getting the arguments right. */
 function maybeEscalate(state: LoopState, deps: TurnDeps) {
-  if (
-    state.escalated ||
-    !deps.models.escalate ||
-    deps.models.escalate === state.model
-  )
-    return;
+  const escalate = deps.models.escalate;
+  if (!escalate || !canEscalate(state, deps)) return;
   if (state.counts.refusals >= 2) {
-    state.model = deps.models.escalate;
+    state.model = escalate;
     state.escalated = true;
   }
 }

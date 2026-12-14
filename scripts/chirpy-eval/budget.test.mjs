@@ -86,3 +86,13 @@ test("drops the priced guess once a real turn has finished", () => {
   budget.settle("m", turn(true, 0.01), budget.take("m"));
   for (let i = 0; i < 5; i++) assert.notEqual(budget.take("m"), null);
 });
+
+test("stops instead of waiting forever when float residue is all that is reserved", async () => {
+  const budget = new RunBudget({ maxUsd: 0.31, guessUsd: () => 0.1 });
+  budget.plan("m", { jobs: 10 });
+  const reservations = [budget.take("m"), budget.take("m"), budget.take("m")];
+  // 0.1 + 0.1 + 0.1 - 0.1 - 0.1 - 0.1 leaves about 3e-17 in a float.
+  for (const r of reservations) budget.settle("m", turn(true, 0.1), r);
+  assert.equal(await budget.acquire("m"), null);
+  assert.match(budget.stopped, /cap/);
+});
