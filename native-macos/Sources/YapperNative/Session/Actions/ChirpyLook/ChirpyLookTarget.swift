@@ -59,6 +59,15 @@ enum ChirpyLookCall {
         }
     }
 
+    /// The review's content changes, each text value within its field's
+    /// limit, so a fix never fails the rerun it asks for.
+    static func fitted(_ changes: [StyleBlockFieldInput], to spec: HostedBlockSpec?) -> [StyleBlockFieldInput] {
+        changes.map { change in
+            guard let field = spec?.content.first(where: { $0.id == change.field && $0.kind == .text }) else { return change }
+            return StyleBlockFieldInput(field: change.field, value: ChirpyFieldFit.shorten(change.value, to: field.maxLength ?? 400))
+        }
+    }
+
     /// The review's changes with every number setting kept between its min
     /// and max, so a fix asks for what the block can take.
     static func clamped(_ changes: [StyleBlockFieldInput], to spec: HostedBlockSpec?) -> [StyleBlockFieldInput] {

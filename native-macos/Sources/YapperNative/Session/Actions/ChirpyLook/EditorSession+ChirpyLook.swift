@@ -10,6 +10,8 @@ struct ChirpyLookOutcome {
     var notes: [String] = []
     /// Blocks taken out because they still failed, with why.
     var dropped: [String] = []
+    /// The review answered, so any text cut to fit was shown to it.
+    var reviewed = false
 }
 
 @MainActor
@@ -40,6 +42,7 @@ extension EditorSession {
     func lookBeforeLanding(
         calls original: [ChirpyActionCall],
         receipts: [AppActionResult],
+        cut: [Int: [String]] = [:],
         request: String,
         executionID: UUID
     ) async -> ChirpyLookOutcome {
@@ -83,9 +86,11 @@ extension EditorSession {
         targets = targets.filter { dropped[$0.callIndex] == nil }
         while round <= 2, !targets.isEmpty {
             let reviewStarted = ContinuousClock.now
-            guard let verdicts = await reviewBlocks(targets, measured: measured, earlier: earlier, request: request,
+            guard let verdicts = await reviewBlocks(targets, measured: measured, earlier: earlier,
+                                                    cut: round == 1 ? cut : [:], request: request,
                                                     round: round, executionID: executionID) else { break }
             reviewTime += ContinuousClock.now - reviewStarted
+            outcome.reviewed = true
             var fixedCalls = calls
             var fixedIndices: [Int] = []
             for target in targets {
@@ -97,7 +102,7 @@ extension EditorSession {
                     continue
                 case .fix where round == 1:
                     fixedCalls[target.callIndex] = ChirpyLookCall.setting(
-                        calls[target.callIndex], content: verdict.content ?? [],
+                        calls[target.callIndex], content: ChirpyLookCall.fitted(verdict.content ?? [], to: placed?.spec),
                         options: ChirpyLookCall.clamped(verdict.options ?? [], to: placed?.spec))
                     fixedIndices.append(target.callIndex)
                     earlier[target.callIndex] = verdict.problems
@@ -142,25 +147,16 @@ extension EditorSession {
         var notes: [Int: String] = [:]
         var blocked: [Int: String] = [:]
         for target in targets {
-            guard let look = measured[target.overlayID], let spec = look.placed.spec,
-                  let field = ChirpyBlockFit.heightField(of: spec), let first = look.stills.first,
-                  let band = ChirpyBlockFit.extent(look.stills.flatMap { $0.blockRows[target.overlayID] ?? [] })
-            else { continue }
-            let placed = look.placed, stills = look.stills
-            let current = placed.record.options[field.id].flatMap { if case let .number(n) = $0 { n } else { nil } }
-                ?? (field.default.label as NSString).doubleValue
-            let designHeight = 1080 * Double(first.image.height) / Double(max(1, first.image.width))
-            let value: Double
-            switch ChirpyBlockFit.placement(band: band, occupied: stills.flatMap { $0.occupied(except: placed.overlay.id) },
-                                            field: field, current: current, designHeight: designHeight) {
+            guard let look = measured[target.overlayID], let fit = chirpyFit(look) else { continue }
+            switch fit.placement {
             case .clear: continue
-            case .blocked: blocked[target.callIndex] = placed.name; continue
-            case let .moved(height): value = height
+            case .blocked: blocked[target.callIndex] = look.placed.name
+            case let .moved(value):
+                calls[target.callIndex] = ChirpyLookCall.setting(
+                    calls[target.callIndex], options: [StyleBlockFieldInput(field: fit.field.id, value: String(Int(value)))])
+                let way = value < fit.current ? "up" : "down"
+                notes[target.callIndex] = "Moved \(look.placed.name) \(way) so it doesn’t cover your face, the captions or another block."
             }
-            calls[target.callIndex] = ChirpyLookCall.setting(
-                calls[target.callIndex], options: [StyleBlockFieldInput(field: field.id, value: String(Int(value)))])
-            let way = value < current ? "up" : "down"
-            notes[target.callIndex] = "Moved \(placed.name) \(way) so it doesn’t cover your face, the captions or another block."
         }
         return (calls, notes, blocked)
     }
@@ -169,35 +165,19 @@ extension EditorSession {
     /// could not be had. Blocks past what one request carries are sent in a
     /// second request alongside.
     private func reviewBlocks(_ targets: [ChirpyLookTarget], measured: [UUID: ChirpyLookBlock], earlier: [Int: [String]],
-                              request: String, round: Int, executionID: UUID) async -> [UUID: ChirpyLookVerdict]? {
+                              cut: [Int: [String]] = [:], request: String, round: Int,
+                              executionID: UUID) async -> [UUID: ChirpyLookVerdict]? {
         let blocks = targets.compactMap { target in
             measured[target.overlayID]?.json.map { json in
-                guard let problems = earlier[target.callIndex], !problems.isEmpty, case var .object(fields) = json else { return json }
-                fields["fixedProblems"] = .array(problems.map(ActionJSON.string))
+                guard case var .object(fields) = json else { return json }
+                if let problems = earlier[target.callIndex], !problems.isEmpty {
+                    fields["fixedProblems"] = .array(problems.map(ActionJSON.string))
+                }
+                if let ids = cut[target.callIndex], !ids.isEmpty { fields["cut"] = .array(ids.map(ActionJSON.string)) }
                 return .object(fields)
             }
         }
-        guard !blocks.isEmpty else { return [:] }
-        let reviewer = chirpyReviewer ?? ChirpyLookService.review
-        let chunks = stride(from: 0, to: blocks.count, by: ChirpyLookService.blocksPerRequest).map {
-            Array(blocks[$0..<min($0 + ChirpyLookService.blocksPerRequest, blocks.count)])
-        }
-        do {
-            var verdicts: [UUID: ChirpyLookVerdict] = [:]
-            try await withThrowingTaskGroup(of: [ChirpyLookVerdict].self) { group in
-                for chunk in chunks {
-                    let body = ChirpyLookService.body(executionID: executionID, request: request, round: round, blocks: chunk)
-                    group.addTask { try await reviewer(body) }
-                }
-                for try await answer in group {
-                    for verdict in answer { verdicts[verdict.overlayID] = verdict }
-                }
-            }
-            return verdicts
-        } catch {
-            log.error("look review unavailable: \(error.localizedDescription, privacy: .public)")
-            return nil
-        }
+        return await chirpyReview(blocks, request: request, round: round, executionID: executionID)
     }
 
     /// Undoes the turn's edit and runs `calls` in its place, as one edit.
@@ -223,20 +203,7 @@ extension EditorSession {
     /// Three stills of each target block, drawn in one pass over the take
     /// (one composition, one style host), with the words said around it.
     private func lookStills(for targets: [ChirpyLookTarget]) async -> [UUID: ChirpyLookBlock] {
-        let placed = targets.compactMap { target in project.placedHostedBlocks.first { $0.overlay.id == target.overlayID } }
-        let times = placed.flatMap { block in Self.lookMoments.map { block.overlay.timelineStart + block.overlay.duration * $0 } }
-        guard !placed.isEmpty, let frames = try? await ChirpyStill.frames(of: project, at: times, longestSide: ChirpyLookBlock.longestSide),
-              frames.count == times.count else { return [:] }
-        let words = TimelineCue.words(in: project)
-        var result: [UUID: ChirpyLookBlock] = [:]
-        for (index, block) in placed.enumerated() {
-            let stills = Array(frames[index * Self.lookMoments.count ..< (index + 1) * Self.lookMoments.count])
-            // From a little before it appears: the point it shows is often said just ahead of it.
-            let start = block.overlay.timelineStart - Self.lookWordsLead, end = block.overlay.timelineStart + block.overlay.duration
-            let said = words.filter { $0.time < end && $0.end > start }.map(\.text).joined(separator: " ")
-            result[block.overlay.id] = ChirpyLookBlock(placed: block, words: said, stills: stills)
-        }
-        return result
+        await chirpyLookBlocks(targets.map(\.overlayID))
     }
 }
 

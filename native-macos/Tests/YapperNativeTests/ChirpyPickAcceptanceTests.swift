@@ -26,7 +26,9 @@ private actor PickAcceptanceStore: ProjectPersisting {
 /// unset or `off`, nothing (the before stills); `fit`, the height fit only;
 /// `model`, the fit and the real review through `scripts/chirpy-look/review.mjs`
 /// (node from `CHIRPY_PICK_QA_NODE`), with each request, verdict and its
-/// latency and cost written next to the stills. Only the output folder is
+/// latency and cost written next to the stills. `CHIRPY_PICK_QA_COMPOSED`, a
+/// `source.json` from `scripts/chirpy-compose/compose.mjs`, answers a plan's
+/// `editor.styles.composeBlock` with that block. Only the output folder is
 /// written; the project is read, never saved.
 @MainActor
 struct ChirpyPickAcceptanceTests {
@@ -65,6 +67,10 @@ struct ChirpyPickAcceptanceTests {
             guard let plan = env["CHIRPY_PICK_QA_PLAN"] else { return .init(message: "Context captured.", actions: []) }
             return try JSONDecoder().decode(ChirpyPlanReply.self, from: Data(contentsOf: URL(fileURLWithPath: plan)))
         }
+        if let written = env["CHIRPY_PICK_QA_COMPOSED"] {
+            let block = try JSONDecoder().decode(HostedBlockSource.self, from: Data(contentsOf: URL(fileURLWithPath: written)))
+            session.chirpyComposer = { _ in block }
+        }
         let look = env["CHIRPY_PICK_QA_LOOK"] ?? "off"
         session.chirpyLooksBeforeLanding = look != "off"
         let node = env["CHIRPY_PICK_QA_NODE"] ?? "/usr/local/bin/node"
@@ -101,7 +107,8 @@ struct ChirpyPickAcceptanceTests {
             let times = EditorSession.lookMoments.map { overlay.timelineStart + overlay.duration * $0 }
             let frames = try await ChirpyStill.frames(of: project, at: times, longestSide: 960)
             for (share, frame) in zip(EditorSession.lookMoments, frames) {
-                let slug = placed.record.styleID.replacingOccurrences(of: ".", with: "-")
+                let slug = (placed.record.source.map { _ in "written" } ?? placed.record.styleID)
+                    .replacingOccurrences(of: ".", with: "-")
                 try writePNG(frame.image, to: output.appending(path: "\(slug)-\(Int(share * 100)).png"))
             }
         }

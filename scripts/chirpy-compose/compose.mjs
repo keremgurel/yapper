@@ -2,7 +2,8 @@
 /**
  * Writes one block with Chirpy's compose call (src/lib/style-library/compose)
  * against the real model, saves what came back and prints what it took and
- * cost. ChirpyComposeAcceptanceTests draws the saved block on a real take.
+ * cost. `source.json` is the block as the Mac stores it; ChirpyPickAcceptanceTests
+ * draws it on a real take with CHIRPY_PICK_QA_COMPOSED.
  *
  *   node scripts/chirpy-compose/compose.mjs <baseStyleID> "<brief>" <outDir>
  *
@@ -32,6 +33,12 @@ const mod = await import(
   ).href
 );
 const { composeBlock, COMPOSE_MODEL } = mod.default ?? mod;
+const inputMod = await import(
+  pathToFileURL(
+    path.join(ROOT, "src/lib/style-library/compose/compose-input.ts"),
+  ).href
+);
+const { hostedSpec } = inputMod.default ?? inputMod;
 
 const calls = [];
 const realFetch = globalThis.fetch;
@@ -62,6 +69,15 @@ if (result.ok) {
       null,
       2,
     ),
+  );
+  await fs.writeFile(
+    path.join(outDir, "source.json"),
+    JSON.stringify({
+      hash: result.hash,
+      script: result.script,
+      spec: hostedSpec(result.spec, result.hash),
+      code: result.source,
+    }),
   );
 }
 const measured = {
