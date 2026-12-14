@@ -416,7 +416,7 @@ Editor cases, 3 runs where finished. Screening rows are 1 run on 37 hard cases (
 | gpt-6-luna           | screen  |    37 |  62% |             | 5/5    |         0.0006 |      0.0032 |      82% | bedrock        |  5.8 s |
 | gemini-3.8-flash     | screen  |    19 |  58% |             | 4/5    |         0.0148 |      0.0232 |      50% | google, venice | 30.1 s |
 
-gpt-5.4, which production v1 runs on today, is text-only in the Surplus catalog, so the moment stills Chirpy now sends never reach it. gpt-6.2-sol takes images. Gemini 3.8 Flash accepted the v2 tools in one probe call, but on v1 it timed out or truncated 6 of 19 turns at a 30 s median. deepseek-v4.1-flash takes images but lists no structured outputs, and on v2 it split across three sellers and failed `repeated-phrase-clarify`.
+The Surplus catalog lists gpt-5.4 as text only, but that entry is wrong: a real request with a frame came back naming words that appear only in the image, so the catalog's modalities are not a reliable vision check. Gemini 3.8 Flash accepted the v2 tools in one probe call, but on v1 it timed out or truncated 6 of 19 turns at a 30 s median. deepseek-v4.1-flash takes images but lists no structured outputs, and on v2 it split across three sellers and failed `repeated-phrase-clarify`.
 
 On v2's own request shape (tools, several calls a turn), gpt-6.2-sol kept its 85% discount through bedrock at 1.3 s a call and 16 s a turn, at $0.013 settled and $0.085 list a turn. On a 10-case smoke it passed 9 of 10 against Haiku's 7 of 8. Nothing landed on a slow route.
 
