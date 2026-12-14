@@ -39,7 +39,7 @@ A turn costs the same as a v1 plan, `PAID_ACTIONS.chirpy_plan.credits` (2), char
 
 ## Models
 
-`models.ts` sets the primary model (`AI_CHIRPY_TURN_MODEL`, default `claude-haiku-5.5`) and the escalation model (`AI_CHIRPY_TURN_ESCALATE_MODEL`, default `gpt-6.2-sol`). The escalation model takes over a turn after two refused acts, and a turn that writes a drawn block (`block-turn.ts`): one whose request names a block with /, or where the primary reads a block's fields or tries to place or change one. In that last case the primary's act is handed back unrun and the escalation model sends it again. The eval showed Haiku picking the right look with the wrong words or numbers, and gpt-6.2-sol fixing almost all of those.
+`models.ts` sets the primary model (`AI_CHIRPY_TURN_MODEL`, default `claude-haiku-5.5`) and the escalation model (`AI_CHIRPY_TURN_ESCALATE_MODEL`, default `gpt-6.2-sol`). The escalation model takes over a turn after two refused acts. That is rare, and every turn that escalated in the eval passed. Sending every turn that writes a drawn block to gpt-6.2-sol was tried and taken out: it cost about seven times as much on those turns for no clear gain (see `docs/chirpy-eval.md`).
 
 ## Testing it
 
@@ -71,4 +71,4 @@ node scripts/chirpy-eval/run.mjs --planner turn --models claude-sonnet-5.5 --esc
 
 ## Not done yet
 
-The switch stays off. On Haiku alone v2 passes 92.5% with every safety case, a lower bound of 0.888, short of 0.90. With block turns on gpt-6.2-sol it reaches 93.9%, a lower bound of 0.8996, still short, and a block turn then costs about $0.10 at list, more than the 2 credits charged cover (about $0.066). A real multi-step turn in the installed app has not been checked either.
+The switch stays off. On Haiku alone v2 passes 93.3% (lower bound 0.898, short of 0.90) at $0.0018 billed and $0.0047 list a turn, well inside the 2 credits charged, but one run of repeated-phrase-clarify edited instead of asking. The misses left are listed in `docs/chirpy-eval.md`. A real multi-step turn in the installed app has not been checked either.
