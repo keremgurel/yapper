@@ -541,6 +541,15 @@
       "runtime": "client"
     },
     {
+      "id": "editor.styles.composeBlock",
+      "symbol": "styleBlockCompose",
+      "description": "Write a new drawn block from a recipe when none in the library does what the creator asks: \"a spinning wheel of my three offers that lands on the course\", \"like the card stack but as a timeline\", \"a countdown in my brand colours\". baseStyleID is the recipe it starts from (the closest in context.recipes); brief says what to change, in the creator's words plus the words they say over it, its item count, numbers, colours and motion. It keeps the recipe's motion language unless the brief changes it. at and until place it as editor.styles.placeBlock does, and content and options fill and tune the fields it ends up with, by id. Takes up to a minute or two. Prefer placeBlock, and setBlock for words, colours and sizes, whenever a library block already fits: compose is for a new shape or new motion.",
+      "input": "StyleBlockComposeInput",
+      "effect": "reversibleEdit",
+      "requiresRebuild": true,
+      "runtime": "client"
+    },
+    {
       "id": "editor.styles.offer",
       "symbol": "styleOffer",
       "description": "Show the creator the templates that fit a stretch of the video as cards they can tap, instead of choosing for them. Use it when they ask for a look (\"split screen when I talk about pricing\", \"make this part look like Kallaway\") without naming a template, or ask what is available. at and until are the same phrase anchors editor.overlays.add takes; leave both out for the whole video. templateIDs narrows the cards to those templates. Changes nothing until the creator taps a card, which runs editor.styles.apply.",
@@ -3269,6 +3278,51 @@
           "type": "array",
           "maxItems": 12,
           "description": "Settings that change: colours as hex, numbers and switches as text.",
+          "items": {
+            "$ref": "#/$defs/StyleBlockFieldInput"
+          }
+        }
+      }
+    },
+    "StyleBlockComposeInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "brief",
+        "baseStyleID",
+        "at"
+      ],
+      "properties": {
+        "brief": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "What the new block is and how it differs from the recipe: its shape, what it shows (the creator's own words, names and numbers), how many items, colours and motion. Write it like a note to a motion designer."
+        },
+        "baseStyleID": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "The library block it starts from (context.recipes), full id or the short form after /."
+        },
+        "at": {
+          "$ref": "#/$defs/TimelineAnchorInput"
+        },
+        "until": {
+          "$ref": "#/$defs/TimelineAnchorInput"
+        },
+        "content": {
+          "type": "array",
+          "maxItems": 8,
+          "description": "What it shows, by field id. The new block's fields are its own, so leave this out unless the brief names the fields; it fills itself from the brief.",
+          "items": {
+            "$ref": "#/$defs/StyleBlockFieldInput"
+          }
+        },
+        "options": {
+          "type": "array",
+          "maxItems": 12,
+          "description": "Settings by id, such as centerY (its vertical middle in a 1080 x 1920 frame). Usually left out.",
           "items": {
             "$ref": "#/$defs/StyleBlockFieldInput"
           }

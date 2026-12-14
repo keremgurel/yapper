@@ -9,7 +9,8 @@ struct ChirpyLookTarget: Equatable {
     let callIndex: Int
     let overlayID: UUID
 
-    static let actions: Set<String> = [AppActionID.styleBlockPlace.rawValue, AppActionID.styleBlockSet.rawValue]
+    static let actions: Set<String> = [AppActionID.styleBlockPlace.rawValue, AppActionID.styleBlockSet.rawValue,
+                                       AppActionID.styleBlockCompose.rawValue]
 
     /// The blocks the receipts say were placed or changed, in plan order.
     static func targets(in receipts: [AppActionResult]) -> [ChirpyLookTarget] {
@@ -21,7 +22,7 @@ struct ChirpyLookTarget: Equatable {
     }
 }
 
-/// Rewrites a placeBlock or setBlock step's fields.
+/// Rewrites a placeBlock, setBlock or composeBlock step's fields.
 enum ChirpyLookCall {
     /// The step with these content and option values set, each replacing a
     /// value the step already sends for the same field.

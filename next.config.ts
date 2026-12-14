@@ -18,6 +18,15 @@ const nextConfig: NextConfig = {
   env: {
     STUDIO_HOST: process.env.STUDIO_HOST ?? "",
   },
+  // Chirpy's compose route checks the block it wrote with esbuild, which
+  // loads a native binary, and reads the recipe it started from off disk.
+  serverExternalPackages: ["esbuild"],
+  outputFileTracingIncludes: {
+    "/api/chirpy/compose": [
+      "src/lib/style-library/entries/**/*",
+      "node_modules/@esbuild/**/*",
+    ],
+  },
   ...(fakeAuth
     ? {
         turbopack: {

@@ -1,0 +1,44 @@
+{
+  "hash": "9855ec67d6390f89",
+  "script": "(function (require) {\n\"use strict\";\nvar module = { exports: {} }, exports = module.exports;\nvar __defProp = Object.defineProperty;\nvar __getOwnPropDesc = Object.getOwnPropertyDescriptor;\nvar __getOwnPropNames = Object.getOwnPropertyNames;\nvar __hasOwnProp = Object.prototype.hasOwnProperty;\nvar __export = (target, all) => {\n  for (var name in all)\n    __defProp(target, name, { get: all[name], enumerable: true });\n};\nvar __copyProps = (to, from, except, desc) => {\n  if (from && typeof from === \"object\" || typeof from === \"function\") {\n    for (let key of __getOwnPropNames(from))\n      if (!__hasOwnProp.call(to, key) && key !== except)\n        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });\n  }\n  return to;\n};\nvar __toCommonJS = (mod) => __copyProps(__defProp({}, \"__esModule\", { value: true }), mod);\nvar stdin_exports = {};\n__export(stdin_exports, {\n  default: () => Bar\n});\nmodule.exports = __toCommonJS(stdin_exports);\nvar import_jsx_runtime = require(\"@yapper/block-kit/jsx-runtime\");\nvar import_block_kit = require(\"@yapper/block-kit\");\nfunction Bar({\n  options,\n  content\n}) {\n  const { time, durationS } = (0, import_block_kit.useStyleClock)();\n  if (!content.title) return null;\n  const centerY = Number(options.centerY ?? 960);\n  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_block_kit.DesignFrame, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(\n    \"div\",\n    {\n      style: {\n        position: \"absolute\",\n        left: 60,\n        right: 60,\n        top: centerY - 120,\n        height: 240,\n        background: String(options.color ?? \"#FF0000\"),\n        opacity: time > 0.2 ? 1 : (0, import_block_kit.presence)(time, durationS, 0.2, 0),\n        color: \"#FFFFFF\",\n        fontFamily: import_block_kit.interStack,\n        fontSize: 72,\n        display: \"flex\",\n        alignItems: \"center\",\n        justifyContent: \"center\"\n      },\n      children: content.title\n    }\n  ) });\n}\n\nreturn module.exports;\n})",
+  "spec": {
+    "id": "written.9855ec67d6390f89",
+    "version": 1,
+    "name": "Bar",
+    "summary": "A solid bar with a title.",
+    "category": "written",
+    "categoryLabel": "Written by Chirpy",
+    "durationS": 3,
+    "options": [
+      {
+        "id": "color",
+        "label": "Colour",
+        "help": "",
+        "kind": "color",
+        "default": "#FF0000"
+      },
+      {
+        "id": "centerY",
+        "label": "Height",
+        "help": "",
+        "kind": "number",
+        "default": 960,
+        "min": 300,
+        "max": 1600
+      }
+    ],
+    "content": [
+      {
+        "id": "title",
+        "label": "Title",
+        "help": "",
+        "kind": "text",
+        "default": "",
+        "maxLength": 40
+      }
+    ],
+    "sampleContent": {
+      "title": "Course"
+    }
+  }
+}

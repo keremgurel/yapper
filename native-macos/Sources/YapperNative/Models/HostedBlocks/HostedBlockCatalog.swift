@@ -22,7 +22,7 @@ struct HostedBlockCatalog: Decodable, Sendable {
     }()
 }
 
-struct HostedBlockSpec: Decodable, Equatable, Sendable {
+struct HostedBlockSpec: Codable, Equatable, Hashable, Sendable {
     let id: String
     let version: Int
     let name: String
@@ -40,10 +40,10 @@ struct HostedBlockSpec: Decodable, Equatable, Sendable {
     var shortID: String { id.split(separator: ".").last.map(String.init) ?? id }
 }
 
-struct HostedBlockField: Decodable, Equatable, Sendable {
-    enum Kind: String, Decodable, Sendable { case number, `enum`, color, boolean, text }
+struct HostedBlockField: Codable, Equatable, Hashable, Sendable {
+    enum Kind: String, Codable, Hashable, Sendable { case number, `enum`, color, boolean, text }
 
-    struct Choice: Decodable, Equatable, Sendable {
+    struct Choice: Codable, Equatable, Hashable, Sendable {
         let value: String
         let label: String
     }

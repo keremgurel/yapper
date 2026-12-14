@@ -19,7 +19,11 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@yapper/block-kit": ["./src/lib/style-library/compose/block-kit.ts"],
+      "@yapper/block-kit/jsx-runtime": [
+        "./src/lib/style-library/compose/block-kit-jsx.ts"
+      ]
     }
   },
   "include": [

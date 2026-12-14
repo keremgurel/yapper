@@ -11,6 +11,8 @@ export interface HostBlock {
   /** Stable while the block is on screen, so React keeps its elements. */
   key: string;
   styleId: string;
+  /** A block Chirpy wrote: the hash its module was defined under. */
+  sourceKey?: string;
   options: Record<string, HostValue>;
   content: Record<string, HostValue>;
   /** Seconds since this block came on screen. */

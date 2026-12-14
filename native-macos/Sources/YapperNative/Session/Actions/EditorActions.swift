@@ -27,6 +27,7 @@ extension AppActionRegistry {
         registry.registerStyleActions()
         registry.registerStyleTemplateActions()
         registry.registerStyleBlockActions()
+        registry.registerStyleBlockComposeActions()
         registry.registerClipPropertyActions()
         registry.registerAudioVolume()
         registry.registerTimelineActions()

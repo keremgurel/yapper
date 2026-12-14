@@ -15,4 +15,24 @@ struct HostedBlockRecord: Codable, Equatable, Hashable, Sendable {
     var version: Int
     var options: [String: HostedBlockValue]
     var content: [String: HostedBlockValue]
+    /// A block Chirpy wrote rather than one from the library: its built
+    /// module and its fields. Nil for every library block.
+    var source: HostedBlockSource? = nil
+
+    /// What the block's fields are: its own for a written block, the
+    /// bundled catalog's for a library one.
+    var spec: HostedBlockSpec? { source?.spec ?? HostedBlockCatalog.bundled.block(styleID) }
+}
+
+/// A block module Chirpy wrote (`src/lib/style-library/compose`), checked by
+/// the server: only the block kit imported, no network, timers or page.
+struct HostedBlockSource: Codable, Equatable, Hashable, Sendable {
+    /// The first 16 hex digits of the module's SHA-256, which the style host
+    /// defines it under.
+    let hash: String
+    /// `(function (require) { ... })`, handed to `yapperStyleHost.define`.
+    let script: String
+    let spec: HostedBlockSpec
+    /// The TSX it was built from, kept so it can be revised or saved.
+    var code: String? = nil
 }
