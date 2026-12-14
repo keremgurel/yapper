@@ -31,9 +31,29 @@ struct ChirpyDraftSync: ViewModifier {
     private func take() {
         guard let edit = session.chirpyDraftEdit else { return }
         session.chirpyDraftEdit = nil
+        if edit.inPlace {
+            caret = Self.caret(caret, from: draft, to: edit.text)
+            draft = edit.text
+            return
+        }
         draft = edit.text
         caret = edit.text.utf16.count
         focusRequest += 1
+    }
+
+    /// Where a caret at `caret` in `old` sits once a stretch of it changes to
+    /// make `new`: put where it was when before the change, moved by the
+    /// change in length when after it, at the end of the change when inside.
+    static func caret(_ caret: Int, from old: String, to new: String) -> Int {
+        let before = Array(old.utf16), after = Array(new.utf16)
+        var head = 0
+        while head < min(before.count, after.count), before[head] == after[head] { head += 1 }
+        var tail = 0
+        while tail < min(before.count, after.count) - head,
+              before[before.count - 1 - tail] == after[after.count - 1 - tail] { tail += 1 }
+        if caret <= head { return caret }
+        if caret >= before.count - tail { return min(after.count, caret + after.count - before.count) }
+        return after.count - tail
     }
 }
 

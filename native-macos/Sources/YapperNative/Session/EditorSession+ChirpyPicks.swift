@@ -8,6 +8,10 @@ private let log = Logger(subsystem: "com.yapper.studio.native", category: "chirp
 struct ChirpyDraftEdit: Equatable, Sendable {
     let id = UUID()
     let text: String
+    /// A line swapped where it was, like a model's suggestion replacing the
+    /// quick one, rather than lines added: the caret stays where the creator
+    /// left it and the box does not take focus.
+    var inPlace = false
 }
 
 extension EditorSession {
@@ -36,7 +40,8 @@ extension EditorSession {
     }
 
     /// Opens Chirpy with a line for each look not picked yet, each on its own
-    /// moment of the transcript.
+    /// moment of the transcript. The quick lines show at once; a model's
+    /// lines replace them when they arrive (`suggestChirpyLines`).
     /// `alsoNaming` is a line added as it is, for looks picked alongside that
     /// are not overlays.
     func askChirpy(about recipes: [BlockRecipe], alsoNaming extra: String? = nil) {
@@ -53,14 +58,15 @@ extension EditorSession {
             let text = ChirpyDraftText.adding(lines + (extra.map { [$0 + " "] } ?? []), to: current)
             postChirpyDraft(text, picks: chirpyPicks + picks)
             log.info("drafted \(fresh.count) line(s) over \(sentences.count) sentences in \(String(describing: ContinuousClock.now - started))")
+            suggestChirpyLines(for: picks, recipes: fresh, sentences: sentences, taken: used)
         }
         isAssistantOpen = true
     }
 
-    private func postChirpyDraft(_ text: String, picks: [ChirpyDraftPick]) {
+    func postChirpyDraft(_ text: String, picks: [ChirpyDraftPick], inPlace: Bool = false) {
         chirpyDraftText = text
         chirpyPicks = picks
-        chirpyDraftEdit = ChirpyDraftEdit(text: text)
+        chirpyDraftEdit = ChirpyDraftEdit(text: text, inPlace: inPlace)
     }
 
     /// Called by the message box as it changes, so a pick adds to it. A pick
@@ -74,6 +80,7 @@ extension EditorSession {
 
     /// Drops the unsent message, as when another project opens.
     func forgetChirpyDraft() {
+        chirpyDraftTask?.cancel()
         if !chirpyDraftText.isEmpty || !chirpyPicks.isEmpty { postChirpyDraft("", picks: []) }
     }
 }

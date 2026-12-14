@@ -1,0 +1,96 @@
+{
+  "note": "Stand-in takes written for this eval, not anyone's footage. expect lists the sentences a look belongs on; an empty list means nothing in the take fits it.",
+  "takes": [
+    {
+      "id": "posting-habit",
+      "sentences": [
+        [
+          0,
+          "Most people quit posting after two weeks, and it's not because they're lazy."
+        ],
+        [3.6, "It's because they wait for every video to be perfect."],
+        [6.4, "Consistency beats perfection, every single time."],
+        [9.1, "Here's what I do instead."],
+        [10.8, "I post three short videos a week, no matter how I feel."],
+        [14.2, "First, I write one page of notes the night before."],
+        [17.5, "Second, I record three takes and keep the best one."],
+        [20.9, "Third, I cut the retakes and add captions."],
+        [24.0, "That whole thing takes me about forty minutes."],
+        [
+          26.8,
+          "My average views went from 300 to 4,000 in a couple of months."
+        ],
+        [31.2, "So stop polishing and start posting."]
+      ],
+      "picks": {
+        "versus": [2],
+        "stat-roll": [4, 8, 9],
+        "step-list": [5, 6, 7],
+        "flyline": [9],
+        "timeline": [],
+        "source-card": []
+      }
+    },
+    {
+      "id": "sleep-study",
+      "sentences": [
+        [0, "I used to sleep five hours a night and thought I was fine."],
+        [3.9, "Then I read a study from the University of California."],
+        [
+          7.2,
+          "According to the researchers, people who slept under six hours were four times more likely to catch a cold."
+        ],
+        [13.0, "That scared me enough to change."],
+        [
+          15.1,
+          "Now I'm in bed by ten thirty and I get seven and a half hours most nights."
+        ],
+        [
+          20.3,
+          "I put my phone in the kitchen, I keep the room cold, and I stop caffeine after noon."
+        ],
+        [25.7, "My focus in the afternoon is completely different."],
+        [
+          28.6,
+          "If you take one thing from this, protect your sleep like it's a meeting."
+        ]
+      ],
+      "picks": {
+        "source-card": [1, 2],
+        "tape-dial": [4, 0],
+        "card-stack": [5],
+        "marker-underline": [7],
+        "prompt-send": []
+      }
+    },
+    {
+      "id": "app-story",
+      "sentences": [
+        [0, "Two years ago I was working a job I hated."],
+        [
+          3.0,
+          "In January 2024 I started building a budgeting app on weekends."
+        ],
+        [7.4, "By June I had my first hundred users."],
+        [10.2, "In March this year I quit my job to work on it full time."],
+        [14.6, "Let me show you the dashboard."],
+        [
+          16.4,
+          "You connect your bank, and it sorts every purchase into categories automatically."
+        ],
+        [
+          21.5,
+          "Then you click on any category to see where your money actually went."
+        ],
+        [25.8, "Our users save about 200 dollars in their first month."]
+      ],
+      "picks": {
+        "timeline": [0, 1, 2, 3],
+        "cursor-tour": [4, 5, 6],
+        "stat-roll": [7, 2],
+        "source-card": [],
+        "face-carousel": []
+      }
+    }
+  ]
+}

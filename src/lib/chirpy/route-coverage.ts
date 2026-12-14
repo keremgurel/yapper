@@ -132,6 +132,8 @@ export const EXCLUDED_ROUTES: Record<string, ExclusionReason> = {
   "POST /api/chirpy/review": "chirpy",
   "POST /api/chirpy/studio": "chirpy",
   "POST /api/chirpy/confirm": "chirpy",
+  // Suggests the line a picked overlay opens Chirpy with; saves nothing.
+  "POST /api/chirpy/draft": "read",
   // The connector's door onto the same server actions.
   "POST /api/mcp": "chirpy",
   "POST /api/admin/skills": "admin",
