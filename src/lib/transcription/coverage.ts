@@ -52,11 +52,12 @@ export function recoverWords(
   const additions: RawWord[] = [];
   for (const candidate of candidates) {
     const middle = (candidate.start + candidate.end) / 2;
+    const normalized = token(candidate.text);
     const match = result.findIndex(
       (word, index) =>
         index > after &&
-        token(word.text) === token(candidate.text) &&
-        Math.abs((word.start + word.end) / 2 - middle) <= 0.45,
+        Math.abs((word.start + word.end) / 2 - middle) <= 0.45 &&
+        token(word.text) === normalized,
     );
     if (match >= 0) {
       after = match;

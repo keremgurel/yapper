@@ -44,21 +44,33 @@ export function mergeAsrChunks(chunks: TimedAsrChunk[]): AsrResult {
     });
   });
 
+  // Only the non-owning half of each overlap needs a second look.
+  // Index additions immediately so later passes see recovered words too.
   const merged = [...owned];
+  const owners = new Set(owned);
+  const byToken = new Map<string, typeof owned>();
+  function remember(word: (typeof owned)[number], token: string) {
+    const list = byToken.get(token);
+    if (list) list.push(word);
+    else byToken.set(token, [word]);
+  }
+  for (const word of owned) remember(word, normalize(word.text));
   for (const candidate of shifted.flatMap((chunk) => chunk.words)) {
+    if (owners.has(candidate)) continue;
     const token = normalize(candidate.text);
     if (!token) continue;
     if (
-      merged.some(
-        (word) =>
-          normalize(word.text) === token &&
-          Math.min(word.end, candidate.end) -
-            Math.max(word.start, candidate.start) >=
-            Math.min(word.end - word.start, candidate.end - candidate.start) *
-              0.5 &&
-          Math.min(word.end, candidate.end) >
-            Math.max(word.start, candidate.start),
-      )
+      byToken
+        .get(token)
+        ?.some(
+          (word) =>
+            Math.min(word.end, candidate.end) -
+              Math.max(word.start, candidate.start) >=
+              Math.min(word.end - word.start, candidate.end - candidate.start) *
+                0.5 &&
+            Math.min(word.end, candidate.end) >
+              Math.max(word.start, candidate.start),
+        )
     ) {
       continue;
     }
@@ -74,6 +86,7 @@ export function mergeAsrChunks(chunks: TimedAsrChunk[]): AsrResult {
       )
     ) {
       merged.push(candidate);
+      remember(candidate, token);
     }
   }
 

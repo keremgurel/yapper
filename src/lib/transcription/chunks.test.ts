@@ -72,3 +72,20 @@ it("does not erase a real repeated word near a chunk seam", () => {
     "works",
   ]);
 });
+
+it("indexes recovered words before considering later variants of the same token", () => {
+  const result = mergeAsrChunks([
+    {
+      offset: 0,
+      duration: 10,
+      heardSec: 10,
+      words: [
+        { text: "Déjà!", start: 8, end: 9.8 },
+        { text: "déjà", start: 8.1, end: 8.4 },
+        { text: "déjà", start: 10, end: 10.3 },
+      ],
+    },
+    { offset: 6, duration: 10, heardSec: 10, words: [] },
+  ]);
+  expect(result.words.map((word) => word.start)).toEqual([8, 10]);
+});
