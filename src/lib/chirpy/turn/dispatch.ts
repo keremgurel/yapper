@@ -6,8 +6,9 @@ import { checkAct } from "./tools/act-check";
 import { describeActions, findActions } from "./tools/catalog";
 import { readProject, readTimeline } from "./tools/project";
 import { describeRecipes, findRecipes } from "./tools/recipes";
+import { speechTexts } from "./tools/speech-texts";
 import { spokenNumbers } from "./tools/spoken-numbers";
-import { readTranscript, spokenSentences } from "./tools/transcript";
+import { readTranscript } from "./tools/transcript";
 import type { ClientCall } from "./wire";
 
 /**
@@ -192,16 +193,3 @@ function numbers<K extends string>(
 
 /** The speech as plain text: timed sentences and the numbered transcript
  * with its word numbers taken out, so they are not read as spoken numbers. */
-function speechTexts(context: Record<string, unknown>): string[] {
-  const runs = Array.isArray(context.transcript) ? context.transcript : [];
-  return [
-    ...spokenSentences(context).map((sentence) => sentence.text),
-    ...runs
-      .filter((run) => record(run) && typeof run.text === "string")
-      .map((run) =>
-        (run as { text: string }).text
-          .replace(/\[?\d+:/g, "")
-          .replace(/[([]pause [\d.]+-[\d.]+[)\]]/g, ""),
-      ),
-  ];
-}

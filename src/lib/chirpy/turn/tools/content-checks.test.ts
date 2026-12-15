@@ -146,6 +146,20 @@ describe("checkRepeats", () => {
     expect(checkRepeats([moved], {}, "", [mask])).toEqual([]);
   });
 
+  it("runs editor.designOverlays once per turn", () => {
+    const design = (instruction: string) => ({
+      action: "editor.designOverlays",
+      arguments: { instruction },
+    });
+    expect(
+      checkRepeats([design("a chart"), design("a counter")], {}, "").join(),
+    ).toMatch(/once per turn/);
+    expect(
+      checkRepeats([design("a counter")], {}, "", [design("a chart")]).join(),
+    ).toMatch(/already applied this turn/);
+    expect(checkRepeats([design("a chart")], {}, "")).toEqual([]);
+  });
+
   it("refuses a transcription the project does not need", () => {
     const transcribe = { action: "editor.transcribe", arguments: {} };
     const context = { transcript: [{ mediaID: "M", text: "0:Hi 1:there" }] };

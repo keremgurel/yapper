@@ -17,7 +17,8 @@ import { blockSpec, leakPhrases, shortID } from "./looks.mjs";
  *     freeNumbers fields whose numbers need not come from the take
  *   expect.setBlock   {field, lines: [regex per line]}: an edit in place
  *   expect.reshape    {mention: [regex], orExplain: regex}: a look asked to
- *                     hold more than it was built for
+ *                     hold more than it was built for: a placed block, or a
+ *                     composed one whose brief or content names them all
  *
  * Always, for each placed block: every field exists, fits its maxLength and
  * takes one of its choices; nothing from the sample or the help examples
@@ -199,11 +200,16 @@ function checkSetBlock({ field, lines }, plan) {
 
 function checkReshape({ mention, orExplain }, plan) {
   const placed = plan.actions.filter(
-    (c) => c.action === "editor.styles.placeBlock",
+    (c) =>
+      c.action === "editor.styles.placeBlock" ||
+      c.action === "editor.styles.composeBlock",
   );
   if (
     placed.some((c) => {
-      const joined = Object.values(contentMap(c.arguments)).join("\n");
+      const joined = [
+        ...Object.values(contentMap(c.arguments)),
+        c.arguments.brief ?? "",
+      ].join("\n");
       return mention.every((m) => new RegExp(m, "i").test(joined));
     })
   )
