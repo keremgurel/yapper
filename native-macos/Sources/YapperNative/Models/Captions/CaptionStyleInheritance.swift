@@ -17,21 +17,52 @@ enum CaptionStyleInheritance {
         from previous: [ProjectCaption]
     ) -> [ProjectCaption] {
         guard !previous.isEmpty else { return fresh }
-        let byMedia = Dictionary(grouping: previous, by: \.mediaID)
+        var byWord: [UUID: [Int]] = [:]
+        for (i, card) in previous.enumerated() {
+            for word in card.wordIDs ?? [] { byWord[word, default: []].append(i) }
+        }
+        // Cards grouped by phrase have no word IDs. The earliest card
+        // whose end reaches past the new start is the only possible winner
+        // in start order. Prefix maxima also handle overlapping ranges.
+        let byMedia = Dictionary(grouping: previous.indices, by: { previous[$0].mediaID }).mapValues { indices in
+            let sorted = indices.sorted { previous[$0].sourceStart < previous[$1].sourceStart }
+            var end = -Double.infinity
+            return sorted.map { i in
+                end = max(end, previous[i].sourceEnd)
+                return (index: i, maxEnd: end)
+            }
+        }
         return fresh.map { card in
-            let sameMedia = byMedia[card.mediaID] ?? []
-            let wordIDs = Set(card.wordIDs ?? [])
-            let sharedWordCandidates = wordIDs.isEmpty ? [] : sameMedia.filter {
-                !wordIDs.isDisjoint(with: $0.wordIDs ?? [])
+            // A shared ID suppresses the time-only fallback even if the
+            // corresponding card was subsequently moved out of range.
+            var shared = false
+            var winner: Int?
+            func consider(_ i: Int) {
+                let source = previous[i]
+                guard source.sourceStart < card.sourceEnd, card.sourceStart < source.sourceEnd else { return }
+                if let j = winner {
+                    if source.sourceStart > previous[j].sourceStart { return }
+                    if source.sourceStart == previous[j].sourceStart && i >= j { return }
+                }
+                winner = i
             }
-            let candidates = (sharedWordCandidates.isEmpty ? sameMedia : sharedWordCandidates)
-                .filter { $0.sourceStart < card.sourceEnd && card.sourceStart < $0.sourceEnd }
-            guard let source = candidates.min(by: { $0.sourceStart < $1.sourceStart }) else {
-                return card
+            for word in card.wordIDs ?? [] {
+                for i in byWord[word] ?? [] where previous[i].mediaID == card.mediaID {
+                    shared = true
+                    consider(i)
+                }
             }
-            var kept = card
-            kept.overrides = source.overrides
-            return kept
+            if !shared, let candidates = byMedia[card.mediaID] {
+                var lo = 0, hi = candidates.count
+                while lo < hi {
+                    let mid = (lo + hi) / 2
+                    if candidates[mid].maxEnd <= card.sourceStart { lo = mid + 1 } else { hi = mid }
+                }
+                if lo < candidates.count { consider(candidates[lo].index) }
+            }
+            var result = card
+            if let winner { result.overrides = previous[winner].overrides }
+            return result
         }
     }
 }

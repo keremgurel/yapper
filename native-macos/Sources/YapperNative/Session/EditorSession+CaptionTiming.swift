@@ -31,21 +31,6 @@ extension EditorSession {
         Task { await performAppAction(CaptionRetimeInput(captionID: id, timelineStart: timelineStart, timelineEnd: end)) }
     }
 
-    /// Moves a card by a number of seconds, keeping its length. What a group
-    /// drag on the timeline does to each selected card.
-    @discardableResult
-    func nudgeCaption(_ id: UUID, by delta: Double) -> Bool {
-        guard let cue = captionCue(id) else { return false }
-        let start = CaptionTimelineEdit.clampedStart(
-            cue.timelineStart + delta,
-            duration: cue.duration,
-            projectDuration: duration
-        )
-        var moved = false
-        updateProject { moved = $0.retimeCaption(id, toTimelineStart: start, end: start + cue.duration) }
-        return moved
-    }
-
     /// How many of a card's words are already behind the playhead, which is
     /// where a split at the playhead has to cut.
     func captionWordsBeforePlayhead(_ id: UUID) -> Int { captionWordsBefore(id, time: currentTime) }
