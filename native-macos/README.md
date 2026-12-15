@@ -104,7 +104,7 @@ there, or it fails only in the released build.
 
 Installed copies update themselves with [Sparkle](https://sparkle-project.org).
 Once a day, and from "Check for Updates…" in the app menu, the app reads
-`appcast.xml` from the latest GitHub release of keremgurel/yapper. When the
+`appcast.xml` from the latest GitHub release of [keremgurel/yapper-releases](https://github.com/keremgurel/yapper-releases/releases). When the
 build number there is higher than its own, it offers the new version,
 downloads the disk image and replaces itself. Copies of 1.0.0 have no updater,
 so their owners have to download the first version that does by hand.
@@ -114,9 +114,23 @@ is published by attaching three files to a GitHub release tagged
 `v<version>`: `Yapper-Studio-<version>.dmg`, which the appcast points at,
 `Yapper-Studio.dmg`, which the site links to, and `appcast.xml`. The feed only
 goes live once that release is published and marked latest, so the download
-and the update notice always appear together. A release in this repository
+and the update notice always appear together. A release in the downloads repository
 marked latest without an `appcast.xml` makes every check fail until the next
 one, so mark other releases as pre-releases.
+
+Publish the three signed assets together in a draft on the downloads repository.
+Tag its README commit there. Never push application code or source tags into
+that repository. Record the source commit with the corresponding version tag
+in the source repository. Check the public feed and both disk images without
+GitHub authentication before directing users to a release. The daily counters
+track the downloads repository from 1.2.1 onward. Historical counters for
+earlier releases remain in analytics.
+
+Version 1.2.1 (build 43) moves the updater from the original release feed.
+Publish its signed feed on the original channel as well, keeping its installer
+link working during the transition. The feed points to the versioned image
+on the downloads repository. Preserve the original signing key. Users on
+older versions who miss the transition can reinstall from the website.
 
 Before each release, raise `CFBundleVersion` in `Resources/Info.plist`, as
 well as `CFBundleShortVersionString`. Sparkle compares the build number, and

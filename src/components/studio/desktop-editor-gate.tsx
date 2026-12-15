@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import MacDownloadButton from "@/components/marketing/mac-download-button";
 import { track } from "@/lib/analytics";
-import { MAC_REQUIREMENTS } from "@/lib/mac-download";
+import { MAC_RELEASE_URL, MAC_REQUIREMENTS } from "@/lib/mac-download";
 import { desktopEditorUrl } from "@/lib/studio/editor-handoff";
 
 const BENEFITS = [
@@ -201,11 +201,7 @@ export default function DesktopEditorGate({
             </Link>
           </Button>
           <Button asChild variant="ghost" size="sm">
-            <a
-              href="https://github.com/keremgurel/yapper/releases/latest"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={MAC_RELEASE_URL} target="_blank" rel="noreferrer">
               Release notes <ExternalLink className="h-4 w-4" />
             </a>
           </Button>
