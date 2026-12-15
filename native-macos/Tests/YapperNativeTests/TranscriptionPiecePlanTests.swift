@@ -21,6 +21,18 @@ struct TranscriptionPiecePlanTests {
         #expect(plan(#"{"pieceSeconds":"600","overlapSeconds":5}"#) == .overlapping)
     }
 
+    @Test func onlyReusesFullyContainedWindowsWithServerSupport() {
+        let supported = plan(#"{"pieceSeconds":600,"overlapSeconds":5,"recoveryFromMain":true}"#)
+        let main = TranscriptionChunkPlan.make(byteCount: 1_296 * 96_000, sampleRate: 48_000,
+            chunkSeconds: 600, overlapSeconds: 5)
+        let windows = TranscriptionChunkPlan.make(byteCount: 1_296 * 96_000, sampleRate: 48_000,
+            chunkSeconds: 10, overlapSeconds: 4)
+        #expect(windows.allSatisfy { TranscriptionPiecePlan.overlapping.recoverySource(for: $0, in: main) == nil })
+        let uploads = windows.filter { supported.recoverySource(for: $0, in: main) == nil }
+        #expect(uploads.map(\.offset) == [594, 1188])
+        #expect(supported.recoverySource(for: windows.last!, in: main) == 2)
+    }
+
     @Test func refusesAPlanTheRouteWouldReject() {
         // Longer than the ten minutes one piece may be.
         #expect(plan(#"{"pieceSeconds":601,"overlapSeconds":5}"#) == .overlapping)

@@ -9,6 +9,16 @@ import Foundation
 struct TranscriptionPiecePlan: Equatable, Sendable, Decodable {
     let pieceSeconds: Double
     let overlapSeconds: Double
+    var recoveryFromMain: Bool?
+
+    /// A short window crossing a seam still needs its own upload. Match
+    /// integer PCM offsets so rounding never leaves a tail uncovered.
+    func recoverySource(for window: TranscriptionChunkPlan, in main: [TranscriptionChunkPlan]) -> Int? {
+        guard recoveryFromMain == true else { return nil }
+        return main.firstIndex {
+            $0.start <= window.start && $0.start + $0.length >= window.start + window.length
+        }
+    }
 
     /// Short overlapping pieces. Every transcriber can work with these, so
     /// this is what the editor uses when the service gives no usable answer.

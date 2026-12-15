@@ -40,6 +40,7 @@ import { getObjectBytes } from "@/lib/r2";
 import { captureMediaType } from "@/lib/voice/capture-media";
 import { resolveOwnedMediaKey } from "@/lib/publish/media";
 import { getOwnedMediaKey } from "@/lib/db/submissions";
+import { RecoveryAudio } from "@/lib/transcription/recovery-audio";
 import { mergeAsrChunks, type TimedAsrChunk } from "@/lib/transcription/chunks";
 
 import {
@@ -155,7 +156,8 @@ async function trackedPOST(req: Request): Promise<Response> {
   let contentType = "audio/mp4";
   let storedChunks: { key: string; offset: number; duration: number }[] = [];
   let durableVideoMaster = false;
-  let recoveryChunks: { key: string; offset: number; duration: number }[] = [];
+  type Chunk = (typeof storedChunks)[number];
+  const recoveryChunks: (Chunk & { source?: Chunk })[] = [];
   let speech: SpeechRange[] | undefined;
   let preserveUnresolvedSpeech = false;
 
@@ -281,7 +283,7 @@ async function trackedPOST(req: Request): Promise<Response> {
           !chunk ||
           typeof chunk.key !== "string" ||
           !isTranscriptionKey(userId, chunk.key) ||
-          keys.has(chunk.key) ||
+          (chunk.fromMain !== undefined && chunk.fromMain !== true) ||
           !Number.isFinite(chunk.offset) ||
           chunk.offset < 0 ||
           !Number.isFinite(chunk.duration) ||
@@ -291,7 +293,25 @@ async function trackedPOST(req: Request): Promise<Response> {
         ) {
           return Response.json({ error: "bad_request" }, { status: 400 });
         }
-        keys.add(chunk.key);
+        // Reuse only a primary object from this exact plan, never a key
+        // borrowed from another request or an independently supplied URL.
+        const { key, offset, duration: length } = chunk;
+        if (chunk.fromMain === true) {
+          const source = storedChunks.find((main) => main.key === key);
+          if (
+            !source ||
+            source.duration <= 0 ||
+            offset < source.offset ||
+            offset + length > source.offset + source.duration + 0.001
+          )
+            return Response.json({ error: "bad_request" }, { status: 400 });
+          recoveryChunks.push({ key, offset, duration: length, source });
+        } else {
+          if (keys.has(key))
+            return Response.json({ error: "bad_request" }, { status: 400 });
+          keys.add(key);
+          recoveryChunks.push({ key, offset, duration: length });
+        }
       }
       // Limit duplicated audio as well as object count, so a recovery plan
       // cannot multiply provider work without bound.
@@ -311,7 +331,6 @@ async function trackedPOST(req: Request): Promise<Response> {
       ) {
         return Response.json({ error: "bad_request" }, { status: 400 });
       }
-      recoveryChunks = recovery;
       speech = ranges;
       // Only clients that persist and protect these source ranges may accept
       // uncertainty. Older clients must never silently cut across it.
@@ -505,13 +524,15 @@ async function trackedPOST(req: Request): Promise<Response> {
   const discard = async () => {
     if (durableVideoMaster || storedChunks.length === 0) return;
     await Promise.all(
-      [...storedChunks, ...recoveryChunks].map(async ({ key }) => {
-        try {
-          await discardTranscriptionAudio(key);
-        } catch (error) {
-          console.error("[transcribe] could not discard stored audio", error);
-        }
-      }),
+      [...storedChunks, ...recoveryChunks.filter((chunk) => !chunk.source)].map(
+        async ({ key }) => {
+          try {
+            await discardTranscriptionAudio(key);
+          } catch (error) {
+            console.error("[transcribe] could not discard stored audio", error);
+          }
+        },
+      ),
     );
   };
 
@@ -606,6 +627,11 @@ async function trackedPOST(req: Request): Promise<Response> {
       );
       break;
     }
+    const signal = AbortSignal.any([
+      req.signal,
+      AbortSignal.timeout(remainingMs),
+    ]);
+    const recoveryAudio = new RecoveryAudio(signal);
     try {
       const result = await provider.run(remainingMs);
       const heardSec = result.heardSec;
@@ -655,7 +681,14 @@ async function trackedPOST(req: Request): Promise<Response> {
           const recovered = await mapTranscriptionWork(
             selected,
             async (chunk): Promise<TimedAsrChunk | null> => {
-              await probeChunk(chunk);
+              const { url } = await probeChunk(chunk.source ?? chunk);
+              const excerpt = chunk.source
+                ? await recoveryAudio.excerpt(
+                    url,
+                    chunk.offset - chunk.source.offset,
+                    chunk.duration,
+                  )
+                : undefined;
               try {
                 pending.delete(chunk);
                 const remaining = Math.min(
@@ -666,26 +699,39 @@ async function trackedPOST(req: Request): Promise<Response> {
                   throw new OutboundHttpError(
                     req.signal.aborted ? "aborted" : "timeout",
                   );
-                const result =
-                  deepgram && round < 2
-                    ? await viaDeepgramURL(
-                        (await probeChunk(chunk)).url,
+                const model = round === 0 ? "nova-2" : "nova-3";
+                let result: AsrResult;
+                if (deepgram && round < 2) {
+                  result = excerpt
+                    ? await viaDeepgram(
+                        excerpt.bytes,
                         deepgram,
-                        keyterms,
-                        req.signal,
-                        remaining,
-                        round === 0 ? "nova-2" : "nova-3",
-                      )
-                    : await viaOpenAiCompatible(
-                        await bytes(chunk.key),
-                        groq!,
-                        "https://api.groq.com/openai/v1",
-                        "whisper-large-v3",
                         "audio/mp4",
                         keyterms,
                         req.signal,
                         remaining,
+                        model,
+                      )
+                    : await viaDeepgramURL(
+                        url,
+                        deepgram,
+                        keyterms,
+                        req.signal,
+                        remaining,
+                        model,
                       );
+                } else {
+                  result = await viaOpenAiCompatible(
+                    excerpt?.bytes ?? (await bytes(chunk.key)),
+                    groq!,
+                    "https://api.groq.com/openai/v1",
+                    "whisper-large-v3",
+                    "audio/mp4",
+                    keyterms,
+                    req.signal,
+                    remaining,
+                  );
+                }
                 if (
                   !Number.isFinite(result.heardSec) ||
                   result.heardSec <= 0 ||
@@ -694,7 +740,7 @@ async function trackedPOST(req: Request): Promise<Response> {
                   throw new Error("audio_truncated");
                 return {
                   ...result,
-                  offset: chunk.offset,
+                  offset: chunk.offset + (excerpt?.shift ?? 0),
                   duration: chunk.duration,
                 };
               } catch (error) {
@@ -782,6 +828,8 @@ async function trackedPOST(req: Request): Promise<Response> {
       ) {
         break;
       }
+    } finally {
+      recoveryAudio.dispose();
     }
   }
   await discard();

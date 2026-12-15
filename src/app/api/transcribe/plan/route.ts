@@ -12,7 +12,10 @@ export const runtime = "nodejs";
 export async function GET(): Promise<Response> {
   const { userId } = await auth();
   if (!userId) return Response.json({ error: "unauthorized" }, { status: 401 });
-  return Response.json(transcriptionPiecePlan(), {
-    headers: { "Cache-Control": "no-store" },
-  });
+  return Response.json(
+    { ...transcriptionPiecePlan(), recoveryFromMain: true },
+    {
+      headers: { "Cache-Control": "no-store" },
+    },
+  );
 }

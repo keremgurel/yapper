@@ -143,6 +143,7 @@ actor AIEditService {
         let key: String
         let offset: Double
         let duration: Double
+        var fromMain: Bool?
     }
 
     private struct StoredTranscriptionRequest: Encodable {
@@ -252,7 +253,8 @@ actor AIEditService {
             ).filter { chunk in
                 speech.contains { $0[0] < chunk.offset + chunk.duration && $0[1] > chunk.offset }
             }
-            let plans = chunks + recovery
+            let sources = recovery.map { piecePlan.recoverySource(for: $0, in: chunks) }
+            let plans = chunks + recovery.indices.filter { sources[$0] == nil }.map { recovery[$0] }
             // Encode to disk with bounded memory; even an hour-long source
             // never retains every compressed window in RAM simultaneously.
             let directory = FileManager.default.temporaryDirectory
@@ -267,8 +269,9 @@ actor AIEditService {
                 return file
             }
             run.mark("encoded \(plans.count) chunks")
-            let sizes = try files.map { try Data(contentsOf: $0, options: .mappedIfSafe).count }
+            let sizes = try files.map { try $0.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0 }
             let tickets = try await Self.uploadTickets(sizes: sizes, baseURL: YapperAPI.baseURL)
+            run.mark("received upload tickets")
             guard tickets.count == plans.count else {
                 throw NativeEditorError.aiFailed("The upload plan was incomplete. Please retry transcription.")
             }
@@ -297,9 +300,18 @@ actor AIEditService {
             )
             await progress?(0.6)
             run.mark("uploaded \(sizes.reduce(0, +) / 1_000) kB")
+            // Keep recovery windows in the original order for tie-breaking.
+            var extra = chunks.count
+            let windows = recovery.enumerated().map { index, window -> StoredTranscriptionChunk in
+                if let main = sources[index] {
+                    return .init(key: uploaded[main].key, offset: window.offset, duration: window.duration, fromMain: true)
+                }
+                defer { extra += 1 }
+                return uploaded[extra]
+            }
             let spoken = try await Self.transcribeStored(
                 chunks: Array(uploaded.prefix(chunks.count)),
-                recoveryChunks: Array(uploaded.dropFirst(chunks.count)), speech: speech,
+                recoveryChunks: windows, speech: speech,
                 keyterms: keyterms, baseURL: YapperAPI.baseURL
             )
             await progress?(1)

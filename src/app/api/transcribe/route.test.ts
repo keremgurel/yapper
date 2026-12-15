@@ -1,3 +1,4 @@
+import { RecoveryAudio } from "@/lib/transcription/recovery-audio";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -742,6 +743,65 @@ describe("acoustic coverage and short-context recovery", () => {
       metadata: { duration },
       results: { channels: [{ alternatives: [{ words }] }] },
     },
+  });
+
+  const onDemand = {
+    ...plan,
+    recoveryChunks: [
+      { key: key("primary"), offset: 0, duration: 10, fromMain: true },
+    ],
+  };
+
+  it("only extracts selected missing speech, restoring the packet clock and discarding once", async () => {
+    const bytes = new Uint8Array([1, 2, 3]).buffer;
+    const extract = vi
+      .spyOn(RecoveryAudio.prototype, "excerpt")
+      .mockResolvedValue({ bytes, shift: -0.01 });
+    try {
+      mocks.fetchBoundedJson.mockResolvedValueOnce(
+        provider([{ word: "heard", start: 2, end: 2.75 }]),
+      );
+      expect((await POST(request(onDemand))).status).toBe(200);
+      expect(extract).not.toHaveBeenCalled();
+      mocks.fetchBoundedJson
+        .mockResolvedValueOnce(provider([]))
+        .mockResolvedValueOnce(
+          provider([{ word: "recovered", start: 2.01, end: 2.76 }]),
+        );
+      const result = await POST(request(onDemand));
+      expect(result.status).toBe(200);
+      const { words } = await result.json();
+      expect(words[0].start).toBeCloseTo(2);
+      expect(words[0].end).toBeCloseTo(2.75);
+      expect(extract).toHaveBeenCalledExactlyOnceWith(
+        "https://r2.test/" + key("primary"),
+        0,
+        10,
+      );
+      expect(mocks.fetchBoundedJson.mock.calls.at(-1)?.[1].body).toBe(bytes);
+      expect(mocks.reservePaidActionOrResponse).toHaveBeenCalledTimes(2);
+      expect(r2.discardTranscriptionAudio).toHaveBeenCalledTimes(2);
+    } finally {
+      extract.mockRestore();
+    }
+  });
+
+  it("rejects recovery pointers outside the original upload and its declared interval", async () => {
+    for (const change of [
+      { key: key("other") },
+      { key: "u/else/asr/main.m4a" },
+      { offset: 2 },
+      { fromMain: "true" },
+    ]) {
+      const response = await POST(
+        request({
+          ...plan,
+          recoveryChunks: [{ ...onDemand.recoveryChunks[0], ...change }],
+        }),
+      );
+      expect(response.status).toBe(400);
+    }
+    expect(mocks.reservePaidActionOrResponse).not.toHaveBeenCalled();
   });
 
   it("repairs a successful but incomplete primary result under one reservation", async () => {

@@ -62,9 +62,10 @@ export async function viaDeepgram(
   keyterms: string[],
   signal: AbortSignal,
   timeoutMs: number,
+  model = "nova-3",
 ): Promise<AsrResult> {
   const { response, data } = await fetchBoundedJson<DeepgramResponse>(
-    listenEndpoint(keyterms),
+    listenEndpoint(keyterms, model),
     {
       method: "POST",
       headers: { Authorization: `Token ${key}`, "Content-Type": contentType },
