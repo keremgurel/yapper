@@ -163,6 +163,7 @@ actor AIEditService {
             let end: Double
         }
         let words: [Word]
+        let transcriptID: UUID?
     }
 
     private struct CleanResponse: Codable {
@@ -422,7 +423,8 @@ actor AIEditService {
         request.timeoutInterval = 300
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = try JSONEncoder().encode(
-            CleanRequest(words: words.map { .init(text: $0.text, start: $0.start, end: $0.end) })
+            CleanRequest(words: words.map { .init(text: $0.text, start: $0.start, end: $0.end) },
+                         transcriptID: words.first?.id)
         )
         let (data, response) = try await URLSession.shared.data(for: request)
         guard let http = response as? HTTPURLResponse else {

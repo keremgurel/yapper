@@ -415,3 +415,57 @@ describe("a sentence stranded in front of a retake", () => {
     expect(mocks.refund).not.toHaveBeenCalled();
   });
 });
+
+it("reuses only an exact validated same-account edit with a fresh reservation", async () => {
+  const fetchMock = vi.fn().mockImplementation(async () =>
+    Response.json({
+      choices: [{ message: { content: '{"keep":[[0,0],[2,2]]}' } }],
+    }),
+  );
+  vi.stubGlobal("fetch", fetchMock);
+  const input = {
+    transcriptID: "00000000-1111-2222-3333-444444444444",
+    words: [{ text: "a", start: 0, end: 1 }, { text: "b" }, { text: "c" }],
+  };
+  const now = vi.spyOn(Date, "now");
+  try {
+    const edit = async (body = input) => {
+      const result = await POST(request(body));
+      expect(result.status).toBe(200);
+      expect(await result.json()).toMatchObject({ cuts: [[1, 1]] });
+    };
+    await edit();
+    await edit();
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(mocks.reserve).toHaveBeenCalledTimes(2);
+    mocks.preflight.mockResolvedValueOnce(
+      Response.json({ error: "not_entitled" }, { status: 402 }),
+    );
+    expect((await POST(request(input))).status).toBe(402);
+    await edit({
+      ...input,
+      words: [{ text: "a", start: 0, end: 0.8 }, ...input.words.slice(1)],
+    });
+    await edit({
+      ...input,
+      words: [{ text: "changed" }, ...input.words.slice(1)],
+    });
+    await edit({
+      ...input,
+      transcriptID: "10000000-1111-2222-3333-444444444444",
+    });
+    mocks.auth.mockResolvedValueOnce({ userId: "another_user" });
+    await edit();
+    vi.stubEnv("AI_CLEAN_MODEL", "test-model");
+    await edit();
+    vi.unstubAllEnvs();
+    vi.stubEnv("SURPLUS_API_KEY", "test_key");
+    now.mockReturnValue(Date.now() + 601_000);
+    await edit();
+    expect(fetchMock).toHaveBeenCalledTimes(7);
+  } finally {
+    now.mockRestore();
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  }
+});
