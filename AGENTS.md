@@ -10,8 +10,9 @@ Start with [operations](operations/README.md) for scheduled checks, product owne
 
 # Testing a change
 
+- Any agent can run [local QA](docs/testing.md#local-qa-from-a-fresh-checkout) from the repo root. Run `npm ci` and `npm run qa:local` without credentials, then exercise the affected behavior and rerun the checks. Use `npm run qa:dev` for a provisioned development server. Report fixture, signed-in and production results separately.
 - Follow `docs/testing.md`. Test on dev before opening the PR and write the prod steps for after deploy, using `the.ypr.app+clerk_test@gmail.com` on dev (code 424242) and `the.ypr.app+qa@gmail.com` on prod (real email verification). Do not use Clerk’s reserved test-address suffix in production.
-- In a worktree, run `bash scripts/link-worktree-env.sh` first. A worktree without `.env.local` is not a reason to skip signed-in checks.
+- For signed-in checks in a trusted worktree, first run `bash scripts/link-worktree-env.sh` and verify the linked services are development-only.
 - Agents may sign in independently on prod as `the.ypr.app+qa@gmail.com` and retrieve the matching code from the connected `the.ypr.app@gmail.com` inbox. Follow `docs/testing.md`.
 
 # Analytics access

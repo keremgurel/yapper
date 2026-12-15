@@ -4,6 +4,28 @@ Every change gets tested on dev before it merges and on prod after it deploys,
 signed in as the designated test account for that environment. A PR's testing steps should be something
 Kerem can follow without reading the diff or setting anything up.
 
+## Local QA from a fresh checkout
+
+Any agent with repository access, Node 22.23+ and Chrome or Chromium can run this check. Start in the repository root. A system Chrome installation lets you skip the browser download.
+
+```sh
+npm ci
+npx playwright-core install chromium
+npm run qa:local
+```
+
+On Linux images missing browser libraries, install Chromium with `npx playwright-core install --with-deps chromium` on a machine you administer, or use the PR check. The test captures a draft, simulates a failed save, verifies the draft survives and retries the save. It bundles real components in memory and intercepts requests. It needs no server, env files, account, mailbox or production credentials. It skips CSS and cannot verify layout, Clerk, persistence or live services.
+
+Run the check before editing. Add a failing assertion for the affected behavior in `scripts/qa/` or the relevant test suite, fix the issue, then rerun that check and `npm test`. Record the failure, fix, passing commands and outstanding checks in the PR. Keep test data synthetic.
+
+### Signed-in development check
+
+A worktree link only reuses files already on the same machine. On another machine use the workspace's approved development configuration for this project. Never send an env file, paste secrets into chat or use production values. Without development access, run the local checks, describe the missing service by name and hand off the signed-in check to a provisioned environment before reporting it as passed.
+
+Use `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` from the same development instance. Use a disposable local PostgreSQL 16 database. Set both `DATABASE_URL` and `DATABASE_URL_UNPOOLED` to that same local database before running `npm run db:migrate` or starting Next. Set `RATE_LIMIT_SUBJECT_SECRET` to a random development-only value. Stop if either database target is unknown or shared. The fake Clerk option also writes to the configured database.
+
+Start `npm run dev -- -H localhost` and run `npm run qa:dev` in a second terminal. For a different port set `QA_PORT` to match. The check opens a fresh browser context, checks for development Clerk before submitting the dev address below, verifies the exact account and dashboard, then reloads and checks both again. It closes the browser on exit. Exercise the changed flow separately and follow the production instructions after deploy.
+
 ## The test account
 
 Use the address for the environment below.

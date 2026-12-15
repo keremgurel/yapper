@@ -4,6 +4,8 @@ Start with [project rules](../AGENTS.md), the latest main branch and the private
 
 This repository is public. Keep internal plans, incident details, performance data and private links in approved private systems. Share only reproducible, sanitized engineering or documentation changes here.
 
+For engineering work, start with [local QA](../docs/testing.md#local-qa-from-a-fresh-checkout) and record the checks you actually ran in the PR.
+
 ## Pick up work
 
 - **Scheduled check.** Confirm the last successful run and its coverage. Fill a gap once, checking for work already completed by another agent. Record coverage in the existing job history. Escalate a missed interval or material change. A healthy check needs no new issue.
