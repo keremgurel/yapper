@@ -28,15 +28,15 @@ AI answers vary run to run, so treat a change of one or two prompts as noise; lo
 
 **Tie-in with experiments.** Each report lists every URL in `../experiments/ledger.jsonl` shipped in the last 150 days with its AI citation count, so a new post or title rewrite can be judged on AI citations as well as Google rank.
 
-### Latest run (2026-12-07)
+### Latest run (2026-12-15)
 
 | Engine             | Cited | Visible | Share of voice |
 | ------------------ | ----: | ------: | -------------: |
-| ChatGPT            |  1/30 |    1/30 |             2% |
-| Google AI Overview |  2/29 |    2/29 |             6% |
-| Google AI Mode     |  0/30 |    1/30 |             3% |
-| Perplexity         |  9/30 |    9/30 |            17% |
+| ChatGPT            |   0/0 |     0/0 |              - |
+| Google AI Overview |  3/27 |    4/27 |            12% |
+| Google AI Mode     |  1/30 |    2/30 |             7% |
+| Perplexity         | 11/30 |   11/30 |            20% |
 
-Full report: [reports/2026-12-07.md](reports/2026-12-07.md).
+Full report: [reports/2026-12-15.md](reports/2026-12-15.md).
 
 <!-- ai-visibility-tracker:end -->

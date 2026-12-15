@@ -1,0 +1,5445 @@
+{
+  "site": "yapper",
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T03:02:23-07:00",
+  "prompt_set_version": 1,
+  "location": 2840,
+  "brand": {
+    "name": "Yapper",
+    "domain": "ypr.app",
+    "patterns": ["ypr\\.app", "(?-i:\\bYapper\\b)(?!\\.so)"]
+  },
+  "engines": ["chatgpt", "google", "ai_mode", "perplexity"],
+  "cost_usd": 0.4363,
+  "summary": {
+    "prompts": 30,
+    "engines": {
+      "chatgpt": {
+        "answered": 0,
+        "cited": 0,
+        "mentioned": 0,
+        "visible": 0,
+        "avg_position_when_named": null,
+        "share_of_voice": null,
+        "top_brands": [],
+        "lookalike_linked": 0,
+        "lookalike_named": 0,
+        "runs_per_prompt": 0,
+        "cited_any_run": 0,
+        "visible_any_run": 0,
+        "cited_run_rate": 0.0,
+        "retrieved_not_cited": 0
+      },
+      "google": {
+        "answered": 27,
+        "cited": 3,
+        "mentioned": 1,
+        "visible": 4,
+        "avg_position_when_named": 1.0,
+        "share_of_voice": 0.118,
+        "top_brands": [
+          ["CapCut", 7],
+          ["Descript", 6],
+          ["Yapper", 4],
+          ["VEED", 4],
+          ["Synthesia", 2],
+          ["Riverside", 2],
+          ["OpusClip", 2],
+          ["Captions", 2]
+        ],
+        "ai_overview_present": 27,
+        "ai_overview_loaded": 27,
+        "organic_top10": 1,
+        "organic_top20": 1,
+        "lookalike_linked": 0,
+        "lookalike_named": 0
+      },
+      "ai_mode": {
+        "answered": 30,
+        "cited": 1,
+        "mentioned": 2,
+        "visible": 2,
+        "avg_position_when_named": 1.5,
+        "share_of_voice": 0.069,
+        "top_brands": [
+          ["Descript", 5],
+          ["Teleprompter.com", 4],
+          ["CapCut", 4],
+          ["VEED", 3],
+          ["Synthesia", 2],
+          ["Captions", 2],
+          ["Yapper", 2],
+          ["InVideo", 1]
+        ],
+        "lookalike_linked": 0,
+        "lookalike_named": 0
+      },
+      "perplexity": {
+        "answered": 30,
+        "cited": 11,
+        "mentioned": 2,
+        "visible": 11,
+        "avg_position_when_named": 1.0,
+        "share_of_voice": 0.204,
+        "top_brands": [
+          ["Descript", 11],
+          ["Yapper", 11],
+          ["VEED", 6],
+          ["BIGVU", 5],
+          ["CapCut", 3],
+          ["Speakflow", 2],
+          ["Teleprompter.com", 2],
+          ["Synthesia", 2]
+        ],
+        "lookalike_linked": 0,
+        "lookalike_named": 0
+      }
+    },
+    "any_engine_visible": 14,
+    "any_engine_cited": 14,
+    "top_our_urls": [
+      ["https://ypr.app/blog/best-teleprompter-apps", 3],
+      ["https://ypr.app/blog/1-minute-speech-topics", 3],
+      ["https://ypr.app/blog/how-to-structure-a-talking-head-video", 3],
+      ["https://ypr.app/blog/how-to-talk-to-the-camera", 3],
+      ["https://ypr.app/blog/captions-app-alternatives", 2],
+      ["https://ypr.app/", 2],
+      ["https://ypr.app/blog/youtube-script", 1],
+      ["https://ypr.app/blog/how-to-memorize-a-script", 1],
+      ["https://ypr.app/blog/turn-a-video-into-your-own-script", 1],
+      ["https://ypr.app/blog/tiktok-script", 1]
+    ],
+    "top_cited_domains": [
+      ["youtube.com", 27],
+      ["reddit.com", 19],
+      ["descript.com", 12],
+      ["apps.apple.com", 10],
+      ["play.google.com", 8],
+      ["veed.io", 7],
+      ["bigvu.tv", 6],
+      ["canva.com", 6],
+      ["tiktok.com", 6],
+      ["instagram.com", 6],
+      ["teleprompter.com", 4],
+      ["adobe.com", 4],
+      ["capcut.com", 4],
+      ["getorato.com", 4],
+      ["vidiq.com", 3]
+    ],
+    "top_cited_urls": [
+      ["https://www.veed.io/tools/script-generator", 4],
+      ["https://getorato.com/speech-topics/1-minute-speech-topics/", 4],
+      ["https://vidiq.com/features/script-writer/", 3],
+      ["https://www.descript.com/", 3],
+      ["https://www.capcut.com/", 3],
+      ["https://www.teleprompter.com/", 2],
+      ["https://cueprompter.com/", 2],
+      [
+        "https://www.reddit.com/r/PromptEngineering/comments/1rdfxf1/which_ai_is_best_for_writing_youtube_video/",
+        2
+      ],
+      ["https://www.powtoon.com/ai/script-writer", 2],
+      ["https://playplay.com/tools/ai-script-generator", 2],
+      ["https://www.kapwing.com/ai/script-generator", 2],
+      ["https://pictory.ai/free-ai-script-to-video-generator", 2],
+      ["https://guides.library.cornell.edu/c.php?g=822153&p=8613026", 2],
+      ["https://www.youtube.com/watch?v=BYwg48M8Zos&vl=en", 2],
+      ["https://www.youtube.com/watch?v=Y64FHeLz8QE", 2]
+    ],
+    "fan_out": {
+      "prompts_with_queries": 0,
+      "queries": 0,
+      "avg_queries_per_prompt": null,
+      "modifiers": []
+    }
+  },
+  "opportunities": [
+    {
+      "id": "p03",
+      "text": "AI script writer for YouTube videos",
+      "intent": "buyer",
+      "named_somewhere": false,
+      "organic_rank": null,
+      "aio_present": true,
+      "top_cited": [
+        ["vidiq.com", 3],
+        ["reddit.com", 2],
+        ["youtube.com", 2],
+        ["veed.io", 1],
+        ["tubelab.net", 1]
+      ]
+    },
+    {
+      "id": "p04",
+      "text": "AI video script generator",
+      "intent": "buyer",
+      "named_somewhere": false,
+      "organic_rank": null,
+      "aio_present": true,
+      "top_cited": [
+        ["veed.io", 3],
+        ["playplay.com", 2],
+        ["kapwing.com", 2],
+        ["pictory.ai", 2],
+        ["invideo.io", 1]
+      ]
+    },
+    {
+      "id": "p13",
+      "text": "app that removes silences and filler words from video automatically",
+      "intent": "buyer",
+      "named_somewhere": false,
+      "organic_rank": null,
+      "aio_present": true,
+      "top_cited": [
+        ["youtube.com", 2],
+        ["play.google.com", 2],
+        ["capcut.com", 2],
+        ["descript.com", 2],
+        ["autotrim.app", 1]
+      ]
+    },
+    {
+      "id": "p14",
+      "text": "best app to cut pauses and retakes from talking videos",
+      "intent": "buyer",
+      "named_somewhere": false,
+      "organic_rank": null,
+      "aio_present": true,
+      "top_cited": [
+        ["descript.com", 2],
+        ["youtube.com", 1],
+        ["cutfa.st", 1],
+        ["accio.com", 1],
+        ["audo.ai", 1]
+      ]
+    },
+    {
+      "id": "p15",
+      "text": "CutAI alternative",
+      "intent": "buyer",
+      "named_somewhere": false,
+      "organic_rank": null,
+      "aio_present": true,
+      "top_cited": [
+        ["g2.com", 2],
+        ["canva.com", 1],
+        ["flova.ai", 1],
+        ["webcatalog.io", 1],
+        ["chatcut.io", 1]
+      ]
+    },
+    {
+      "id": "p21",
+      "text": "how to cross-post one video to TikTok, Instagram Reels and YouTube Shorts",
+      "intent": "buyer",
+      "named_somewhere": false,
+      "organic_rank": null,
+      "aio_present": true,
+      "top_cited": [
+        ["youtube.com", 2],
+        ["socialync.io", 2],
+        ["tella.com", 1],
+        ["shortsync.app", 1],
+        ["autopilot.fynl.io", 1]
+      ]
+    },
+    {
+      "id": "p28",
+      "text": "best app to capture video ideas",
+      "intent": "buyer",
+      "named_somewhere": false,
+      "organic_rank": null,
+      "aio_present": true,
+      "top_cited": [
+        ["zapier.com", 2],
+        ["reddit.com", 2],
+        ["apps.apple.com", 2],
+        ["cavusmedia.wordpress.com", 1],
+        ["influentials.com", 1]
+      ]
+    },
+    {
+      "id": "p05",
+      "text": "how to write a video script",
+      "intent": "info",
+      "named_somewhere": false,
+      "organic_rank": null,
+      "aio_present": true,
+      "top_cited": [
+        ["adobe.com", 2],
+        ["canva.com", 2],
+        ["guides.library.cornell.edu", 2],
+        ["reddit.com", 1],
+        ["youtube.com", 1]
+      ]
+    },
+    {
+      "id": "p06",
+      "text": "video script template",
+      "intent": "info",
+      "named_somewhere": false,
+      "organic_rank": null,
+      "aio_present": true,
+      "top_cited": [
+        ["synthesia.io", 2],
+        ["youtube.com", 1],
+        ["canva.com", 1],
+        ["adobe.com", 1],
+        ["biteable.com", 1]
+      ]
+    },
+    {
+      "id": "p08",
+      "text": "talking head video tips",
+      "intent": "info",
+      "named_somewhere": false,
+      "organic_rank": null,
+      "aio_present": true,
+      "top_cited": [
+        ["youtube.com", 2],
+        ["layerproof.app", 1],
+        ["resumly.ai", 1],
+        ["scenith.in", 1],
+        ["stledgermarketing.com", 1]
+      ]
+    },
+    {
+      "id": "p10",
+      "text": "how to make eye contact with the camera when recording",
+      "intent": "info",
+      "named_somewhere": false,
+      "organic_rank": null,
+      "aio_present": true,
+      "top_cited": [
+        ["marketscale.com", 2],
+        ["youtube.com", 1],
+        ["instagram.com", 1],
+        ["stebian.com", 1],
+        ["jasonstcyr.com", 1]
+      ]
+    },
+    {
+      "id": "p12",
+      "text": "what is a teleprompter",
+      "intent": "info",
+      "named_somewhere": false,
+      "organic_rank": null,
+      "aio_present": true,
+      "top_cited": [
+        ["youtube.com", 2],
+        ["en.wikipedia.org", 2],
+        ["elgato.com", 1],
+        ["cueprompter.io", 1],
+        ["neewer.com", 1]
+      ]
+    },
+    {
+      "id": "p18",
+      "text": "video hook ideas for TikTok and Reels",
+      "intent": "info",
+      "named_somewhere": false,
+      "organic_rank": null,
+      "aio_present": true,
+      "top_cited": [
+        ["vidico.com", 2],
+        ["tiktok.com", 1],
+        ["youtube.com", 1],
+        ["pinterest.com", 1],
+        ["reddit.com", 1]
+      ]
+    },
+    {
+      "id": "p20",
+      "text": "YouTube script template",
+      "intent": "info",
+      "named_somewhere": false,
+      "organic_rank": null,
+      "aio_present": true,
+      "top_cited": [
+        ["youtube.com", 1],
+        ["medium.com", 1],
+        ["georgeblackman.notion.site", 1],
+        ["voice123.com", 1],
+        ["notion.com", 1]
+      ]
+    },
+    {
+      "id": "p26",
+      "text": "hook story lesson video format",
+      "intent": "info",
+      "named_somewhere": false,
+      "organic_rank": null,
+      "aio_present": null,
+      "top_cited": [
+        ["blossai.com", 1],
+        ["autoshort.io", 1],
+        ["github.com", 1],
+        ["hanzoskills.com", 1],
+        ["scribd.com", 1]
+      ]
+    },
+    {
+      "id": "p27",
+      "text": "how to tell a story on camera",
+      "intent": "info",
+      "named_somewhere": false,
+      "organic_rank": null,
+      "aio_present": true,
+      "top_cited": [
+        ["tamron-americas.com", 2],
+        ["youtube.com", 1],
+        ["viewbug.com", 1],
+        ["canon.co.uk", 1],
+        ["medium.com", 1]
+      ]
+    }
+  ],
+  "fan_out": [],
+  "ledger": [
+    {
+      "id": "yapper-2026-10-26-what-is-a-teleprompter",
+      "change_type": "new_post",
+      "shipped": "2026-10-26",
+      "url": "https://ypr.app/blog/what-is-a-teleprompter",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-11-01-how-to-memorize-a-script",
+      "change_type": "new_post",
+      "shipped": "2026-11-01",
+      "url": "https://ypr.app/blog/how-to-memorize-a-script",
+      "ai_citations": 1
+    },
+    {
+      "id": "yapper-2026-11-08-talking-head-video",
+      "change_type": "new_post",
+      "shipped": "2026-11-08",
+      "url": "https://ypr.app/blog/talking-head-video",
+      "ai_citations": 1
+    },
+    {
+      "id": "yapper-2026-11-13-video-script-examples",
+      "change_type": "new_post",
+      "shipped": "2026-11-13",
+      "url": "https://ypr.app/blog/video-script-examples",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-11-15-tiktok-script",
+      "change_type": "new_post",
+      "shipped": "2026-11-15",
+      "url": "https://ypr.app/blog/tiktok-script",
+      "ai_citations": 1
+    },
+    {
+      "id": "yapper-2026-11-22-youtube-script",
+      "change_type": "new_post",
+      "shipped": "2026-11-22",
+      "url": "https://ypr.app/blog/youtube-script",
+      "ai_citations": 1
+    },
+    {
+      "id": "yapper-2026-11-22-redirect-impromptu-speaking-practice",
+      "change_type": "redirect",
+      "shipped": "2026-11-22",
+      "url": "https://ypr.app/blog/impromptu-speaking-practice",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-11-22-redirect-impromptu-speaking-practice",
+      "change_type": "redirect",
+      "shipped": "2026-11-22",
+      "url": "https://ypr.app/blog/impromptu-speaking-frameworks",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-11-25-about",
+      "change_type": "new_post",
+      "shipped": "2026-11-25",
+      "url": "https://ypr.app/about",
+      "ai_citations": 1
+    },
+    {
+      "id": "yapper-2026-11-25-best-teleprompter-apps",
+      "change_type": "new_post",
+      "shipped": "2026-11-25",
+      "url": "https://ypr.app/blog/best-teleprompter-apps",
+      "ai_citations": 3
+    },
+    {
+      "id": "yapper-2026-11-25-home",
+      "change_type": "technical_fix",
+      "shipped": "2026-11-25",
+      "url": "https://ypr.app/",
+      "ai_citations": 2
+    },
+    {
+      "id": "yapper-2026-11-25-disavow",
+      "change_type": "disavow",
+      "shipped": "2026-11-25",
+      "url": "https://ypr.app/",
+      "ai_citations": 2
+    },
+    {
+      "id": "yapper-2026-11-25-clerk-fallback",
+      "change_type": "technical_fix",
+      "shipped": "2026-11-25",
+      "url": "https://ypr.app/",
+      "ai_citations": 2
+    },
+    {
+      "id": "yapper-2026-11-25-captions-app-alternatives",
+      "change_type": "new_post",
+      "shipped": "2026-11-25",
+      "url": "https://ypr.app/blog/captions-app-alternatives",
+      "ai_citations": 2
+    },
+    {
+      "id": "yapper-2026-11-29-how-to-structure-a-talking-head-video",
+      "change_type": "new_post",
+      "shipped": "2026-11-29",
+      "url": "https://ypr.app/blog/how-to-structure-a-talking-head-video",
+      "ai_citations": 3
+    },
+    {
+      "id": "yapper-2026-11-29-talking-head-video",
+      "change_type": "internal_links",
+      "shipped": "2026-11-29",
+      "url": "https://ypr.app/blog/talking-head-video",
+      "ai_citations": 1
+    },
+    {
+      "id": "yapper-2026-11-29-talking-head-video",
+      "change_type": "internal_links",
+      "shipped": "2026-11-29",
+      "url": "https://ypr.app/blog/how-to-write-a-video-script",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-11-29-talking-head-video",
+      "change_type": "internal_links",
+      "shipped": "2026-11-29",
+      "url": "https://ypr.app/blog/tiktok-script",
+      "ai_citations": 1
+    },
+    {
+      "id": "yapper-2026-11-29-talking-head-video",
+      "change_type": "internal_links",
+      "shipped": "2026-11-29",
+      "url": "https://ypr.app/blog/youtube-script",
+      "ai_citations": 1
+    },
+    {
+      "id": "yapper-2026-11-29-talking-head-video",
+      "change_type": "internal_links",
+      "shipped": "2026-11-29",
+      "url": "https://ypr.app/blog/video-script-examples",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-internal-links-sp-topic-generator",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/practice-public-speaking-online-free",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-internal-links-sp-topic-generator",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/public-speaking-practice-exercises",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-internal-links-sp-topic-generator",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/how-to-think-faster-when-speaking",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-internal-links-sp-topic-generator",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/topics-to-talk-about-speaking-practice",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-internal-links-sp-topic-generator",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/random-topic-generator-with-timer",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-internal-links-sp-topic-generator",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/table-topics-questions",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-internal-links-sp-topic-generator",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/fluency-practice-drills",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-internal-links-sp-topic-generator",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/random-topic-generator",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-internal-links-sp-topic-generator",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/filler-words-examples",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-internal-links-sp-topic-generator",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/presentation-practice",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-internal-links-sp-topic-generator",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/words-per-minute-speaking",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-internal-links-sp-topic-generator",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/good-speech-topics",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-internal-links-sp-topic-generator",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/speaking-under-pressure",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-internal-links-sp-topic-generator",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/how-to-start-a-speech",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-internal-links-sp-topic-generator",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/what-are-filler-words",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-internal-links-sp-topic-generator",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/speech-topic-ideas-for-practice",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-title-how-to-memorize-a-script",
+      "change_type": "title_meta",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/how-to-memorize-a-script",
+      "ai_citations": 1
+    },
+    {
+      "id": "yapper-2026-12-01-title-what-is-a-teleprompter",
+      "change_type": "title_meta",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/what-is-a-teleprompter",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-training-redirects-to-matching-sp-pages",
+      "change_type": "redirect",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/random-topic-generator",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-training-redirects-to-matching-sp-pages",
+      "change_type": "redirect",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/training/random-topic-generator",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-training-redirects-to-matching-sp-pages",
+      "change_type": "redirect",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/training/read-aloud",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-training-redirects-to-matching-sp-pages",
+      "change_type": "redirect",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/training/interview-prep",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-training-redirects-to-matching-sp-pages",
+      "change_type": "redirect",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/training/explain-after-reading",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-training-redirects-to-matching-sp-pages",
+      "change_type": "redirect",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/training/conflict",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-training-redirects-to-matching-sp-pages",
+      "change_type": "redirect",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/training/dating",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-training-redirects-to-matching-sp-pages",
+      "change_type": "redirect",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/training/fluency-on-steroids",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-training-redirects-to-matching-sp-pages",
+      "change_type": "redirect",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/training/freestyle-speech",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-training-redirects-to-matching-sp-pages",
+      "change_type": "redirect",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/freestyle",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-training-redirects-to-matching-sp-pages",
+      "change_type": "redirect",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/freestyle-speech",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-free-online-teleprompter",
+      "change_type": "tool_page",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/teleprompter",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-teleprompter-internal-links",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/what-is-a-teleprompter",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-teleprompter-internal-links",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/best-teleprompter-apps",
+      "ai_citations": 3
+    },
+    {
+      "id": "yapper-2026-12-01-teleprompter-internal-links",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/features/teleprompter-recorder",
+      "ai_citations": 1
+    },
+    {
+      "id": "yapper-2026-12-01-teleprompter-internal-links",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/how-to-memorize-a-script",
+      "ai_citations": 1
+    },
+    {
+      "id": "yapper-2026-12-01-teleprompter-internal-links",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/how-to-write-a-video-script",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-teleprompter-internal-links",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/youtube-script",
+      "ai_citations": 1
+    },
+    {
+      "id": "yapper-2026-12-01-teleprompter-internal-links",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/tiktok-script",
+      "ai_citations": 1
+    },
+    {
+      "id": "yapper-2026-12-01-teleprompter-internal-links",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/talking-head-video",
+      "ai_citations": 1
+    },
+    {
+      "id": "yapper-2026-12-01-teleprompter-internal-links",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/video-script-examples",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-teleprompter-internal-links",
+      "change_type": "internal_links",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/how-to-structure-a-talking-head-video",
+      "ai_citations": 3
+    },
+    {
+      "id": "yapper-2026-12-01-teleprompter-recorder-platform-copy",
+      "change_type": "title_meta",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/features/teleprompter-recorder",
+      "ai_citations": 1
+    },
+    {
+      "id": "yapper-2026-12-01-platform-copy-metas",
+      "change_type": "title_meta",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/features/transcript-video-editor",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-01-platform-copy-metas",
+      "change_type": "title_meta",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/youtube-script",
+      "ai_citations": 1
+    },
+    {
+      "id": "yapper-2026-12-01-platform-copy-metas",
+      "change_type": "title_meta",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/blog/how-to-structure-a-talking-head-video",
+      "ai_citations": 3
+    },
+    {
+      "id": "bing-indexnow-2026-12-01",
+      "change_type": "infra",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/sitemap.xml",
+      "ai_citations": 0
+    },
+    {
+      "id": "bing-indexnow-2026-12-01",
+      "change_type": "infra",
+      "shipped": "2026-12-01",
+      "url": "https://ypr.app/58b381d58eca730605f3f5e041c6613a.txt",
+      "ai_citations": 0
+    },
+    {
+      "id": "yapper-2026-12-07-how-to-talk-to-the-camera",
+      "change_type": "new_post",
+      "shipped": "2026-12-07",
+      "url": "https://ypr.app/blog/how-to-talk-to-the-camera",
+      "ai_citations": 3
+    },
+    {
+      "id": "yapper-2026-12-07-how-to-talk-to-the-camera",
+      "change_type": "new_post",
+      "shipped": "2026-12-07",
+      "url": "https://ypr.app/blog/talking-head-video",
+      "ai_citations": 1
+    },
+    {
+      "id": "yapper-2026-12-13-turn-a-video-into-your-own-script",
+      "change_type": "new_post",
+      "shipped": "2026-12-13",
+      "url": "https://ypr.app/blog/turn-a-video-into-your-own-script",
+      "ai_citations": 1
+    }
+  ],
+  "ai_search_volume": [
+    ["what is a teleprompter", 596],
+    ["best teleprompter app", 263],
+    ["how to write a video script", 82],
+    ["ai video script generator", 32],
+    ["1 minute speech topics", 22],
+    ["how to talk to the camera naturally", 3],
+    ["random topics to talk about for 1 minute", 1]
+  ],
+  "results": [
+    {
+      "id": "p01",
+      "text": "best teleprompter app",
+      "lang": "en",
+      "source": "gsc",
+      "intent": "buyer",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "awzware.com",
+            "thedroidguy.com",
+            "quora.com",
+            "toolsmart.ai",
+            "reddit.com",
+            "facebook.com",
+            "filmlifestyle.com",
+            "learn.colincanhelp.com",
+            "flowersvint.weebly.com",
+            "androidally.com"
+          ],
+          "item_types": [
+            "ai_overview",
+            "organic",
+            "people_also_ask",
+            "perspectives",
+            "related_searches"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": true,
+            "cited_rank": 4,
+            "our_urls": ["https://ypr.app/blog/best-teleprompter-apps"],
+            "competitors_named": ["Teleprompter.com", "BIGVU"],
+            "competitors_cited": ["BIGVU", "Teleprompter.com"],
+            "cited_domains": [
+              "teleprompter.com",
+              "cueprompter.com",
+              "thedroidguy.com",
+              "ypr.app",
+              "free-teleprompter-video.com",
+              "play.google.com",
+              "bigvu.tv",
+              "apps.apple.com",
+              "reddit.com"
+            ],
+            "cited_urls": [
+              "https://www.teleprompter.com/",
+              "https://cueprompter.com/",
+              "https://thedroidguy.com/best-teleprompter-apps-1105853",
+              "https://www.teleprompter.com/compare/teleprompter-vs-parrot-teleprompter",
+              "https://ypr.app/blog/best-teleprompter-apps",
+              "https://free-teleprompter-video.com/best-teleprompter-app/",
+              "https://play.google.com/store/apps/details?id=bigvu.com.reporter",
+              "https://www.teleprompter.com/compare/teleprompter-vs-bigvu",
+              "https://bigvu.tv/tools/teleprompter-mobile-teleprompter-ios-android/",
+              "https://apps.apple.com/us/app/parrot-teleprompter/id1010384663",
+              "https://www.reddit.com/r/NewTubers/comments/1t5eau0/curious_what_teleprompter_app_you_actually_use/"
+            ],
+            "visible": true
+          },
+          "mentioned": false,
+          "cited": true,
+          "visible": true,
+          "position": null,
+          "cited_rank": 4,
+          "our_urls": ["https://ypr.app/blog/best-teleprompter-apps"],
+          "competitors_named": ["Teleprompter.com", "BIGVU"],
+          "competitors_cited": ["BIGVU", "Teleprompter.com"],
+          "cited_domains": [
+            "teleprompter.com",
+            "cueprompter.com",
+            "thedroidguy.com",
+            "ypr.app",
+            "free-teleprompter-video.com",
+            "play.google.com",
+            "bigvu.tv",
+            "apps.apple.com",
+            "reddit.com"
+          ],
+          "cited_urls": [
+            "https://www.teleprompter.com/",
+            "https://cueprompter.com/",
+            "https://thedroidguy.com/best-teleprompter-apps-1105853",
+            "https://www.teleprompter.com/compare/teleprompter-vs-parrot-teleprompter",
+            "https://ypr.app/blog/best-teleprompter-apps",
+            "https://free-teleprompter-video.com/best-teleprompter-app/",
+            "https://play.google.com/store/apps/details?id=bigvu.com.reporter",
+            "https://www.teleprompter.com/compare/teleprompter-vs-bigvu",
+            "https://bigvu.tv/tools/teleprompter-mobile-teleprompter-ios-android/",
+            "https://apps.apple.com/us/app/parrot-teleprompter/id1010384663",
+            "https://www.reddit.com/r/NewTubers/comments/1t5eau0/curious_what_teleprompter_app_you_actually_use/"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Teleprompter.com"],
+          "competitors_named": ["Teleprompter.com"],
+          "competitors_cited": ["Teleprompter.com"],
+          "cited_domains": [
+            "teleprompterpro.com",
+            "teleprompter.com",
+            "voiceprompter.app",
+            "youtube.com",
+            "reddit.com",
+            "cueprompter.com",
+            "tellieapp.com"
+          ],
+          "cited_urls": [
+            "https://teleprompterpro.com/",
+            "https://www.teleprompter.com/",
+            "https://voiceprompter.app/",
+            "https://www.youtube.com/watch?v=AFw-cO8qsEM&t=87",
+            "https://www.reddit.com/r/macapps/comments/1wy8nbd/tellie_the_mac_voice_teleprompter_that_follows/",
+            "https://cueprompter.com/",
+            "https://tellieapp.com/",
+            "https://tellieapp.com/start"
+          ],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [
+            "Teleprompter.com",
+            "BIGVU",
+            "PromptSmart",
+            "Speakflow",
+            "CapCut"
+          ],
+          "competitors_named": [
+            "Teleprompter.com",
+            "BIGVU",
+            "PromptSmart",
+            "Speakflow",
+            "CapCut"
+          ],
+          "competitors_cited": ["BIGVU"],
+          "cited_domains": [
+            "bigvu.tv",
+            "toolnimba.com",
+            "apps.apple.com",
+            "teleprompter.works",
+            "primalvideo.com",
+            "voiceprompter.app",
+            "postcrows.com",
+            "flowprompter.app",
+            "adsandassets.com"
+          ],
+          "cited_urls": [
+            "https://bigvu.tv/blog/best-teleprompter-apps-481af/",
+            "https://toolnimba.com/blog/best-teleprompter-app/",
+            "https://apps.apple.com/us/app/teleprompter-pro/id941070561",
+            "https://teleprompter.works/blog/best-teleprompter-app-complete-comparison/",
+            "https://primalvideo.com/guides/best-teleprompter-apps-for-iphone-android/",
+            "https://voiceprompter.app/blog/top-10-teleprompter-software.html",
+            "https://postcrows.com/blog/best-teleprompter-apps",
+            "https://flowprompter.app/blog/best-teleprompter-apps-in-2026-the-complete-creator-guide",
+            "https://adsandassets.com/articles/best-teleprompter-apps-creators-founders",
+            "https://bigvu.tv/blog/boost-your-video-roi-compare-the-best/"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.005266
+        }
+      }
+    },
+    {
+      "id": "p02",
+      "text": "best teleprompter app for recording talking head videos",
+      "lang": "en",
+      "source": "research",
+      "intent": "buyer",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "error",
+          "error": "40101 Internal SE Server Error."
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Teleprompter.com"],
+          "competitors_named": ["Teleprompter.com"],
+          "competitors_cited": [],
+          "cited_domains": ["youtube.com"],
+          "cited_urls": [
+            "https://www.youtube.com/watch?v=Oy-bKu-54Ts&t=487",
+            "https://www.youtube.com/watch?v=Oy-bKu-54Ts"
+          ],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": true,
+          "cited_rank": 1,
+          "our_urls": ["https://ypr.app/blog/best-teleprompter-apps"],
+          "names": ["Teleprompter.com", "BIGVU", "Speakflow"],
+          "competitors_named": ["Teleprompter.com", "BIGVU", "Speakflow"],
+          "competitors_cited": ["Descript", "BIGVU"],
+          "cited_domains": [
+            "ypr.app",
+            "planifyapps.com",
+            "apps.apple.com",
+            "bigvu.tv",
+            "thewindowsclub.com",
+            "voiceprompter.app",
+            "descript.com",
+            "contentcam.app"
+          ],
+          "cited_urls": [
+            "https://ypr.app/blog/best-teleprompter-apps",
+            "https://planifyapps.com/blog/best-voice-activated-teleprompter-apps",
+            "https://apps.apple.com/us/app/voiceprompter-teleprompter/id6758573080",
+            "https://bigvu.tv/blog/best-teleprompter-apps-481af/",
+            "https://www.thewindowsclub.com/best-ai-enabled-teleprompter-apps-for-windows",
+            "https://voiceprompter.app/blog/teleprompter-for-youtube-videos.html",
+            "https://planifyapps.com/blog/best-teleprompter-apps-for-android",
+            "https://www.descript.com/blog/article/teleprompter-software",
+            "https://contentcam.app/blog/phone-teleprompter-apps-compared/",
+            "https://apps.apple.com/us/app/tellmeprompter-teleprompter/id6830891069"
+          ],
+          "visible": true,
+          "model": "sonar",
+          "cost_tokens": 0.005384
+        }
+      }
+    },
+    {
+      "id": "p03",
+      "text": "AI script writer for YouTube videos",
+      "lang": "en",
+      "source": "research",
+      "intent": "buyer",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "hitpaw.com",
+            "topstreamingreview.com",
+            "blog.picassoia.com",
+            "gravitywrite.com",
+            "toolverity.com",
+            "youtube.com",
+            "contentgrip.com",
+            "oflox.com",
+            "kiasai.com"
+          ],
+          "item_types": [
+            "ai_overview",
+            "organic",
+            "people_also_ask",
+            "video",
+            "related_searches"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": ["VEED"],
+            "competitors_cited": ["VEED"],
+            "cited_domains": [
+              "reddit.com",
+              "vidiq.com",
+              "veed.io",
+              "youtube.com",
+              "tubelab.net",
+              "powtoon.com"
+            ],
+            "cited_urls": [
+              "https://www.reddit.com/r/PromptEngineering/comments/1rdfxf1/which_ai_is_best_for_writing_youtube_video/",
+              "https://vidiq.com/features/script-writer/",
+              "https://www.veed.io/tools/script-generator",
+              "https://www.youtube.com/watch?v=-ctP0VHLpYU",
+              "https://tubelab.net/youtube-scriptwriter",
+              "https://www.powtoon.com/ai/script-writer"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": ["VEED"],
+          "competitors_cited": ["VEED"],
+          "cited_domains": [
+            "reddit.com",
+            "vidiq.com",
+            "veed.io",
+            "youtube.com",
+            "tubelab.net",
+            "powtoon.com"
+          ],
+          "cited_urls": [
+            "https://www.reddit.com/r/PromptEngineering/comments/1rdfxf1/which_ai_is_best_for_writing_youtube_video/",
+            "https://vidiq.com/features/script-writer/",
+            "https://www.veed.io/tools/script-generator",
+            "https://www.youtube.com/watch?v=-ctP0VHLpYU",
+            "https://tubelab.net/youtube-scriptwriter",
+            "https://www.powtoon.com/ai/script-writer"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": ["reddit.com", "youtube.com", "vidiq.com"],
+          "cited_urls": [
+            "https://www.reddit.com/r/PromptEngineering/comments/1rdfxf1/which_ai_is_best_for_writing_youtube_video/",
+            "https://www.youtube.com/watch?v=O0jFGedPfRg&t=1232",
+            "https://vidiq.com/features/script-writer/",
+            "https://www.youtube.com/watch?v=S9FjhW_Dx9A",
+            "https://www.youtube.com/watch?v=O0jFGedPfRg"
+          ],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Descript"],
+          "competitors_named": ["Descript"],
+          "competitors_cited": ["Descript"],
+          "cited_domains": [
+            "free.ai",
+            "vidiq.com",
+            "bit.ai",
+            "tubemagic.com",
+            "quillbot.com",
+            "descript.com",
+            "squibler.io",
+            "steve.ai",
+            "keywordly.ai",
+            "fliki.ai"
+          ],
+          "cited_urls": [
+            "https://free.ai/youtube/script/",
+            "https://vidiq.com/features/script-writer/",
+            "https://bit.ai/ai-prompts/youtube-script-writer",
+            "https://tubemagic.com/features/script-writer",
+            "https://quillbot.com/ai-writing-tools/ai-youtube-video-script-generator",
+            "https://www.descript.com/tools/ai-youtube-script-generator",
+            "https://www.squibler.io/ai-script-generator/youtube/",
+            "https://www.steve.ai/ai-script-generator",
+            "https://keywordly.ai/youtube-script-writer",
+            "https://fliki.ai/features/ai-script-writer"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.005391
+        }
+      }
+    },
+    {
+      "id": "p04",
+      "text": "AI video script generator",
+      "lang": "en",
+      "source": "research",
+      "intent": "buyer",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "youtube.com",
+            "blog.sendspark.com",
+            "contentpen.ai",
+            "revid.ai",
+            "trendhunter.com",
+            "penpilot.ai",
+            "themediaant.com",
+            "blog.hubspot.com",
+            "ytzolo.com",
+            "syncspark.io"
+          ],
+          "item_types": [
+            "ai_overview",
+            "organic",
+            "video",
+            "people_also_ask",
+            "related_searches"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": ["VEED", "InVideo"],
+            "competitors_cited": ["VEED", "InVideo"],
+            "cited_domains": [
+              "veed.io",
+              "playplay.com",
+              "kapwing.com",
+              "invideo.io",
+              "canva.com",
+              "pictory.ai",
+              "creatify.ai",
+              "videomule.ai",
+              "powtoon.com"
+            ],
+            "cited_urls": [
+              "https://www.veed.io/tools/script-generator",
+              "https://playplay.com/tools/ai-script-generator",
+              "https://www.kapwing.com/ai/script-generator",
+              "https://invideo.io/tools/script-generator/",
+              "https://www.canva.com/features/script-to-video/",
+              "https://pictory.ai/free-ai-script-to-video-generator",
+              "https://creatify.ai/features/ai-scriptwriter",
+              "https://videomule.ai/tools/ai-video-script-generator",
+              "https://www.powtoon.com/ai/script-writer"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": ["VEED", "InVideo"],
+          "competitors_cited": ["VEED", "InVideo"],
+          "cited_domains": [
+            "veed.io",
+            "playplay.com",
+            "kapwing.com",
+            "invideo.io",
+            "canva.com",
+            "pictory.ai",
+            "creatify.ai",
+            "videomule.ai",
+            "powtoon.com"
+          ],
+          "cited_urls": [
+            "https://www.veed.io/tools/script-generator",
+            "https://playplay.com/tools/ai-script-generator",
+            "https://www.kapwing.com/ai/script-generator",
+            "https://invideo.io/tools/script-generator/",
+            "https://www.canva.com/features/script-to-video/",
+            "https://pictory.ai/free-ai-script-to-video-generator",
+            "https://creatify.ai/features/ai-scriptwriter",
+            "https://videomule.ai/tools/ai-video-script-generator",
+            "https://www.powtoon.com/ai/script-writer"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["VEED", "Descript", "InVideo", "Synthesia"],
+          "competitors_named": ["VEED", "Descript", "InVideo", "Synthesia"],
+          "competitors_cited": ["VEED"],
+          "cited_domains": ["veed.io", "zapier.com"],
+          "cited_urls": [
+            "https://www.veed.io/tools/script-generator",
+            "https://zapier.com/blog/best-ai-video-generator/"
+          ],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["VEED", "Descript"],
+          "competitors_named": ["VEED", "Descript"],
+          "competitors_cited": ["Descript", "BIGVU", "VEED"],
+          "cited_domains": [
+            "heygen.com",
+            "kapwing.com",
+            "bigvu.tv",
+            "animaker.com",
+            "pictory.ai",
+            "descript.com",
+            "playplay.com",
+            "async.com",
+            "veed.io"
+          ],
+          "cited_urls": [
+            "https://www.heygen.com/tool/ai-video-script-generator",
+            "https://www.kapwing.com/ai/script-generator",
+            "https://bigvu.tv/tools/ai-script-generator/",
+            "https://www.animaker.com/script-generator",
+            "https://pictory.ai/script-generator?nav=mega",
+            "https://www.descript.com/ai/script-generator",
+            "https://playplay.com/tools/ai-script-generator",
+            "https://async.com/tools/ai-script-generator",
+            "https://www.veed.io/tools/script-generator",
+            "https://pictory.ai/free-ai-script-to-video-generator"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.005364
+        }
+      }
+    },
+    {
+      "id": "p05",
+      "text": "how to write a video script",
+      "lang": "en",
+      "source": "research",
+      "intent": "info",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "reddit.com",
+            "youtube.com",
+            "brafton.com",
+            "blog.hubspot.com",
+            "clickup.com",
+            "yttalk.com",
+            "squideo.com"
+          ],
+          "item_types": [
+            "ai_overview",
+            "video",
+            "people_also_ask",
+            "organic",
+            "images"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": [],
+            "competitors_cited": [],
+            "cited_domains": [
+              "reddit.com",
+              "youtube.com",
+              "adobe.com",
+              "copyposse.com",
+              "canva.com",
+              "linkedin.com",
+              "techsmith.com",
+              "guides.library.cornell.edu",
+              "ctl.columbia.edu"
+            ],
+            "cited_urls": [
+              "https://www.reddit.com/r/NewTubers/comments/zvsmf9/how_to_script_videos_i_would_like_to_learn/",
+              "https://www.youtube.com/watch?v=NMuUd1iGqwY&vl=en&t=57",
+              "https://www.youtube.com/watch?v=QcAyD98RjOs&t=66",
+              "https://www.adobe.com/creativecloud/video/discover/video-script.html",
+              "https://copyposse.com/blog/this-simple-short-form-video-script-formula-has-generated-millions-of-views/",
+              "https://www.canva.com/docs/video-script/",
+              "https://www.linkedin.com/posts/alexcattoni_my-simple-process-for-writing-short-form-activity-7203852868871712768-nZvb",
+              "https://www.techsmith.com/blog/how-to-write-script-for-video/",
+              "https://guides.library.cornell.edu/c.php?g=822153&p=8613026",
+              "https://ctl.columbia.edu/resources-and-technology/teaching-with-technology/diy-video/effective-videos/script-writing/"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "reddit.com",
+            "youtube.com",
+            "adobe.com",
+            "copyposse.com",
+            "canva.com",
+            "linkedin.com",
+            "techsmith.com",
+            "guides.library.cornell.edu",
+            "ctl.columbia.edu"
+          ],
+          "cited_urls": [
+            "https://www.reddit.com/r/NewTubers/comments/zvsmf9/how_to_script_videos_i_would_like_to_learn/",
+            "https://www.youtube.com/watch?v=NMuUd1iGqwY&vl=en&t=57",
+            "https://www.youtube.com/watch?v=QcAyD98RjOs&t=66",
+            "https://www.adobe.com/creativecloud/video/discover/video-script.html",
+            "https://copyposse.com/blog/this-simple-short-form-video-script-formula-has-generated-millions-of-views/",
+            "https://www.canva.com/docs/video-script/",
+            "https://www.linkedin.com/posts/alexcattoni_my-simple-process-for-writing-short-form-activity-7203852868871712768-nZvb",
+            "https://www.techsmith.com/blog/how-to-write-script-for-video/",
+            "https://guides.library.cornell.edu/c.php?g=822153&p=8613026",
+            "https://ctl.columbia.edu/resources-and-technology/teaching-with-technology/diy-video/effective-videos/script-writing/"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": ["guides.library.cornell.edu", "canva.com"],
+          "cited_urls": [
+            "https://guides.library.cornell.edu/c.php?g=822153&p=8613026",
+            "https://www.canva.com/templates/s/script/"
+          ],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Descript"],
+          "competitors_named": ["Descript"],
+          "competitors_cited": ["Descript", "VEED", "Synthesia"],
+          "cited_domains": [
+            "blog.hubspot.com",
+            "adobe.com",
+            "biteable.com",
+            "designkit.com",
+            "wistia.com",
+            "synthesia.io",
+            "veed.io",
+            "descript.com",
+            "clipchamp.com",
+            "swarmify.com"
+          ],
+          "cited_urls": [
+            "https://blog.hubspot.com/marketing/how-to-write-a-video-script-ht",
+            "https://adobe.com/creativecloud/video/discover/video-script.html",
+            "https://biteable.com/blog/video-script/",
+            "https://www.designkit.com/blog/how-to-write-a-video-script",
+            "https://wistia.com/blog/wistias-scripting-tips",
+            "https://www.synthesia.io/post/how-to-write-a-video-script",
+            "https://www.veed.io/blog/video-script-template",
+            "https://www.descript.com/blog/article/how-to-write-a-video-script-like-a-pro",
+            "https://clipchamp.com/en/blog/writing-video-scripts-guide/",
+            "https://swarmify.com/blog/script-writing/"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.005741
+        }
+      }
+    },
+    {
+      "id": "p06",
+      "text": "video script template",
+      "lang": "en",
+      "source": "research",
+      "intent": "info",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "mypromovideos.com",
+            "videomaker.com",
+            "gan.ai",
+            "scalenut.com",
+            "aicut.pro",
+            "pinterest.com",
+            "clipcreator.ai",
+            "brafton.de",
+            "k6agency.com",
+            "staggercontentconsulting.com"
+          ],
+          "item_types": ["ai_overview", "organic", "images", "people_also_ask"],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": ["Synthesia"],
+            "competitors_cited": ["Synthesia"],
+            "cited_domains": [
+              "youtube.com",
+              "canva.com",
+              "adobe.com",
+              "biteable.com",
+              "synthesia.io",
+              "indirap.com"
+            ],
+            "cited_urls": [
+              "https://www.youtube.com/watch?v=BYwg48M8Zos&vl=en",
+              "https://www.youtube.com/watch?v=Y64FHeLz8QE",
+              "https://www.youtube.com/watch?v=phbUrVOuD8U&t=47",
+              "https://www.youtube.com/watch?v=6EJyKQBbnPA&t=69",
+              "https://www.canva.com/templates/s/script/",
+              "https://www.adobe.com/uk/express/learn/blog/video-script-tips-and-templates",
+              "https://www.youtube.com/watch?v=zV9iWjTdjpg",
+              "https://www.youtube.com/watch?v=ij_bP4wb4Tk",
+              "https://biteable.com/blog/explainer-video-script-template/",
+              "https://www.synthesia.io/post/free-video-script-templates",
+              "https://www.youtube.com/watch?v=_HuIOh2mKo4&t=9",
+              "https://www.indirap.com/blog/video-script-template",
+              "https://www.youtube.com/watch?v=17YZONei-U8"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": ["Synthesia"],
+          "competitors_cited": ["Synthesia"],
+          "cited_domains": [
+            "youtube.com",
+            "canva.com",
+            "adobe.com",
+            "biteable.com",
+            "synthesia.io",
+            "indirap.com"
+          ],
+          "cited_urls": [
+            "https://www.youtube.com/watch?v=BYwg48M8Zos&vl=en",
+            "https://www.youtube.com/watch?v=Y64FHeLz8QE",
+            "https://www.youtube.com/watch?v=phbUrVOuD8U&t=47",
+            "https://www.youtube.com/watch?v=6EJyKQBbnPA&t=69",
+            "https://www.canva.com/templates/s/script/",
+            "https://www.adobe.com/uk/express/learn/blog/video-script-tips-and-templates",
+            "https://www.youtube.com/watch?v=zV9iWjTdjpg",
+            "https://www.youtube.com/watch?v=ij_bP4wb4Tk",
+            "https://biteable.com/blog/explainer-video-script-template/",
+            "https://www.synthesia.io/post/free-video-script-templates",
+            "https://www.youtube.com/watch?v=_HuIOh2mKo4&t=9",
+            "https://www.indirap.com/blog/video-script-template",
+            "https://www.youtube.com/watch?v=17YZONei-U8"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Captions"],
+          "competitors_named": ["Captions"],
+          "competitors_cited": ["VEED", "Synthesia"],
+          "cited_domains": [
+            "clickup.com",
+            "studiobinder.com",
+            "unpkg.com",
+            "synthesia.io",
+            "ralfvanveen.com",
+            "boords.com",
+            "veed.io",
+            "uscreen.tv",
+            "storyblocks.com",
+            "moonb.io"
+          ],
+          "cited_urls": [
+            "https://clickup.com/blog/video-script-templates/",
+            "https://www.studiobinder.com/templates-3/av-scripts/video-script-template/",
+            "https://unpkg.com/aiwg@2026.11.6/agentic/code/frameworks/media-marketing-kit/templates/content/video-script-template.md",
+            "https://www.synthesia.io/post/free-video-script-templates",
+            "https://ralfvanveen.com/wp-content/uploads/2025/01/Video-script-template-PDF.pdf",
+            "https://boords.com/video-script-template",
+            "https://www.veed.io/blog/video-script-template",
+            "https://www.uscreen.tv/blog/video-script-template/",
+            "https://www.storyblocks.com/resources/blog/video-script-templates",
+            "https://www.moonb.io/templates/video-script-template"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.005464
+        }
+      }
+    },
+    {
+      "id": "p07",
+      "text": "how to structure a talking head video",
+      "lang": "en",
+      "source": "research",
+      "intent": "info",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "speakhead.com",
+            "bsquarevisuals.com",
+            "vidpros.com",
+            "udemy.com",
+            "instagram.com",
+            "dragonfly.co.uk",
+            "scribd.com",
+            "astro.org",
+            "pandas.pydata.org"
+          ],
+          "item_types": [
+            "video",
+            "ai_overview",
+            "people_also_ask",
+            "organic",
+            "related_searches"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": [],
+            "competitors_cited": [],
+            "cited_domains": [
+              "speakhead.com",
+              "bsquarevisuals.com",
+              "tiktok.com",
+              "dragonfly.co.uk",
+              "linkedin.com",
+              "facebook.com"
+            ],
+            "cited_urls": [
+              "https://www.speakhead.com/blog",
+              "https://bsquarevisuals.com/step%E2%80%91by%E2%80%91step-guide-to-editing-talking%E2%80%91head-videos-for-coaches-and-experts/",
+              "https://www.tiktok.com/@lana.k.social/video/7615576630257339670",
+              "https://www.dragonfly.co.uk/wp-content/uploads/2023/04/A-Guide-To-Great-Talking-Head-Video.pdf",
+              "https://www.linkedin.com/videos/beverlyngo_here-are-some-simple-techniques-for-filming-activity-7292542432095703040-_uWw",
+              "https://www.facebook.com/attahd1/posts/some-best-practices-for-talking-head-videos-these-4-things-should-be-in-check-fo/27398452646411019/"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "speakhead.com",
+            "bsquarevisuals.com",
+            "tiktok.com",
+            "dragonfly.co.uk",
+            "linkedin.com",
+            "facebook.com"
+          ],
+          "cited_urls": [
+            "https://www.speakhead.com/blog",
+            "https://bsquarevisuals.com/step%E2%80%91by%E2%80%91step-guide-to-editing-talking%E2%80%91head-videos-for-coaches-and-experts/",
+            "https://www.tiktok.com/@lana.k.social/video/7615576630257339670",
+            "https://www.dragonfly.co.uk/wp-content/uploads/2023/04/A-Guide-To-Great-Talking-Head-Video.pdf",
+            "https://www.linkedin.com/videos/beverlyngo_here-are-some-simple-techniques-for-filming-activity-7292542432095703040-_uWw",
+            "https://www.facebook.com/attahd1/posts/some-best-practices-for-talking-head-videos-these-4-things-should-be-in-check-fo/27398452646411019/"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": true,
+          "cited_rank": 1,
+          "our_urls": [
+            "https://ypr.app/blog/how-to-structure-a-talking-head-video",
+            "https://ypr.app/blog/youtube-script"
+          ],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "ypr.app",
+            "riverside.com",
+            "abdn.ac.uk",
+            "usevyra.com",
+            "pcai.nero.com",
+            "layerproof.app",
+            "maestra.ai",
+            "gazecue.com",
+            "readyform.ai"
+          ],
+          "cited_urls": [
+            "https://ypr.app/blog/how-to-structure-a-talking-head-video",
+            "https://riverside.com/blog/talking-head-videos",
+            "https://www.abdn.ac.uk/uploads/toolkit/documents/talkingheadvideoguidance.pdf",
+            "https://www.usevyra.com/formats/talking-head",
+            "https://pcai.nero.com/blog/how-to-produce-a-vlog-style-talking-head-video",
+            "https://layerproof.app/blog/talking-head-video/",
+            "https://maestra.ai/blogs/how-to-make-a-talking-head-video",
+            "https://gazecue.com/blog/talking-head-video",
+            "https://www.readyform.ai/guides/short-form-video-scripts/talking-head-video-script",
+            "https://ypr.app/blog/youtube-script"
+          ],
+          "visible": true,
+          "model": "sonar",
+          "cost_tokens": 0.005423
+        }
+      }
+    },
+    {
+      "id": "p08",
+      "text": "talking head video tips",
+      "lang": "en",
+      "source": "research",
+      "intent": "info",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "scenith.in",
+            "resumly.ai",
+            "moviemaker.minitool.com",
+            "distribution.ai",
+            "reddit.com",
+            "layerproof.app",
+            "nextthought.com",
+            "vidpros.com",
+            "stledgermarketing.com",
+            "medium.com"
+          ],
+          "item_types": ["video", "ai_overview", "organic", "people_also_ask"],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": [],
+            "competitors_cited": [],
+            "cited_domains": [
+              "layerproof.app",
+              "resumly.ai",
+              "scenith.in",
+              "youtube.com",
+              "stledgermarketing.com",
+              "reddit.com",
+              "distribution.ai",
+              "medium.com"
+            ],
+            "cited_urls": [
+              "https://layerproof.app/blog/talking-head-video/",
+              "https://www.resumly.ai/blog/how-to-edit-talking-head-videos-efficiently",
+              "https://scenith.in/blogs/how-to-make-talking-head-videos-engaging",
+              "https://www.youtube.com/shorts/6QSa1cw6lkc",
+              "https://stledgermarketing.com/talking-head-video/",
+              "https://www.reddit.com/r/NewTubers/comments/j2448o/tips_for_talking_head_videos/",
+              "https://www.distribution.ai/blog/talking-head-videos",
+              "https://medium.com/@creatorgyorgyrobert/11-tips-to-master-talking-in-front-of-a-camera-d36e417d990f",
+              "https://www.youtube.com/watch?v=HpZ8JCpOEn8&t=52"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "layerproof.app",
+            "resumly.ai",
+            "scenith.in",
+            "youtube.com",
+            "stledgermarketing.com",
+            "reddit.com",
+            "distribution.ai",
+            "medium.com"
+          ],
+          "cited_urls": [
+            "https://layerproof.app/blog/talking-head-video/",
+            "https://www.resumly.ai/blog/how-to-edit-talking-head-videos-efficiently",
+            "https://scenith.in/blogs/how-to-make-talking-head-videos-engaging",
+            "https://www.youtube.com/shorts/6QSa1cw6lkc",
+            "https://stledgermarketing.com/talking-head-video/",
+            "https://www.reddit.com/r/NewTubers/comments/j2448o/tips_for_talking_head_videos/",
+            "https://www.distribution.ai/blog/talking-head-videos",
+            "https://medium.com/@creatorgyorgyrobert/11-tips-to-master-talking-in-front-of-a-camera-d36e417d990f",
+            "https://www.youtube.com/watch?v=HpZ8JCpOEn8&t=52"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": ["youtube.com", "abdn.ac.uk", "piethein.medium.com"],
+          "cited_urls": [
+            "https://www.youtube.com/watch?v=aLPqVr5zdmA&vl=en-US&t=501",
+            "https://www.youtube.com/watch?v=ESEssyLHwKE",
+            "https://www.youtube.com/watch?v=p6-nzUl8yaM&t=10",
+            "https://www.abdn.ac.uk/toolkit/documents/uploads/talkingheadvideoguidance.pdf",
+            "https://piethein.medium.com/architecting-a-talking-head-studio-a7a4ebbab9a3",
+            "https://www.youtube.com/watch?v=p6-nzUl8yaM"
+          ],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": ["Descript", "VEED"],
+          "cited_domains": [
+            "descript.com",
+            "veed.io",
+            "backstage.com",
+            "wistia.com",
+            "piktochart.com",
+            "maestra.ai",
+            "animoto.com",
+            "1of10.com",
+            "motioncue.com",
+            "reloop.so"
+          ],
+          "cited_urls": [
+            "https://www.descript.com/blog/article/tips-for-making-a-talking-head-video-that-people-want-to-watch",
+            "https://www.veed.io/blog/talking-head-video-guide",
+            "https://www.backstage.com/magazine/article/how-to-make-a-talking-head-video-78858/",
+            "https://wistia.com/blog/talking-head-video",
+            "https://piktochart.com/blog/talking-head-video/",
+            "https://maestra.ai/blogs/how-to-make-a-talking-head-video",
+            "https://animoto.com/blog/video-tips/talking-head-video-webcam-recordings",
+            "https://www.1of10.com/blog/talking-head-video/",
+            "https://motioncue.com/the-ultimate-talking-head-video-guide/",
+            "https://reloop.so/blog/article/talking-head/"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.005429
+        }
+      }
+    },
+    {
+      "id": "p09",
+      "text": "how to talk to the camera naturally",
+      "lang": "en",
+      "source": "research",
+      "intent": "info",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "reddit.com",
+            "launchthedamnthing.com",
+            "clearcommunicationacademy.com",
+            "medium.com",
+            "youtube.com",
+            "skillshare.com",
+            "natashalanedesignco.com",
+            "effectivepresentations.com",
+            "tiktok.com"
+          ],
+          "item_types": [
+            "ai_overview",
+            "video",
+            "people_also_ask",
+            "organic",
+            "discussions_and_forums",
+            "related_searches",
+            "images"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": [],
+            "competitors_cited": [],
+            "cited_domains": [
+              "youtube.com",
+              "reddit.com",
+              "launchthedamnthing.com",
+              "instagram.com",
+              "effectivepresentations.com",
+              "tiktok.com"
+            ],
+            "cited_urls": [
+              "https://www.youtube.com/watch?v=LCaOEb_L7LE&t=22",
+              "https://www.youtube.com/watch?v=DcrWVdEABq8&t=124",
+              "https://www.reddit.com/r/NewTubers/comments/w4ps8u/how_do_you_talk_naturally_in_a_video/",
+              "https://www.youtube.com/watch?v=kmx6Qpi-wDA",
+              "https://www.youtube.com/watch?v=BH9LacXeG40&t=57",
+              "https://www.youtube.com/watch?v=BwMp98PfIJo&vl=en-US&t=37",
+              "https://launchthedamnthing.com/blog/3-tips-to-get-comfortable-on-camera",
+              "https://www.instagram.com/reel/DZZlih2Pi0C/",
+              "https://www.youtube.com/watch?v=AYcqLymo6M4",
+              "https://www.youtube.com/watch?v=Cjasiey2XEk&t=150",
+              "https://www.instagram.com/reel/DSv2IUWD28I/",
+              "https://www.effectivepresentations.com/5-tips-to-improve-your-speaking-on-camera/",
+              "https://www.tiktok.com/@lana.k.social/video/7568493322696674582"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "youtube.com",
+            "reddit.com",
+            "launchthedamnthing.com",
+            "instagram.com",
+            "effectivepresentations.com",
+            "tiktok.com"
+          ],
+          "cited_urls": [
+            "https://www.youtube.com/watch?v=LCaOEb_L7LE&t=22",
+            "https://www.youtube.com/watch?v=DcrWVdEABq8&t=124",
+            "https://www.reddit.com/r/NewTubers/comments/w4ps8u/how_do_you_talk_naturally_in_a_video/",
+            "https://www.youtube.com/watch?v=kmx6Qpi-wDA",
+            "https://www.youtube.com/watch?v=BH9LacXeG40&t=57",
+            "https://www.youtube.com/watch?v=BwMp98PfIJo&vl=en-US&t=37",
+            "https://launchthedamnthing.com/blog/3-tips-to-get-comfortable-on-camera",
+            "https://www.instagram.com/reel/DZZlih2Pi0C/",
+            "https://www.youtube.com/watch?v=AYcqLymo6M4",
+            "https://www.youtube.com/watch?v=Cjasiey2XEk&t=150",
+            "https://www.instagram.com/reel/DSv2IUWD28I/",
+            "https://www.effectivepresentations.com/5-tips-to-improve-your-speaking-on-camera/",
+            "https://www.tiktok.com/@lana.k.social/video/7568493322696674582"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": true,
+          "cited_rank": 2,
+          "our_urls": [
+            "https://ypr.app/blog/how-to-structure-a-talking-head-video",
+            "https://ypr.app/blog/how-to-talk-to-the-camera"
+          ],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "speakhead.com",
+            "ypr.app",
+            "immerse.education",
+            "gazecue.com",
+            "burncaps.app",
+            "pocketteleprompter.com",
+            "articulated.app",
+            "slicecut.io",
+            "eyeprompt.app"
+          ],
+          "cited_urls": [
+            "https://www.speakhead.com/blog/how-to-talk-to-the-camera",
+            "https://ypr.app/blog/how-to-talk-to-the-camera",
+            "https://www.immerse.education/knowledge-base/speaking-to-a-camera",
+            "https://gazecue.com/blog/how-to-look-natural-on-camera",
+            "https://burncaps.app/how-to-talk-to-a-camera",
+            "https://pocketteleprompter.com/en/guides/how-to-talk-to-camera/",
+            "https://articulated.app/blog/how-to-talk-to-camera-naturally",
+            "https://slicecut.io/guides/how-to-talk-to-camera/",
+            "https://eyeprompt.app/confident-on-camera/",
+            "https://ypr.app/blog/how-to-structure-a-talking-head-video"
+          ],
+          "visible": true,
+          "model": "sonar",
+          "cost_tokens": 0.00536
+        }
+      }
+    },
+    {
+      "id": "p10",
+      "text": "how to make eye contact with the camera when recording",
+      "lang": "en",
+      "source": "research",
+      "intent": "info",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "bigvu.tv",
+            "reddit.com",
+            "facebook.com",
+            "stebian.com",
+            "jasonstcyr.com",
+            "marketscale.com",
+            "medium.com",
+            "airtime.com",
+            "tiktok.com",
+            "socialsci.libretexts.org"
+          ],
+          "item_types": [
+            "ai_overview",
+            "video",
+            "people_also_ask",
+            "organic",
+            "short_videos",
+            "related_searches"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": ["CapCut", "Descript", "Riverside"],
+            "competitors_cited": [],
+            "cited_domains": [
+              "youtube.com",
+              "marketscale.com",
+              "instagram.com",
+              "stebian.com",
+              "jasonstcyr.com",
+              "reddit.com"
+            ],
+            "cited_urls": [
+              "https://www.youtube.com/watch?v=Y8NEwlkMih8&t=202",
+              "https://www.marketscale.com/resources/on-camera-performance/fix-your-eyeline-simple-improvements-for-better-eye-contact-when-recording",
+              "https://www.youtube.com/shorts/XvLrG8LF0js",
+              "https://www.instagram.com/reel/Dgh1exthgCc/",
+              "https://www.youtube.com/watch?v=-rUhSTgZPC8",
+              "https://stebian.com/2011/07/how-to-look-eye-to-eye-with-the-video-camera-video-presentation-skills/",
+              "https://www.youtube.com/watch?v=50x_DxfJs_I&t=10",
+              "https://jasonstcyr.com/2021/11/15/4-speaker-tips-to-focus-on-your-camera-while-recording-a-video/",
+              "https://www.reddit.com/r/NewTubers/comments/1efv3fp/i_have_a_problem_maintaining_eye_contact_with_the/",
+              "https://www.youtube.com/watch?v=8ZOh4ORf0pI",
+              "https://www.youtube.com/watch?v=5qdciBJOc2M",
+              "https://www.youtube.com/watch?v=RkcGtJGMgNg"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": ["CapCut", "Descript", "Riverside"],
+          "competitors_cited": [],
+          "cited_domains": [
+            "youtube.com",
+            "marketscale.com",
+            "instagram.com",
+            "stebian.com",
+            "jasonstcyr.com",
+            "reddit.com"
+          ],
+          "cited_urls": [
+            "https://www.youtube.com/watch?v=Y8NEwlkMih8&t=202",
+            "https://www.marketscale.com/resources/on-camera-performance/fix-your-eyeline-simple-improvements-for-better-eye-contact-when-recording",
+            "https://www.youtube.com/shorts/XvLrG8LF0js",
+            "https://www.instagram.com/reel/Dgh1exthgCc/",
+            "https://www.youtube.com/watch?v=-rUhSTgZPC8",
+            "https://stebian.com/2011/07/how-to-look-eye-to-eye-with-the-video-camera-video-presentation-skills/",
+            "https://www.youtube.com/watch?v=50x_DxfJs_I&t=10",
+            "https://jasonstcyr.com/2021/11/15/4-speaker-tips-to-focus-on-your-camera-while-recording-a-video/",
+            "https://www.reddit.com/r/NewTubers/comments/1efv3fp/i_have_a_problem_maintaining_eye_contact_with_the/",
+            "https://www.youtube.com/watch?v=8ZOh4ORf0pI",
+            "https://www.youtube.com/watch?v=5qdciBJOc2M",
+            "https://www.youtube.com/watch?v=RkcGtJGMgNg"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": ["Descript", "BIGVU"],
+          "cited_domains": [
+            "bigvu.tv",
+            "atlassian.com",
+            "socialblaze.ai",
+            "marketscale.com",
+            "amherst.edu",
+            "help.marketscale.com",
+            "grasp.study",
+            "descript.com",
+            "camo.com",
+            "immerse.education"
+          ],
+          "cited_urls": [
+            "https://bigvu.tv/blog/master-professional-video-eye-contact-tips-tiktok/",
+            "https://www.atlassian.com/blog/loom/tips-for-getting-better-on-camera",
+            "https://socialblaze.ai/how-to-look-at-camera-on-video/",
+            "https://www.marketscale.com/resources/on-camera-performance/fix-your-eyeline-simple-improvements-for-better-eye-contact-when-recording",
+            "https://www.amherst.edu/news/communications/video/tips-for-creating-videos/public-speaking-tips",
+            "https://help.marketscale.com/en/articles/15265883-fix-your-eyeline-simple-ways-to-hold-eye-contact-on-camera",
+            "https://grasp.study/courses/70232599-e52b-4114-966f-0fc29fecf619/modules/71b0d788-f49d-4818-a279-fa0df09a9ec4/lessons/db1161e6-4e60-4a64-9de0-e68559bdea7a",
+            "https://www.descript.com/blog/article/how-to-maintain-eye-contact-in-videos-4-easy-ways",
+            "https://camo.com/support/how-to/make-eye-contact-on-video",
+            "https://www.immerse.education/knowledge-base/speaking-to-a-camera"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.00524
+        }
+      }
+    },
+    {
+      "id": "p11",
+      "text": "how to memorize a script for a video",
+      "lang": "en",
+      "source": "gsc",
+      "intent": "info",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "vsaworld.com",
+            "br.pinterest.com",
+            "lauramacmethod.com",
+            "reddit.com",
+            "facebook.com",
+            "rangshila.com",
+            "quora.com",
+            "pinterest.com"
+          ],
+          "item_types": [
+            "ai_overview",
+            "organic",
+            "people_also_ask",
+            "perspectives"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": [],
+            "competitors_cited": [],
+            "cited_domains": [
+              "nyfa.edu",
+              "vsaworld.com",
+              "reddit.com",
+              "quora.com",
+              "facebook.com",
+              "youtube.com"
+            ],
+            "cited_urls": [
+              "https://www.nyfa.edu/student-resources/6-simple-tips-for-memorizing-lines/",
+              "https://vsaworld.com/blog/how-to-memorize-lines-more-efficiently/",
+              "https://www.reddit.com/r/Theatre/comments/o1quox/advicetips_for_memorizing_scripts/",
+              "https://www.quora.com/How-can-I-learn-a-script-for-acting-fast-It-takes-me-days-to-memorise-a-script-big-or-small-Any-answers-other-than-read-over-and-over",
+              "https://www.facebook.com/groups/1091563327658648/posts/3528444667303823/",
+              "https://www.facebook.com/fb-answers/tips-for-memorizing-scripts-quickly/",
+              "https://www.youtube.com/shorts/cCWgJ_sOSdw",
+              "https://www.youtube.com/shorts/WHOpQAXsCng",
+              "https://www.youtube.com/watch?v=uO1_yQ1uPck"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "nyfa.edu",
+            "vsaworld.com",
+            "reddit.com",
+            "quora.com",
+            "facebook.com",
+            "youtube.com"
+          ],
+          "cited_urls": [
+            "https://www.nyfa.edu/student-resources/6-simple-tips-for-memorizing-lines/",
+            "https://vsaworld.com/blog/how-to-memorize-lines-more-efficiently/",
+            "https://www.reddit.com/r/Theatre/comments/o1quox/advicetips_for_memorizing_scripts/",
+            "https://www.quora.com/How-can-I-learn-a-script-for-acting-fast-It-takes-me-days-to-memorise-a-script-big-or-small-Any-answers-other-than-read-over-and-over",
+            "https://www.facebook.com/groups/1091563327658648/posts/3528444667303823/",
+            "https://www.facebook.com/fb-answers/tips-for-memorizing-scripts-quickly/",
+            "https://www.youtube.com/shorts/cCWgJ_sOSdw",
+            "https://www.youtube.com/shorts/WHOpQAXsCng",
+            "https://www.youtube.com/watch?v=uO1_yQ1uPck"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Teleprompter.com"],
+          "competitors_named": ["Teleprompter.com"],
+          "competitors_cited": ["Teleprompter.com"],
+          "cited_domains": [
+            "youtube.com",
+            "magneticmemorymethod.com",
+            "teleprompter.com"
+          ],
+          "cited_urls": [
+            "https://www.youtube.com/watch?v=6dzqXkF8ezY",
+            "https://www.magneticmemorymethod.com/how-to-memorize-a-script/",
+            "https://www.teleprompter.com/blog/teleprompter-vs-memorization"
+          ],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": true,
+          "cited_rank": 8,
+          "our_urls": ["https://ypr.app/blog/how-to-memorize-a-script"],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "offbook.com",
+            "aiteleprompterapp.com",
+            "wispim.com",
+            "burncaps.app",
+            "memorizeanything.app",
+            "openprompter.app",
+            "atrioaiteleprompter.com",
+            "ypr.app",
+            "getduoprompt.com"
+          ],
+          "cited_urls": [
+            "https://www.offbook.com/blog/how-to-memorize-a-script-for-a-video",
+            "https://aiteleprompterapp.com/guides/how-to-memorize-a-script/",
+            "https://wispim.com/blog/how-to-memorize-a-script",
+            "https://burncaps.app/how-to-memorize-a-script",
+            "https://memorizeanything.app/blog/how-to-memorize-a-script-for-a-video/",
+            "https://www.offbook.com/blog/how-to-memorize-a-script",
+            "https://openprompter.app/blog/how-to-memorize-a-script",
+            "https://atrioaiteleprompter.com/how-to-memorize-a-script",
+            "https://ypr.app/blog/how-to-memorize-a-script",
+            "https://www.getduoprompt.com/blog/how-to-memorize-a-script-fast"
+          ],
+          "visible": true,
+          "model": "sonar",
+          "cost_tokens": 0.005324
+        }
+      }
+    },
+    {
+      "id": "p12",
+      "text": "what is a teleprompter",
+      "lang": "en",
+      "source": "gsc",
+      "intent": "info",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "oxfordlearnersdictionaries.com",
+            "merriam-webster.com",
+            "beverlyboy.com",
+            "patugwu.com",
+            "eventtechnology.org",
+            "thedailynewsonline.com",
+            "blog.teleprompter.today",
+            "freedict.com",
+            "onestream.live",
+            "wordwebonline.com"
+          ],
+          "item_types": [
+            "ai_overview",
+            "images",
+            "people_also_ask",
+            "organic",
+            "perspectives"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": ["Riverside"],
+            "competitors_cited": [],
+            "cited_domains": [
+              "youtube.com",
+              "en.wikipedia.org",
+              "elgato.com",
+              "cueprompter.io",
+              "neewer.com",
+              "teleprompterpad.com",
+              "ikancorp.com"
+            ],
+            "cited_urls": [
+              "https://www.youtube.com/watch?v=FTuLj83Fq90",
+              "https://en.wikipedia.org/wiki/Teleprompter",
+              "https://www.youtube.com/watch?v=1IWyJFp7_JY&t=0",
+              "https://www.elgato.com/explorer/products/teleprompter/what-is-a-teleprompter/",
+              "https://www.cueprompter.io/blog/teleprompter-meaning",
+              "https://neewer.com/blogs/blog/what-is-a-teleprompter",
+              "https://teleprompterpad.com/blogs/article/que-es-un-teleprompter",
+              "https://ikancorp.com/what-is-a-teleprompter/",
+              "https://www.youtube.com/shorts/10rdbaqB_BU"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": ["Riverside"],
+          "competitors_cited": [],
+          "cited_domains": [
+            "youtube.com",
+            "en.wikipedia.org",
+            "elgato.com",
+            "cueprompter.io",
+            "neewer.com",
+            "teleprompterpad.com",
+            "ikancorp.com"
+          ],
+          "cited_urls": [
+            "https://www.youtube.com/watch?v=FTuLj83Fq90",
+            "https://en.wikipedia.org/wiki/Teleprompter",
+            "https://www.youtube.com/watch?v=1IWyJFp7_JY&t=0",
+            "https://www.elgato.com/explorer/products/teleprompter/what-is-a-teleprompter/",
+            "https://www.cueprompter.io/blog/teleprompter-meaning",
+            "https://neewer.com/blogs/blog/what-is-a-teleprompter",
+            "https://teleprompterpad.com/blogs/article/que-es-un-teleprompter",
+            "https://ikancorp.com/what-is-a-teleprompter/",
+            "https://www.youtube.com/shorts/10rdbaqB_BU"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": ["youtube.com", "prompterpeople.com"],
+          "cited_urls": [
+            "https://www.youtube.com/watch?v=SD77YwLuQQU&t=0",
+            "https://prompterpeople.com/choosing-a-teleprompter/",
+            "https://www.youtube.com/watch?v=SD77YwLuQQU&t=20",
+            "https://www.youtube.com/watch?v=SD77YwLuQQU"
+          ],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "en.wikipedia.org",
+            "prod-ccroc-direct.merriam-webster.com",
+            "britannica.com",
+            "merriam-webster.com",
+            "oxfordlearnersdictionaries.com",
+            "dictionary.com",
+            "dictionary.cambridge.org",
+            "vocabulary.com",
+            "restream.io"
+          ],
+          "cited_urls": [
+            "https://en.wikipedia.org/wiki/Teleprompter",
+            "https://prod-ccroc-direct.merriam-webster.com/dictionary/teleprompter",
+            "https://www.britannica.com/dictionary/teleprompter",
+            "https://www.merriam-webster.com/dictionary/teleprompter",
+            "https://www.oxfordlearnersdictionaries.com/definition/english/teleprompter",
+            "https://www.dictionary.com/browse/teleprompter",
+            "https://dictionary.cambridge.org/us/dictionary/english/teleprompter",
+            "https://www.vocabulary.com/dictionary/teleprompter",
+            "https://restream.io/learn/what-is/teleprompter/",
+            "https://www.merriam-webster.com/dictionary/teleprompters"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.005091
+        }
+      }
+    },
+    {
+      "id": "p13",
+      "text": "app that removes silences and filler words from video automatically",
+      "lang": "en",
+      "source": "research",
+      "intent": "buyer",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "air.io",
+            "fixthephoto.com",
+            "play.google.com",
+            "youtube.com",
+            "snapy.ai",
+            "cutleap.com",
+            "archive.ics.uci.edu",
+            "vimeo.com"
+          ],
+          "item_types": [
+            "ai_overview",
+            "organic",
+            "video",
+            "people_also_ask",
+            "discussions_and_forums",
+            "related_searches"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": ["Descript", "CapCut"],
+            "competitors_cited": ["Descript", "CapCut"],
+            "cited_domains": [
+              "youtube.com",
+              "play.google.com",
+              "autotrim.app",
+              "voxcutpro.com",
+              "voicecreator.pro",
+              "capcut.com",
+              "timebolt.io",
+              "getrescript.com",
+              "reddit.com",
+              "descript.com",
+              "fixthephoto.com",
+              "cutleap.com",
+              "vizard.ai"
+            ],
+            "cited_urls": [
+              "https://www.youtube.com/watch?v=HL-3-Zg1D_I",
+              "https://play.google.com/store/apps/details?id=com.lunalink.jumpcut&hl=en_GB",
+              "https://www.youtube.com/watch?v=yO6Lym94Xno",
+              "https://autotrim.app/guides/remove-silence-from-video",
+              "https://voxcutpro.com/blog/silence-removal-tools-compared-2026",
+              "https://voicecreator.pro/blog/timebolt-alternatives",
+              "https://www.capcut.com/tools/filler-words",
+              "https://www.timebolt.io/timebolt-vs-descript-vs-loom",
+              "https://www.getrescript.com/vs/timebolt",
+              "https://www.reddit.com/r/NewTubers/comments/1ofvjoh/best_video_editing_program_to_automatically/",
+              "https://www.descript.com/tools/remove-filler-from-video",
+              "https://www.youtube.com/watch?v=TRbNmxT3Lro",
+              "https://www.youtube.com/watch?v=53fqju5NpFY",
+              "https://fixthephoto.com/best-video-silence-removers.html",
+              "https://cutleap.com/guides/remove-silences-and-mistakes"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": ["Descript", "CapCut"],
+          "competitors_cited": ["Descript", "CapCut"],
+          "cited_domains": [
+            "youtube.com",
+            "play.google.com",
+            "autotrim.app",
+            "voxcutpro.com",
+            "voicecreator.pro",
+            "capcut.com",
+            "timebolt.io",
+            "getrescript.com",
+            "reddit.com",
+            "descript.com",
+            "fixthephoto.com",
+            "cutleap.com",
+            "vizard.ai"
+          ],
+          "cited_urls": [
+            "https://www.youtube.com/watch?v=HL-3-Zg1D_I",
+            "https://play.google.com/store/apps/details?id=com.lunalink.jumpcut&hl=en_GB",
+            "https://www.youtube.com/watch?v=yO6Lym94Xno",
+            "https://autotrim.app/guides/remove-silence-from-video",
+            "https://voxcutpro.com/blog/silence-removal-tools-compared-2026",
+            "https://voicecreator.pro/blog/timebolt-alternatives",
+            "https://www.capcut.com/tools/filler-words",
+            "https://www.timebolt.io/timebolt-vs-descript-vs-loom",
+            "https://www.getrescript.com/vs/timebolt",
+            "https://www.reddit.com/r/NewTubers/comments/1ofvjoh/best_video_editing_program_to_automatically/",
+            "https://www.descript.com/tools/remove-filler-from-video",
+            "https://www.youtube.com/watch?v=TRbNmxT3Lro",
+            "https://www.youtube.com/watch?v=53fqju5NpFY",
+            "https://fixthephoto.com/best-video-silence-removers.html",
+            "https://cutleap.com/guides/remove-silences-and-mistakes"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Descript", "CapCut"],
+          "competitors_named": ["Descript", "CapCut"],
+          "competitors_cited": ["Descript", "CapCut"],
+          "cited_domains": [
+            "youtube.com",
+            "aitoolanalysis.com",
+            "audo.ai",
+            "descript.com",
+            "capcut.com"
+          ],
+          "cited_urls": [
+            "https://www.youtube.com/watch?v=yO6Lym94Xno&t=0",
+            "https://aitoolanalysis.com/descript-review/",
+            "https://audo.ai/silence-remover",
+            "https://www.youtube.com/watch?v=yO6Lym94Xno&t=74",
+            "https://www.youtube.com/watch?v=yO6Lym94Xno",
+            "https://www.descript.com/",
+            "https://www.capcut.com/",
+            "https://www.capcut.com/tools/desktop-video-editor",
+            "https://audo.ai/"
+          ],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Riverside"],
+          "competitors_named": ["Riverside"],
+          "competitors_cited": [],
+          "cited_domains": [
+            "apps.apple.com",
+            "gling.ai",
+            "tella.com",
+            "play.google.com",
+            "support.atlassian.com",
+            "riverside.com"
+          ],
+          "cited_urls": [
+            "https://apps.apple.com/us/app/hushcut-silence-filler/id6792566913",
+            "https://www.gling.ai/save-time",
+            "https://www.tella.com/auto-cut",
+            "https://play.google.com/store/apps/details?id=com.sah.cut&hl=en_US",
+            "https://apps.apple.com/us/app/quellcut-silence-remover/id6770347853",
+            "https://support.atlassian.com/loom/docs/remove-filler-words-and-silences-from-your-video/",
+            "https://riverside.com/clean-up-speech",
+            "https://www.tella.com/features/ai-editing",
+            "https://apps.apple.com/us/app/clipflow-ai-silence-remover/id6760403235",
+            "https://play.google.com/store/apps/details?id=com.binaryscript.silencecutterapp&hl=en_US"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.005276
+        }
+      }
+    },
+    {
+      "id": "p14",
+      "text": "best app to cut pauses and retakes from talking videos",
+      "lang": "en",
+      "source": "research",
+      "intent": "buyer",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "accio.com",
+            "quora.com",
+            "cutfa.st",
+            "alternativeto.net",
+            "descript.com",
+            "reddit.com",
+            "snapy.ai",
+            "instagram.com"
+          ],
+          "item_types": [
+            "ai_overview",
+            "video",
+            "people_also_ask",
+            "organic",
+            "discussions_and_forums",
+            "related_searches"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": ["Descript"],
+            "competitors_cited": ["Descript"],
+            "cited_domains": [
+              "youtube.com",
+              "cutfa.st",
+              "accio.com",
+              "descript.com"
+            ],
+            "cited_urls": [
+              "https://www.youtube.com/watch?v=XF1eDSRnJ34",
+              "https://www.youtube.com/watch?v=ngppzsH5qZQ&t=15",
+              "https://cutfa.st/en/blog/free-ai-video-cutter-online-silence-filler-removal-2026",
+              "https://www.accio.com/business/silence-cutter",
+              "https://www.descript.com/blog/article/best-silence-remover-tools"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": ["Descript"],
+          "competitors_cited": ["Descript"],
+          "cited_domains": [
+            "youtube.com",
+            "cutfa.st",
+            "accio.com",
+            "descript.com"
+          ],
+          "cited_urls": [
+            "https://www.youtube.com/watch?v=XF1eDSRnJ34",
+            "https://www.youtube.com/watch?v=ngppzsH5qZQ&t=15",
+            "https://cutfa.st/en/blog/free-ai-video-cutter-online-silence-filler-removal-2026",
+            "https://www.accio.com/business/silence-cutter",
+            "https://www.descript.com/blog/article/best-silence-remover-tools"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Descript", "CapCut"],
+          "competitors_named": ["Descript", "CapCut"],
+          "competitors_cited": ["Descript", "CapCut"],
+          "cited_domains": [
+            "audo.ai",
+            "descript.com",
+            "capcut.com",
+            "adobe.com"
+          ],
+          "cited_urls": [
+            "https://audo.ai/silence-remover",
+            "https://www.descript.com/download",
+            "https://www.capcut.com/",
+            "https://www.adobe.com/products/premiere.html"
+          ],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Descript"],
+          "competitors_named": ["Descript"],
+          "competitors_cited": [],
+          "cited_domains": [
+            "knoxnews.com",
+            "apps.apple.com",
+            "getrecut.com",
+            "usecutwise.com",
+            "tryselects.com",
+            "voicecreator.pro",
+            "reelscut.ai",
+            "heygen.com"
+          ],
+          "cited_urls": [
+            "https://www.knoxnews.com/press-release/story/270986/autocut-ai-video-editor-now-batch-edits-iphone-videos-for-ugc-creators/",
+            "https://apps.apple.com/us/app/clipeasy-ai-video-editor/id6829860085",
+            "https://getrecut.com/",
+            "https://usecutwise.com/",
+            "https://tryselects.com/use-case/talking-head/",
+            "https://apps.apple.com/us/app/talk-ai-video-editor-maker/id6761875991",
+            "https://voicecreator.pro/blog/best-silence-remover-tools",
+            "https://reelscut.ai/",
+            "https://apps.apple.com/us/app/tikcut-ai-video-editor/id6780021199",
+            "https://www.heygen.com/apps/ai-speech-cleanup"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.005292
+        }
+      }
+    },
+    {
+      "id": "p15",
+      "text": "CutAI alternative",
+      "lang": "en",
+      "source": "research",
+      "intent": "buyer",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "sourceforge.net",
+            "flova.ai",
+            "youtube.com",
+            "toolai.io",
+            "dupple.com",
+            "aitoolshubi.com",
+            "tools.landin.page",
+            "rend.ai",
+            "techarcade.io",
+            "swiftia.io"
+          ],
+          "item_types": [
+            "ai_overview",
+            "organic",
+            "people_also_ask",
+            "related_searches"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": [
+              "CutAI",
+              "Descript",
+              "VEED",
+              "OpusClip",
+              "CapCut"
+            ],
+            "competitors_cited": [],
+            "cited_domains": [
+              "canva.com",
+              "flova.ai",
+              "webcatalog.io",
+              "g2.com",
+              "chatcut.io",
+              "vizard.ai",
+              "reddit.com"
+            ],
+            "cited_urls": [
+              "https://www.canva.com/create/capcut-alternative/",
+              "https://www.flova.ai/en/blogs/alternatives/capcut-alternatives/",
+              "https://webcatalog.io/en/apps/video-editor-ai/alternatives",
+              "https://www.g2.com/products/cut-ai/competitors/alternatives",
+              "https://chatcut.io/blog/best-ai-video-editors",
+              "https://www.g2.com/products/ai-video-cut/competitors/alternatives",
+              "https://vizard.ai/",
+              "https://www.reddit.com/r/antiai/comments/1wxct5v/any_nonai_video_editing_apps_that_you_can/"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": [
+            "CutAI",
+            "Descript",
+            "VEED",
+            "OpusClip",
+            "CapCut"
+          ],
+          "competitors_cited": [],
+          "cited_domains": [
+            "canva.com",
+            "flova.ai",
+            "webcatalog.io",
+            "g2.com",
+            "chatcut.io",
+            "vizard.ai",
+            "reddit.com"
+          ],
+          "cited_urls": [
+            "https://www.canva.com/create/capcut-alternative/",
+            "https://www.flova.ai/en/blogs/alternatives/capcut-alternatives/",
+            "https://webcatalog.io/en/apps/video-editor-ai/alternatives",
+            "https://www.g2.com/products/cut-ai/competitors/alternatives",
+            "https://chatcut.io/blog/best-ai-video-editors",
+            "https://www.g2.com/products/ai-video-cut/competitors/alternatives",
+            "https://vizard.ai/",
+            "https://www.reddit.com/r/antiai/comments/1wxct5v/any_nonai_video_editing_apps_that_you_can/"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["CutAI", "Synthesia"],
+          "competitors_named": ["CutAI", "Synthesia"],
+          "competitors_cited": ["CutAI"],
+          "cited_domains": ["aiagentsdirectory.com", "usecutai.com"],
+          "cited_urls": [
+            "https://aiagentsdirectory.com/agent/cutai/alternatives",
+            "https://usecutai.com/"
+          ],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["CutAI", "CapCut", "Descript", "OpusClip", "Submagic"],
+          "competitors_named": [
+            "CutAI",
+            "CapCut",
+            "Descript",
+            "OpusClip",
+            "Submagic"
+          ],
+          "competitors_cited": [],
+          "cited_domains": [
+            "flurra.io",
+            "g2.com",
+            "realtest.org",
+            "creatorstoolbox.com",
+            "tiktokcreatortools.com",
+            "theappfuel.com",
+            "aiinity.com",
+            "noctralspy.com",
+            "morebangers.com",
+            "apppage.net"
+          ],
+          "cited_urls": [
+            "https://www.flurra.io/compare/best-cutai-alternatives",
+            "https://www.g2.com/products/cut-ai/competitors/alternatives",
+            "https://realtest.org/alternatives/cutai.ai/",
+            "https://creatorstoolbox.com/products/cutai",
+            "https://tiktokcreatortools.com/",
+            "https://theappfuel.com/app/6775648274/alternatives",
+            "https://www.aiinity.com/app/cutai",
+            "https://noctralspy.com/en/apps/cutai/alternatives",
+            "https://morebangers.com/vs/cut-ai/",
+            "https://apppage.net/preview/ios/6775648274"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.005221
+        }
+      }
+    },
+    {
+      "id": "p16",
+      "text": "Captions app alternative",
+      "lang": "en",
+      "source": "research",
+      "intent": "buyer",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "techshark.io",
+            "sendshort.ai",
+            "zapcap.ai",
+            "aitoologist.com",
+            "revoyant.com",
+            "ezugc.ai",
+            "altern.ai",
+            "smez.co",
+            "scriptcut.io"
+          ],
+          "item_types": [
+            "ai_overview",
+            "organic",
+            "people_also_ask",
+            "related_searches"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": [
+              "Captions",
+              "Submagic",
+              "OpusClip",
+              "CapCut",
+              "VEED"
+            ],
+            "competitors_cited": [],
+            "cited_domains": [
+              "reddit.com",
+              "vizard.ai",
+              "eesel.ai",
+              "vidova.ai",
+              "youtube.com"
+            ],
+            "cited_urls": [
+              "https://www.reddit.com/r/ContentCreators/comments/1kgs6fh/best_ai_auto_captionvideo_edit_website_or_app/",
+              "https://vizard.ai/alternatives/captions",
+              "https://www.eesel.ai/blog/captions-ai-alternatives",
+              "https://vidova.ai/blog/best-auto-caption-apps",
+              "https://www.youtube.com/watch?v=Jje-jytLIdA&t=17"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": [
+            "Captions",
+            "Submagic",
+            "OpusClip",
+            "CapCut",
+            "VEED"
+          ],
+          "competitors_cited": [],
+          "cited_domains": [
+            "reddit.com",
+            "vizard.ai",
+            "eesel.ai",
+            "vidova.ai",
+            "youtube.com"
+          ],
+          "cited_urls": [
+            "https://www.reddit.com/r/ContentCreators/comments/1kgs6fh/best_ai_auto_captionvideo_edit_website_or_app/",
+            "https://vizard.ai/alternatives/captions",
+            "https://www.eesel.ai/blog/captions-ai-alternatives",
+            "https://vidova.ai/blog/best-auto-caption-apps",
+            "https://www.youtube.com/watch?v=Jje-jytLIdA&t=17"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Captions", "VEED", "CapCut"],
+          "competitors_named": ["Captions", "VEED", "CapCut"],
+          "competitors_cited": [],
+          "cited_domains": ["reddit.com", "canva.com"],
+          "cited_urls": [
+            "https://www.reddit.com/r/SocialMediaMarketing/comments/1igfpw0/best_app_for_captions_without_capcut/",
+            "https://www.canva.com/features/auto-caption/"
+          ],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": true,
+          "cited_rank": 7,
+          "our_urls": ["https://ypr.app/blog/captions-app-alternatives"],
+          "names": [
+            "Captions",
+            "CapCut",
+            "Submagic",
+            "Descript",
+            "VEED",
+            "OpusClip"
+          ],
+          "competitors_named": [
+            "Captions",
+            "CapCut",
+            "Submagic",
+            "Descript",
+            "VEED",
+            "OpusClip"
+          ],
+          "competitors_cited": [],
+          "cited_domains": [
+            "hyperframes.studio",
+            "alternativeto.net",
+            "aiclipy.com",
+            "ovideo.io",
+            "shitshorts.com",
+            "writepanda.ai",
+            "ypr.app",
+            "everygen.ai",
+            "freevector.co",
+            "solaraai.com"
+          ],
+          "cited_urls": [
+            "https://hyperframes.studio/alternatives/captions-app",
+            "https://alternativeto.net/software/captions/",
+            "https://aiclipy.com/blog/captions-app-alternatives",
+            "https://ovideo.io/resources/captions-app-alternatives",
+            "https://shitshorts.com/alternatives/captions",
+            "https://www.writepanda.ai/alternatives/best-captions-app-alternatives/",
+            "https://ypr.app/blog/captions-app-alternatives",
+            "https://everygen.ai/compare/captions-alternatives",
+            "https://freevector.co/alternatives/captions",
+            "https://solaraai.com/blog/best-captions-app-alternatives"
+          ],
+          "visible": true,
+          "model": "sonar",
+          "cost_tokens": 0.005244
+        }
+      }
+    },
+    {
+      "id": "p17",
+      "text": "how to turn an inspiration video into my own script",
+      "lang": "en",
+      "source": "research",
+      "intent": "info",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "followr.ai",
+            "rebellink.com",
+            "gan.ai",
+            "livestorm.co",
+            "videomaker.com",
+            "globalowls.com",
+            "dopinger.com",
+            "blog.lunabloomai.com",
+            "dreamina.capcut.com"
+          ],
+          "item_types": ["ai_overview", "organic", "people_also_ask"],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": [],
+            "competitors_cited": ["CapCut"],
+            "cited_domains": [
+              "livestorm.co",
+              "followr.ai",
+              "dreamina.capcut.com"
+            ],
+            "cited_urls": [
+              "https://livestorm.co/blog/how-to-write-video-script",
+              "https://followr.ai/blog/how-to-write-a-video-script-like-a-pro",
+              "https://dreamina.capcut.com/resource/video-script"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": [],
+          "competitors_cited": ["CapCut"],
+          "cited_domains": [
+            "livestorm.co",
+            "followr.ai",
+            "dreamina.capcut.com"
+          ],
+          "cited_urls": [
+            "https://livestorm.co/blog/how-to-write-video-script",
+            "https://followr.ai/blog/how-to-write-a-video-script-like-a-pro",
+            "https://dreamina.capcut.com/resource/video-script"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": true,
+          "cited_rank": 1,
+          "our_urls": [
+            "https://ypr.app/blog/how-to-structure-a-talking-head-video",
+            "https://ypr.app/blog/how-to-talk-to-the-camera",
+            "https://ypr.app/blog/turn-a-video-into-your-own-script"
+          ],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "ypr.app",
+            "lynote.ai",
+            "kabo.sh",
+            "creatorscompanion.app",
+            "reddit.com",
+            "hypescribe.com",
+            "socialhunt.co",
+            "chatgate.ai"
+          ],
+          "cited_urls": [
+            "https://ypr.app/blog/turn-a-video-into-your-own-script",
+            "https://ypr.app/blog/how-to-structure-a-talking-head-video",
+            "https://ypr.app/blog/how-to-talk-to-the-camera",
+            "https://lynote.ai/you-tube-transcript-script-generator",
+            "https://kabo.sh/changelog",
+            "https://www.creatorscompanion.app/tools/video-to-reel-script",
+            "https://www.reddit.com/r/UGCForBrands/comments/1mvavk2/guide_turn_a_viral_video_into_a_personalized/",
+            "https://www.hypescribe.com/blog/video-to-script",
+            "https://socialhunt.co/resources/turn-viral-video-into-own-script",
+            "https://chatgate.ai/post/serca"
+          ],
+          "visible": true,
+          "model": "sonar",
+          "cost_tokens": 0.005451
+        }
+      }
+    },
+    {
+      "id": "p18",
+      "text": "video hook ideas for TikTok and Reels",
+      "lang": "en",
+      "source": "research",
+      "intent": "info",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "plannthat.com",
+            "pinterest.com",
+            "big3.sg",
+            "viralhooks.org",
+            "heyorca.com",
+            "tiktok.com",
+            "klikdigital.co",
+            "usetwirl.com"
+          ],
+          "item_types": [
+            "ai_overview",
+            "people_also_ask",
+            "organic",
+            "video",
+            "perspectives",
+            "images",
+            "short_videos",
+            "related_searches"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": [],
+            "competitors_cited": [],
+            "cited_domains": [
+              "tiktok.com",
+              "youtube.com",
+              "pinterest.com",
+              "reddit.com",
+              "big3.sg",
+              "heyorca.com",
+              "vidico.com",
+              "instagram.com"
+            ],
+            "cited_urls": [
+              "https://www.tiktok.com/@juliabroome/video/7534764321855868215?lang=en",
+              "https://www.tiktok.com/@juliabroome/video/7513983662048693550?lang=en",
+              "https://www.youtube.com/watch?v=OyFwb8ha5Hg&t=31",
+              "https://www.pinterest.com/ideas/tiktok-hooks/947853067740/",
+              "https://www.reddit.com/r/selfpublish/comments/1l689or/what_tiktok_hooks_are_working_for_you_heres_what/",
+              "https://www.tiktok.com/@ricoincarnati/video/7479929745178922286?lang=en",
+              "https://www.big3.sg/blog/top-12-visual-hooks-to-use-for-your-tiktok-and-ig-videos",
+              "https://www.heyorca.com/blog/best-tiktok-hooks",
+              "https://vidico.com/news/best-video-hooks/",
+              "https://www.youtube.com/shorts/gwc9_z6Zce0",
+              "https://www.instagram.com/reel/Dg3HODcB2F_/"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "tiktok.com",
+            "youtube.com",
+            "pinterest.com",
+            "reddit.com",
+            "big3.sg",
+            "heyorca.com",
+            "vidico.com",
+            "instagram.com"
+          ],
+          "cited_urls": [
+            "https://www.tiktok.com/@juliabroome/video/7534764321855868215?lang=en",
+            "https://www.tiktok.com/@juliabroome/video/7513983662048693550?lang=en",
+            "https://www.youtube.com/watch?v=OyFwb8ha5Hg&t=31",
+            "https://www.pinterest.com/ideas/tiktok-hooks/947853067740/",
+            "https://www.reddit.com/r/selfpublish/comments/1l689or/what_tiktok_hooks_are_working_for_you_heres_what/",
+            "https://www.tiktok.com/@ricoincarnati/video/7479929745178922286?lang=en",
+            "https://www.big3.sg/blog/top-12-visual-hooks-to-use-for-your-tiktok-and-ig-videos",
+            "https://www.heyorca.com/blog/best-tiktok-hooks",
+            "https://vidico.com/news/best-video-hooks/",
+            "https://www.youtube.com/shorts/gwc9_z6Zce0",
+            "https://www.instagram.com/reel/Dg3HODcB2F_/"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": ["vidico.com"],
+          "cited_urls": ["https://vidico.com/news/best-video-hooks/"],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "nestscale.com",
+            "usevyra.com",
+            "goviraldev.com",
+            "dev.to",
+            "smartpostly.com",
+            "playplay.com",
+            "clyper.io",
+            "whattoupload.com",
+            "kantix.ai",
+            "captain-hook.ai"
+          ],
+          "cited_urls": [
+            "https://nestscale.com/blog/viral-hooks-for-tiktok-and-reels.html",
+            "https://www.usevyra.com/ideas/hook-ideas",
+            "https://goviraldev.com/blog/video-hook-templates",
+            "https://dev.to/ehmad_fromqluedental_a1/viral-hooks-25-video-hook-ideas-for-tiktok-reels-and-shorts-385e",
+            "https://www.smartpostly.com/blogs/hook-ideas-for-reels-tiktoks-and-posts/",
+            "https://playplay.com/blog/video-hooks/",
+            "https://www.clyper.io/guides/short-video-hooks",
+            "https://www.whattoupload.com/blog/hooks-for-reels-and-tiktok",
+            "https://kantix.ai/blog/video-hook-examples",
+            "https://captain-hook.ai/article/how-to-write-a-hook-social-media"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.005724
+        }
+      }
+    },
+    {
+      "id": "p19",
+      "text": "TikTok script template",
+      "lang": "en",
+      "source": "gsc",
+      "intent": "info",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "virtualsocialmedia.com",
+            "denote.net",
+            "etsy.com",
+            "tiktok.com",
+            "joinotto.com",
+            "logsgen.com",
+            "boostwolf.com",
+            "chatartpro.com",
+            "clipscript.app"
+          ],
+          "item_types": ["organic", "images", "ai_overview"],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": [],
+            "competitors_cited": [],
+            "cited_domains": [
+              "tiktok.com",
+              "stratboost.ai",
+              "instagram.com",
+              "teleprompter.works",
+              "aitoolshubpro.me",
+              "youtube.com",
+              "manychat.com",
+              "type.ai"
+            ],
+            "cited_urls": [
+              "https://www.tiktok.com/discover/content-creator-script-template",
+              "https://www.stratboost.ai/templates/viral-script-template/",
+              "https://www.instagram.com/popular/tiktok-script-template/",
+              "https://teleprompter.works/blog/tiktok-script-guide/",
+              "https://aitoolshubpro.me/templates/marketing/tiktok-script-template/",
+              "https://www.youtube.com/watch?v=6EJyKQBbnPA&t=69",
+              "https://www.tiktok.com/@marketingbymadyn/video/7247712023683812651",
+              "https://www.tiktok.com/@willfrancis24/video/7476482231398173974?lang=en",
+              "https://manychat.com/blog/the-ultimate-tiktok-marketing-template-pack/",
+              "https://type.ai/writing-templates/tiktok-video-script"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "tiktok.com",
+            "stratboost.ai",
+            "instagram.com",
+            "teleprompter.works",
+            "aitoolshubpro.me",
+            "youtube.com",
+            "manychat.com",
+            "type.ai"
+          ],
+          "cited_urls": [
+            "https://www.tiktok.com/discover/content-creator-script-template",
+            "https://www.stratboost.ai/templates/viral-script-template/",
+            "https://www.instagram.com/popular/tiktok-script-template/",
+            "https://teleprompter.works/blog/tiktok-script-guide/",
+            "https://aitoolshubpro.me/templates/marketing/tiktok-script-template/",
+            "https://www.youtube.com/watch?v=6EJyKQBbnPA&t=69",
+            "https://www.tiktok.com/@marketingbymadyn/video/7247712023683812651",
+            "https://www.tiktok.com/@willfrancis24/video/7476482231398173974?lang=en",
+            "https://manychat.com/blog/the-ultimate-tiktok-marketing-template-pack/",
+            "https://type.ai/writing-templates/tiktok-video-script"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": true,
+          "cited_rank": 8,
+          "our_urls": ["https://ypr.app/blog/tiktok-script"],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "inayaflow.ai",
+            "blaze.ai",
+            "noobclaw.com",
+            "vidpal.ai",
+            "tokconnect.com",
+            "gazecue.com",
+            "hyperwriteai.com",
+            "ypr.app",
+            "slammedialab.com",
+            "creaseed.ai"
+          ],
+          "cited_urls": [
+            "https://inayaflow.ai/blog/tiktok-script-templates",
+            "https://www.blaze.ai/templates/tiktok-script",
+            "https://noobclaw.com/blog/tiktok-script-template/",
+            "https://www.vidpal.ai/blog/tiktok-script-templates-2026",
+            "https://tokconnect.com/guides/tiktok-script-templates/",
+            "https://gazecue.com/blog/tiktok-script-template",
+            "https://www.hyperwriteai.com/articles/tiktok-script-template",
+            "https://ypr.app/blog/tiktok-script",
+            "https://www.slammedialab.com/resources/tiktok-script-template",
+            "https://creaseed.ai/academy/tiktok-video-script-template"
+          ],
+          "visible": true,
+          "model": "sonar",
+          "cost_tokens": 0.005442
+        }
+      }
+    },
+    {
+      "id": "p20",
+      "text": "YouTube script template",
+      "lang": "en",
+      "source": "research",
+      "intent": "info",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "reddit.com",
+            "notion.com",
+            "boords.com",
+            "voice123.com",
+            "milanote.com",
+            "medium.com",
+            "youtube.com",
+            "katiesteckly.com",
+            "synthesia.io",
+            "storyflow.so"
+          ],
+          "item_types": [
+            "organic",
+            "images",
+            "ai_overview",
+            "video",
+            "related_searches"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": [],
+            "competitors_cited": [],
+            "cited_domains": [
+              "youtube.com",
+              "medium.com",
+              "georgeblackman.notion.site",
+              "voice123.com",
+              "notion.com",
+              "katiesteckly.com"
+            ],
+            "cited_urls": [
+              "https://www.youtube.com/watch?v=BYwg48M8Zos&vl=en",
+              "https://www.youtube.com/watch?v=Y64FHeLz8QE",
+              "https://www.youtube.com/watch?v=NMuUd1iGqwY&vl=en&t=82",
+              "https://medium.com/@Thegrowthxmedia/9-youtube-script-templates-that-get-views-tested-on-500-videos-31ad940b24a4",
+              "https://georgeblackman.notion.site/YouTube-Script-Template-Repurposing-Template-a3b55701aa974b4c92e35d60cd9b836b",
+              "https://voice123.com/blog/voice-over-scripts/youtube-script-template/",
+              "https://www.youtube.com/watch?v=zV9iWjTdjpg",
+              "https://www.notion.com/templates/akashkshukla-youtubescript-1",
+              "https://katiesteckly.com/youtubescript"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "youtube.com",
+            "medium.com",
+            "georgeblackman.notion.site",
+            "voice123.com",
+            "notion.com",
+            "katiesteckly.com"
+          ],
+          "cited_urls": [
+            "https://www.youtube.com/watch?v=BYwg48M8Zos&vl=en",
+            "https://www.youtube.com/watch?v=Y64FHeLz8QE",
+            "https://www.youtube.com/watch?v=NMuUd1iGqwY&vl=en&t=82",
+            "https://medium.com/@Thegrowthxmedia/9-youtube-script-templates-that-get-views-tested-on-500-videos-31ad940b24a4",
+            "https://georgeblackman.notion.site/YouTube-Script-Template-Repurposing-Template-a3b55701aa974b4c92e35d60cd9b836b",
+            "https://voice123.com/blog/voice-over-scripts/youtube-script-template/",
+            "https://www.youtube.com/watch?v=zV9iWjTdjpg",
+            "https://www.notion.com/templates/akashkshukla-youtubescript-1",
+            "https://katiesteckly.com/youtubescript"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Descript"],
+          "competitors_named": ["Descript"],
+          "competitors_cited": ["Later"],
+          "cited_domains": [
+            "clipspal.com",
+            "later.com",
+            "airmore.ai",
+            "kabo.sh",
+            "strokes.ink",
+            "boords.com",
+            "wordtune.com",
+            "iamtypist.dev",
+            "contentstudio.io",
+            "longformstudio.app"
+          ],
+          "cited_urls": [
+            "https://www.clipspal.com/youtube-video-script-template",
+            "https://later.com/resources/downloadable/youtube-script-template/",
+            "https://airmore.ai/youtube-script-template.html",
+            "https://kabo.sh/guides/youtube-script-template",
+            "https://strokes.ink/templates/youtube-script",
+            "https://boords.com/video-script-template/youtube",
+            "https://www.wordtune.com/blog/how-to-write-a-great-youtube-script-free-template",
+            "https://iamtypist.dev/blog/youtube-script-template",
+            "https://contentstudio.io/tools/youtube-script-generator",
+            "https://longformstudio.app/articles/how-to-write-a-youtube-script"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.005809
+        }
+      }
+    },
+    {
+      "id": "p21",
+      "text": "how to cross-post one video to TikTok, Instagram Reels and YouTube Shorts",
+      "lang": "en",
+      "source": "research",
+      "intent": "buyer",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "circleboom.com",
+            "taisly.com",
+            "reddit.com",
+            "tella.com",
+            "autopilot.fynl.io",
+            "tiktok.com",
+            "facebook.com",
+            "indiepost.app",
+            "bytecap.io"
+          ],
+          "item_types": [
+            "ai_overview",
+            "video",
+            "people_also_ask",
+            "organic",
+            "short_videos"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": [],
+            "competitors_cited": [],
+            "cited_domains": [
+              "tella.com",
+              "shortsync.app",
+              "youtube.com",
+              "autopilot.fynl.io",
+              "taisly.com",
+              "socialync.io",
+              "oneupapp.io"
+            ],
+            "cited_urls": [
+              "https://www.tella.com/blog/post-to-all-social-media-at-once",
+              "https://www.shortsync.app/cross-post/youtube-to-tiktok",
+              "https://www.youtube.com/watch?v=WKGun1nS7Qs",
+              "https://autopilot.fynl.io/guides/post-one-video-to-all-social-platforms",
+              "https://www.youtube.com/shorts/9p9tQBQ4gvo",
+              "https://taisly.com/blog/repost-youtube-shorts-to-different-social-media-platforms",
+              "https://www.socialync.io/cross-post/youtube-to-tiktok",
+              "https://www.oneupapp.io/blog/how-to-migrate-your-instagram-reels-library-to-youtube-shorts",
+              "https://www.youtube.com/watch?v=P7KMQlrpLhA",
+              "https://taisly.com/blog/ultimate-guide-to-reposting-videos"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "tella.com",
+            "shortsync.app",
+            "youtube.com",
+            "autopilot.fynl.io",
+            "taisly.com",
+            "socialync.io",
+            "oneupapp.io"
+          ],
+          "cited_urls": [
+            "https://www.tella.com/blog/post-to-all-social-media-at-once",
+            "https://www.shortsync.app/cross-post/youtube-to-tiktok",
+            "https://www.youtube.com/watch?v=WKGun1nS7Qs",
+            "https://autopilot.fynl.io/guides/post-one-video-to-all-social-platforms",
+            "https://www.youtube.com/shorts/9p9tQBQ4gvo",
+            "https://taisly.com/blog/repost-youtube-shorts-to-different-social-media-platforms",
+            "https://www.socialync.io/cross-post/youtube-to-tiktok",
+            "https://www.oneupapp.io/blog/how-to-migrate-your-instagram-reels-library-to-youtube-shorts",
+            "https://www.youtube.com/watch?v=P7KMQlrpLhA",
+            "https://taisly.com/blog/ultimate-guide-to-reposting-videos"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Descript", "Metricool"],
+          "competitors_named": ["Descript", "Metricool"],
+          "competitors_cited": [],
+          "cited_domains": [
+            "youtube.com",
+            "socialync.io",
+            "api.dataforseo.com"
+          ],
+          "cited_urls": [
+            "https://www.youtube.com/watch?v=F4ByXOEV-6Y&t=144",
+            "https://www.youtube.com/watch?v=o1LhMP8-Q0o",
+            "https://www.socialync.io/cross-post/instagram-to-youtube",
+            "https://api.dataforseo.com/cdn/i/12150947-1211-0139-0000-b1605a4c05e9:0",
+            "https://api.dataforseo.com/cdn/i/12150947-1211-0139-0000-b1605a4c05e9:1"
+          ],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Descript"],
+          "competitors_named": ["Descript"],
+          "competitors_cited": [],
+          "cited_domains": [
+            "mellow.world",
+            "clyper.io",
+            "eksis.io",
+            "postminion.com",
+            "socialk.it",
+            "kadenzo.app",
+            "reelmyapp.com",
+            "snapdub.ai",
+            "postwire.io",
+            "shortsmith.kr"
+          ],
+          "cited_urls": [
+            "https://www.mellow.world/hub/guides/cross-post-video",
+            "https://www.clyper.io/guides/how-to-cross-post-short-videos",
+            "https://eksis.io/blog/repurpose-video-for-tiktok-reels-and-shorts",
+            "https://postminion.com/blog/post-one-video-to-tiktok-reels-and-shorts",
+            "https://socialk.it/en/how-to/how-to-cross-post-tiktok-reels-shorts",
+            "https://kadenzo.app/blog/post-one-video-to-tiktok-reels-shorts",
+            "https://www.reelmyapp.com/blog/cross-post-tiktok-reels-shorts",
+            "https://snapdub.ai/post-to-tiktok-instagram-youtube-at-once",
+            "https://postwire.io/guides/post-video-to-tiktok-reels-shorts/",
+            "https://shortsmith.kr/en/blog/cross-post-shorts-reels-tiktok"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.005519
+        }
+      }
+    },
+    {
+      "id": "p22",
+      "text": "all-in-one content creation app for talking head creators",
+      "lang": "en",
+      "source": "research",
+      "intent": "buyer",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "vaslou.com",
+            "peerthroughmedia.com",
+            "toolify.ai",
+            "youtube.com",
+            "geeky-gadgets.com",
+            "founderpal.ai",
+            "freebiesmockup.com",
+            "folkstreams.net"
+          ],
+          "item_types": [
+            "ai_overview",
+            "organic",
+            "people_also_ask",
+            "related_searches"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": ["Descript", "CapCut", "Synthesia"],
+            "competitors_cited": ["Captions", "Descript"],
+            "cited_domains": [
+              "captions.ai",
+              "descript.com",
+              "apps.apple.com",
+              "memeburn.com",
+              "youtube.com",
+              "instagram.com",
+              "socialync.io",
+              "founderpal.ai"
+            ],
+            "cited_urls": [
+              "https://captions.ai/use-cases/talking-head-videos",
+              "https://www.descript.com/",
+              "https://apps.apple.com/us/app/captions-ai-edits-your-video/id1541407007",
+              "https://memeburn.com/descript-review/",
+              "https://www.youtube.com/watch?v=9ygBZJUh-Yg&t=261",
+              "https://www.descript.com/video-editing",
+              "https://www.descript.com/blog/article/tips-for-making-a-talking-head-video-that-people-want-to-watch",
+              "https://captions.ai/",
+              "https://www.instagram.com/reel/DXFjCzlEhih/",
+              "https://www.socialync.io/blog/best-mobile-video-editing-software",
+              "https://founderpal.ai/best-marketing-apps/talking-head-video-apps"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": ["Descript", "CapCut", "Synthesia"],
+          "competitors_cited": ["Captions", "Descript"],
+          "cited_domains": [
+            "captions.ai",
+            "descript.com",
+            "apps.apple.com",
+            "memeburn.com",
+            "youtube.com",
+            "instagram.com",
+            "socialync.io",
+            "founderpal.ai"
+          ],
+          "cited_urls": [
+            "https://captions.ai/use-cases/talking-head-videos",
+            "https://www.descript.com/",
+            "https://apps.apple.com/us/app/captions-ai-edits-your-video/id1541407007",
+            "https://memeburn.com/descript-review/",
+            "https://www.youtube.com/watch?v=9ygBZJUh-Yg&t=261",
+            "https://www.descript.com/video-editing",
+            "https://www.descript.com/blog/article/tips-for-making-a-talking-head-video-that-people-want-to-watch",
+            "https://captions.ai/",
+            "https://www.instagram.com/reel/DXFjCzlEhih/",
+            "https://www.socialync.io/blog/best-mobile-video-editing-software",
+            "https://founderpal.ai/best-marketing-apps/talking-head-video-apps"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Descript", "Riverside", "CapCut", "VEED"],
+          "competitors_named": ["Descript", "Riverside", "CapCut", "VEED"],
+          "competitors_cited": ["Descript", "CapCut"],
+          "cited_domains": [
+            "m.youtube.com",
+            "youtube.com",
+            "descript.com",
+            "play.google.com",
+            "capcut.com"
+          ],
+          "cited_urls": [
+            "https://m.youtube.com/watch?v=fUPIDOg5vEI",
+            "https://www.youtube.com/watch?v=aY18yFR7J4M",
+            "https://www.descript.com/",
+            "https://play.google.com/store/apps/details?id=org.riversidemychart",
+            "https://www.capcut.com/"
+          ],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": true,
+          "position": 1,
+          "cited": true,
+          "cited_rank": 2,
+          "our_urls": ["https://ypr.app/"],
+          "names": ["Yapper", "Riverside", "VEED"],
+          "competitors_named": ["Riverside", "VEED"],
+          "competitors_cited": [],
+          "cited_domains": [
+            "apps.apple.com",
+            "ypr.app",
+            "play.google.com",
+            "riverside.com",
+            "jupitrr.com",
+            "postcrest.com",
+            "gizmodo.com"
+          ],
+          "cited_urls": [
+            "https://apps.apple.com/us/app/up-100-vlog-shorts-maker/id6761253763",
+            "https://ypr.app/",
+            "https://play.google.com/store/apps/details?id=com.theengine.www&hl=en_US",
+            "https://riverside.com/tools/video-maker",
+            "https://jupitrr.com/",
+            "https://apps.apple.com/us/app/veed-ai-video-creation/id6776691383",
+            "https://postcrest.com/",
+            "https://gizmodo.com/download/vmake-ai-talking-video-editor",
+            "https://riverside.com/video-editor",
+            "https://apps.apple.com/us/app/shot-zala/id6756837575"
+          ],
+          "visible": true,
+          "model": "sonar",
+          "cost_tokens": 0.005338
+        }
+      }
+    },
+    {
+      "id": "p23",
+      "text": "random topics to talk about for 1 minute",
+      "lang": "en",
+      "source": "gsc",
+      "intent": "info",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": 7,
+          "organic_url": "https://ypr.app/blog/table-topics-questions",
+          "top10_domains": [
+            "quora.com",
+            "instagram.com",
+            "randomtopicgenerator.net",
+            "quizlet.com",
+            "facebook.com",
+            "ypr.app",
+            "scribd.com"
+          ],
+          "item_types": [
+            "ai_overview",
+            "people_also_ask",
+            "organic",
+            "video",
+            "related_searches"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": true,
+            "cited_rank": 7,
+            "our_urls": ["https://ypr.app/blog/1-minute-speech-topics"],
+            "competitors_named": [],
+            "competitors_cited": [],
+            "cited_domains": [
+              "speechtopicgen.com",
+              "randomtopicgen.com",
+              "wordwall.net",
+              "randomtopics.app",
+              "tiktok.com",
+              "random-topic-generator.com",
+              "ypr.app",
+              "getorato.com",
+              "talkdrill.com"
+            ],
+            "cited_urls": [
+              "https://speechtopicgen.com/",
+              "https://randomtopicgen.com/",
+              "https://wordwall.net/resource/9287608/1-minute-speech-topics",
+              "https://randomtopics.app/speech",
+              "https://www.tiktok.com/@babystepstothemic/video/7609047558593334542",
+              "https://www.random-topic-generator.com/topics/1-minute",
+              "https://ypr.app/blog/1-minute-speech-topics",
+              "https://getorato.com/speech-topics/1-minute-speech-topics/",
+              "https://www.talkdrill.com/blog/1-minute-speech-topics-students/"
+            ],
+            "visible": true
+          },
+          "mentioned": false,
+          "cited": true,
+          "visible": true,
+          "position": null,
+          "cited_rank": 7,
+          "our_urls": ["https://ypr.app/blog/1-minute-speech-topics"],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "speechtopicgen.com",
+            "randomtopicgen.com",
+            "wordwall.net",
+            "randomtopics.app",
+            "tiktok.com",
+            "random-topic-generator.com",
+            "ypr.app",
+            "getorato.com",
+            "talkdrill.com"
+          ],
+          "cited_urls": [
+            "https://speechtopicgen.com/",
+            "https://randomtopicgen.com/",
+            "https://wordwall.net/resource/9287608/1-minute-speech-topics",
+            "https://randomtopics.app/speech",
+            "https://www.tiktok.com/@babystepstothemic/video/7609047558593334542",
+            "https://www.random-topic-generator.com/topics/1-minute",
+            "https://ypr.app/blog/1-minute-speech-topics",
+            "https://getorato.com/speech-topics/1-minute-speech-topics/",
+            "https://www.talkdrill.com/blog/1-minute-speech-topics-students/"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "randomtopics.app",
+            "random-topic-generator.com",
+            "speakingpractice.ai",
+            "randomtopicgenerator.net",
+            "randomnamepick.com",
+            "orai.com",
+            "randomtopicgenerators.com",
+            "getorato.com"
+          ],
+          "cited_urls": [
+            "https://randomtopics.app/1-minute-speech-topics",
+            "https://www.random-topic-generator.com/topics/1-minute",
+            "https://speakingpractice.ai/1-minute-speech-topics",
+            "https://randomtopicgenerator.net/1-minute-speech-topics",
+            "https://randomtopics.app/impromptu-speech-topics/1-minute",
+            "https://randomnamepick.com/random-fun-fantasy/random-topics/",
+            "https://orai.com/tools/impromptu-speech-prompts/",
+            "https://randomtopicgenerators.com/one-minute-speech-topics/",
+            "https://getorato.com/speech-topics/1-minute-speech-topics/",
+            "https://randomtopicgenerator.net/random-topics-to-talk-about"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.00525
+        }
+      }
+    },
+    {
+      "id": "p24",
+      "text": "1 minute speech topics",
+      "lang": "en",
+      "source": "gsc",
+      "intent": "info",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "pinterest.com",
+            "quora.com",
+            "scribd.com",
+            "write-out-loud.com",
+            "facebook.com",
+            "id.scribd.com",
+            "voxstarlabs.com"
+          ],
+          "item_types": [
+            "ai_overview",
+            "organic",
+            "people_also_ask",
+            "images",
+            "related_searches"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": true,
+            "cited_rank": 5,
+            "our_urls": ["https://ypr.app/blog/1-minute-speech-topics"],
+            "competitors_named": [],
+            "competitors_cited": [],
+            "cited_domains": [
+              "getorato.com",
+              "write-out-loud.com",
+              "mocktrialstrategies.com",
+              "wordwall.net",
+              "ypr.app",
+              "virtualspeech.com"
+            ],
+            "cited_urls": [
+              "https://getorato.com/speech-topics/1-minute-speech-topics/",
+              "https://www.write-out-loud.com/1-minute-speech-topics.html",
+              "https://www.mocktrialstrategies.com/one-minute-impromptu-speeches/",
+              "https://wordwall.net/resource/9287608/1-minute-speech-topics",
+              "https://ypr.app/blog/1-minute-speech-topics",
+              "https://virtualspeech.com/blog/impromptu-speech-topics-and-ideas"
+            ],
+            "visible": true
+          },
+          "mentioned": false,
+          "cited": true,
+          "visible": true,
+          "position": null,
+          "cited_rank": 5,
+          "our_urls": ["https://ypr.app/blog/1-minute-speech-topics"],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "getorato.com",
+            "write-out-loud.com",
+            "mocktrialstrategies.com",
+            "wordwall.net",
+            "ypr.app",
+            "virtualspeech.com"
+          ],
+          "cited_urls": [
+            "https://getorato.com/speech-topics/1-minute-speech-topics/",
+            "https://www.write-out-loud.com/1-minute-speech-topics.html",
+            "https://www.mocktrialstrategies.com/one-minute-impromptu-speeches/",
+            "https://wordwall.net/resource/9287608/1-minute-speech-topics",
+            "https://ypr.app/blog/1-minute-speech-topics",
+            "https://virtualspeech.com/blog/impromptu-speech-topics-and-ideas"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": true,
+          "cited_rank": 8,
+          "our_urls": ["https://ypr.app/blog/1-minute-speech-topics"],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "speakingpractice.ai",
+            "write-out-loud.com",
+            "randomtopics.app",
+            "getorato.com",
+            "speechtimer.xyz",
+            "lowisa.dev",
+            "randomtopicgenerators.com",
+            "ypr.app",
+            "presentationskills.me",
+            "impromptugenerator.com"
+          ],
+          "cited_urls": [
+            "https://speakingpractice.ai/1-minute-speech-topics",
+            "https://www.write-out-loud.com/1-minute-speech-topics.html",
+            "https://randomtopics.app/impromptu-speech-topics/1-minute",
+            "https://getorato.com/speech-topics/1-minute-speech-topics/",
+            "https://speechtimer.xyz/1-minute-speech-topics",
+            "https://lowisa.dev/guides/1-minute-speech-topics/",
+            "https://randomtopicgenerators.com/one-minute-speech-topics/",
+            "https://ypr.app/blog/1-minute-speech-topics",
+            "https://www.presentationskills.me/1-minute-speech-topics/",
+            "https://impromptugenerator.com/one-minute-speech-topics"
+          ],
+          "visible": true,
+          "model": "sonar",
+          "cost_tokens": 0.005253
+        }
+      }
+    },
+    {
+      "id": "p25",
+      "text": "how to yap on camera",
+      "lang": "en",
+      "source": "research",
+      "intent": "info",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "instagram.com",
+            "youtube.com",
+            "reddit.com",
+            "sarahcollinscoaching.com",
+            "tiktok.com",
+            "open.spotify.com"
+          ],
+          "item_types": [
+            "ai_overview",
+            "organic",
+            "people_also_ask",
+            "short_videos",
+            "perspectives"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": [],
+            "competitors_cited": [],
+            "cited_domains": [
+              "instagram.com",
+              "youtube.com",
+              "merra.ai",
+              "cut30.co",
+              "reddit.com",
+              "tiktok.com"
+            ],
+            "cited_urls": [
+              "https://www.instagram.com/reel/DYyV-ZNROo1/?hl=en",
+              "https://www.instagram.com/reel/DYw0DtoADOE/?hl=en",
+              "https://www.youtube.com/watch?v=CS0A4hJfcy4&t=273",
+              "https://www.instagram.com/p/DZ_YpHPoEXS/",
+              "https://www.instagram.com/reel/Df3eRbVSmL2/",
+              "https://www.merra.ai/blog/art-of-yapping-yap-videos",
+              "https://www.youtube.com/watch?v=N9_GF0-ak4Y",
+              "https://cut30.co/guides/how-to-yap",
+              "https://www.instagram.com/reel/DWOmYqBjYCa/?hl=en",
+              "https://www.reddit.com/r/streaming/comments/1hf9r7r/how_did_you_learn_to_yap/",
+              "https://www.tiktok.com/@jessijeanhome/video/7644058620971240718",
+              "https://www.instagram.com/reel/DbGCFe5N639/",
+              "https://www.tiktok.com/@lana.k.social/video/7607555885459574038"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "instagram.com",
+            "youtube.com",
+            "merra.ai",
+            "cut30.co",
+            "reddit.com",
+            "tiktok.com"
+          ],
+          "cited_urls": [
+            "https://www.instagram.com/reel/DYyV-ZNROo1/?hl=en",
+            "https://www.instagram.com/reel/DYw0DtoADOE/?hl=en",
+            "https://www.youtube.com/watch?v=CS0A4hJfcy4&t=273",
+            "https://www.instagram.com/p/DZ_YpHPoEXS/",
+            "https://www.instagram.com/reel/Df3eRbVSmL2/",
+            "https://www.merra.ai/blog/art-of-yapping-yap-videos",
+            "https://www.youtube.com/watch?v=N9_GF0-ak4Y",
+            "https://cut30.co/guides/how-to-yap",
+            "https://www.instagram.com/reel/DWOmYqBjYCa/?hl=en",
+            "https://www.reddit.com/r/streaming/comments/1hf9r7r/how_did_you_learn_to_yap/",
+            "https://www.tiktok.com/@jessijeanhome/video/7644058620971240718",
+            "https://www.instagram.com/reel/DbGCFe5N639/",
+            "https://www.tiktok.com/@lana.k.social/video/7607555885459574038"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": true,
+          "cited_rank": 6,
+          "our_urls": ["https://ypr.app/blog/how-to-talk-to-the-camera"],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": ["ManyScripts"],
+          "cited_domains": [
+            "cut30.co",
+            "creators.ramd.am",
+            "masculinesynergy.com",
+            "kabo.sh",
+            "manyscripts.com",
+            "ypr.app",
+            "podcasts.apple.com",
+            "podscan.fm",
+            "more.you",
+            "jennaharding.com"
+          ],
+          "cited_urls": [
+            "https://cut30.co/guides/how-to-yap",
+            "https://creators.ramd.am/blog/how-to-yap-on-the-internet",
+            "https://masculinesynergy.com/how-to-yap-yapping/",
+            "https://kabo.sh/guides/what-is-yap-content",
+            "https://www.manyscripts.com/blog/how-to-yap",
+            "https://ypr.app/blog/how-to-talk-to-the-camera",
+            "https://podcasts.apple.com/podcast/id1896940167?i=1000803812311",
+            "https://podscan.fm/podcasts/the-inspired-media-podcast/episodes/how-to-yap-on-on-camera-101",
+            "https://more.you/blog/yapping-explained/",
+            "https://jennaharding.com/how-to-yap-on-camera-like-jessi-jean/"
+          ],
+          "visible": true,
+          "model": "sonar",
+          "cost_tokens": 0.005381
+        }
+      }
+    },
+    {
+      "id": "p26",
+      "text": "hook story lesson video format",
+      "lang": "en",
+      "source": "research",
+      "intent": "info",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "error",
+          "error": "40101 Internal SE Server Error."
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "blossai.com",
+            "autoshort.io",
+            "github.com",
+            "hanzoskills.com",
+            "scribd.com",
+            "lemon8-app.com",
+            "shahbazac.com",
+            "gist.github.com",
+            "shortsninja.com"
+          ],
+          "cited_urls": [
+            "https://blossai.com/blog/educational-storytelling-video-format",
+            "https://autoshort.io/blog/write-video-scripts-that-convert",
+            "https://github.com/coreyhaines31/marketingskills/blob/main/skills/social/references/short-form-video.md",
+            "https://www.hanzoskills.com/short-form-video",
+            "https://www.scribd.com/document/909750172/2-4-Storytelling-I-The-8-Viral-Formats",
+            "https://www.lemon8-app.com/experience/best-short-video-hooks-for-storytelling-on-social-media?region=us",
+            "https://github.com/Serennity007/awesome-video-creation/blob/main/skills/publishing/short-form-strategy.md",
+            "https://shahbazac.com/skills/marketing/f/2d9b7cafb3a3.html",
+            "https://gist.github.com/alexknowshtml/6a1e4d336a6d51c6231bd6bd9a3f0d17/",
+            "https://shortsninja.com/blog/best-storytelling-techniques/"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.005353
+        }
+      }
+    },
+    {
+      "id": "p27",
+      "text": "how to tell a story on camera",
+      "lang": "en",
+      "source": "research",
+      "intent": "info",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "youtube.com",
+            "reddit.com",
+            "jilliangoulding.com",
+            "viewbug.com",
+            "medium.com",
+            "canon.co.uk"
+          ],
+          "item_types": [
+            "ai_overview",
+            "organic",
+            "people_also_ask",
+            "short_videos",
+            "perspectives",
+            "related_searches"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": [],
+            "competitors_cited": [],
+            "cited_domains": [
+              "youtube.com",
+              "viewbug.com",
+              "canon.co.uk",
+              "tamron-americas.com",
+              "medium.com",
+              "jilliangoulding.com",
+              "reddit.com",
+              "outbrain.com"
+            ],
+            "cited_urls": [
+              "https://www.youtube.com/watch?v=h5Sw1ObNMI0",
+              "https://www.viewbug.com/blog/visual-storytelling-photography",
+              "https://www.canon.co.uk/get-inspired/tips-and-techniques/how-to-make-video-story/",
+              "https://tamron-americas.com/blog/visual-storytelling/?srsltid=AY6E9617Eeorxg61GFv4MVKCc7ZqNnnzIXQDFiVtcEjxdLf5btvqhxU4",
+              "https://medium.com/full-frame/how-i-practice-storytelling-through-photos-29d226a23291",
+              "https://www.youtube.com/watch?v=N3jVHrmw-z8",
+              "https://www.youtube.com/watch?v=1cWzvGXLz30",
+              "https://www.youtube.com/watch?v=sE0mxtwGHDc",
+              "https://www.youtube.com/watch?v=IJNsH3Q7ZQ0",
+              "https://jilliangoulding.com/how-to-tell-stories-with-your-images/",
+              "https://www.reddit.com/r/PhotographyProTips/comments/kpzpu7/how_to_tell_a_story/",
+              "https://www.outbrain.com/blog/video-storytelling/"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "youtube.com",
+            "viewbug.com",
+            "canon.co.uk",
+            "tamron-americas.com",
+            "medium.com",
+            "jilliangoulding.com",
+            "reddit.com",
+            "outbrain.com"
+          ],
+          "cited_urls": [
+            "https://www.youtube.com/watch?v=h5Sw1ObNMI0",
+            "https://www.viewbug.com/blog/visual-storytelling-photography",
+            "https://www.canon.co.uk/get-inspired/tips-and-techniques/how-to-make-video-story/",
+            "https://tamron-americas.com/blog/visual-storytelling/?srsltid=AY6E9617Eeorxg61GFv4MVKCc7ZqNnnzIXQDFiVtcEjxdLf5btvqhxU4",
+            "https://medium.com/full-frame/how-i-practice-storytelling-through-photos-29d226a23291",
+            "https://www.youtube.com/watch?v=N3jVHrmw-z8",
+            "https://www.youtube.com/watch?v=1cWzvGXLz30",
+            "https://www.youtube.com/watch?v=sE0mxtwGHDc",
+            "https://www.youtube.com/watch?v=IJNsH3Q7ZQ0",
+            "https://jilliangoulding.com/how-to-tell-stories-with-your-images/",
+            "https://www.reddit.com/r/PhotographyProTips/comments/kpzpu7/how_to_tell_a_story/",
+            "https://www.outbrain.com/blog/video-storytelling/"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "iphotography.com",
+            "worldofviruses.unl.edu",
+            "tamron-americas.com",
+            "eur.nl",
+            "creatorhandbook.net",
+            "arts.ac.uk",
+            "diyphotography.net",
+            "mindstamp.com",
+            "wework.com",
+            "skyryedesign.com"
+          ],
+          "cited_urls": [
+            "https://www.iphotography.com/blog/photo-stories",
+            "http://worldofviruses.unl.edu/omahasciencemedia/share/documents/how_to_tell_a_story.pdf",
+            "https://tamron-americas.com/blog/how-to-tell-a-story-with-your-photography/",
+            "https://www.eur.nl/media/97004",
+            "https://www.creatorhandbook.net/how-to-tell-stories-using-the-daily-vlog-format-42c0ebcc7ffc/",
+            "https://www.arts.ac.uk/study-at-ual/short-courses/stories/how-to-tell-a-story-through-photography",
+            "https://www.diyphotography.net/use-these-10-camera-tricks-to-tell-better-stories-in-your-videos/",
+            "https://mindstamp.com/blog/storytelling-in-video",
+            "https://www.wework.com/ideas/professional-development/tell-a-meaningful-story-through-video",
+            "https://skyryedesign.com/inspiration/photo/cinematic-storytelling-tell-a-story-through-every-shot/"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.005534
+        }
+      }
+    },
+    {
+      "id": "p28",
+      "text": "best app to capture video ideas",
+      "lang": "en",
+      "source": "research",
+      "intent": "buyer",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "factober.com",
+            "cavusmedia.wordpress.com",
+            "filmlifestyle.com",
+            "doneforyou.com",
+            "seointl.net",
+            "saashub.com",
+            "onthefly.stream",
+            "lemonad.org",
+            "apptuts.net",
+            "supademo.com"
+          ],
+          "item_types": ["ai_overview", "organic", "people_also_ask"],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": ["Descript", "CapCut"],
+            "competitors_cited": [],
+            "cited_domains": [
+              "cavusmedia.wordpress.com",
+              "influentials.com",
+              "zapier.com",
+              "catjohnson.co",
+              "reddit.com",
+              "b2bsalesguru.medium.com",
+              "albireus.com"
+            ],
+            "cited_urls": [
+              "https://cavusmedia.wordpress.com/2018/02/09/10-apps-for-making-totally-unique-videos/",
+              "https://www.influentials.com/en-us/knowledge/for-creators/apps-for-planning-and-editing",
+              "https://zapier.com/blog/best-note-taking-apps/",
+              "https://catjohnson.co/content-tools/",
+              "https://www.reddit.com/r/NoteTaking/comments/1pi7maq/which_notetaking_app_do_you_use_to_capture_your/",
+              "https://b2bsalesguru.medium.com/i-tested-9-note-taking-apps-on-real-projects-4-made-the-cut-00d0921eb539",
+              "https://www.albireus.com/en/guides/note-taking-apps",
+              "https://www.reddit.com/r/Screenwriting/comments/1ik8gbp/what_is_a_good_app_or_site_to_keep_all_your/"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": ["Descript", "CapCut"],
+          "competitors_cited": [],
+          "cited_domains": [
+            "cavusmedia.wordpress.com",
+            "influentials.com",
+            "zapier.com",
+            "catjohnson.co",
+            "reddit.com",
+            "b2bsalesguru.medium.com",
+            "albireus.com"
+          ],
+          "cited_urls": [
+            "https://cavusmedia.wordpress.com/2018/02/09/10-apps-for-making-totally-unique-videos/",
+            "https://www.influentials.com/en-us/knowledge/for-creators/apps-for-planning-and-editing",
+            "https://zapier.com/blog/best-note-taking-apps/",
+            "https://catjohnson.co/content-tools/",
+            "https://www.reddit.com/r/NoteTaking/comments/1pi7maq/which_notetaking_app_do_you_use_to_capture_your/",
+            "https://b2bsalesguru.medium.com/i-tested-9-note-taking-apps-on-real-projects-4-made-the-cut-00d0921eb539",
+            "https://www.albireus.com/en/guides/note-taking-apps",
+            "https://www.reddit.com/r/Screenwriting/comments/1ik8gbp/what_is_a_good_app_or_site_to_keep_all_your/"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["ChatGPT"],
+          "competitors_named": ["ChatGPT"],
+          "competitors_cited": ["ChatGPT"],
+          "cited_domains": [
+            "zapier.com",
+            "reddit.com",
+            "apps.apple.com",
+            "keep.google.com",
+            "play.google.com",
+            "otter.ai",
+            "notion.com",
+            "ltx.io",
+            "flow.google.com",
+            "deepmind.google",
+            "chatgpt.com"
+          ],
+          "cited_urls": [
+            "https://zapier.com/blog/best-ai-video-generator/",
+            "https://www.reddit.com/r/marketing/comments/1ef7j2x/what_appprogram_is_everyone_using_to_create_video/",
+            "https://apps.apple.com/us/app/notes/id1110145109",
+            "https://keep.google.com/",
+            "https://play.google.com/store/apps/details?id=com.app.voicememo",
+            "http://otter.ai/",
+            "https://www.notion.com/",
+            "https://ltx.io/studio",
+            "https://flow.google.com/",
+            "https://deepmind.google/models/veo/",
+            "https://chatgpt.com/"
+          ],
+          "visible": false,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "apps.apple.com",
+            "clairmind.ai",
+            "get-spark.io",
+            "get.mem.ai",
+            "nemosapp.com"
+          ],
+          "cited_urls": [
+            "https://apps.apple.com/us/app/hooks-save-video-ideas/id6795989891",
+            "https://www.clairmind.ai/wiki/best-notes-app-for-video-editors",
+            "https://get-spark.io/",
+            "https://get.mem.ai/guides/youtube-video-planning",
+            "https://apps.apple.com/us/app/snipnote-capture-ideas/id6760924955",
+            "https://apps.apple.com/us/app/creator-companion/id6757128433",
+            "https://apps.apple.com/us/app/chillscript-content-ideas/id6758427839",
+            "https://nemosapp.com/blog/youtuber-creator-notes-iphone/",
+            "https://apps.apple.com/br/app/creos/id6791515248?l=en-GB",
+            "https://apps.apple.com/us/app/megaphone-audio-teleprompter/id6759921971"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.005233
+        }
+      }
+    },
+    {
+      "id": "p29",
+      "text": "teleprompter app with AI script writer",
+      "lang": "en",
+      "source": "research",
+      "intent": "buyer",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "error",
+          "error": "40106 Task completed with partial results. Some pages could not be retrieved after several retry attempts. You have not been charged for the pages that were not returned."
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": true,
+          "position": 2,
+          "cited": true,
+          "cited_rank": 2,
+          "our_urls": ["https://ypr.app/blog/best-teleprompter-apps"],
+          "names": [
+            "Captions",
+            "Yapper",
+            "Teleprompter.com",
+            "BIGVU",
+            "Speakflow"
+          ],
+          "competitors_named": [
+            "Captions",
+            "Teleprompter.com",
+            "BIGVU",
+            "Speakflow"
+          ],
+          "competitors_cited": ["Captions", "Teleprompter.com"],
+          "cited_domains": ["captions.ai", "ypr.app", "teleprompter.com"],
+          "cited_urls": [
+            "https://captions.ai/features/ai-teleprompter",
+            "https://ypr.app/blog/best-teleprompter-apps",
+            "https://www.teleprompter.com/tools/script-generator"
+          ],
+          "visible": true,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["BIGVU"],
+          "competitors_named": ["BIGVU"],
+          "competitors_cited": ["BIGVU"],
+          "cited_domains": ["apps.apple.com", "play.google.com", "bigvu.tv"],
+          "cited_urls": [
+            "https://apps.apple.com/us/app/teleprompter-ai-script-writer/id6813179627",
+            "https://play.google.com/store/apps/details?id=com.vsay.sayteleprompter&hl=en_US",
+            "https://apps.apple.com/us/app/teleprompter-record-video/id6798638478",
+            "https://apps.apple.com/us/app/teleprompter-ai-autocue/id6774458967",
+            "https://apps.apple.com/us/app/ai-script-writer-scripx/id6762437288",
+            "https://apps.apple.com/us/app/teleprompter-video-mirror/id578104295",
+            "https://apps.apple.com/us/app/ai-teleprompter-promptone/id6787887928",
+            "https://apps.apple.com/us/app/teleprompter-create-ai-script/id6499210945?l=fr-FR",
+            "https://apps.apple.com/cd/app/cueflow-ai-teleprompter/id6786313575",
+            "https://bigvu.tv/blog/10-best-ipad-teleprompter-apps-2026-business-creators-guide/"
+          ],
+          "visible": false,
+          "model": "sonar",
+          "cost_tokens": 0.005298
+        }
+      }
+    },
+    {
+      "id": "p30",
+      "text": "what is Yapper ypr.app",
+      "lang": "en",
+      "source": "gsc",
+      "intent": "brand",
+      "engines": {
+        "chatgpt": {
+          "status": "error",
+          "error": "50401 Internal Error - Timeout."
+        },
+        "google": {
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "yaprapp.com",
+            "app.yapperhq.com",
+            "reddit.com",
+            "auraplusplus.com",
+            "theyapper.ai",
+            "play.google.com",
+            "google.com",
+            "keywordsearch.com"
+          ],
+          "item_types": ["ai_overview", "organic", "people_also_ask"],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": true,
+            "position": 1,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": [],
+            "competitors_cited": [],
+            "cited_domains": [
+              "yaprapp.com",
+              "yaps.ai",
+              "nssgclub.com",
+              "keywordsearch.com"
+            ],
+            "cited_urls": [
+              "https://yaprapp.com/articles/how-does-yapr-work.html",
+              "https://www.yaps.ai/blog/what-does-yapping-mean",
+              "https://www.nssgclub.com/en/lifestyle/44968/yapper-meaning-tiktok-yapper-baddie",
+              "https://www.keywordsearch.com/blog/discover-yapper-your-tool-for-viral-content-creation"
+            ],
+            "visible": true
+          },
+          "mentioned": true,
+          "cited": false,
+          "visible": true,
+          "position": 1,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "yaprapp.com",
+            "yaps.ai",
+            "nssgclub.com",
+            "keywordsearch.com"
+          ],
+          "cited_urls": [
+            "https://yaprapp.com/articles/how-does-yapr-work.html",
+            "https://www.yaps.ai/blog/what-does-yapping-mean",
+            "https://www.nssgclub.com/en/lifestyle/44968/yapper-meaning-tiktok-yapper-baddie",
+            "https://www.keywordsearch.com/blog/discover-yapper-your-tool-for-viral-content-creation"
+          ]
+        },
+        "ai_mode": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": true,
+          "position": 1,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Yapper"],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": ["play.google.com"],
+          "cited_urls": [
+            "https://play.google.com/store/apps/details?id=com.app.yapper"
+          ],
+          "visible": true,
+          "present": true
+        },
+        "perplexity": {
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": true,
+          "position": 1,
+          "cited": true,
+          "cited_rank": 1,
+          "our_urls": [
+            "https://ypr.app/",
+            "https://ypr.app/about",
+            "https://ypr.app/blog/captions-app-alternatives",
+            "https://ypr.app/blog/talking-head-video",
+            "https://ypr.app/features",
+            "https://ypr.app/features/ai-script-writer",
+            "https://ypr.app/features/teleprompter-recorder",
+            "https://ypr.app/pricing",
+            "https://ypr.app/products",
+            "https://ypr.app/terms"
+          ],
+          "names": ["Yapper"],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": ["ypr.app"],
+          "cited_urls": [
+            "https://ypr.app/about",
+            "https://ypr.app/terms",
+            "https://ypr.app/",
+            "https://ypr.app/features",
+            "https://ypr.app/products",
+            "https://ypr.app/features/teleprompter-recorder",
+            "https://ypr.app/features/ai-script-writer",
+            "https://ypr.app/blog/captions-app-alternatives",
+            "https://ypr.app/pricing",
+            "https://ypr.app/blog/talking-head-video"
+          ],
+          "visible": true,
+          "model": "sonar",
+          "cost_tokens": 0.005191
+        }
+      }
+    }
+  ]
+}
