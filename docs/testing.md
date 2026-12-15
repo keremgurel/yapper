@@ -51,12 +51,15 @@ sign-in path with this account.
 
 ## Prod
 
-After the deploy finishes, open the page on ypr.app, sign in as `the.ypr.app+qa@gmail.com`
-and take the code from the the.ypr.app@gmail.com inbox. The session
-persists, so later checks in the same browser skip this step.
+After deployment, open [sign-in](https://ypr.app/sign-in). Agents can sign in
+independently as `the.ypr.app+qa@gmail.com`. Reuse an existing session
+only after confirming it belongs to that account. If another account is signed
+in, use a separate browser session.
 
-Agents never sign in on prod. Open the Browser pane on the page, ask Kerem to
-sign in as the test account, then run the steps in that pane.
+Request a code and retrieve the fresh verification email addressed to the exact
+QA alias in the connected `the.ypr.app@gmail.com` inbox. Enter the code only in
+the sign-in flow that requested it. Keep codes and session details out of logs
+and PRs. The inbox address itself is not the QA account.
 
 The test account's prod events reach PostHog like anyone else's. Exclude emails
 matching `the.ypr.app+qa@gmail.com` and any development addresses containing `+clerk_test` when reading numbers.
