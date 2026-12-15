@@ -21,7 +21,7 @@ project_dir=${script_dir:h}
 app=$1
 dmg=$2
 account=${YAPPER_SPARKLE_ACCOUNT:-yapper-studio}
-repo_url=https://github.com/keremgurel/yapper
+repo_url=https://github.com/keremgurel/yapper-releases
 sign_update="$project_dir/.build/artifacts/sparkle/Sparkle/bin/sign_update"
 appcast="$project_dir/dist/appcast.xml"
 
