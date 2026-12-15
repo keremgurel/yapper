@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "qa:local": "node scripts/qa/local.mjs",
+    "qa:dev": "node scripts/qa/dev.mjs",
     "dev": "next dev",
     "build": "node scripts/validate-deploy-env.mjs && node scripts/migrate-production.mjs && next build",
     "start": "next start",
@@ -103,6 +105,7 @@
     "eslint-config-prettier": "^10.1.8",
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
+    "playwright-core": "1.64.1",
     "prettier": "^3.8.1",
     "prettier-plugin-tailwindcss": "^0.7.2",
     "shadcn": "^4.2.0",

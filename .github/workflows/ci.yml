@@ -65,6 +65,10 @@ jobs:
 
       - run: npm ci
 
+      - name: Local browser QA
+        if: github.event_name == 'pull_request'
+        run: npm run qa:local
+
       - run: npm run lint
 
       - run: npm run format:check
