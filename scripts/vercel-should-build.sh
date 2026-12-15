@@ -62,6 +62,17 @@ if [ -z "$changed" ]; then
   skip "no files changed since ${base:0:7}"
 fi
 
+# These are also web inputs, even when a commit only updates the Mac catalog.
+# Keep in sync with .vercelignore and chirpy/turn/tools/recipe-catalog.ts.
+while IFS= read -r file; do
+  case "$file" in
+    native-macos/Sources/YapperNative/Resources/StyleHost/blocks.json|\
+    native-macos/Sources/YapperNative/Resources/StyleTemplates/recipes.json|\
+    native-macos/Sources/YapperNative/Resources/StyleTemplates/templates.json)
+      build "shared recipe catalog changed" ;;
+  esac
+done <<< "$changed"
+
 # grep exits 1 for "no lines matched" and 2+ for "something went wrong". Only
 # the first means the list is legitimately empty; a `|| true` here would turn a
 # broken pattern into "skip every build".
