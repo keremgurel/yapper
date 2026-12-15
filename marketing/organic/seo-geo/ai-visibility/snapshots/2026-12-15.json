@@ -1,7 +1,7 @@
 {
   "site": "yapper",
   "date": "2026-12-15",
-  "generated_at": "2026-12-15T03:02:23-07:00",
+  "generated_at": "2026-12-15T03:32:00-07:00",
   "prompt_set_version": 1,
   "location": 2840,
   "brand": {
@@ -10,45 +10,54 @@
     "patterns": ["ypr\\.app", "(?-i:\\bYapper\\b)(?!\\.so)"]
   },
   "engines": ["chatgpt", "google", "ai_mode", "perplexity"],
-  "cost_usd": 0.4363,
+  "cost_usd": 0.8003,
   "summary": {
     "prompts": 30,
     "engines": {
       "chatgpt": {
-        "answered": 0,
-        "cited": 0,
-        "mentioned": 0,
-        "visible": 0,
-        "avg_position_when_named": null,
-        "share_of_voice": null,
-        "top_brands": [],
+        "answered": 30,
+        "cited": 1,
+        "mentioned": 1,
+        "visible": 1,
+        "avg_position_when_named": 1.0,
+        "share_of_voice": 0.017,
+        "top_brands": [
+          ["ChatGPT", 9],
+          ["Descript", 7],
+          ["CapCut", 7],
+          ["BIGVU", 5],
+          ["Teleprompter.com", 5],
+          ["Captions", 4],
+          ["OpusClip", 4],
+          ["PromptSmart", 3]
+        ],
         "lookalike_linked": 0,
         "lookalike_named": 0,
-        "runs_per_prompt": 0,
-        "cited_any_run": 0,
-        "visible_any_run": 0,
-        "cited_run_rate": 0.0,
-        "retrieved_not_cited": 0
+        "runs_per_prompt": 3,
+        "cited_any_run": 1,
+        "visible_any_run": 1,
+        "cited_run_rate": 0.033,
+        "retrieved_not_cited": 1
       },
       "google": {
-        "answered": 27,
+        "answered": 30,
         "cited": 3,
         "mentioned": 1,
         "visible": 4,
         "avg_position_when_named": 1.0,
-        "share_of_voice": 0.118,
+        "share_of_voice": 0.1,
         "top_brands": [
           ["CapCut", 7],
           ["Descript", 6],
           ["Yapper", 4],
           ["VEED", 4],
-          ["Synthesia", 2],
-          ["Riverside", 2],
-          ["OpusClip", 2],
-          ["Captions", 2]
+          ["Teleprompter.com", 3],
+          ["BIGVU", 3],
+          ["Captions", 3],
+          ["Synthesia", 2]
         ],
-        "ai_overview_present": 27,
-        "ai_overview_loaded": 27,
+        "ai_overview_present": 30,
+        "ai_overview_loaded": 30,
         "organic_top10": 1,
         "organic_top20": 1,
         "lookalike_linked": 0,
@@ -87,8 +96,8 @@
           ["VEED", 6],
           ["BIGVU", 5],
           ["CapCut", 3],
-          ["Speakflow", 2],
           ["Teleprompter.com", 2],
+          ["Speakflow", 2],
           ["Synthesia", 2]
         ],
         "lookalike_linked": 0,
@@ -98,59 +107,70 @@
     "any_engine_visible": 14,
     "any_engine_cited": 14,
     "top_our_urls": [
+      ["https://ypr.app/", 3],
       ["https://ypr.app/blog/best-teleprompter-apps", 3],
       ["https://ypr.app/blog/1-minute-speech-topics", 3],
       ["https://ypr.app/blog/how-to-structure-a-talking-head-video", 3],
       ["https://ypr.app/blog/how-to-talk-to-the-camera", 3],
+      ["https://ypr.app/about", 2],
+      ["https://ypr.app/terms", 2],
       ["https://ypr.app/blog/captions-app-alternatives", 2],
-      ["https://ypr.app/", 2],
-      ["https://ypr.app/blog/youtube-script", 1],
-      ["https://ypr.app/blog/how-to-memorize-a-script", 1],
-      ["https://ypr.app/blog/turn-a-video-into-your-own-script", 1],
-      ["https://ypr.app/blog/tiktok-script", 1]
+      ["https://ypr.app/privacy", 1],
+      ["https://ypr.app/blog/youtube-script", 1]
     ],
     "top_cited_domains": [
-      ["youtube.com", 27],
+      ["youtube.com", 29],
       ["reddit.com", 19],
-      ["descript.com", 12],
-      ["apps.apple.com", 10],
-      ["play.google.com", 8],
-      ["veed.io", 7],
-      ["bigvu.tv", 6],
+      ["descript.com", 16],
+      ["apps.apple.com", 12],
+      ["bigvu.tv", 11],
+      ["play.google.com", 10],
+      ["teleprompter.com", 9],
+      ["veed.io", 9],
+      ["tiktok.com", 8],
+      ["capcut.com", 7],
+      ["instagram.com", 7],
       ["canva.com", 6],
-      ["tiktok.com", 6],
-      ["instagram.com", 6],
-      ["teleprompter.com", 4],
-      ["adobe.com", 4],
-      ["capcut.com", 4],
-      ["getorato.com", 4],
-      ["vidiq.com", 3]
+      ["captions.ai", 4],
+      ["facebook.com", 4],
+      ["adobe.com", 4]
     ],
     "top_cited_urls": [
+      ["https://www.teleprompter.com/", 6],
+      ["https://www.descript.com/", 6],
+      ["https://www.capcut.com/", 6],
+      ["https://bigvu.tv/", 4],
       ["https://www.veed.io/tools/script-generator", 4],
       ["https://getorato.com/speech-topics/1-minute-speech-topics/", 4],
+      ["https://promptsmart.com/", 3],
+      ["https://cueprompter.com/", 3],
+      ["https://cutroomai.com/guides/best-teleprompter-apps", 3],
       ["https://vidiq.com/features/script-writer/", 3],
-      ["https://www.descript.com/", 3],
-      ["https://www.capcut.com/", 3],
-      ["https://www.teleprompter.com/", 2],
-      ["https://cueprompter.com/", 2],
       [
-        "https://www.reddit.com/r/PromptEngineering/comments/1rdfxf1/which_ai_is_best_for_writing_youtube_video/",
+        "https://primalvideo.com/guides/best-teleprompter-apps-for-iphone-android/",
         2
       ],
-      ["https://www.powtoon.com/ai/script-writer", 2],
-      ["https://playplay.com/tools/ai-script-generator", 2],
-      ["https://www.kapwing.com/ai/script-generator", 2],
-      ["https://pictory.ai/free-ai-script-to-video-generator", 2],
-      ["https://guides.library.cornell.edu/c.php?g=822153&p=8613026", 2],
-      ["https://www.youtube.com/watch?v=BYwg48M8Zos&vl=en", 2],
-      ["https://www.youtube.com/watch?v=Y64FHeLz8QE", 2]
+      [
+        "https://www.itechguides.com/12-best-teleprompter-apps-for-iphone-top-picks-for-smooth-presentations/",
+        2
+      ],
+      ["https://www.gling.ai/save-time", 2],
+      ["https://www.veed.io/", 2],
+      ["https://clipeasy.app/best/talking-head-video-editors/", 2]
     ],
     "fan_out": {
-      "prompts_with_queries": 0,
-      "queries": 0,
-      "avg_queries_per_prompt": null,
-      "modifiers": []
+      "prompts_with_queries": 11,
+      "queries": 30,
+      "avg_queries_per_prompt": 2.73,
+      "modifiers": [
+        ["2026", 23],
+        ["best", 19],
+        ["app", 8],
+        ["pricing", 7],
+        ["alternative", 6],
+        ["official", 5],
+        ["review", 1]
+      ]
     }
   },
   "opportunities": [
@@ -192,11 +212,11 @@
       "organic_rank": null,
       "aio_present": true,
       "top_cited": [
+        ["descript.com", 3],
+        ["gling.ai", 2],
         ["youtube.com", 2],
         ["play.google.com", 2],
-        ["capcut.com", 2],
-        ["descript.com", 2],
-        ["autotrim.app", 1]
+        ["capcut.com", 2]
       ]
     },
     {
@@ -207,11 +227,11 @@
       "organic_rank": null,
       "aio_present": true,
       "top_cited": [
-        ["descript.com", 2],
-        ["youtube.com", 1],
-        ["cutfa.st", 1],
-        ["accio.com", 1],
-        ["audo.ai", 1]
+        ["descript.com", 3],
+        ["capcut.com", 2],
+        ["gling.ai", 1],
+        ["veed.io", 1],
+        ["clipeasy.app", 1]
       ]
     },
     {
@@ -223,10 +243,10 @@
       "aio_present": true,
       "top_cited": [
         ["g2.com", 2],
-        ["canva.com", 1],
-        ["flova.ai", 1],
-        ["webcatalog.io", 1],
-        ["chatcut.io", 1]
+        ["autocutapp.com", 1],
+        ["captions.ai", 1],
+        ["capcut.com", 1],
+        ["bigvu.tv", 1]
       ]
     },
     {
@@ -237,11 +257,11 @@
       "organic_rank": null,
       "aio_present": true,
       "top_cited": [
-        ["youtube.com", 2],
+        ["youtube.com", 3],
         ["socialync.io", 2],
-        ["tella.com", 1],
-        ["shortsync.app", 1],
-        ["autopilot.fynl.io", 1]
+        ["tiktok.com", 1],
+        ["instagram.com", 1],
+        ["studio.youtube.com", 1]
       ]
     },
     {
@@ -252,11 +272,11 @@
       "organic_rank": null,
       "aio_present": true,
       "top_cited": [
+        ["keep.google.com", 2],
         ["zapier.com", 2],
         ["reddit.com", 2],
         ["apps.apple.com", 2],
-        ["cavusmedia.wordpress.com", 1],
-        ["influentials.com", 1]
+        ["notion.so", 1]
       ]
     },
     {
@@ -370,13 +390,13 @@
       "intent": "info",
       "named_somewhere": false,
       "organic_rank": null,
-      "aio_present": null,
+      "aio_present": true,
       "top_cited": [
-        ["blossai.com", 1],
-        ["autoshort.io", 1],
-        ["github.com", 1],
-        ["hanzoskills.com", 1],
-        ["scribd.com", 1]
+        ["junoschool.org", 1],
+        ["youtube.com", 1],
+        ["tiktok.com", 1],
+        ["linkedin.com", 1],
+        ["twinkl.co.uk", 1]
       ]
     },
     {
@@ -395,7 +415,124 @@
       ]
     }
   ],
-  "fan_out": [],
+  "fan_out": [
+    {
+      "id": "p01",
+      "text": "best teleprompter app",
+      "queries": [
+        "best teleprompter apps 2026 iOS Android features pricing reviews"
+      ],
+      "cited_us": true,
+      "retrieved_ours": false
+    },
+    {
+      "id": "p02",
+      "text": "best teleprompter app for recording talking head videos",
+      "queries": [
+        "best teleprompter apps record video while reading script iPhone Android 2026 Teleprompter Premium BIGVU PromptSmart",
+        "best teleprompter apps for recording talking head videos 2026 iPhone Android desktop features pricing BIGVU Teleprompter Premium PromptSmart Teleprompter Premium Teleprompter for Video",
+        "best teleprompter apps for recording talking head videos 2026 iPhone Android desktop features pricing"
+      ],
+      "cited_us": true,
+      "retrieved_ours": false
+    },
+    {
+      "id": "p13",
+      "text": "app that removes silences and filler words from video automatically",
+      "queries": [
+        "best apps automatically remove silence and filler words from video editing Descript Gling 2026 features",
+        "best video editing apps automatically remove silence and filler words Descript Gling Wisecut 2026",
+        "best AI video editor automatically remove silence filler words um uh 2026 Descript Gling Wisecut CapCut features pricing"
+      ],
+      "cited_us": false,
+      "retrieved_ours": false
+    },
+    {
+      "id": "p14",
+      "text": "best app to cut pauses and retakes from talking videos",
+      "queries": [
+        "best apps automatically remove pauses silences and retakes from talking head videos 2026 Descript Gling CapCut features pricing",
+        "best apps automatically remove pauses filler words retakes from talking head videos Descript Gling Wisecut CapCut 2026",
+        "best apps automatically remove pauses silences bad takes retakes talking head video editing Gling Descript Wisecut CapCut 2026",
+        "Gling AI pricing features remove bad takes silence filler words official",
+        "Descript pricing features remove retakes silence filler words official"
+      ],
+      "cited_us": false,
+      "retrieved_ours": false
+    },
+    {
+      "id": "p15",
+      "text": "CutAI alternative",
+      "queries": [
+        "CutAI app alternatives AI video editing clipping tool",
+        "CutAI app AI video editing what is CutAI alternatives",
+        "CutAI app software what is CutAI and alternatives"
+      ],
+      "cited_us": false,
+      "retrieved_ours": false
+    },
+    {
+      "id": "p16",
+      "text": "Captions app alternative",
+      "queries": [
+        "best alternatives to Captions AI video editing app automatic subtitles AI eye contact 2026",
+        "best alternatives to Captions app AI video editing subtitles apps 2026",
+        "best alternatives to Captions AI app video editing automatic subtitles AI avatars eye contact correction 2026"
+      ],
+      "cited_us": true,
+      "retrieved_ours": true
+    },
+    {
+      "id": "p21",
+      "text": "how to cross-post one video to TikTok, Instagram Reels and YouTube Shorts",
+      "queries": [
+        "official TikTok Instagram Reels YouTube Shorts video upload specifications 9:16 1080x1920; cross-post scheduling tools publish to TikTok Instagram YouTube Shorts 2026",
+        "official TikTok video scheduler desktop Instagram Reels scheduling Meta Business Suite YouTube Shorts schedule upload 2026",
+        "official TikTok Instagram Reels YouTube Shorts video upload specifications cross posting scheduling tools 2026"
+      ],
+      "cited_us": false,
+      "retrieved_ours": false
+    },
+    {
+      "id": "p22",
+      "text": "all-in-one content creation app for talking head creators",
+      "queries": [
+        "all-in-one video content creation apps for talking head creators scripting teleprompter editing captions clipping scheduling 2026",
+        "best all-in-one content creation apps for talking head video creators recording teleprompter editing captions repurposing 2026",
+        "best all-in-one video creation apps for talking head creators AI editing captions repurposing 2026"
+      ],
+      "cited_us": true,
+      "retrieved_ours": false
+    },
+    {
+      "id": "p28",
+      "text": "best app to capture video ideas",
+      "queries": [
+        "best apps to capture and organize video content ideas Notion Apple Notes Google Keep Milanote 2026",
+        "best apps to capture and organize video content ideas notes voice memos Notion Apple Notes Google Keep 2026",
+        "best apps to capture and organize video content ideas voice notes links screenshots Notion Milanote 2026"
+      ],
+      "cited_us": false,
+      "retrieved_ours": false
+    },
+    {
+      "id": "p29",
+      "text": "teleprompter app with AI script writer",
+      "queries": ["best teleprompter apps with AI script writer features 2026"],
+      "cited_us": true,
+      "retrieved_ours": false
+    },
+    {
+      "id": "p30",
+      "text": "what is Yapper ypr.app",
+      "queries": [
+        "Yapper ypr.app what is Yapper app",
+        "Yapper ypr.app what is Yapper app platform"
+      ],
+      "cited_us": true,
+      "retrieved_ours": true
+    }
+  ],
   "ledger": [
     {
       "id": "yapper-2026-10-26-what-is-a-teleprompter",
@@ -458,7 +595,7 @@
       "change_type": "new_post",
       "shipped": "2026-11-25",
       "url": "https://ypr.app/about",
-      "ai_citations": 1
+      "ai_citations": 2
     },
     {
       "id": "yapper-2026-11-25-best-teleprompter-apps",
@@ -472,21 +609,21 @@
       "change_type": "technical_fix",
       "shipped": "2026-11-25",
       "url": "https://ypr.app/",
-      "ai_citations": 2
+      "ai_citations": 3
     },
     {
       "id": "yapper-2026-11-25-disavow",
       "change_type": "disavow",
       "shipped": "2026-11-25",
       "url": "https://ypr.app/",
-      "ai_citations": 2
+      "ai_citations": 3
     },
     {
       "id": "yapper-2026-11-25-clerk-fallback",
       "change_type": "technical_fix",
       "shipped": "2026-11-25",
       "url": "https://ypr.app/",
-      "ai_citations": 2
+      "ai_citations": 3
     },
     {
       "id": "yapper-2026-11-25-captions-app-alternatives",
@@ -899,8 +1036,91 @@
       "intent": "buyer",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [
+            "Teleprompter.com",
+            "BIGVU",
+            "PromptSmart",
+            "ChatGPT",
+            "Cutroom"
+          ],
+          "competitors_named": [
+            "Teleprompter.com",
+            "BIGVU",
+            "PromptSmart",
+            "ChatGPT",
+            "Cutroom"
+          ],
+          "competitors_cited": ["BIGVU", "PromptSmart", "Teleprompter.com"],
+          "cited_domains": [
+            "teleprompter.com",
+            "bigvu.tv",
+            "promptsmart.com",
+            "teleprompterpro.com",
+            "cueprompter.com",
+            "cutroomai.com",
+            "primalvideo.com",
+            "itechguides.com"
+          ],
+          "cited_urls": [
+            "https://www.teleprompter.com/",
+            "https://bigvu.tv/",
+            "https://promptsmart.com/",
+            "https://www.teleprompterpro.com/",
+            "https://cueprompter.com/",
+            "https://www.teleprompter.com/blog/best-teleprompter-apps-for-iphone",
+            "https://cutroomai.com/guides/best-teleprompter-apps",
+            "https://primalvideo.com/guides/best-teleprompter-apps-for-iphone-android/",
+            "https://www.itechguides.com/12-best-teleprompter-apps-for-iphone-top-picks-for-smooth-presentations/"
+          ],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [
+            "Teleprompter.com",
+            "BIGVU",
+            "PromptSmart Pro",
+            "Teleprompter Pro",
+            "CuePrompter"
+          ],
+          "retrieved_domains": [
+            "teleprompter.com",
+            "cutroomai.com",
+            "primalvideo.com",
+            "orateapp.co",
+            "itechguides.com",
+            "teleprompterstudio.app",
+            "telep.app",
+            "highlightme.app",
+            "goteleprompter.com",
+            "techyorker.com",
+            "apps.apple.com",
+            "play.google.com",
+            "blog.doximity.com",
+            "understood.org",
+            "pmc.ncbi.nlm.nih.gov",
+            "aao.org",
+            "openalex.org",
+            "s3.amazonaws.com"
+          ],
+          "retrieved_ours": false,
+          "fan_out_queries": [
+            "best teleprompter apps 2026 iOS Android features pricing reviews"
+          ],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -1091,12 +1311,155 @@
       "intent": "buyer",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [
+            "BIGVU",
+            "PromptSmart",
+            "Teleprompter.com",
+            "Cutroom",
+            "ChatGPT"
+          ],
+          "competitors_named": [
+            "BIGVU",
+            "PromptSmart",
+            "Teleprompter.com",
+            "Cutroom",
+            "ChatGPT"
+          ],
+          "competitors_cited": [
+            "BIGVU",
+            "PromptSmart",
+            "Speakflow",
+            "Teleprompter.com"
+          ],
+          "cited_domains": [
+            "bigvu.tv",
+            "promptsmart.com",
+            "teleprompter.com",
+            "apps.apple.com",
+            "cutroomai.com",
+            "itechguides.com",
+            "telep.app"
+          ],
+          "cited_urls": [
+            "https://www.bigvu.tv/",
+            "https://promptsmart.com/",
+            "https://www.teleprompter.com/",
+            "https://apps.apple.com/us/search?term=teleprompter%20for%20video",
+            "https://cutroomai.com/guides/best-teleprompter-apps",
+            "https://www.itechguides.com/12-best-teleprompter-apps-for-iphone-top-picks-for-smooth-presentations/",
+            "https://telep.app/apps/best-teleprompter-app-for-iphone/"
+          ],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [
+            "BIGVU",
+            "PromptSmart Pro",
+            "Teleprompter.com",
+            "Teleprompter for Video: Studio"
+          ],
+          "retrieved_domains": [
+            "cutroomai.com",
+            "teleprompterstudio.app",
+            "itechguides.com",
+            "bigvu.tv",
+            "telep.app",
+            "gazecue.com",
+            "cue-app.me",
+            "techyorker.com",
+            "highlightme.app",
+            "contentcam.app"
+          ],
+          "retrieved_ours": false,
+          "fan_out_queries": [
+            "best teleprompter apps record video while reading script iPhone Android 2026 Teleprompter Premium BIGVU PromptSmart",
+            "best teleprompter apps for recording talking head videos 2026 iPhone Android desktop features pricing BIGVU Teleprompter Premium PromptSmart Teleprompter Premium Teleprompter for Video",
+            "best teleprompter apps for recording talking head videos 2026 iPhone Android desktop features pricing"
+          ],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
-          "status": "error",
-          "error": "40101 Internal SE Server Error."
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "awzware.com",
+            "founderpal.ai",
+            "democreator.wondershare.com",
+            "aicoursify.com",
+            "reddit.com",
+            "filmlifestyle.com",
+            "facebook.com",
+            "play.google.com"
+          ],
+          "item_types": [
+            "ai_overview",
+            "organic",
+            "people_also_ask",
+            "related_searches"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": ["BIGVU", "PromptSmart", "Teleprompter.com"],
+            "competitors_cited": ["Teleprompter.com"],
+            "cited_domains": [
+              "aicoursify.com",
+              "facebook.com",
+              "founderpal.ai",
+              "play.google.com",
+              "teleprompter.com"
+            ],
+            "cited_urls": [
+              "https://www.aicoursify.com/blog/best-teleprompter-apps-for-course-creators",
+              "https://www.facebook.com/groups/ugcaustralia/posts/2126975038174510/",
+              "https://founderpal.ai/best-marketing-apps/talking-head-video-apps",
+              "https://play.google.com/store/apps/details?id=com.nikojulius.speakhead",
+              "https://www.teleprompter.com/"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": ["BIGVU", "PromptSmart", "Teleprompter.com"],
+          "competitors_cited": ["Teleprompter.com"],
+          "cited_domains": [
+            "aicoursify.com",
+            "facebook.com",
+            "founderpal.ai",
+            "play.google.com",
+            "teleprompter.com"
+          ],
+          "cited_urls": [
+            "https://www.aicoursify.com/blog/best-teleprompter-apps-for-course-creators",
+            "https://www.facebook.com/groups/ugcaustralia/posts/2126975038174510/",
+            "https://founderpal.ai/best-marketing-apps/talking-head-video-apps",
+            "https://play.google.com/store/apps/details?id=com.nikojulius.speakhead",
+            "https://www.teleprompter.com/"
+          ]
         },
         "ai_mode": {
           "status": "ok",
@@ -1168,8 +1531,33 @@
       "intent": "buyer",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -1321,8 +1709,33 @@
       "intent": "buyer",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Captions"],
+          "competitors_named": ["Captions"],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -1483,8 +1896,33 @@
       "intent": "info",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Descript"],
+          "competitors_named": ["Descript"],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -1645,8 +2083,33 @@
       "intent": "info",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -1801,8 +2264,33 @@
       "intent": "info",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -1950,8 +2438,33 @@
       "intent": "info",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["CapCut"],
+          "competitors_named": ["CapCut"],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -2109,8 +2622,33 @@
       "intent": "info",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -2274,8 +2812,33 @@
       "intent": "info",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -2435,8 +2998,33 @@
       "intent": "info",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -2593,8 +3181,33 @@
       "intent": "info",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Teleprompter.com"],
+          "competitors_named": ["Teleprompter.com"],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -2753,8 +3366,64 @@
       "intent": "buyer",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Descript", "ChatGPT", "CapCut"],
+          "competitors_named": ["Descript", "ChatGPT", "CapCut"],
+          "competitors_cited": ["CapCut", "Descript", "OpusClip"],
+          "cited_domains": [
+            "descript.com",
+            "gling.ai",
+            "primecut.app",
+            "octuedit.com"
+          ],
+          "cited_urls": [
+            "https://www.descript.com/features",
+            "https://www.gling.ai/save-time",
+            "https://primecut.app/best/remove-filler-words-app",
+            "https://octuedit.com/guides/remove-filler-words-silences"
+          ],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": ["Descript", "Gling AI", "CapCut", "TimeBolt"],
+          "retrieved_domains": [
+            "clipeasy.app",
+            "edutrion.com",
+            "gling.ai",
+            "descript.com",
+            "opus.pro",
+            "usecutora.com",
+            "umless.thoufeekxlabs.com",
+            "primecut.app",
+            "octuedit.com",
+            "vidpal.ai",
+            "pmc.ncbi.nlm.nih.gov",
+            "pubmed.ncbi.nlm.nih.gov",
+            "apps.apple.com",
+            "link.springer.com",
+            "s3.amazonaws.com",
+            "vyond.com"
+          ],
+          "retrieved_ours": false,
+          "fan_out_queries": [
+            "best apps automatically remove silence and filler words from video editing Descript Gling 2026 features",
+            "best video editing apps automatically remove silence and filler words Descript Gling Wisecut 2026",
+            "best AI video editor automatically remove silence filler words um uh 2026 Descript Gling Wisecut CapCut features pricing"
+          ],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -2944,8 +3613,78 @@
       "intent": "buyer",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Descript", "CapCut", "VEED", "ChatGPT", "OpusClip"],
+          "competitors_named": [
+            "Descript",
+            "CapCut",
+            "VEED",
+            "ChatGPT",
+            "OpusClip"
+          ],
+          "competitors_cited": ["CapCut", "Descript", "OpusClip", "VEED"],
+          "cited_domains": [
+            "descript.com",
+            "gling.ai",
+            "capcut.com",
+            "veed.io",
+            "clipeasy.app",
+            "usecutora.com",
+            "sycamore.to",
+            "opus.pro"
+          ],
+          "cited_urls": [
+            "https://www.descript.com/",
+            "https://www.gling.ai/",
+            "https://www.capcut.com/",
+            "https://www.veed.io/",
+            "https://clipeasy.app/best/talking-head-video-editors/",
+            "https://usecutora.com/compare/descript-vs-gling-vs-capcut",
+            "https://sycamore.to/blog/best-apps-for-editing-talking-head-videos",
+            "https://www.opus.pro/blog/best-ai-tools-edit-talking-head-videos"
+          ],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": ["Descript", "Gling", "CapCut", "VEED"],
+          "retrieved_domains": [
+            "clipeasy.app",
+            "sycamore.to",
+            "usecutora.com",
+            "renderster.com",
+            "storycut.com",
+            "wplegible.com",
+            "opus.pro",
+            "pmc.ncbi.nlm.nih.gov",
+            "pubmed.ncbi.nlm.nih.gov",
+            "apps.apple.com",
+            "descript.com",
+            "cambridge.org",
+            "s3.amazonaws.com",
+            "medrxiv.org"
+          ],
+          "retrieved_ours": false,
+          "fan_out_queries": [
+            "best apps automatically remove pauses silences and retakes from talking head videos 2026 Descript Gling CapCut features pricing",
+            "best apps automatically remove pauses filler words retakes from talking head videos Descript Gling Wisecut CapCut 2026",
+            "best apps automatically remove pauses silences bad takes retakes talking head video editing Gling Descript Wisecut CapCut 2026",
+            "Gling AI pricing features remove bad takes silence filler words official",
+            "Descript pricing features remove retakes silence filler words official"
+          ],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -3093,8 +3832,88 @@
       "intent": "buyer",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["CutAI", "Captions", "CapCut", "BIGVU", "Descript"],
+          "competitors_named": [
+            "CutAI",
+            "Captions",
+            "CapCut",
+            "BIGVU",
+            "Descript"
+          ],
+          "competitors_cited": [
+            "BIGVU",
+            "CapCut",
+            "Captions",
+            "Descript",
+            "OpusClip"
+          ],
+          "cited_domains": [
+            "autocutapp.com",
+            "captions.ai",
+            "capcut.com",
+            "bigvu.tv",
+            "descript.com"
+          ],
+          "cited_urls": [
+            "https://autocutapp.com/",
+            "https://www.captions.ai/",
+            "https://www.capcut.com/",
+            "https://bigvu.tv/",
+            "https://www.descript.com/"
+          ],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [
+            "AutoCut",
+            "Captions",
+            "CapCut",
+            "BIGVU",
+            "Descript"
+          ],
+          "retrieved_domains": [
+            "autocutapp.com",
+            "tiktokcreatortools.com",
+            "aimadeeasy.app",
+            "stringers.io",
+            "shitshorts.com",
+            "mwm.ai",
+            "cut.pro",
+            "cutgpt.co",
+            "vugola.com",
+            "hookbounty.com",
+            "klap.app",
+            "pmc.ncbi.nlm.nih.gov",
+            "s3.amazonaws.com",
+            "chatgpt.com",
+            "picai.com",
+            "frontiersin.org",
+            "mdpi.com",
+            "descript.com",
+            "cvat.ai",
+            "ijsrem.com"
+          ],
+          "retrieved_ours": false,
+          "fan_out_queries": [
+            "CutAI app alternatives AI video editing clipping tool",
+            "CutAI app AI video editing what is CutAI alternatives",
+            "CutAI app software what is CutAI and alternatives"
+          ],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -3267,8 +4086,85 @@
       "intent": "buyer",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [
+            "Captions",
+            "Descript",
+            "CapCut",
+            "Submagic",
+            "VEED",
+            "ChatGPT"
+          ],
+          "competitors_named": [
+            "Captions",
+            "Descript",
+            "CapCut",
+            "Submagic",
+            "VEED",
+            "ChatGPT"
+          ],
+          "competitors_cited": ["CapCut", "Descript", "Submagic", "VEED"],
+          "cited_domains": [
+            "capcut.com",
+            "submagic.co",
+            "about.instagram.com",
+            "veed.io",
+            "descript.com",
+            "storycut.com",
+            "trymimic.app",
+            "ovideo.io"
+          ],
+          "cited_urls": [
+            "https://www.capcut.com/",
+            "https://www.submagic.co/",
+            "https://about.instagram.com/blog/announcements/edits-instagram-app",
+            "https://www.veed.io/",
+            "https://www.descript.com/",
+            "https://www.storycut.com/alternatives/captions-ai",
+            "https://trymimic.app/compare/captions-app-alternatives",
+            "https://ovideo.io/resources/captions-app-alternatives"
+          ],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [
+            "CapCut",
+            "Submagic",
+            "Edits by Instagram",
+            "VEED",
+            "Descript"
+          ],
+          "retrieved_domains": [
+            "storycut.com",
+            "trymimic.app",
+            "designrevision.com",
+            "ovideo.io",
+            "ypr.app",
+            "socaptions.com",
+            "viewcat.pro",
+            "sycamore.to",
+            "writepanda.ai"
+          ],
+          "retrieved_ours": true,
+          "fan_out_queries": [
+            "best alternatives to Captions AI video editing app automatic subtitles AI eye contact 2026",
+            "best alternatives to Captions app AI video editing subtitles apps 2026",
+            "best alternatives to Captions AI app video editing automatic subtitles AI avatars eye contact correction 2026"
+          ],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 3,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -3438,8 +4334,33 @@
       "intent": "info",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -3569,8 +4490,33 @@
       "intent": "info",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -3732,8 +4678,33 @@
       "intent": "info",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -3885,8 +4856,33 @@
       "intent": "info",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": ["Descript"],
+          "competitors_named": ["Descript"],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -4039,8 +5035,83 @@
       "intent": "buyer",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [
+            "CapCut",
+            "Submagic",
+            "Metricool",
+            "Buffer",
+            "Later",
+            "ChatGPT"
+          ],
+          "competitors_named": [
+            "CapCut",
+            "Submagic",
+            "Metricool",
+            "Buffer",
+            "Later",
+            "ChatGPT"
+          ],
+          "competitors_cited": ["Buffer", "Later", "Metricool"],
+          "cited_domains": [
+            "tiktok.com",
+            "instagram.com",
+            "studio.youtube.com",
+            "metricool.com",
+            "buffer.com",
+            "later.com",
+            "youtube.com",
+            "sproutsocial.com"
+          ],
+          "cited_urls": [
+            "https://www.tiktok.com/upload",
+            "https://www.instagram.com/",
+            "https://studio.youtube.com/",
+            "https://metricool.com/",
+            "https://buffer.com/",
+            "https://later.com/",
+            "https://www.youtube.com/watch?v=7DUIE0tYPPE",
+            "https://sproutsocial.com/insights/social-media-video-specs-guide/"
+          ],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": ["Metricool", "Buffer", "Later"],
+          "retrieved_domains": [
+            "shortsblink.com",
+            "reeladay.com",
+            "contentcircuitapp.com",
+            "fastlane.ai",
+            "post0.ai",
+            "postminion.com",
+            "publedia.com",
+            "clipeasy.app",
+            "sosposting.com",
+            "sproutsocial.com",
+            "skedcast.com",
+            "postmesa.com",
+            "youtube.com"
+          ],
+          "retrieved_ours": false,
+          "fan_out_queries": [
+            "official TikTok Instagram Reels YouTube Shorts video upload specifications 9:16 1080x1920; cross-post scheduling tools publish to TikTok Instagram YouTube Shorts 2026",
+            "official TikTok video scheduler desktop Instagram Reels scheduling Meta Business Suite YouTube Shorts schedule upload 2026",
+            "official TikTok Instagram Reels YouTube Shorts video upload specifications cross posting scheduling tools 2026"
+          ],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -4206,8 +5277,79 @@
       "intent": "buyer",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [
+            "Teleprompter.com",
+            "Descript",
+            "BIGVU",
+            "OpusClip",
+            "ChatGPT"
+          ],
+          "competitors_named": [
+            "Teleprompter.com",
+            "Descript",
+            "BIGVU",
+            "OpusClip",
+            "ChatGPT"
+          ],
+          "competitors_cited": [
+            "BIGVU",
+            "CapCut",
+            "Captions",
+            "Descript",
+            "OpusClip",
+            "Riverside",
+            "VEED"
+          ],
+          "cited_domains": ["jupitrr.com", "serplark.com", "clipeasy.app"],
+          "cited_urls": [
+            "https://jupitrr.com/best/all-in-one-video-tools-for-creators",
+            "https://www.serplark.com/blog/best-teleprompter-software/",
+            "https://clipeasy.app/best/talking-head-video-editors/"
+          ],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [
+            "Captions",
+            "Descript",
+            "BIGVU",
+            "OpusClip",
+            "Jupitrr AI"
+          ],
+          "retrieved_domains": [
+            "jupitrr.com",
+            "clipeasy.app",
+            "burncaps.app",
+            "sycamore.to",
+            "serplark.com",
+            "mirrorcut.ai",
+            "grigorets.com",
+            "ypr.app",
+            "realtake.ai",
+            "bestaivideo.tools",
+            "opus.pro"
+          ],
+          "retrieved_ours": false,
+          "fan_out_queries": [
+            "all-in-one video content creation apps for talking head creators scripting teleprompter editing captions clipping scheduling 2026",
+            "best all-in-one content creation apps for talking head video creators recording teleprompter editing captions repurposing 2026",
+            "best all-in-one video creation apps for talking head creators AI editing captions repurposing 2026"
+          ],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 1,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -4374,8 +5516,33 @@
       "intent": "info",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -4529,8 +5696,33 @@
       "intent": "info",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -4674,8 +5866,33 @@
       "intent": "info",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -4832,12 +6049,108 @@
       "intent": "info",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
-          "status": "error",
-          "error": "40101 Internal SE Server Error."
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "junoschool.org",
+            "newhorizons123.com",
+            "sdpb.pbslearningmedia.org",
+            "courses.creatorside.io",
+            "google.com",
+            "createsocial.ai",
+            "yoursocialmind.com"
+          ],
+          "item_types": [
+            "ai_overview",
+            "video",
+            "people_also_ask",
+            "organic",
+            "images"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": [],
+            "competitors_cited": [],
+            "cited_domains": [
+              "junoschool.org",
+              "youtube.com",
+              "tiktok.com",
+              "linkedin.com",
+              "twinkl.co.uk",
+              "facebook.com"
+            ],
+            "cited_urls": [
+              "https://www.junoschool.org/article/how-to-write-a-hook-for-social-media/",
+              "https://www.youtube.com/shorts/gwc9_z6Zce0",
+              "https://www.tiktok.com/@nanobanana42/video/7709679174893489430",
+              "https://www.linkedin.com/posts/sharlyn-seet-9166aa153_your-hook-isnt-just-your-words-its-your-activity-7326231713355829248-oRhn",
+              "https://www.twinkl.co.uk/resources/twinkl-teaches/ks1-twinkl-teaches/themed-video-hooks-twinkl-teaches",
+              "https://www.facebook.com/andythegunguy/videos/my-video-framework-has-four-parts-hook-story-peak-and-reward/2293515281565626/",
+              "https://www.youtube.com/shorts/mj-Cl224RUM"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [
+            "junoschool.org",
+            "youtube.com",
+            "tiktok.com",
+            "linkedin.com",
+            "twinkl.co.uk",
+            "facebook.com"
+          ],
+          "cited_urls": [
+            "https://www.junoschool.org/article/how-to-write-a-hook-for-social-media/",
+            "https://www.youtube.com/shorts/gwc9_z6Zce0",
+            "https://www.tiktok.com/@nanobanana42/video/7709679174893489430",
+            "https://www.linkedin.com/posts/sharlyn-seet-9166aa153_your-hook-isnt-just-your-words-its-your-activity-7326231713355829248-oRhn",
+            "https://www.twinkl.co.uk/resources/twinkl-teaches/ks1-twinkl-teaches/themed-video-hooks-twinkl-teaches",
+            "https://www.facebook.com/andythegunguy/videos/my-video-framework-has-four-parts-hook-story-peak-and-reward/2293515281565626/",
+            "https://www.youtube.com/shorts/mj-Cl224RUM"
+          ]
         },
         "ai_mode": {
           "status": "ok",
@@ -4907,8 +6220,33 @@
       "intent": "info",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": [],
+          "cited_urls": [],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [],
+          "retrieved_domains": [],
+          "retrieved_ours": false,
+          "fan_out_queries": [],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -5068,8 +6406,59 @@
       "intent": "buyer",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [],
+          "competitors_named": [],
+          "competitors_cited": [],
+          "cited_domains": ["notion.so", "milanote.com", "keep.google.com"],
+          "cited_urls": [
+            "https://www.notion.so/",
+            "https://milanote.com/",
+            "https://keep.google.com/"
+          ],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [
+            "Notion",
+            "Milanote",
+            "Apple Notes",
+            "Google Keep"
+          ],
+          "retrieved_domains": [
+            "ideafex.si",
+            "cloudspress.com",
+            "goalsandprogress.com",
+            "nemosapp.com",
+            "developers.fabric.so",
+            "ai4u.space",
+            "clairmind.ai",
+            "edutrion.com",
+            "sekin.in",
+            "savedthat.app",
+            "techradar.com",
+            "play.google.com"
+          ],
+          "retrieved_ours": false,
+          "fan_out_queries": [
+            "best apps to capture and organize video content ideas Notion Apple Notes Google Keep Milanote 2026",
+            "best apps to capture and organize video content ideas notes voice memos Notion Apple Notes Google Keep 2026",
+            "best apps to capture and organize video content ideas voice notes links screenshots Notion Milanote 2026"
+          ],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
           "status": "ok",
@@ -5235,12 +6624,193 @@
       "intent": "buyer",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": false,
+          "position": null,
+          "cited": false,
+          "cited_rank": null,
+          "our_urls": [],
+          "names": [
+            "BIGVU",
+            "Teleprompter.com",
+            "Speakflow",
+            "PromptSmart",
+            "Cutroom",
+            "ChatGPT"
+          ],
+          "competitors_named": [
+            "BIGVU",
+            "Teleprompter.com",
+            "Speakflow",
+            "PromptSmart",
+            "Cutroom",
+            "ChatGPT"
+          ],
+          "competitors_cited": [
+            "BIGVU",
+            "PromptSmart",
+            "Speakflow",
+            "Teleprompter.com"
+          ],
+          "cited_domains": [
+            "bigvu.tv",
+            "teleprompter.com",
+            "speakflow.com",
+            "promptsmart.com",
+            "cutroomai.com",
+            "hinty.eu",
+            "planifyapps.com"
+          ],
+          "cited_urls": [
+            "https://bigvu.tv/",
+            "https://teleprompter.com/",
+            "https://www.speakflow.com/",
+            "https://promptsmart.com/",
+            "https://cutroomai.com/guides/best-teleprompter-apps",
+            "https://www.hinty.eu/blog/ai-teleprompter",
+            "https://planifyapps.com/blog/best-teleprompter-apps-for-content-creators"
+          ],
+          "visible": false,
+          "model": "gpt-6",
+          "brand_entities": [
+            "BIGVU",
+            "Teleprompter.com",
+            "Speakflow",
+            "PromptSmart"
+          ],
+          "retrieved_domains": [
+            "telep.app",
+            "cutroomai.com",
+            "offbook.com",
+            "hinty.eu",
+            "itechguides.com",
+            "orateapp.co",
+            "planifyapps.com",
+            "serplark.com",
+            "teleprompterstudio.app",
+            "owlprompter.app",
+            "slapcut.app",
+            "apps.apple.com",
+            "descript.com",
+            "vyond.com",
+            "blog.doximity.com",
+            "aafp.org",
+            "aaem.org",
+            "psychiatry.org",
+            "otter.ai",
+            "bmjopen.bmj.com",
+            "nature.com",
+            "openjournals.bsu.edu"
+          ],
+          "retrieved_ours": false,
+          "fan_out_queries": [
+            "best teleprompter apps with AI script writer features 2026"
+          ],
+          "cited_runs": 0,
+          "mentioned_runs": 0,
+          "visible_runs": 0,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 0,
+          "runs": 3
         },
         "google": {
-          "status": "error",
-          "error": "40106 Task completed with partial results. Some pages could not be retrieved after several retry attempts. You have not been charged for the pages that were not returned."
+          "status": "ok",
+          "organic_rank": null,
+          "organic_url": null,
+          "top10_domains": [
+            "awzware.com",
+            "flowprompter.app",
+            "reddit.com",
+            "mixcord.co",
+            "play.google.com",
+            "aicoursify.com",
+            "capcut.com",
+            "facebook.com"
+          ],
+          "item_types": [
+            "ai_overview",
+            "organic",
+            "video",
+            "discussions_and_forums",
+            "people_also_ask",
+            "related_searches"
+          ],
+          "ai_overview": {
+            "present": true,
+            "loaded": true,
+            "mentioned": false,
+            "position": null,
+            "cited": false,
+            "cited_rank": null,
+            "our_urls": [],
+            "competitors_named": ["BIGVU", "Teleprompter.com", "Captions"],
+            "competitors_cited": ["Captions", "BIGVU", "Teleprompter.com"],
+            "cited_domains": [
+              "bigvu.tv",
+              "apps.apple.com",
+              "captions.ai",
+              "teleprompter.com",
+              "play.google.com",
+              "studiovity.com",
+              "solaraai.com"
+            ],
+            "cited_urls": [
+              "https://bigvu.tv/tools/ai-script-generator/",
+              "https://apps.apple.com/us/app/teleprompter-ai-read-script/id6768527600",
+              "https://captions.ai/features/ai-teleprompter",
+              "https://www.teleprompter.com/tools/script-generator",
+              "https://bigvu.tv/blog/transform-ai-scripts-high-converting-videos-business-growth/",
+              "https://bigvu.tv/",
+              "https://play.google.com/store/apps/details?id=bigvu.com.reporter",
+              "https://bigvu.tv/tools/teleprompter-mobile-teleprompter-ios-android/",
+              "https://play.google.com/store/apps/details?id=com.pixsterstudio.captions",
+              "https://captions.ai/help/docs/project/camera",
+              "https://play.google.com/store/apps/details?id=com.teleprompterai.app",
+              "https://www.teleprompter.com/",
+              "https://apps.apple.com/cm/app/captions-ai-teleprompter/id6461267657?l=en-GB",
+              "https://studiovity.com/teleprompter-software/",
+              "https://apps.apple.com/us/app/teleprompter-captions/id6670697259"
+            ],
+            "visible": false
+          },
+          "mentioned": false,
+          "cited": false,
+          "visible": false,
+          "position": null,
+          "cited_rank": null,
+          "our_urls": [],
+          "competitors_named": ["BIGVU", "Teleprompter.com", "Captions"],
+          "competitors_cited": ["Captions", "BIGVU", "Teleprompter.com"],
+          "cited_domains": [
+            "bigvu.tv",
+            "apps.apple.com",
+            "captions.ai",
+            "teleprompter.com",
+            "play.google.com",
+            "studiovity.com",
+            "solaraai.com"
+          ],
+          "cited_urls": [
+            "https://bigvu.tv/tools/ai-script-generator/",
+            "https://apps.apple.com/us/app/teleprompter-ai-read-script/id6768527600",
+            "https://captions.ai/features/ai-teleprompter",
+            "https://www.teleprompter.com/tools/script-generator",
+            "https://bigvu.tv/blog/transform-ai-scripts-high-converting-videos-business-growth/",
+            "https://bigvu.tv/",
+            "https://play.google.com/store/apps/details?id=bigvu.com.reporter",
+            "https://bigvu.tv/tools/teleprompter-mobile-teleprompter-ios-android/",
+            "https://play.google.com/store/apps/details?id=com.pixsterstudio.captions",
+            "https://captions.ai/help/docs/project/camera",
+            "https://play.google.com/store/apps/details?id=com.teleprompterai.app",
+            "https://www.teleprompter.com/",
+            "https://apps.apple.com/cm/app/captions-ai-teleprompter/id6461267657?l=en-GB",
+            "https://studiovity.com/teleprompter-software/",
+            "https://apps.apple.com/us/app/teleprompter-captions/id6670697259"
+          ]
         },
         "ai_mode": {
           "status": "ok",
@@ -5315,8 +6885,60 @@
       "intent": "brand",
       "engines": {
         "chatgpt": {
-          "status": "error",
-          "error": "50401 Internal Error - Timeout."
+          "status": "ok",
+          "lookalike_linked": false,
+          "lookalike_named": false,
+          "lookalike_domains": [],
+          "mentioned": true,
+          "position": 1,
+          "cited": true,
+          "cited_rank": 1,
+          "our_urls": [
+            "https://ypr.app/",
+            "https://ypr.app/about",
+            "https://ypr.app/privacy",
+            "https://ypr.app/terms"
+          ],
+          "names": ["Yapper", "ChatGPT"],
+          "competitors_named": ["ChatGPT"],
+          "competitors_cited": [],
+          "cited_domains": ["ypr.app"],
+          "cited_urls": [
+            "https://ypr.app/",
+            "https://ypr.app/about",
+            "https://ypr.app/terms",
+            "https://ypr.app/privacy"
+          ],
+          "visible": true,
+          "model": "gpt-6",
+          "brand_entities": ["Yapper"],
+          "retrieved_domains": [
+            "ypr.app",
+            "play.google.com",
+            "apps.apple.com",
+            "getyapping.com",
+            "yapperhq.com",
+            "tryyapper.com",
+            "yapper.exposed",
+            "pubmed.ncbi.nlm.nih.gov",
+            "pmc.ncbi.nlm.nih.gov",
+            "ncbi.nlm.nih.gov",
+            "link.springer.com",
+            "frontiersin.org",
+            "nature.com"
+          ],
+          "retrieved_ours": true,
+          "fan_out_queries": [
+            "Yapper ypr.app what is Yapper app",
+            "Yapper ypr.app what is Yapper app platform"
+          ],
+          "cited_runs": 3,
+          "mentioned_runs": 3,
+          "visible_runs": 3,
+          "lookalike_linked_runs": 0,
+          "lookalike_named_runs": 0,
+          "retrieved_ours_runs": 3,
+          "runs": 3
         },
         "google": {
           "status": "ok",

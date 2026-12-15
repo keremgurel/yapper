@@ -32,8 +32,8 @@ AI answers vary run to run, so treat a change of one or two prompts as noise; lo
 
 | Engine             | Cited | Visible | Share of voice |
 | ------------------ | ----: | ------: | -------------: |
-| ChatGPT            |   0/0 |     0/0 |              - |
-| Google AI Overview |  3/27 |    4/27 |            12% |
+| ChatGPT            |  1/30 |    1/30 |             2% |
+| Google AI Overview |  3/30 |    4/30 |            10% |
 | Google AI Mode     |  1/30 |    2/30 |             7% |
 | Perplexity         | 11/30 |   11/30 |            20% |
 
