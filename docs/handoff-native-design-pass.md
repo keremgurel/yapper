@@ -88,7 +88,8 @@ Rules that must hold:
 - **System font, not Inter.** Bundling Inter needs font registration at
   launch; only do it if Kerem asks.
 - Follow `docs/testing.md` for testing and PR steps. Dev test account is
-  `the.ypr.app+clerk_test@gmail.com`, code 424242. Never sign in on prod.
+  `the.ypr.app+clerk_test@gmail.com`, code 424242. Use the separate production
+  QA account in that guide for deployed checks.
 
 ## Web items still open
 
