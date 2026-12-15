@@ -41,17 +41,27 @@ enum ExportService {
         progress: ExportProgressHandler? = nil
     ) async throws {
         let progress = progress.map { MonotonicExportProgress($0).handler }
-        // Hosted style blocks become alpha movies first, so the snapshot
-        // copies them and the composition draws them like any video overlay.
-        let project = try await HostedBlockExport.prepared(project)
-        let snapshot = try await ExportSourceSnapshot.create(project: project, root: scratchRoot)
-        defer {
-            // The build below caches an open asset for every snapshot file.
-            // Left there, they would keep the deleted copies on disk until
-            // the project closes.
-            CompositionSourceCache.shared.forget(filesIn: snapshot.directory)
-            snapshot.discard()
-        }
+        let snapshot = try await prepareSnapshot(project: project, root: scratchRoot)
+        defer { snapshot.discard() }
+        try await export(snapshot: snapshot, to: outputURL, maximumRenderDimension: maximumRenderDimension,
+                         range: range, progress: progress)
+    }
+
+    /// Prepare hosted blocks and copy external media once per immutable revision,
+    /// even when inspection needs several separate windows from that revision.
+    static func prepareSnapshot(project: EditorProject, root: URL = FileManager.default.temporaryDirectory) async throws -> ExportSourceSnapshot {
+        let prepared = try await HostedBlockExport.prepared(project)
+        return try await ExportSourceSnapshot.create(project: prepared, root: root)
+    }
+
+    static func export(
+        snapshot: ExportSourceSnapshot,
+        to outputURL: URL,
+        maximumRenderDimension: Double?,
+        range: CMTimeRange?,
+        progress: ExportProgressHandler? = nil
+    ) async throws {
+        try Task.checkCancellation()
         progress?(0)
 
         // Everything, including the captions and the text: this is the one that

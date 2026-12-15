@@ -24,7 +24,12 @@ final class TimelineInspectionService {
         self.range = range
     }
 
-    func discard() { try? FileManager.default.removeItem(at: url) }
+    private var discarded = false
+    func discard() {
+        guard !discarded else { return }
+        discarded = true
+        try? FileManager.default.removeItem(at: url)
+    }
 
     /// Inspect just the requested edited interval. Generated scenes and
     /// captions retain their original clocks even in the two-pass renderer.
@@ -38,22 +43,93 @@ final class TimelineInspectionService {
         return try await rendered.inspect(times: times)
     }
 
+    private static func inspectionSnapshot(_ project: EditorProject) async throws -> ExportSourceSnapshot {
+        guard project.duration > 0, project.duration <= 7200 else {
+            throw NativeEditorError.aiFailed("Visual inspection supports videos up to two hours.")
+        }
+        return try await ExportService.prepareSnapshot(project: project)
+    }
+
     static func overview(project: EditorProject) async throws -> [String: Any] {
         var frames: [[String: Any]] = []
         var waveform: [[String: Any]] = []
+        let snapshot = try await inspectionSnapshot(project)
+        defer { snapshot.discard() }
+        let words = timelineWords(project: project).map(\.payload)
         for time in overviewTimes(duration: project.duration) {
-            let evidence = try await capture(project: project, times: [time])
+            let times = boundedTimes([time], duration: project.duration)
+            guard let at = times.first else { throw NativeEditorError.aiFailed("No video range was selected for inspection.") }
+            let rendered = try await render(snapshot: snapshot, words: words, range: (at - 0.1)...(at + 0.1))
+            defer { rendered.discard() }
+            let evidence = try await rendered.inspect(times: times)
             frames += evidence["frames"] as? [[String: Any]] ?? []
             let points = evidence["waveform"] as? [[String: Any]] ?? []
             waveform += stride(from: 0, to: points.count, by: max(1, points.count / 32)).prefix(32).map { points[$0] }
         }
-        return ["frames": frames, "words": Array(timelineWords(project: project).prefix(5000)).map(\.payload), "waveform": waveform]
+        return ["frames": frames, "words": Array(words.prefix(5000)), "waveform": waveform]
     }
 
     static func render(project: EditorProject, range requested: ClosedRange<Double>? = nil) async throws -> TimelineInspectionService {
-        guard project.duration > 0, project.duration <= 7200 else {
-            throw NativeEditorError.aiFailed("Visual inspection supports videos up to two hours.")
+        let snapshot = try await inspectionSnapshot(project)
+        defer { snapshot.discard() }
+        return try await render(snapshot: snapshot, words: timelineWords(project: project).map(\.payload), range: requested)
+    }
+
+    struct ReviewWindow {
+        var range: ClosedRange<Double>
+        var ids: [UUID]
+    }
+
+    /// A second export costs setup time. Keep nearby requests together and
+    /// include the half-second of audio either side of the inspected frames.
+    static func reviewWindows(_ requests: [UUID: [Double]], within span: ClosedRange<Double>) -> [ReviewWindow] {
+        let ranges = requests.compactMap { id, times -> ReviewWindow? in
+            guard let first = times.min(), let last = times.max() else { return nil }
+            let lower = max(span.lowerBound, first - 0.6)
+            let upper = min(span.upperBound, last + 0.6)
+            guard lower < upper else { return nil }
+            return ReviewWindow(range: lower...upper, ids: [id])
+        }.sorted { $0.range.lowerBound < $1.range.lowerBound }
+        var windows: [ReviewWindow] = []
+        for next in ranges {
+            if let last = windows.indices.last, next.range.lowerBound - windows[last].range.upperBound < 4 {
+                let prior = windows[last].range
+                windows[last].range = prior.lowerBound...max(prior.upperBound, next.range.upperBound)
+                windows[last].ids += next.ids
+            } else {
+                windows.append(next)
+            }
         }
+        return windows
+    }
+
+    /// Keep the existing pass order and evidence snapshot even when a review
+    /// later repairs a shared asset. The next pass takes a new snapshot.
+    static func renderReview(project: EditorProject, requests: [UUID: [Double]],
+                             within span: ClosedRange<Double>) async throws -> [UUID: TimelineInspectionService] {
+        let snapshot = try await inspectionSnapshot(project)
+        defer { snapshot.discard() }
+        let words = timelineWords(project: project).map(\.payload)
+        var inspections: [UUID: TimelineInspectionService] = [:]
+        do {
+            for window in reviewWindows(requests, within: span) {
+                // Preserve approximately the original waveform resolution instead
+                // of feeding 256 extra points per window to the reviewer.
+                let fraction = (window.range.upperBound - window.range.lowerBound) / (span.upperBound - span.lowerBound)
+                let bins = max(1, Int((256 * fraction).rounded(.up)))
+                let rendered = try await render(snapshot: snapshot, words: words, range: window.range, bins: bins)
+                for id in window.ids { inspections[id] = rendered }
+            }
+            return inspections
+        } catch {
+            for rendered in inspections.values { rendered.discard() }
+            throw error
+        }
+    }
+
+    private static func render(snapshot: ExportSourceSnapshot, words: [[String: Any]],
+                               range requested: ClosedRange<Double>?, bins: Int = 256) async throws -> TimelineInspectionService {
+        let project = snapshot.project
         let url = FileManager.default.temporaryDirectory.appending(path: "yapper-inspection-\(UUID().uuidString).mp4")
         let start = max(0, requested?.lowerBound ?? 0)
         let end = min(project.duration, requested?.upperBound ?? project.duration)
@@ -63,17 +139,16 @@ final class TimelineInspectionService {
         do {
             // Render an exact edited-timeline window. The exporter retains
             // animation clocks; frame/audio metadata restores this origin.
-            try await ExportService.export(project: project, to: url, maximumRenderDimension: 960,
+            try await ExportService.export(snapshot: snapshot, to: url, maximumRenderDimension: 960,
                 range: CMTimeRange(start: CompositionBuilder.tick(range.lowerBound), duration: CompositionBuilder.tick(length)))
             let source = WaveformSource(key: UUID().uuidString, url: url, duration: length)
             let service = WaveformService()
-            let peaks = try await service.peaks(for: source, targetBins: 256) { _, _ in }
+            let peaks = try await service.peaks(for: source, targetBins: bins) { _, _ in }
             await service.invalidate(source)
-            let waveform: [[String: Any]] = peaks.prefix(256).enumerated().map { index, peak in
+            let waveform: [[String: Any]] = peaks.prefix(bins).enumerated().map { index, peak in
                 ["at": range.lowerBound + Double(index) * length / Double(max(1, peaks.count)),
                  "db": max(-120, 20 * log10(max(0.000001, Double(peak))))]
             }
-            let words = timelineWords(project: project).map(\.payload)
             return .init(url: url, duration: project.duration, range: range, words: words, waveform: waveform)
         } catch {
             try? FileManager.default.removeItem(at: url)

@@ -46,6 +46,7 @@ final class ExportSourceSnapshot: @unchecked Sendable {
             return true
         }
         guard shouldRemove else { return }
+        CompositionSourceCache.shared.forget(filesIn: directory)
         try? FileManager.default.removeItem(at: directory)
         inUse.release()
     }
