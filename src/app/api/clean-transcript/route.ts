@@ -1,3 +1,8 @@
+import {
+  recentRetakeCuts,
+  rememberRetakeCuts,
+  retakeKey,
+} from "@/lib/studio/retake-cache";
 import { surplusKey } from "@/lib/providers/surplus-key";
 import { withProductAnalytics } from "@/lib/analytics/server";
 import { auth } from "@clerk/nextjs/server";
@@ -141,6 +146,22 @@ async function trackedPOST(req: Request): Promise<Response> {
 
   const deadline = Date.now() + PROVIDER_TIMEOUT_MS;
   try {
+    // Cache only provider work. Each requested edit still has its own
+    // access check, credit reservation, balance and edit-run measurement.
+    const cacheKey = retakeKey(userId, body.transcriptID, model, base, words);
+    const deliver = async (cuts: [number, number][]) => {
+      // Counted for the time-saved card on Home. A failed write never costs
+      // the creator their edit.
+      await recordEditRun(
+        userId,
+        reservation.usageId,
+        measureEditRun(words, cuts),
+      ).catch((error) => console.error("[clean] edit run not recorded", error));
+      return Response.json({ cuts, balance: reservation.balance });
+    };
+    const cached = recentRetakeCuts(cacheKey);
+    if (cached) return await deliver(cached);
+
     let answer = "";
     let boundaryFeedback = "";
     // Grows with the take, and again if an answer is cut off. See
@@ -251,14 +272,8 @@ async function trackedPOST(req: Request): Promise<Response> {
     // kept between a dropped line and that line's retake, which would play
     // before the line it was said after. See retake-stranded-spans.ts.
     const cuts = cutStrandedSpans(words, proposed);
-    // Counted for the time-saved card on Home. A failed write never costs
-    // the creator their edit.
-    await recordEditRun(
-      userId,
-      reservation.usageId,
-      measureEditRun(words, cuts),
-    ).catch((error) => console.error("[clean] edit run not recorded", error));
-    return Response.json({ cuts, balance: reservation.balance });
+    rememberRetakeCuts(cacheKey, cuts);
+    return await deliver(cuts);
   } catch (e) {
     await refundCreditReservation(
       userId,

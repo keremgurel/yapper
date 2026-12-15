@@ -87,6 +87,20 @@ struct OverlayInspectionTests {
         }
     }
 
+    @Test func sparseReviewKeepsNeighboursAndRequestedCounterTimesTogether() {
+        let a = UUID(), b = UUID(), c = UUID(), d = UUID()
+        let windows = TimelineInspectionService.reviewWindows([
+            a: [2.92, 3.08, 5.08], b: [5.42, 7.58], c: [114.92, 117.08],
+            d: [3.5, 4.2, 14.0]
+        ], within: 2.85...117.15)
+        #expect(windows.count == 2)
+        #expect(Set(windows.first?.ids ?? []) == [a, b, d])
+        #expect(windows.first?.range == 2.85...14.6)
+        #expect(windows.last?.ids == [c])
+        #expect(windows.last?.range.upperBound == 117.15)
+        #expect(windows.last?.range.contains(114.42) == true)
+    }
+
     @Test func counterSamplingIncludesOpeningHoldAndTransition() {
         let scene = OverlayScene(duration: 7, nodes: [], animations: [
             SceneAnimation(node: "count", property: .value, from: 324, to: 324, start: 0, end: 3),
@@ -149,7 +163,8 @@ struct OverlayInspectionTests {
         // visibility clocks, in either the one-pass or two-pass exporter.
         for custom in [false, true] {
             var candidate = project
-            if custom { candidate.backdrop = .init(red: 0, green: 0, blue: 0) }
+            if custom { candidate.backdrop = .init(red: 0.15, green: 0.15, blue: 0.15) }
+            #expect(candidate.needsStudioCompositor == custom)
             let ranged = try await TimelineInspectionService.render(project: candidate, range: 0.6...1.9)
             defer { ranged.discard() }
             let evidence = try await ranged.inspect(times: [0.8, 1.8])

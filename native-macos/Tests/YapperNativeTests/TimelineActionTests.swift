@@ -119,6 +119,32 @@ struct TimelineActionTests {
         release(ui, chat)
     }
 
+    @Test func shiftCaptionsUsesOriginalSpansAndOneUndo() async throws {
+        var (project, root) = try await fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        project.captions?[2].isLocked = true
+        let cards = project.storedCaptions
+        let editor = await session(project) { _ in throw AppActionError("unused") }
+        defer { release(editor) }
+        let ids = [cards[0].id, cards[1].id, cards[2].id, cards[5].id, project.textLayers![0].id]
+        let spans = try ids.prefix(2).map { try #require(editor.captionCue($0)) }
+        let result = await editor.performAppAction(TimelineShiftInput(itemIDs: ids, deltaSeconds: 0.8))
+        #expect(result.status == .applied)
+        #expect(result.skippedIDs == [cards[2].id])
+        #expect(Set(result.changes.map(\.targetID)) == Set(ids).subtracting([cards[2].id]))
+        let moved = editor.project.storedCaptions
+        for (i, cue) in spans.enumerated() {
+            #expect(abs(moved[i].sourceStart - cue.timelineStart - 0.8) < 0.001)
+            #expect(abs(moved[i].sourceEnd - moved[i].sourceStart - cue.duration) < 0.001)
+            #expect(moved[i].text == cards[i].text)
+        }
+        #expect(moved[2] == cards[2])
+        #expect(abs(moved[5].sourceEnd - 6) < 0.001)
+        await editor.undo()
+        #expect(editor.project.storedCaptions == cards)
+        #expect(editor.project.textLayers == project.textLayers)
+    }
+
     @Test func reorderAndShiftReportPositions() async throws {
         let (project, root) = try await fixture()
         defer { try? FileManager.default.removeItem(at: root) }

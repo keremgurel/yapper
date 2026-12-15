@@ -240,6 +240,13 @@ extension EditorSession {
     /// live in a running order and are reordered instead.
     func shiftTimelineItems(_ selection: Set<TimelineSelectionItem>, by delta: Double) -> Bool {
         let length = duration
+        // Snapshot every starting span before moving any neighbour. Rebuilding
+        // cues between cards can shorten the next card in an order-dependent way.
+        let cues = selection.compactMap { item -> ProjectCaptionCue? in
+            guard case let .caption(id) = item else { return nil }
+            return captionCue(id)
+        }
+        let texts = captionTexts
         var changed = false
         updateProject { project in
             func slide(_ start: Double, _ itemDuration: Double) -> Double {
@@ -266,10 +273,24 @@ extension EditorSession {
                 }
                 project.audioLayers = layers
             }
-        }
-        for item in selection {
-            guard case let .caption(id) = item, !isLocked(item) else { continue }
-            if nudgeCaption(id, by: delta) { changed = true }
+            if !cues.isEmpty {
+                var movedCaption = false
+                project.ensureCaptionsMaterialized()
+                let positions = Dictionary((project.captions ?? []).enumerated().map { ($1.id, $0) },
+                                           uniquingKeysWith: { first, _ in first })
+                for cue in cues {
+                    guard let i = positions[cue.id], let card = project.captions?[i], !card.locked else { continue }
+                    let start = slide(cue.timelineStart, cue.duration)
+                    guard let moved = CaptionTimelineEdit.retimed(card, text: texts[cue.id] ?? card.text,
+                        toTimelineStart: start, end: start + cue.duration, in: project) else { continue }
+                    project.captions?[i] = moved
+                    movedCaption = true
+                }
+                if movedCaption {
+                    project.updatedAt = Date()
+                    changed = true
+                }
+            }
         }
         return changed
     }

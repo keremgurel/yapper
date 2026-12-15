@@ -62,8 +62,17 @@ extension EditorSession {
             let instances = (project.overlays ?? []).filter { targets.contains($0.id) }
             let start = max(0, (instances.map(\.timelineStart).min() ?? 0) - 0.15)
             let end = min(project.duration, (instances.map { $0.timelineStart + $0.duration }.max() ?? project.duration) + 0.15)
-            let inspection = try await TimelineInspectionService.render(project: project, range: start...end)
-            defer { inspection.discard() }
+            guard end > start else { throw NativeEditorError.aiFailed("The inspection range is outside the video.") }
+            var requests: [UUID: [Double]] = [:]
+            var scenes: [UUID: OverlayScene] = [:]
+            for instance in instances {
+                guard let media = project.media.first(where: { $0.id == instance.mediaID }) else { continue }
+                let scene = try scenes[media.id] ?? SceneExportLayer.loadScene(for: media)
+                scenes[media.id] = scene
+                requests[instance.id] = TimelineInspectionService.reviewTimes(overlay: instance, scene: scene, projectDuration: project.duration)
+            }
+            let inspections = try await TimelineInspectionService.renderReview(project: project, requests: requests, within: start...end)
+            defer { for rendered in inspections.values { rendered.discard() } }
             var repairedIDs: Set<UUID> = []
             var evidenceNotes: [UUID: [String]] = [:]
             for id in targets {
@@ -77,8 +86,9 @@ extension EditorSession {
                 // This instance shares a scene already repaired in this pass.
                 // Its evidence still depicts the old scene; re-render first.
                 if repairedIDs.contains(media.id) { continue }
-                let scene = try SceneExportLayer.loadScene(for: media)
-                let times = TimelineInspectionService.reviewTimes(overlay: overlay, scene: scene, projectDuration: project.duration)
+                guard let scene = scenes[media.id], let times = requests[id], let inspection = inspections[id] else {
+                    throw NativeEditorError.aiFailed("No video range was selected for inspection.")
+                }
                 let evidence = try await inspection.inspect(times: times)
                 let palette = media.generated?.palette ?? .house
                 setStatus("Checking \(media.name)…")

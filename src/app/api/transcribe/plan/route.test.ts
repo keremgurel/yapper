@@ -21,6 +21,7 @@ it("answers with overlapping pieces while Deepgram is first", async () => {
   expect(response.status).toBe(200);
   expect(response.headers.get("cache-control")).toBe("no-store");
   await expect(response.json()).resolves.toEqual({
+    recoveryFromMain: true,
     pieceSeconds: 120,
     overlapSeconds: 30,
   });
@@ -31,6 +32,7 @@ it("answers with long pieces while Scribe is first", async () => {
   vi.stubEnv("ELEVENLABS_API_KEY", "el_test");
   const response = await GET();
   await expect(response.json()).resolves.toEqual({
+    recoveryFromMain: true,
     pieceSeconds: 600,
     overlapSeconds: 5,
   });

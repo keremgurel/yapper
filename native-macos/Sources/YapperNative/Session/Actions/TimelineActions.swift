@@ -167,21 +167,22 @@ extension AppActionRegistry {
             if let clip = selection.first(where: { if case .clip = $0 { true } else { false } }) {
                 throw AppActionError("Clip \(clip.id.uuidString) is in the running order; use editor.clips.reorder to move it.")
             }
-            let before = session.project
-            guard session.shiftTimelineItems(selection, by: input.deltaSeconds) else {
-                return AppActionMutation(message: "Those items are already there.")
-            }
-            func start(_ item: TimelineSelectionItem, in project: EditorProject) -> Double? {
+            @MainActor func start(_ item: TimelineSelectionItem) -> Double? {
                 switch item {
-                case let .text(id): project.textLayers?.first { $0.id == id }?.timelineStart
-                case let .overlay(id): project.overlays?.first { $0.id == id }?.timelineStart
-                case let .audio(id): project.audioLayers?.first { $0.id == id }?.timelineStart
-                case let .caption(id): project.captionCues.first { $0.id == id }?.timelineStart
+                case let .text(id): session.project.textLayers?.first { $0.id == id }?.timelineStart
+                case let .overlay(id): session.project.overlays?.first { $0.id == id }?.timelineStart
+                case let .audio(id): session.project.audioLayers?.first { $0.id == id }?.timelineStart
+                case let .caption(id): session.captionCue(id)?.timelineStart
                 case .clip: nil
                 }
             }
+            var before: [TimelineSelectionItem: Double] = [:]
+            for item in selection { before[item] = start(item) }
+            guard session.shiftTimelineItems(selection, by: input.deltaSeconds) else {
+                return AppActionMutation(message: "Those items are already there.")
+            }
             let changes = selection.sorted { $0.id.uuidString < $1.id.uuidString }.compactMap { item -> AppActionChange? in
-                guard let old = start(item, in: before), let new = start(item, in: session.project), old != new else { return nil }
+                guard let old = before[item], let new = start(item), old != new else { return nil }
                 return .init(targetID: item.id, property: "timelineStart", before: String(old), after: String(new))
             }
             let direction = input.deltaSeconds < 0 ? "earlier" : "later"
