@@ -1,6 +1,16 @@
 desktop
 .next
 node_modules
-native-macos
+# Chirpy imports these three catalog files from the Mac bundle. Reopen
+# their parent directories so ignore matchers can descend to each file.
+native-macos/**
+!native-macos/Sources/
+!native-macos/Sources/YapperNative/
+!native-macos/Sources/YapperNative/Resources/
+!native-macos/Sources/YapperNative/Resources/StyleHost/
+!native-macos/Sources/YapperNative/Resources/StyleHost/blocks.json
+!native-macos/Sources/YapperNative/Resources/StyleTemplates/
+!native-macos/Sources/YapperNative/Resources/StyleTemplates/recipes.json
+!native-macos/Sources/YapperNative/Resources/StyleTemplates/templates.json
 scratchpad
 *.log
