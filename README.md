@@ -1,5 +1,7 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+Start with [operations](operations/README.md) for scheduled checks, product ownership, new ideas and handoffs. Follow the linked topic records before starting work.
+
 ## Getting Started
 
 First, run the development server:
