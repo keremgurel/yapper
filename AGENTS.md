@@ -6,7 +6,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # Project operations
 
-Start with [operations](operations/README.md) for scheduled checks, product ownership, new ideas and handoffs. Follow the linked topic records before starting work.
+Start with [operations](operations/README.md) for scheduled checks, product ownership, new ideas and handoffs. Follow the linked topic records before starting work. For customer cases, read the [support guide](support/README.md) and the relevant scenario before drafting.
 
 # Testing a change
 
