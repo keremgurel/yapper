@@ -6,7 +6,7 @@
   "endpoint": "serp/google/organic/live/advanced",
   "depth": 20,
   "load_async_ai_overview": true,
-  "cost_usd": 0.048,
+  "cost_usd": 0.046,
   "keywords": [
     {
       "id": "y01",
@@ -15,67 +15,68 @@
       "location_code": 2840,
       "ok": true,
       "cost": 0.0035,
-      "cached": true,
+      "cached": false,
       "error": null,
-      "rank": 3,
-      "rank_absolute": 6,
-      "url": "https://ypr.app/blog/best-teleprompter-apps",
-      "title": "Best Teleprompter Apps in 2026: 7 Compared by Price and ...",
+      "rank": null,
+      "rank_absolute": null,
+      "url": null,
+      "title": null,
       "ai_overview": true,
       "cited_in_aio": false,
-      "aio_source_count": 8,
+      "aio_source_count": 7,
       "aio_source_domains": [
         "voiceprompter.app",
-        "teleprompter.com",
         "cueprompter.com",
+        "teleprompter.com",
         "youtube.com",
         "apps.apple.com",
-        "teleprompterpro.com",
-        "play.google.com",
+        "youtube.com",
         "reddit.com"
       ],
       "featured_snippet": null,
       "features": [
         "ai_overview",
-        "video",
-        "people_also_ask",
         "organic",
+        "people_also_ask",
+        "discussions_and_forums",
+        "video",
         "related_searches"
       ],
       "paa": [
-        "What teleprompter is free?",
-        "What do YouTubers use for teleprompters?",
-        "How much is the teleprompter app?",
-        "Is there a teleprompter app for iPhone?"
+        "What is the best free teleprompter app?",
+        "Can I use my phone as a teleprompter?",
+        "Does the iPhone have a built-in teleprompter?",
+        "Is there an app that can act like a teleprompter?"
       ],
       "top3": [
         {
           "rank": 1,
           "domain": "google play",
           "url": "https://play.google.com",
-          "title": "Teleprompter Pro - Apps on Google Play"
+          "title": "Prompter Plus: Teleprompter - Apps on Google Play"
         },
         {
           "rank": 2,
-          "domain": "heliopolisproductions.com",
-          "url": "https://heliopolisproductions.com/teleprompter-apps-for-mobile-devices/",
-          "title": "Teleprompter app for your mobile device"
+          "domain": "google play",
+          "url": "https://play.google.com",
+          "title": "Absolute Teleprompter - Apps on Google Play"
         },
         {
           "rank": 3,
-          "domain": "ypr.app",
-          "url": "https://ypr.app/blog/best-teleprompter-apps",
-          "title": "Best Teleprompter Apps in 2026: 7 Compared by Price and ..."
+          "domain": "shopjustlovelythings.com",
+          "url": "https://shopjustlovelythings.com/blogs/feed/5-free-teleprompter-apps-to-read-scripts-while-shooting-videos-or-hosting-webinars",
+          "title": "5 Free Teleprompter Apps to Read Scripts While Shooting ..."
         }
       ],
       "item_types": [
         "ai_overview",
-        "video",
-        "people_also_ask",
         "organic",
+        "people_also_ask",
+        "discussions_and_forums",
+        "video",
         "related_searches"
       ],
-      "se_results_count": 57
+      "se_results_count": 50
     },
     {
       "id": "y02",
@@ -83,8 +84,8 @@
       "lang": "en",
       "location_code": 2840,
       "ok": true,
-      "cost": 0.0055,
-      "cached": true,
+      "cost": 0.0035,
+      "cached": false,
       "error": null,
       "rank": null,
       "rank_absolute": null,
@@ -94,26 +95,25 @@
       "cited_in_aio": false,
       "aio_source_count": 6,
       "aio_source_domains": [
+        "apps.apple.com",
         "voiceprompter.app",
-        "toolsmart.ai",
+        "youtube.com",
+        "teleprompterpro.com",
         "teleprompter.com",
-        "thedroidguy.com",
-        "voiceprompt.live",
-        "capcut.com"
+        "reddit.com"
       ],
       "featured_snippet": null,
       "features": [
         "ai_overview",
         "organic",
         "people_also_ask",
-        "perspectives",
         "related_searches"
       ],
       "paa": [
-        "What teleprompter is free?",
-        "Does CapCut have a teleprompter?",
-        "How much is the teleprompter app?",
-        "What do YouTubers use for teleprompters?"
+        "What is the best teleprompter app for iPhone?",
+        "Can I turn my phone into a teleprompter?",
+        "What do YouTubers use for teleprompters?",
+        "Is there any teleprompter app for free?"
       ],
       "top3": [
         {
@@ -124,25 +124,24 @@
         },
         {
           "rank": 2,
-          "domain": "naijaknowhow.net",
-          "url": "https://naijaknowhow.net/best-teleprompter-apps/",
-          "title": "Best Teleprompter Apps for Android & iOS (2023)"
+          "domain": "awzware.com",
+          "url": "https://www.awzware.com/news/best-teleprompter-app",
+          "title": "Best 5 Teleprompter Apps Offline & Online: Free to Read ..."
         },
         {
           "rank": 3,
-          "domain": "techcommuters",
-          "url": "https://www.techcommuters.com",
-          "title": "Top 10 Teleprompter Apps For iPhone & iPad"
+          "domain": "thedroidguy.com",
+          "url": "https://thedroidguy.com/best-teleprompter-apps-1105853",
+          "title": "7 Best Teleprompter Apps in 2026"
         }
       ],
       "item_types": [
         "ai_overview",
         "organic",
         "people_also_ask",
-        "perspectives",
         "related_searches"
       ],
-      "se_results_count": 80
+      "se_results_count": 54
     },
     {
       "id": "y03",
@@ -150,123 +149,8 @@
       "lang": "en",
       "location_code": 2840,
       "ok": true,
-      "cost": 0.0055,
-      "cached": true,
-      "error": null,
-      "rank": null,
-      "rank_absolute": null,
-      "url": null,
-      "title": null,
-      "ai_overview": true,
-      "cited_in_aio": false,
-      "aio_source_count": 6,
-      "aio_source_domains": [
-        "qprompt.app",
-        "yourteleprompter.com",
-        "youtube.com",
-        "miniwebtool.com",
-        "teleprompter.com",
-        "play.google.com"
-      ],
-      "featured_snippet": null,
-      "features": ["organic", "ai_overview", "video", "related_searches"],
-      "paa": [],
-      "top3": [
-        {
-          "rank": 1,
-          "domain": "teleprompterapp.co",
-          "url": "https://teleprompterapp.co/tools/",
-          "title": "Free Teleprompter Tools"
-        },
-        {
-          "rank": 2,
-          "domain": "toolbuddy.io",
-          "url": "https://www.toolbuddy.io/teleprompter",
-          "title": "Teleprompter Online – Free Prompter With Camera Recording"
-        },
-        {
-          "rank": 3,
-          "domain": "teleprompter.com",
-          "url": "https://www.teleprompter.com",
-          "title": "Best Online Teleprompters for Smooth Presentations (2026)"
-        }
-      ],
-      "item_types": ["organic", "ai_overview", "video", "related_searches"],
-      "se_results_count": 64
-    },
-    {
-      "id": "y04",
-      "keyword": "teleprompter online",
-      "lang": "en",
-      "location_code": 2840,
-      "ok": true,
       "cost": 0.0035,
-      "cached": true,
-      "error": null,
-      "rank": null,
-      "rank_absolute": null,
-      "url": null,
-      "title": null,
-      "ai_overview": true,
-      "cited_in_aio": false,
-      "aio_source_count": 6,
-      "aio_source_domains": [
-        "cueprompter.com",
-        "teleprompter-online.com",
-        "speakflow.com",
-        "veed.io",
-        "youtube.com",
-        "cueprompter.io"
-      ],
-      "featured_snippet": null,
-      "features": [
-        "organic",
-        "ai_overview",
-        "people_also_ask",
-        "related_searches"
-      ],
-      "paa": [
-        "What teleprompter is free?",
-        "Do Trump use teleprompters?",
-        "Can you tell if someone is using a teleprompter?",
-        "Is there a teleprompter for a PowerPoint presentation?"
-      ],
-      "top3": [
-        {
-          "rank": 1,
-          "domain": "presentationskills.me",
-          "url": "https://www.presentationskills.me/tools/browser-teleprompter/",
-          "title": "Free Online Teleprompter | Scroll Your Speech Script"
-        },
-        {
-          "rank": 2,
-          "domain": "cueprompter.com",
-          "url": "https://cueprompter.com/teleprompter-for-presentations",
-          "title": "Free Teleprompter for Presentations — Speak Confidently"
-        },
-        {
-          "rank": 3,
-          "domain": "youtube.com",
-          "url": "https://www.youtube.com/shorts/E3JNFV1uKG0",
-          "title": "Free online teleprompter: read your script to camera"
-        }
-      ],
-      "item_types": [
-        "organic",
-        "ai_overview",
-        "people_also_ask",
-        "related_searches"
-      ],
-      "se_results_count": 82
-    },
-    {
-      "id": "y05",
-      "keyword": "AI script writer for YouTube",
-      "lang": "en",
-      "location_code": 2840,
-      "ok": true,
-      "cost": 0.0035,
-      "cached": true,
+      "cached": false,
       "error": null,
       "rank": null,
       "rank_absolute": null,
@@ -276,46 +160,171 @@
       "cited_in_aio": false,
       "aio_source_count": 9,
       "aio_source_domains": [
+        "cueprompter.com",
+        "voiceprompter.app",
+        "promptr.co",
+        "speakflow.com",
+        "cueprompter.io",
         "youtube.com",
-        "reddit.com",
-        "vidiq.com",
-        "sumera.io",
-        "tubelab.net",
         "veed.io",
-        "powtoon.com",
         "youtube.com",
         "youtube.com"
       ],
       "featured_snippet": null,
-      "features": ["ai_overview", "organic", "people_also_ask"],
+      "features": [
+        "organic",
+        "ai_overview",
+        "people_also_ask",
+        "related_searches"
+      ],
       "paa": [
-        "Which is the best AI for content creators?",
-        "How can I get a transcript of a YouTube video for free?",
-        "Is it okay to use AI for script writing?",
-        "Does YouTube pay to AI creators?"
+        "Is there any free teleprompter?",
+        "Does the iPhone have a free teleprompter?",
+        "Is CapCut teleprompter free?",
+        "Is there a free autocue app?"
       ],
       "top3": [
         {
           "rank": 1,
-          "domain": "youtube.com",
-          "url": "https://www.youtube.com/watch?v=egyLz1scRLM",
-          "title": "Comprehensive YouTube Script Writer with Make, Airtable ..."
+          "domain": "techcult.com",
+          "url": "https://techcult.com/best-free-teleprompter-apps-for-windows/",
+          "title": "16 Best Free Teleprompter Apps for Windows"
         },
         {
           "rank": 2,
-          "domain": "democreator",
-          "url": "https://democreator.wondershare.com",
-          "title": "AI Video Script Generator for YouTube [2025] - DemoCreator"
+          "domain": "joinotto.com",
+          "url": "https://joinotto.com/content-creators/tools/teleprompter",
+          "title": "Free Online Teleprompter for Video Recording - Otto AI"
         },
         {
           "rank": 3,
-          "domain": "youtube · tutorials with noel",
-          "url": "https://www.google.com/goto?url=CAESZwHEIkXXe2WIOk40xIaD7aSij35ncDN6NKq1k36-Hi8fYk0S3XK_V2WkgY-6XvXsac551DfVoh_gKrtkx8dg-vaG_xmEuzCovKCexo-Xec2ktZqgenY0178liv0wKsekbhyBPtAi93o&gsessionid=lhzPJDC3FT0ntiVjDpufErj-QjkH1criOMiI0vRMfD7EfRcHqGD7Cg",
-          "title": "HOW To Write KILLER Youtube Script USING AI"
+          "domain": "churchzen.wordpress.com",
+          "url": "https://churchzen.wordpress.com/2021/01/27/free-online-teleprompter/",
+          "title": "Three of the best free online teleprompters for churches"
         }
       ],
-      "item_types": ["ai_overview", "organic", "people_also_ask"],
-      "se_results_count": 63
+      "item_types": [
+        "organic",
+        "ai_overview",
+        "people_also_ask",
+        "related_searches"
+      ],
+      "se_results_count": 74
+    },
+    {
+      "id": "y04",
+      "keyword": "teleprompter online",
+      "lang": "en",
+      "location_code": 2840,
+      "ok": true,
+      "cost": 0.0035,
+      "cached": false,
+      "error": null,
+      "rank": null,
+      "rank_absolute": null,
+      "url": null,
+      "title": null,
+      "ai_overview": true,
+      "cited_in_aio": false,
+      "aio_source_count": 4,
+      "aio_source_domains": [
+        "cueprompter.com",
+        "speakflow.com",
+        "teleprompter-online.com",
+        "veed.io"
+      ],
+      "featured_snippet": null,
+      "features": ["organic", "ai_overview", "related_searches"],
+      "paa": [],
+      "top3": [
+        {
+          "rank": 1,
+          "domain": "cueprompter.com",
+          "url": "https://cueprompter.com/",
+          "title": "CuePrompter: Free Teleprompter - Read Scripts on Screen"
+        },
+        {
+          "rank": 2,
+          "domain": "teleprompter-online.com",
+          "url": "https://www.teleprompter-online.com/",
+          "title": "Teleprompter Online | Free prompter autocue application for ..."
+        },
+        {
+          "rank": 3,
+          "domain": "speakflow",
+          "url": "https://www.speakflow.com",
+          "title": "Free Online Teleprompter"
+        }
+      ],
+      "item_types": ["organic", "ai_overview", "related_searches"],
+      "se_results_count": 2300
+    },
+    {
+      "id": "y05",
+      "keyword": "AI script writer for YouTube",
+      "lang": "en",
+      "location_code": 2840,
+      "ok": true,
+      "cost": 0.0035,
+      "cached": false,
+      "error": null,
+      "rank": null,
+      "rank_absolute": null,
+      "url": null,
+      "title": null,
+      "ai_overview": true,
+      "cited_in_aio": false,
+      "aio_source_count": 6,
+      "aio_source_domains": [
+        "veed.io",
+        "reddit.com",
+        "vidiq.com",
+        "youtube.com",
+        "tubelab.net",
+        "powtoon.com"
+      ],
+      "featured_snippet": null,
+      "features": [
+        "organic",
+        "ai_overview",
+        "people_also_ask",
+        "video",
+        "related_searches"
+      ],
+      "paa": [
+        "Can YouTube detect AI generated script?",
+        "Can I get monetized on YouTube with AI?",
+        "How much do YouTube script writers get paid?",
+        "What is the best script writer for YouTube?"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "domain": "vidiq.com",
+          "url": "https://vidiq.com/features/script-writer/",
+          "title": "AI Script Writer - Generate YouTube Scripts Fast"
+        },
+        {
+          "rank": 2,
+          "domain": "veed.io",
+          "url": "https://www.veed.io/tools/script-generator",
+          "title": "Free AI Video Script Generator - No Sign Up"
+        },
+        {
+          "rank": 3,
+          "domain": "reddit.com",
+          "url": "https://www.reddit.com/r/PartneredYoutube/comments/1lotlps/ai_tool_for_writing_youtube_scripts/",
+          "title": "AI tool for writing YouTube scripts? : r/PartneredYoutube"
+        }
+      ],
+      "item_types": [
+        "organic",
+        "ai_overview",
+        "people_also_ask",
+        "video",
+        "related_searches"
+      ],
+      "se_results_count": 117
     },
     {
       "id": "y06",
@@ -324,7 +333,7 @@
       "location_code": 2840,
       "ok": true,
       "cost": 0.0035,
-      "cached": true,
+      "cached": false,
       "error": null,
       "rank": null,
       "rank_absolute": null,
@@ -345,30 +354,30 @@
         "powtoon.com"
       ],
       "featured_snippet": null,
-      "features": ["organic", "ai_overview"],
+      "features": ["ai_overview", "organic", "video", "related_searches"],
       "paa": [],
       "top3": [
         {
           "rank": 1,
-          "domain": "topstreamingreview.com",
-          "url": "https://www.topstreamingreview.com/best-ai-script-generators-for-youtube-videos",
-          "title": "9 Best AI Script Generators for YouTube in 2026"
+          "domain": "youtube.com",
+          "url": "https://www.youtube.com/watch?v=ljYI5atj0Cc",
+          "title": "Create Engaging Video Scripts in Minutes! [2025]"
         },
         {
           "rank": 2,
-          "domain": "toolify.ai",
-          "url": "https://www.toolify.ai/category/script-to-video-ai-generator",
-          "title": "The Best 170 Script To Video AI Generator AI Tools"
+          "domain": "nemovideo.com",
+          "url": "https://www.nemovideo.com/video-script-generator",
+          "title": "Video Script Generator"
         },
         {
           "rank": 3,
-          "domain": "vidnoz.com",
-          "url": "https://www.vidnoz.com/ai-solutions/ai-script-generator.html",
-          "title": "5 Best AI Script Generators to Boost Video Creation Efficiency"
+          "domain": "rareconnections.io",
+          "url": "https://www.rareconnections.io",
+          "title": "10 Best AI Script Generators for YouTube in 2026"
         }
       ],
-      "item_types": ["organic", "ai_overview"],
-      "se_results_count": 85
+      "item_types": ["ai_overview", "organic", "video", "related_searches"],
+      "se_results_count": 63
     },
     {
       "id": "y07",
@@ -377,7 +386,7 @@
       "location_code": 2840,
       "ok": true,
       "cost": 0.0035,
-      "cached": true,
+      "cached": false,
       "error": null,
       "rank": null,
       "rank_absolute": null,
@@ -385,62 +394,61 @@
       "title": null,
       "ai_overview": true,
       "cited_in_aio": false,
-      "aio_source_count": 11,
+      "aio_source_count": 10,
       "aio_source_domains": [
-        "canva.com",
+        "youtube.com",
+        "youtube.com",
         "adobe.com",
-        "youtube.com",
-        "ctl.columbia.edu",
-        "youtube.com",
-        "youtube.com",
         "copyposse.com",
-        "youtube.com",
-        "youtube.com",
+        "reddit.com",
+        "canva.com",
         "linkedin.com",
-        "guides.library.cornell.edu"
+        "techsmith.com",
+        "guides.library.cornell.edu",
+        "ctl.columbia.edu"
       ],
       "featured_snippet": null,
       "features": [
         "ai_overview",
-        "organic",
-        "people_also_ask",
         "video",
-        "images"
+        "people_also_ask",
+        "images",
+        "organic"
       ],
       "paa": [
-        "What is a video script?",
+        "How to write a script for a video example?",
         "What is the rule of 3 in script writing?",
-        "Can ChatGPT make scripts?",
-        "How long is a 10 minute video script?"
+        "How long should a 3 minute video script be?",
+        "Can ChatGPT write video scripts?"
       ],
       "top3": [
         {
           "rank": 1,
-          "domain": "johneengle.com",
-          "url": "https://johneengle.com/blog/how-to-write-a-video-script/",
-          "title": "How to Write a Video Script: 7+ Practical & Helpful Tips!"
+          "domain": "reddit.com",
+          "url": "https://www.reddit.com/r/NewTubers/comments/o4phof/how_do_i_write_a_script_for_a_video/",
+          "title": "how do i write a script for a video : r/NewTubers"
         },
         {
           "rank": 2,
-          "domain": "gan.ai",
-          "url": "https://www.gan.ai/blog/studio/how-to-write-a-video-script",
-          "title": "https://www.gan.ai/blog/studio/how-to-write-a-vide..."
+          "domain": "facebook.com",
+          "url": "https://www.facebook.com/roaringfilmschool/videos/how-to-write-a-better-youtube-video-script-5-script-writing-tips-do-viewers-clic/1227444110447044/",
+          "title": "5 Script Writing Tips to Boost YouTube Watch Time and Retention"
         },
         {
           "rank": 3,
-          "domain": "wowto.ai",
-          "url": "https://wowto.ai/blog/how-to-write-a-script-for-a-video-tutorial",
-          "title": "How to Write a Script for a Video Tutorial: Step-by-Step Guide"
+          "domain": "youtube.com",
+          "url": "https://www.youtube.com/watch?v=sBYtpCg5m7E",
+          "title": "How to Write Video Scripts - 1 Minute Video Tip #27"
         }
       ],
       "item_types": [
         "ai_overview",
-        "organic",
-        "people_also_ask",
         "video",
-        "images"
+        "people_also_ask",
+        "images",
+        "organic"
       ],
-      "se_results_count": 94
+      "se_results_count": 71
     },
     {
       "id": "y08",
@@ -449,63 +457,7 @@
       "location_code": 2840,
       "ok": true,
       "cost": 0.0035,
-      "cached": true,
-      "error": null,
-      "rank": null,
-      "rank_absolute": null,
-      "url": null,
-      "title": null,
-      "ai_overview": true,
-      "cited_in_aio": false,
-      "aio_source_count": 12,
-      "aio_source_domains": [
-        "canva.com",
-        "canva.com",
-        "google.com",
-        "google.com",
-        "google.com",
-        "google.com",
-        "google.com",
-        "google.com",
-        "google.com",
-        "google.com",
-        "google.com",
-        "google.com"
-      ],
-      "featured_snippet": null,
-      "features": ["ai_overview", "organic", "images"],
-      "paa": [],
-      "top3": [
-        {
-          "rank": 1,
-          "domain": "clickup.com",
-          "url": "https://clickup.com/blog/video-script-templates/",
-          "title": "Free Video Script Templates for Marketing, YouTube, and ..."
-        },
-        {
-          "rank": 2,
-          "domain": "maekersuite.com",
-          "url": "https://maekersuite.com/blog/how-to-write-a-video-script-template-guide",
-          "title": "How to Write a Video Script: Template + Guide"
-        },
-        {
-          "rank": 3,
-          "domain": "youtube.com",
-          "url": "https://www.youtube.com/watch?v=m0Md5EJQW8I",
-          "title": "How to Write a Script for Video (Plus a FREE Script Template)"
-        }
-      ],
-      "item_types": ["ai_overview", "organic", "images"],
-      "se_results_count": 64
-    },
-    {
-      "id": "y09",
-      "keyword": "talking head video tips",
-      "lang": "en",
-      "location_code": 2840,
-      "ok": true,
-      "cost": 0.0055,
-      "cached": true,
+      "cached": false,
       "error": null,
       "rank": null,
       "rank_absolute": null,
@@ -515,6 +467,67 @@
       "cited_in_aio": false,
       "aio_source_count": 13,
       "aio_source_domains": [
+        "canva.com",
+        "synthesia.io",
+        "google.com",
+        "google.com",
+        "google.com",
+        "google.com",
+        "google.com",
+        "google.com",
+        "google.com",
+        "google.com",
+        "google.com",
+        "google.com"
+      ],
+      "featured_snippet": null,
+      "features": ["ai_overview", "organic", "images", "people_also_ask"],
+      "paa": [
+        "How do I write a video script?",
+        "Can ChatGPT write video scripts?",
+        "How long should a 3 minute video script be?",
+        "How to write a video into a script?"
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "domain": "magichour.ai",
+          "url": "https://magichour.ai/blog/product-video-script-templates",
+          "title": "Product video script templates: 12 formats you can adapt"
+        },
+        {
+          "rank": 2,
+          "domain": "clickup.com",
+          "url": "https://clickup.com/blog/video-script-templates/",
+          "title": "Free Video Script Templates for Marketing, YouTube, and ..."
+        },
+        {
+          "rank": 3,
+          "domain": "pinterest · courtneybtoi",
+          "url": "https://www.google.com/goto?url=CAESbAHEIkXXL5dy2dW_XJRwT8Us9pAUjqU-eCUIWmsVgaPi7Wz2oU0sO57EoxgwSEgJdOIAUGeV_-hxvB9TWLpy3irXHDyrTE1ywbbXrkMFwJYt6gYwqIQRK1Sziyt-pW4Z0VHq8fLXkjMyyhO7DA&gsessionid=gxzkCHq4U0A1tZxFynjYoY1d7tqsEr4ZtnYBO1lahIjlbusELyAt3Q",
+          "title": "8-Line Script Template Structure You Can Reuse for Every ..."
+        }
+      ],
+      "item_types": ["ai_overview", "organic", "images", "people_also_ask"],
+      "se_results_count": 66
+    },
+    {
+      "id": "y09",
+      "keyword": "talking head video tips",
+      "lang": "en",
+      "location_code": 2840,
+      "ok": true,
+      "cost": 0.0055,
+      "cached": false,
+      "error": null,
+      "rank": null,
+      "rank_absolute": null,
+      "url": null,
+      "title": null,
+      "ai_overview": true,
+      "cited_in_aio": false,
+      "aio_source_count": 14,
+      "aio_source_domains": [
         "youtube.com",
         "youtube.com",
         "backstage.com",
@@ -522,54 +535,54 @@
         "youtube.com",
         "youtube.com",
         "youtube.com",
+        "wistia.com",
         "onthinktanks.org",
         "youtube.com",
         "reddit.com",
-        "youtube.com",
-        "tiktok.com"
+        "youtube.com"
       ],
       "featured_snippet": null,
       "features": [
         "video",
         "ai_overview",
-        "organic",
         "people_also_ask",
+        "organic",
         "related_searches"
       ],
       "paa": [
-        "How to make a talking head video interesting?",
-        "How many views does a YouTube video need to make $10,000?",
+        "How to make talking head videos more interesting?",
+        "What is the 3:2:1 rule in video editing?",
         "How to shoot a talking head video?",
-        "What is the best lighting for a talking head video?"
+        "How many views does a YouTube video need to make $10,000?"
       ],
       "top3": [
         {
           "rank": 1,
           "domain": "reddit.com",
-          "url": "https://www.reddit.com/r/content_marketing/comments/1ooylsb/how_do_you_create_talking_head_videos/",
-          "title": "How do you create talking head videos?"
+          "url": "https://www.reddit.com/r/VideoEditing/comments/g4y2bf/how_do_you_make_talking_head_videos_more_engaging/",
+          "title": "How Do You Make Talking Head Videos More Engaging?"
         },
         {
           "rank": 2,
-          "domain": "instagram.com",
-          "url": "https://www.instagram.com/reel/DVEPAMoCSdr/?hl=en",
-          "title": "Talking head videos don't have to be boring! When it comes ..."
+          "domain": "backstage",
+          "url": "https://www.backstage.com",
+          "title": "How to Make a Talking Head Video"
         },
         {
           "rank": 3,
-          "domain": "backstage.com",
-          "url": "https://www.backstage.com/magazine/article/how-to-make-a-talking-head-video-78858/",
-          "title": "How to Make a Talking Head Video"
+          "domain": "skillshare",
+          "url": "https://www.skillshare.com",
+          "title": "Film Yourself 101: How to Create a Talking Head Video"
         }
       ],
       "item_types": [
         "video",
         "ai_overview",
-        "organic",
         "people_also_ask",
+        "organic",
         "related_searches"
       ],
-      "se_results_count": 105
+      "se_results_count": 106
     },
     {
       "id": "y10",
@@ -578,7 +591,7 @@
       "location_code": 2840,
       "ok": true,
       "cost": 0.0035,
-      "cached": true,
+      "cached": false,
       "error": null,
       "rank": null,
       "rank_absolute": null,
@@ -586,61 +599,62 @@
       "title": null,
       "ai_overview": true,
       "cited_in_aio": false,
-      "aio_source_count": 8,
+      "aio_source_count": 9,
       "aio_source_domains": [
         "en.wikipedia.org",
         "elgato.com",
         "cueprompter.io",
-        "merriam-webster.com",
+        "youtube.com",
+        "neewer.com",
+        "teleprompterpad.com",
+        "youtube.com",
         "ikancorp.com",
-        "dictionary.cambridge.org",
-        "scriptscroller.com",
         "youtube.com"
       ],
       "featured_snippet": null,
       "features": [
         "ai_overview",
-        "video",
+        "images",
         "people_also_ask",
+        "video",
         "organic",
-        "short_videos",
-        "images"
+        "perspectives"
       ],
       "paa": [
-        "What is the purpose of the teleprompter?",
-        "What to use instead of a teleprompter?",
-        "Do YouTubers use a teleprompter?",
-        "Do Ted Talkers have a teleprompter?"
+        "What is the purpose of a teleprompter?",
+        "Can the audience see the teleprompter?",
+        "Is Trump reading teleprompter?",
+        "How do you read a teleprompter?"
       ],
       "top3": [
         {
           "rank": 1,
-          "domain": "patugwu.com",
-          "url": "https://patugwu.com/blog/what-is-teleprompter/",
-          "title": "What is Teleprompter and How it Works? - Pat Ugwu"
+          "domain": "oxfordlearnersdictionaries.com",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/american_english/teleprompter",
+          "title": "teleprompter noun - Definition, pictures, pronunciation and ..."
         },
         {
           "rank": 2,
-          "domain": "wordweb online dictionary",
-          "url": "https://www.wordwebonline.com",
-          "title": "Teleprompter"
+          "domain": "mosaic media films",
+          "url": "https://mosaicmediafilms.com",
+          "title": "Which Is Best For Your Brand Videos?"
         },
         {
           "rank": 3,
-          "domain": "thedailynewsonline.com",
-          "url": "https://www.thedailynewsonline.com",
-          "title": "Professional teleprompter: what it is, how it works, and how ..."
+          "domain": "evelize",
+          "url": "https://evelize.com",
+          "title": "How Do Teleprompters Work? Complete Beginner's Guide"
         }
       ],
       "item_types": [
         "ai_overview",
-        "video",
+        "images",
         "people_also_ask",
+        "video",
         "organic",
-        "short_videos",
-        "images"
+        "perspectives"
       ],
-      "se_results_count": 93
+      "se_results_count": 90
     },
     {
       "id": "y11",
@@ -649,7 +663,7 @@
       "location_code": 2840,
       "ok": true,
       "cost": 0.0035,
-      "cached": true,
+      "cached": false,
       "error": null,
       "rank": null,
       "rank_absolute": null,
@@ -659,40 +673,35 @@
       "cited_in_aio": false,
       "aio_source_count": 3,
       "aio_source_domains": [
-        "randomtopics.app",
         "randomtopicgenerator.net",
-        "speechtopicgen.com"
+        "randomtopics.app",
+        "randomtopicgen.com"
       ],
       "featured_snippet": null,
-      "features": ["organic", "ai_overview", "people_also_ask", "images"],
-      "paa": [
-        "What are 20 random words?",
-        "How do you make a random?",
-        "What to write generator?",
-        "What are some random topics?"
-      ],
+      "features": ["organic", "ai_overview", "images"],
+      "paa": [],
       "top3": [
         {
           "rank": 1,
-          "domain": "perchance.org",
-          "url": "https://perchance.org/topics-generator",
-          "title": "Topics Generator"
+          "domain": "aifreebox.com",
+          "url": "https://aifreebox.com/list/ai-random-topic-generator",
+          "title": "AI Random Topic Generator"
         },
         {
           "rank": 2,
-          "domain": "thedigiteachers.com",
-          "url": "https://thedigiteachers.com",
-          "title": "Free Random Topic Generator to use in your classroom."
+          "domain": "perchance.org",
+          "url": "https://perchance.org/ag061d4qt1",
+          "title": "Real Impromptu Topic Generator"
         },
         {
           "rank": 3,
-          "domain": "repixify",
-          "url": "https://www.repixify.com",
-          "title": "Innovative Random Topic Generator | Get any ..."
+          "domain": "thedigiteachers.com",
+          "url": "https://thedigiteachers.com",
+          "title": "Free Random Topic Generator to use in your classroom."
         }
       ],
-      "item_types": ["organic", "ai_overview", "people_also_ask", "images"],
-      "se_results_count": 60
+      "item_types": ["organic", "ai_overview", "images"],
+      "se_results_count": 59
     },
     {
       "id": "y12",
@@ -700,8 +709,8 @@
       "lang": "en",
       "location_code": 2840,
       "ok": true,
-      "cost": 0.0035,
-      "cached": true,
+      "cost": 0.0055,
+      "cached": false,
       "error": null,
       "rank": null,
       "rank_absolute": null,
@@ -709,34 +718,33 @@
       "title": null,
       "ai_overview": true,
       "cited_in_aio": false,
-      "aio_source_count": 12,
+      "aio_source_count": 10,
       "aio_source_domains": [
-        "jupitrr.com",
-        "veed.io",
-        "google.com",
-        "kommodo.ai",
-        "riverside.com",
-        "cueprompter.com",
         "google.com",
         "google.com",
         "google.com",
         "google.com",
         "google.com",
-        "google.com"
+        "mixcord.co",
+        "flowprompter.app",
+        "youtube.com",
+        "youtube.com",
+        "maekersuite.com"
       ],
       "featured_snippet": null,
       "features": [
         "ai_overview",
         "video",
-        "organic",
         "people_also_ask",
-        "images"
+        "organic",
+        "short_videos",
+        "related_searches"
       ],
       "paa": [
-        "What is the meaning of \"teleprompter\"?",
-        "Is there a teleprompter app that is completely free?",
-        "Do Trump use teleprompters?",
-        "Can you tell if someone is using a teleprompter?"
+        "How to have a teleprompter while recording?",
+        "Is there a free teleprompter I can use while recording?",
+        "How can I read my script while recording?",
+        "Does the iPhone have a built-in teleprompter?"
       ],
       "top3": [
         {
@@ -747,25 +755,26 @@
         },
         {
           "rank": 2,
-          "domain": "maekersuite",
-          "url": "https://maekersuite.com",
+          "domain": "maekersuite.com",
+          "url": "https://maekersuite.com/blog/how-to-use-a-teleprompter-look-natural",
           "title": "How to Use a Teleprompter & Look Natural"
         },
         {
           "rank": 3,
-          "domain": "streamyard",
-          "url": "https://streamyard.com",
-          "title": "Best Teleprompters for Live Streaming"
+          "domain": "teleprompter.com",
+          "url": "https://www.teleprompter.com/blog/best-online-teleprompters",
+          "title": "Best Online Teleprompters for Smooth Presentations (2026)"
         }
       ],
       "item_types": [
         "ai_overview",
         "video",
-        "organic",
         "people_also_ask",
-        "images"
+        "organic",
+        "short_videos",
+        "related_searches"
       ],
-      "se_results_count": 94
+      "se_results_count": 91
     }
   ]
 }
