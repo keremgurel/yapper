@@ -32,7 +32,8 @@ struct AppUpdaterTests {
             .appending(path: "Resources/Info.plist")
         let info = try #require(NSDictionary(contentsOf: plist) as? [String: Any])
         let feed = try #require(info["SUFeedURL"] as? String)
-        #expect(feed.hasPrefix("https://"))
+        #expect(feed == "https://github.com/keremgurel/yapper-releases/releases/latest/download/appcast.xml")
+        #expect(info["SURequireSignedFeed"] as? Bool == true)
         #expect(!(info["SUPublicEDKey"] as? String ?? "").isEmpty)
     }
 

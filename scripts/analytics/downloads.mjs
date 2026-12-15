@@ -25,7 +25,7 @@ const headers = {
 const releases = [];
 for (let page = 1; page <= 20; page++) {
   const response = await fetch(
-    `https://api.github.com/repos/keremgurel/yapper/releases?per_page=100&page=${page}`,
+    `https://api.github.com/repos/keremgurel/yapper-releases/releases?per_page=100&page=${page}`,
     { headers, signal: AbortSignal.timeout(30_000) },
   );
   if (!response.ok) throw new Error(`GitHub releases: ${response.status}`);
