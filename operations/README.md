@@ -1,6 +1,6 @@
 # Yapper operations
 
-Start with [project rules](../AGENTS.md), the latest main branch and the private OCX operations thread. Check recent claims, open PRs and the evidence for your topic below. A plan, a merged change and a verified live result are three different states.
+Start with [project rules](../AGENTS.md), current main and the relevant records below. Check open PRs, recent decisions and live evidence before acting. Distinguish a plan, a merged change and a verified result.
 
 This repository is public. Keep internal plans, incident details, performance data and private links in approved private systems. Share only reproducible, sanitized engineering or documentation changes here.
 
@@ -10,7 +10,7 @@ For engineering work, start with [local QA](../docs/testing.md#local-qa-from-a-f
 
 - **Scheduled check.** Confirm the last successful run and its coverage. Fill a gap once, checking for work already completed by another agent. Record coverage in the existing job history. Escalate a missed interval or material change. A healthy check needs no new issue.
 - **Ongoing ownership.** Start from the agreed outcome and the last measurement. Protect customer access and paid delivery first. Choose one useful action, measure a previous change or wait for sufficient evidence. Stay within the assigned scope.
-- **New idea.** Search the relevant record and open work first. Capture the idea in its existing topic record or the private thread if it has no home. Record the user problem, evidence, smallest useful test, success measure and reason to stop. Separate a suggestion from authorization to ship.
+- **New idea.** Search the relevant record and open work first. Capture the idea in its existing topic record or a draft in the relevant product folder. Record the user problem, evidence, smallest useful test, success measure and reason to stop. Separate a suggestion from authorization to ship.
 
 ## Where to read and write
 
@@ -25,11 +25,11 @@ For engineering work, start with [local QA](../docs/testing.md#local-qa-from-a-f
 | Creator publishing           | [Scheduling](../docs/scheduled-publishing.md) · [rollout](../docs/publishing-rollout.md)                                                                                                  | Distinguish a creator's scheduled job from brand marketing. Verify provider post history before any authorized retry.                                                                                                                                                                                        |
 | Search and editorial         | [SEO research](../marketing/organic/seo-geo/README.md) · [article history](../marketing/organic/seo-geo/blog-post-log.md)                                                                 | Link sources in the topic folder. Follow the [experiment rules](../marketing/organic/seo-geo/experiments/README.md) for the [ledger](../marketing/organic/seo-geo/experiments/ledger.jsonl) and [reports](../marketing/organic/seo-geo/experiments/reports/). Distinguish publication, indexing and results. |
 
-## Hand off once
+## Record outcomes
 
-Claim the outcome in the private OCX operations thread with your name and next check time. Refresh for collisions before acting. Respect the first active claim. If access or quota runs out, record the last verified step and exactly what remains. A backup checks the underlying system before retrying. With no access to the coordination record, limit work to independent research or a draft until ownership is clear.
+For meaningful work, update the existing topic record once. Include the date, what changed and why, evidence, what remains uncertain and the next check if needed. Link the PR or experiment. When results mature, update the same record with the outcome and the lesson. Keep routine checks in the scheduler history.
 
-Write findings beside the work. Link that record in a short update when ownership, status or a decision changes. Include the date and time zone, owner, outcome, evidence, remaining uncertainty and who picks up when. Never store secrets, customer messages or payment identifiers in these updates.
+Use the current PR, experiment or provider record to spot overlapping work. If coverage fails, report the last verified step and the gap directly to the owner. Check for completed actions before retrying. No separate coordination post is needed.
 
 Example handoff — A scheduled post appears stuck. The support owner checks the provider result privately, then gives engineering a minimal synthetic project, expected output and reproduction steps. Engineering verifies the fix on that project. Support confirms recovery on the original case.
 
