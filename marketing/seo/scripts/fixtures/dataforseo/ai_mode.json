@@ -1,0 +1,51 @@
+{
+  "version": "0.1.20261210",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "9.1 sec.",
+  "cost": 0.004,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "12210000-0000-0000-0000-000000000003",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "9.0 sec.",
+      "cost": 0.004,
+      "result_count": 1,
+      "path": ["v3", "serp", "google", "ai_mode", "live", "advanced"],
+      "data": {
+        "api": "serp",
+        "function": "live",
+        "se": "google",
+        "se_type": "ai_mode",
+        "keyword": "best demo app",
+        "location_code": 2124,
+        "language_code": "en"
+      },
+      "result": [
+        {
+          "keyword": "best demo app",
+          "type": "ai_mode",
+          "items": [
+            {
+              "type": "ai_overview",
+              "rank_group": 1,
+              "markdown": "Demo Practice offers free tests.",
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "source": "Demo",
+                  "domain": "demo.ca",
+                  "url": "https://www.google.com/url?q=https://demo.ca/free-test&sa=U",
+                  "title": "Free test"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
