@@ -1300,12 +1300,6 @@ def find_request(config: dict, day: date, rid: str):
     raise SystemExit(f"{rid} is not in this week's plan.")
 
 
-def identity(engine: str, task: dict):
-    if engine == "labs":
-        return task.get("target")
-    return task.get("keyword") or task.get("user_prompt")
-
-
 def unwrap(envelope: dict):
     """(status, cost, result, task data) from a saved response. Accepts the full
     API response (noAiMode true) and, as a fallback, the connector's compact form."""
@@ -1319,6 +1313,32 @@ def unwrap(envelope: dict):
         result = (envelope.get("result") or [None])[0] if "result" in envelope else {"items": envelope.get("items") or []}
         return ("ok" if ok else "error"), None, result, {}, envelope.get("status_message")
     return "error", 0.0, None, {}, "not a DataForSEO response"
+
+
+CHECKED_FIELDS = ("keyword", "user_prompt", "target", "location_code", "language_code", "model_name")
+
+
+def verify_response(request: dict, envelope: dict) -> list[str] | None:
+    """Differences between a saved response and the request that was planned:
+    endpoint, location, language and prompt or keyword. None when the response
+    carries no echo of its request (the connector's compact form)."""
+    if "tasks" not in envelope:
+        return None
+    task = (envelope.get("tasks") or [{}])[0]
+    problems = []
+    path = task.get("path")
+    if isinstance(path, list) and path:
+        got = "/" + "/".join(str(part) for part in path)
+        if got.rstrip("/") != request["path"].rstrip("/"):
+            problems.append(f"endpoint {got}, planned {request['path']}")
+    else:
+        problems.append("no endpoint in the response")
+    data = task.get("data") or {}
+    planned = request["data"][0]
+    for field in CHECKED_FIELDS:
+        if field in planned and data.get(field) != planned[field]:
+            problems.append(f"{field} {data.get(field)!r}, planned {planned[field]!r}")
+    return problems
 
 
 def dfs_save(config: dict, day: date, rid: str, source: Path | None, cap: float) -> tuple[int, str]:
@@ -1335,20 +1355,34 @@ def dfs_save(config: dict, day: date, rid: str, source: Path | None, cap: float)
     except json.JSONDecodeError:
         return 1, f"{path} is not JSON. Save the connector's raw output."
     status, cost, result, data, message = unwrap(envelope)
-    expected = identity(request["engine"], request["data"][0])
-    got = identity(request["engine"], data) if data else None
-    if got is not None and got != expected:
-        return 1, f"{path} answers '{got}', not '{expected}'. Not saved."
+    problems = verify_response(request, envelope)
+    task_id = ((envelope.get("tasks") or [{}])[0].get("id")) if "tasks" in envelope else envelope.get("id")
+    cost_known = cost is not None
+    actual = cost if cost_known else request["estimate_usd"]
+    # The same DataForSEO task is never charged twice in the ledger.
+    if task_id and any(e.get("task_id") == task_id and float(e.get("actual_usd") or 0) > 0 for e in spend_entries()):
+        actual = 0.0
+    note = f"mcp {request['engine']} {request.get('prompt_id') or ''}".strip()
+    if problems:
+        # Paid for but not what was planned: log the cost, keep it out of the results.
+        log_spend(day, config["site"], request["estimate_usd"], actual, note, request_id=rid, status="mismatch",
+                  cost_known=cost_known, via="mcp", task_id=task_id, problems=problems)
+        rejected = target.parent.parent / "rejected" / f"{rid}.json"
+        rejected.parent.mkdir(parents=True, exist_ok=True)
+        rejected.write_text(json.dumps(envelope, ensure_ascii=False))
+        return 1, f"{rid}: rejected, the response does not match the plan ({'; '.join(problems)}). Cost ${actual:.4f} logged; not used and not asked again this week."
+    if problems is None and status == "ok":
+        status = "unverified"  # no request echo, so it cannot be checked; kept out of the results
     target.parent.mkdir(parents=True, exist_ok=True)
     if path != target:
         target.write_text(json.dumps(envelope, ensure_ascii=False))
-    cost_known = cost is not None
-    actual = cost if cost_known else request["estimate_usd"]
-    log_spend(day, config["site"], request["estimate_usd"], actual, f"mcp {request['engine']} {request.get('prompt_id') or ''}".strip(),
-              request_id=rid, status=status, cost_known=cost_known, via="mcp")
+    log_spend(day, config["site"], request["estimate_usd"], actual, note,
+              request_id=rid, status=status, cost_known=cost_known, via="mcp", task_id=task_id)
     total = month_spend(day)
     line = f"{rid}: {status}, ${actual:.4f}" + ("" if cost_known else " (estimated; the response had no cost, so call with noAiMode true)") + f". Month to date ${total:.2f} of ${cap:.0f}."
-    if status != "ok":
+    if status == "unverified":
+        line += " It carries no copy of its request, so it is not used in the results; call with noAiMode true."
+    elif status != "ok":
         line += f" DataForSEO said: {message}."
     if total >= cap:
         return 3, line + " STOP: the monthly cap is reached; make no more DataForSEO calls this month."
@@ -1372,8 +1406,14 @@ def dfs_ingest(config: dict, day: date) -> tuple[dict | None, str]:
             if r["engine"] != "labs":
                 by_prompt.setdefault(r["prompt_id"], {}).setdefault(r["engine"], []).append({"error": "not run" if state == "pending" else "failed"})
             continue
+        envelope = json.loads(path.read_text())
+        if verify_response(r, envelope):  # checked again before anything is read from it
+            missing.append(r["id"])
+            if r["engine"] != "labs":
+                by_prompt.setdefault(r["prompt_id"], {}).setdefault(r["engine"], []).append({"error": "does not match the plan"})
+            continue
         done += 1
-        _, _, result, _, _ = unwrap(json.loads(path.read_text()))
+        _, _, result, _, _ = unwrap(envelope)
         if r["engine"] == "labs":
             labs = labs_from(result)
         else:

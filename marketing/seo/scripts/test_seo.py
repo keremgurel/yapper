@@ -337,7 +337,34 @@ class ConnectorTests(Base):
         wrong.write_text(json.dumps(fixture("google")))
         code, line = seo.dfs_save(self.config, self.day, rid, wrong, 30.0)
         self.assertEqual(code, 1)
-        self.assertIn("not 'demo cost'", line)
+        self.assertIn("keyword 'best demo app', planned 'demo cost'", line)
+        self.assertTrue((self.raw / "demo" / "dfs" / "2026-12-21" / "rejected" / f"{rid}.json").exists())
+        # Charged once: filing the same DataForSEO task under its real request adds no cost.
+        self.assertEqual(self.save_fixture("google")[0], 0)
+        spend = [json.loads(l) for l in (self.raw / "dataforseo-spend.jsonl").read_text().splitlines()]
+        self.assertEqual([(e["status"], e["actual_usd"]) for e in spend[1:]], [("mismatch", 0.006), ("ok", 0.0)])
+        plan, _ = self.plan()
+        self.assertEqual([r["status"] for r in plan["requests"] if r["id"] == rid], ["error_paid"])
+
+    def test_endpoint_or_location_mismatch_is_rejected_and_not_ingested(self):
+        self.plan()
+        moved = fixture("ai_mode")
+        moved["tasks"][0]["data"]["location_code"] = 2840
+        rid = seo.request_id("demo", self.day, "ai_mode", "p1")
+        src = Path(self.tmp.name) / "moved.json"
+        src.write_text(json.dumps(moved))
+        code, line = seo.dfs_save(self.config, self.day, rid, src, 30.0)
+        self.assertEqual(code, 1)
+        self.assertIn("location_code 2840, planned 2124", line)
+        other = fixture("chatgpt")
+        other["tasks"][0]["path"] = ["v3", "ai_optimization", "gemini", "llm_scraper", "live", "advanced"]
+        rid = seo.request_id("demo", self.day, "chatgpt", "p1")
+        src.write_text(json.dumps(other))
+        code, line = seo.dfs_save(self.config, self.day, rid, src, 30.0)
+        self.assertIn("endpoint /v3/ai_optimization/gemini", line)
+        ai, _ = seo.dfs_ingest(self.config, self.day)
+        self.assertEqual(ai["coverage"]["saved"], 0)
+        self.assertFalse(ai["results"][0]["engines"]["chatgpt"]["answered"])
 
     def test_paid_error_is_not_asked_again_and_cap_stops(self):
         self.plan()
@@ -365,6 +392,11 @@ class ConnectorTests(Base):
         code, line = seo.dfs_save(self.config, self.day, rid, None, 30.0)
         self.assertEqual(code, 0)
         self.assertIn("estimated", line)
+        self.assertIn("not used in the results", line)
+        ai, _ = seo.dfs_ingest(self.config, self.day)
+        self.assertIn(rid, ai["coverage"]["missing"])
+        plan, _ = self.plan()
+        self.assertEqual([r["status"] for r in plan["requests"] if r["id"] == rid], ["error_paid"])
 
     def test_ingest_then_weekly_reports_without_rest(self):
         self.plan()
