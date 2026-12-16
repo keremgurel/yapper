@@ -57,9 +57,9 @@ export function LegalPage({
               Questions about these terms or your data? Email{" "}
               <a
                 className="text-foreground underline underline-offset-2"
-                href="mailto:support@ypr.app"
+                href="mailto:hello@ypr.app"
               >
-                support@ypr.app
+                hello@ypr.app
               </a>
               .
             </p>

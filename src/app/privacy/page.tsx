@@ -107,7 +107,7 @@ export default function PrivacyPage() {
         </ul>
         <p>
           {`Depending on where you live, you may have additional rights under laws such as the GDPR or CCPA. To exercise any of these, use the controls in the app or email `}
-          <a href="mailto:support@ypr.app">support@ypr.app</a>
+          <a href="mailto:hello@ypr.app">hello@ypr.app</a>
           {`.`}
         </p>
       </Section>
