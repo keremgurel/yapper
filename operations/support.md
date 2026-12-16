@@ -4,7 +4,7 @@
 
 ## Check coverage
 
-Use the [published contact route](../src/app/privacy/page.tsx). Check Resend Receiving for `support@ypr.app` and the authorized direct brand mailbox separately. Preserve the original service and reply thread. Confirm the destination and authorized read access before claiming inbox coverage. Check the original recipient and product. Shared infrastructure can serve multiple brands. A successful outgoing delivery gives no evidence that incoming mail is being read.
+Use [`hello@ypr.app`](../src/app/privacy/page.tsx) for new support conversations. Check Resend Receiving for both `hello@ypr.app` and the previous `support@ypr.app` address. Check the authorized direct brand mailbox separately. Preserve the original service and reply thread. Confirm the destination and authorized read access before claiming inbox coverage. Check the original recipient and product. Shared infrastructure can serve multiple brands. A successful outgoing delivery gives no evidence that incoming mail is being read.
 
 For each authorized source, read the last successful end time from the job history. Search by receipt time through a fixed UTC cutoff with a short overlap. Include read mail, replies and all pages. If the previous cutoff is unknown, state the bounded interval checked and the gap. Reconcile open cases and sent history before taking action.
 
