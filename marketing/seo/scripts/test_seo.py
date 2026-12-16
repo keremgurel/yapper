@@ -302,13 +302,13 @@ class ActionsRouteTests(Base):
                  "review_dates": {"first_review": "2026-12-13"}, "baseline": None, "target_queries": ["demo query"]}]
         (self.seo_dir / "experiments" / "ledger.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
         fake = FakeDispatcher()
-        lines = seo.gsc_fetch(self.config, rows, date(2026, 12, 21), fake)
+        lines = seo.gsc_fetch(self.config, rows, date(2026, 12, 21), fake, detail=True)
         self.assertFalse([l for l in lines if l.startswith("failed")])
         dims = {d for _, _, d, _ in fake.started}
         self.assertEqual(dims, {("date",), ("page",), ("query",)})
         # A second fetch finds everything cached.
         again = FakeDispatcher()
-        seo.gsc_fetch(self.config, rows, date(2026, 12, 21), again)
+        seo.gsc_fetch(self.config, rows, date(2026, 12, 21), again, detail=True)
         self.assertEqual(again.started, [])
         self.assertEqual(seo.main(["weekly", "--skip-ai"]), 0)
         report = (self.seo_dir / "reports" / "2026-12-21.md").read_text()
@@ -321,6 +321,20 @@ class ActionsRouteTests(Base):
         seo.main(["weekly", "--skip-ai"])
         report = (self.seo_dir / "reports" / "2026-12-21.md").read_text()
         self.assertIn("gsc-fetch", report)
+
+    def test_default_fetch_is_one_run_for_all_sites(self):
+        rows = [{"id": "demo-title", "shipped_date": "2026-11-15", "change_type": "title_meta", "urls": ["https://demo.ca/a"],
+                 "review_dates": {"first_review": "2026-12-13"}, "baseline": {"page": seo.metrics([]), "window": {"days": 28}},
+                 "target_queries": ["demo query"]}]
+        (self.seo_dir / "experiments" / "ledger.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        fake = FakeDispatcher()
+        seo.gsc_fetch(self.config, rows, date(2026, 12, 21), fake)
+        self.assertEqual(fake.started, [(date(2026, 10, 24), date(2026, 12, 18), ("date",), 0)])
+        self.assertEqual(seo.main(["weekly", "--skip-ai"]), 0)
+        report = (self.seo_dir / "reports" / "2026-12-21.md").read_text()
+        self.assertIn("| 7 days | 70 |", report)
+        self.assertIn("totals only", report)
+        self.assertIn("page-level Search Console data", report)
 
     def test_totals_come_from_date_rows(self):
         fake = FakeDispatcher()
