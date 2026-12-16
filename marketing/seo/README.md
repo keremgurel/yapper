@@ -54,13 +54,14 @@ python3 marketing/seo/scripts/seo.py weekly        # experiments, AI citations, 
 ```
 
 **Search Console** needs no Google key here. `gsc-fetch` dispatches `search-console-report.yml` in
-keremgurel/speaking-practice once a week with `app=all`, `cloud_report=true` and `dimensions=date` over
-the last 56 finalized days, then reads the sanitized `OCX_GSC` lines from that run's private log (see
-that repo's `marketing/search-console/README.md`). That one run holds daily totals for all four sites,
-which give the 7- and 28-day windows and their previous periods. It is cached in
-`/mnt/project-files/seo/_gsc/`, so the other sites reuse it the same day and start no run. The
-credentials stay in GitHub. Page and query rows (page movers, visibility counts and page-level
-experiment verdicts) need more runs with `gsc-fetch --detail`, which is off by default.
+keremgurel/speaking-practice twice a week, both with `app=all` and `cloud_report=true`, then reads the
+sanitized `OCX_GSC` lines from the private run logs (see that repo's
+`marketing/search-console/README.md`). The first run (`dimensions=date`, last 56 finalized days) holds
+daily totals for all four sites, which give the 7- and 28-day windows and their previous periods. The
+second (`dimensions=page`, last 28 days, top 250 pages per site) scores the experiments. Both are
+cached in `/mnt/project-files/seo/_gsc/`, so the other sites reuse them the same day and start no run.
+The credentials stay in GitHub. Query rows (visibility counts, page movers and CTR openings) need
+more runs with `gsc-fetch --detail`, which is off by default.
 It needs `gh` with Actions access to keremgurel/speaking-practice.
 
 **PostHog** is read with the PostHog connector (project 383795): `posthog-sql` prints the
@@ -75,8 +76,11 @@ query and the file to save its result rows to.
    Google AI Overview, Google AI Mode and Perplexity through DataForSEO, against the last run.
 3. **Experiments.** Every ledger row past a review date gets a verdict (winning, losing, neutral,
    inconclusive or an early read) with the numbers, written back into the ledger. Rows logged
-   without a baseline get one. Page-level verdicts need `--detail` data; without it the due rows
-   are listed in the scorecard as waiting for page data.
+   without a baseline get one. Verdicts use the weekly page run: a new post is scored from its
+   publish day, and other changes once the 28-day window is clean of pre-change days. A page
+   outside the top 250, a page changed again before its review, or a baseline taken while the page
+   was new gives `inconclusive` with the reason. Each verdict's action is logged in
+   `experiments/actions.jsonl`; only a final losing verdict is `rollback due`.
 4. **Scorecard.** One Markdown report with the above, visitors by source (Google, Bing, ChatGPT,
    Perplexity and others) and the number of new posts this week (target: one).
 
