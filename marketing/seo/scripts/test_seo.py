@@ -323,18 +323,55 @@ class ActionsRouteTests(Base):
         self.assertIn("gsc-fetch", report)
 
     def test_default_fetch_is_one_run_for_all_sites(self):
-        rows = [{"id": "demo-title", "shipped_date": "2026-11-15", "change_type": "title_meta", "urls": ["https://demo.ca/a"],
+        rows = [{"id": "demo-title", "shipped_date": "2026-11-25", "change_type": "title_meta", "urls": ["https://demo.ca/a"],
                  "review_dates": {"first_review": "2026-12-13"}, "baseline": {"page": seo.metrics([]), "window": {"days": 28}},
                  "target_queries": ["demo query"]}]
         (self.seo_dir / "experiments" / "ledger.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
         fake = FakeDispatcher()
         seo.gsc_fetch(self.config, rows, date(2026, 12, 21), fake)
-        self.assertEqual(fake.started, [(date(2026, 10, 24), date(2026, 12, 18), ("date",), 0)])
+        self.assertEqual(fake.started, [(date(2026, 10, 24), date(2026, 12, 18), ("date",), 0),
+                                        (date(2026, 11, 21), date(2026, 12, 18), ("page",), 0)])
         self.assertEqual(seo.main(["weekly", "--skip-ai"]), 0)
         report = (self.seo_dir / "reports" / "2026-12-21.md").read_text()
         self.assertIn("| 7 days | 70 |", report)
         self.assertIn("totals only", report)
-        self.assertIn("page-level Search Console data", report)
+        # A title change five days before the 28-day page window waits for a clean window.
+        self.assertIn("5 days from before the change", report)
+        self.assertIn("No rollbacks due.", report)
+        actions = (self.seo_dir / "experiments" / "actions.jsonl").read_text()
+        self.assertIn('"taken": "kept; waiting for data"', actions)
+
+    def test_new_post_is_scored_from_weekly_page_run(self):
+        rows = [{"id": "demo-post", "shipped_date": "2026-11-25", "change_type": "new_post", "urls": ["https://demo.ca/a"],
+                 "review_dates": {"first_review": "2026-12-20", "final_review": "2027-02-17"},
+                 "baseline": {"page": seo.metrics([]), "window": {"days": 28}}}]
+        (self.seo_dir / "experiments" / "ledger.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        seo.gsc_fetch(self.config, rows, date(2026, 12, 21), FakeDispatcher())
+        gsc = seo.CachedSearchConsole("sc-domain:demo.ca", "demo-app")
+        results, manual = seo.evaluate(gsc, rows, date(2026, 12, 21))
+        self.assertEqual(manual, [])
+        self.assertEqual(results[0]["window"], {"start": "2026-11-26", "end": "2026-12-18", "days": 23})
+        self.assertEqual(results[0]["page"]["clicks"], 4)
+        self.assertEqual(results[0]["taken"], "kept")
+
+    def test_later_change_on_same_page_makes_review_inconclusive(self):
+        base = {"page": seo.metrics([{"clicks": 2, "impressions": 200, "position": 9}]), "window": {"start": "2026-10-11", "end": "2026-11-07", "days": 28}}
+        title = {"id": "demo-title", "shipped_date": "2026-11-08", "change_type": "title_meta", "urls": ["https://demo.ca/a"],
+                 "review_dates": {"first_review": "2026-12-06"}, "baseline": base}
+        revert = {"id": "demo-title-revert", "shipped_date": "2026-11-23", "change_type": "title_meta", "urls": ["https://demo.ca/a/"],
+                  "review_dates": {"first_review": "2027-01-20"}, "baseline": base}
+        later, _ = seo.overlapping_changes(title, [title, revert], date(2026, 11, 21), date(2026, 12, 18))
+        self.assertEqual([o["id"] for o in later], ["demo-title-revert"])
+        seo.gsc_fetch(self.config, [title], date(2026, 12, 21), FakeDispatcher())
+        gsc = seo.CachedSearchConsole("sc-domain:demo.ca", "demo-app")
+        results, _ = seo.evaluate(gsc, [title, revert], date(2026, 12, 21))
+        self.assertEqual(results[0]["verdict"], "inconclusive")
+        self.assertEqual(results[0]["taken"], "already rolled back")
+
+    def test_final_losing_verdict_is_a_rollback(self):
+        review = {"verdict": "losing", "action": "revert or rewrite"}
+        self.assertEqual(seo.action_taken(review), "rollback due")
+        self.assertEqual(seo.action_taken({"verdict": "losing", "action": "iterate"}), "kept; rewrite candidate, the next review decides")
 
     def test_totals_come_from_date_rows(self):
         fake = FakeDispatcher()

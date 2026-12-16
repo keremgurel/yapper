@@ -13,14 +13,15 @@ Run from the repository root, in the seo-agent cloud session:
         --title "..." --hypothesis "..." --queries "q1, q2" --sha abc123
 
 Search Console. No Google key is held here. `gsc-fetch` dispatches the
-`search-console-report.yml` workflow in keremgurel/speaking-practice ONCE, with
-app=all, cloud_report=true and dimensions=date over the last 56 finalized days
-(credentials stay in GitHub). That one run holds daily totals for all four sites,
-which give the 7- and 28-day windows and their prior periods. It reads the
-sanitized OCX_GSC lines from the private run log and caches them in
-$SEO_RAW_ROOT/_gsc/, so the other three sites reuse the same run that week.
-Page and query detail need more runs (`gsc-fetch --detail`), which is off by
-default. It needs `gh` with Actions access to that repo. If
+`search-console-report.yml` workflow in keremgurel/speaking-practice TWICE a week,
+each with app=all and cloud_report=true (credentials stay in GitHub): once with
+dimensions=date over the last 56 finalized days (daily totals for all four sites,
+which give the 7- and 28-day windows and their prior periods), and once with
+dimensions=page over the last 28 days (top 250 pages per site, which scores the
+experiments). It reads the sanitized OCX_GSC lines from the private run logs and
+caches them in $SEO_RAW_ROOT/_gsc/, so the other three sites reuse the same runs
+that week. Query detail and exact per-experiment windows need more runs
+(`gsc-fetch --detail`), which is off by default. It needs `gh` with Actions access to that repo. If
 GSC_SERVICE_ACCOUNT_JSON (or GSC_SERVICE_ACCOUNT_JSON_<SITE>) is set, the API is
 called directly instead.
 
@@ -429,9 +430,21 @@ class ActionsDispatcher:
 
 
 def weekly_totals_request(day: date) -> tuple:
-    """The one run a week: daily rows for every site over both 28-day windows."""
+    """Run one of two a week: daily rows for every site over both 28-day windows."""
     windows = gsc_windows(day)
     return (windows["prior_28d"][0], windows["last_28d"][1], ("date",))
+
+
+def weekly_page_request(day: date) -> tuple:
+    """Run two of two a week: page rows for every site over the last 28 days, for experiment verdicts."""
+    start, end = gsc_windows(day)["last_28d"]
+    return (start, end, ("page",))
+
+
+# A review may score from the weekly page window when at most this many of its days fall before the change.
+PAGE_WINDOW_SLACK_DAYS = 3
+# Changes with no traffic before they shipped: the page window holds only post-change data.
+NO_PRIOR_TRAFFIC = {"new_post", "tool_page"}
 
 
 def gsc_fetch(config: dict, rows: list[dict], day: date, dispatcher, max_pages=4, dry_run=False, detail=False) -> list[str]:
@@ -439,7 +452,7 @@ def gsc_fetch(config: dict, rows: list[dict], day: date, dispatcher, max_pages=4
     cache = gsc_cache_dir()
     cache.mkdir(parents=True, exist_ok=True)
     lines = []
-    plan = plan_gsc_requests(config, rows, day) if detail else [weekly_totals_request(day)]
+    plan = plan_gsc_requests(config, rows, day) if detail else [weekly_totals_request(day), weekly_page_request(day)]
     queue = [(a, b, d, 0) for a, b, d in plan]
     while queue:
         todo = [q for q in queue if not (cache / gsc_cache_name(*q)).exists()]
@@ -466,13 +479,13 @@ def gsc_fetch(config: dict, rows: list[dict], day: date, dispatcher, max_pages=4
             lines.append(f"fetched {gsc_cache_name(*q)} (run {run_id})")
             a, b, dims, start_row = q
             full = any(len(r) >= GSC_PAGE_ROWS for r in data["rows"].values())
-            if dims and dims != ("date",) and full and start_row // GSC_PAGE_ROWS + 1 < max_pages:
+            if detail and dims and dims != ("date",) and full and start_row // GSC_PAGE_ROWS + 1 < max_pages:
                 next_queue.append((a, b, dims, start_row + GSC_PAGE_ROWS))
         for q in done_now:  # cached full pages may still need their next page
             a, b, dims, start_row = q
             data = json.loads((cache / gsc_cache_name(*q)).read_text())
             full = any(len(r) >= GSC_PAGE_ROWS for r in data.get("rows", {}).values())
-            if dims and dims != ("date",) and full and start_row // GSC_PAGE_ROWS + 1 < max_pages:
+            if detail and dims and dims != ("date",) and full and start_row // GSC_PAGE_ROWS + 1 < max_pages:
                 next_queue.append((a, b, dims, start_row + GSC_PAGE_ROWS))
         queue = next_queue
     return lines
@@ -596,7 +609,8 @@ def due_review(row: dict, day: date):
     due = sorted(
         ((d, name) for name, d in (row.get("review_dates") or {}).items() if d and date.fromisoformat(d) <= day),
     )
-    pending = [(d, name) for d, name in due if name not in done]
+    # A review written today is redone, so running the loop twice in a day gives the same scorecard.
+    pending = [(d, name) for d, name in due if name not in done or done[name].get("date") == day.isoformat()]
     return pending[-1][1] if pending else None
 
 
@@ -678,25 +692,131 @@ def evaluate(gsc, rows: list[dict], day: date) -> tuple[list[dict], list[dict]]:
         post_days = (end - start).days + 1
         urls = row.get("destination_urls") or row.get("urls") or []
         review = {"date": day.isoformat(), "stage": stage, "window": {"start": start.isoformat(), "end": end.isoformat(), "days": post_days}}
+        later, new_in_base = overlapping_changes(row, rows, start, end)
         if not baseline.get("page") or post_days < 7:
             review.update({"verdict": "inconclusive", "action": "wait for more data", "why": "No baseline recorded." if not baseline.get("page") else "Fewer than 7 finalized days since shipping."})
+        elif new_in_base:
+            review.update({"verdict": "inconclusive", "action": "wait for more data", "why": f"The page was new during the baseline (`{new_in_base[0]['id']}`), so the before numbers are not comparable."})
+        elif later and row.get("change_type") not in NO_PRIOR_TRAFFIC:
+            first = min(later, key=lambda o: o["shipped_date"])
+            reverted = any("revert" in o["id"] for o in later)
+            review.update({"verdict": "inconclusive", "action": "already rolled back" if reverted else "wait for more data",
+                           "why": f"`{first['id']}` changed the same page on {first['shipped_date']}, before this review, so the two cannot be told apart. Test it again on its own if it still matters."})
+            if reverted:
+                review["taken"] = "already rolled back"
         else:
             try:
-                post = page_metrics(gsc, start, end, urls)
-                site_post = gsc.totals(start, end)
+                post, start, post_days, caveat = post_page_metrics(gsc, row, start, end, urls)
+            except GSCNotFetched:
+                manual.append({"id": row["id"], "stage": stage, "change_type": row.get("change_type"), "success_metric": "needs page-level Search Console data (run `gsc-fetch` for this week's page run)"})
+                continue
+            except WindowMismatch as why:
+                review.update({"verdict": "inconclusive", "action": "wait for more data", "why": str(why)})
+                review["taken"] = action_taken(review)
+                row.setdefault("reviews", {})[stage] = review
+                results.append({"id": row["id"], "title": row.get("title"), "urls": urls, "change_type": row.get("change_type"), "pre": baseline.get("page"), **review})
+                continue
+            review["window"] = {"start": start.isoformat(), "end": end.isoformat(), "days": post_days}
+            site_post = gsc.totals(start, end)
+            try:
                 queries = query_metrics(gsc, start, end, row["target_queries"][:10]) if row.get("target_queries") else None
             except GSCNotFetched:
-                manual.append({"id": row["id"], "stage": stage, "change_type": row.get("change_type"), "success_metric": "needs page-level Search Console data, which the weekly totals run does not include (`gsc-fetch --detail`)"})
-                continue
+                queries = None
             pre_days = (baseline.get("window") or {}).get("days") or 28
             review.update(judge(row, stage, baseline["page"], post, pre_days, post_days, baseline.get("site"), site_post))
+            if later:
+                caveat = f"{caveat} Later changes on this page: {', '.join(o['id'] for o in later)}.".strip()
+            if caveat:
+                review["why"] = f"{review['why']} {caveat}"
             review["page"] = post
             review["site"] = site_post
             if queries is not None:
                 review["queries"] = queries
+        review.setdefault("taken", action_taken(review))
         row.setdefault("reviews", {})[stage] = review
         results.append({"id": row["id"], "title": row.get("title"), "urls": urls, "change_type": row.get("change_type"), "pre": baseline.get("page"), **review})
     return results, manual
+
+
+def overlapping_changes(row: dict, rows: list[dict], start: date, end: date) -> tuple[list[dict], list[dict]]:
+    """Other logged changes on the same pages: (shipped after this one and before the review, new pages inside the baseline window)."""
+    pages = {u.rstrip("/") for u in (row.get("destination_urls") or row.get("urls") or [])}
+    base = (row.get("baseline") or {}).get("window") or {}
+    later, new_in_base = [], []
+    for other in rows:
+        if other is row or other.get("change_type") in NOT_SCORED_BY_GSC:
+            continue
+        if not pages & {u.rstrip("/") for u in (other.get("destination_urls") or other.get("urls") or [])}:
+            continue
+        shipped = date.fromisoformat(other["shipped_date"])
+        if shipped <= end and other["shipped_date"] > row["shipped_date"]:  # changed again before this review
+            later.append(other)
+        if other.get("change_type") in NO_PRIOR_TRAFFIC and base and base["start"] <= other["shipped_date"] <= base["end"]:
+            new_in_base.append(other)
+    return later, new_in_base
+
+
+def action_taken(review: dict) -> str:
+    """What the loop does with a verdict. Only a final losing verdict rolls a change back."""
+    if review.get("verdict") == "losing" and review.get("action") == "revert or rewrite":
+        return "rollback due"
+    if review.get("verdict") == "losing":
+        return "kept; rewrite candidate, the next review decides"
+    if review.get("verdict") == "inconclusive":
+        return "kept; waiting for data"
+    return "kept"
+
+
+def log_actions(config: dict, results: list[dict], day: date) -> None:
+    """Append one line per verdict to experiments/actions.jsonl beside the ledger."""
+    if not results:
+        return
+    path = ledger_path(config).parent / "actions.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    seen = set()
+    if path.exists():
+        for line in path.read_text().splitlines():
+            if line.strip():
+                old = json.loads(line)
+                seen.add((old["date"], old["id"], old["stage"]))
+    with path.open("a") as fh:
+        for r in results:
+            if (day.isoformat(), r["id"], r["stage"]) in seen:
+                continue
+            fh.write(json.dumps({"date": day.isoformat(), "id": r["id"], "stage": r["stage"], "verdict": r["verdict"], "taken": r.get("taken")}) + "\n")
+
+
+class WindowMismatch(Exception):
+    """The weekly page window cannot stand in for this review's post-change window."""
+
+
+def post_page_metrics(gsc, row: dict, start: date, end: date, urls: list[str]):
+    """Page metrics for the post-change window: exact if cached, else the weekly 28-day page run.
+
+    Returns (metrics, start, days, caveat). Raises GSCNotFetched when neither is cached and
+    WindowMismatch when the weekly window cannot fairly stand in for the exact one."""
+    wanted = {u.rstrip("/") for u in urls}
+
+    def pick(rows):
+        matched = [r for r in rows if r["page"].rstrip("/") in wanted]
+        if not matched and len(rows) >= GSC_PAGE_ROWS:
+            raise WindowMismatch(f"The page is not among the {len(rows)} pages Search Console returned this window, so its numbers are unknown.")
+        return metrics(matched)
+
+    try:
+        return pick(gsc.query(start, end, dimensions=["page"])), start, (end - start).days + 1, ""
+    except GSCNotFetched:
+        pass
+    window_start = end - timedelta(days=27)
+    rows = gsc.query(window_start, end, dimensions=["page"])  # raises GSCNotFetched when the page run is missing
+    before = (start - window_start).days  # days of the window that fall before the change
+    if before <= 0:
+        return pick(rows), window_start, 28, ""
+    if row.get("change_type") in NO_PRIOR_TRAFFIC:
+        return pick(rows), start, (end - start).days + 1, ""
+    if before <= PAGE_WINDOW_SLACK_DAYS:
+        return pick(rows), window_start, 28, f"The window includes {before} day(s) before the change."
+    raise WindowMismatch(f"The 28-day window includes {before} days from before the change, so it is scored once the window is clean.")
 
 
 def upcoming(rows: list[dict], day: date, days=14) -> list[tuple]:
@@ -1059,7 +1179,7 @@ def scorecard(config: dict, day: date, gsc_data, ai, ai_prev, labs, posthog, res
                 f"{num(a['position'], 1)} (was {num(b['position'], 1)}) |"
             )
         if not gsc_data.get("detail", True):
-            lines += ["", "Page and query detail was not fetched this week (totals only), so visibility, page movers and click-through opportunities are left out."]
+            lines += ["", "Query detail was not fetched this week (totals only), so visibility, page movers and click-through opportunities are left out. Experiment verdicts use the weekly page run."]
         else:
             v, vp = gsc_data["visibility"], gsc_data["visibility_prior"]
             lines += [
@@ -1116,10 +1236,16 @@ def scorecard(config: dict, day: date, gsc_data, ai, ai_prev, labs, posthog, res
 
     lines += ["## Experiments", ""]
     if results:
-        lines += ["| Change | Stage | Verdict | Action | Why |", "|---|---|---|---|---|"]
+        counts = {}
         for r in results:
-            lines.append(f"| `{r['id']}` | {r['stage']} | **{r['verdict']}** | {r['action']} | {r['why']} |")
+            counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
+        lines += ["Verdicts: " + ", ".join(f"{n} {v}" for v, n in sorted(counts.items())) + ".", ""]
+        lines += ["| Change | Stage | Verdict | Taken | Why |", "|---|---|---|---|---|"]
+        for r in results:
+            lines.append(f"| `{r['id']}` | {r['stage']} | **{r['verdict']}** | {r.get('taken') or r['action']} | {r['why']} |")
         lines.append("")
+        rollbacks = [r["id"] for r in results if r.get("taken") == "rollback due"]
+        lines += ["Rollbacks due (ship a revert and log it with `log-change`): " + ", ".join(f"`{i}`" for i in rollbacks) if rollbacks else "No rollbacks due.", ""]
     else:
         lines += ["No Search Console reviews were due this week.", ""]
     if manual:
@@ -1165,9 +1291,10 @@ def cmd_weekly(args) -> int:
     filled = backfill_baselines(gsc, rows, day) if gsc else []
     results, manual = evaluate(gsc, rows, day)
     if getattr(gsc, "truncated", None):
-        notes.append(f"Search Console rows were cut at {GSC_PAGE_ROWS * 4} for {len(gsc.truncated)} request(s); totals are unaffected.")
+        notes.append(f"Search Console returned a full page of {GSC_PAGE_ROWS} rows for {len(gsc.truncated)} request(s), so pages beyond it count as unknown; totals are unaffected.")
     if (results or filled) and not args.dry_run:
         write_ledger(rows_path, rows)
+        log_actions(config, results, day)
         write_json(out / "experiments" / f"{day}.json", {"results": results, "manual": manual})
 
     if args.skip_ai:
@@ -1259,8 +1386,9 @@ def cmd_evaluate(args) -> int:
     results, manual = evaluate(gsc, rows, day)
     if not args.dry_run and (results or filled):
         write_ledger(rows_path, rows)
+        log_actions(config, results, day)
     for r in results:
-        print(f"{r['id']}: {r['stage']} {r['verdict']} ({r['action']}). {r['why']}")
+        print(f"{r['id']}: {r['stage']} {r['verdict']} ({r.get('taken') or r['action']}). {r['why']}")
     for m in manual:
         print(f"{m['id']}: {m['stage']} due, score it by hand ({m['success_metric']}).")
     if not results and not manual:
