@@ -679,3 +679,62 @@ class ActionsRouteTests(Base):
         data, note = seo.pull_posthog(self.config, day=date(2026, 12, 21))
         self.assertIsNone(note)
         self.assertEqual(data["ChatGPT"], {"last_7d": 46, "prior_7d": 26})
+
+
+class LandingAndAIFeatureTests(Base):
+    def test_landing_sql_needs_conversion_events_and_quotes_them(self):
+        self.assertIsNone(seo.posthog_landing_sql(self.config))
+        sql = seo.posthog_landing_sql(dict(self.config, posthog_conversion_events=["user_signed_up", "bad');DROP"]))
+        self.assertIn("'user_signed_up', 'badDROP'", sql)
+        self.assertIn("'demo.ca'", sql)
+        self.assertIn("$initial_referring_domain", sql)
+        self.assertNotIn("{events}", sql)
+
+    def test_landing_summary_and_scorecard(self):
+        config = dict(self.config, posthog_conversion_events=["user_signed_up"])
+        (self.seo_dir / "site.json").write_text(json.dumps(config))
+        rows = [["ChatGPT", "/", 40, 10], ["ChatGPT", "/listening", 21, 13], ["Gemini", "/blog/x", 4, 1],
+                ["Google", "/", 89, 25], ["Google", "(other pages)", 533, 84]]
+        seo.write_json(seo.posthog_landing_path(config, date(2026, 12, 20)), {"results": rows})
+        summary = seo.read_landing(config, date(2026, 12, 21))
+        self.assertEqual(summary["ai"], {"visitors": 65, "converted": 24, "home": 40, "home_converted": 10})
+        self.assertEqual(summary["sources"]["Google"]["visitors"], 622)
+        self.assertEqual(summary["top_ai_pages"][0], (40, 10, "ChatGPT", "/"))
+        seo.main(["weekly", "--skip-ai"])
+        report = (self.seo_dir / "reports" / "2026-12-21.md").read_text()
+        self.assertIn("## Where AI visitors land", report)
+        self.assertIn("| AI assistants together | 65 | 24 | 37% | 62% |", report)
+        self.assertIn("| Gemini | 4 | 1 | 25% (few) | 0% |", report)
+        self.assertIn("- /listening (ChatGPT): 21 people, 13 converted", report)
+
+    def test_missing_landing_and_ai_read_are_noted(self):
+        config = dict(self.config, posthog_conversion_events=["user_signed_up"])
+        (self.seo_dir / "site.json").write_text(json.dumps(config))
+        seo.main(["weekly", "--skip-ai"])
+        report = (self.seo_dir / "reports" / "2026-12-21.md").read_text()
+        self.assertIn("posthog-sql --landing", report)
+        self.assertIn("gsc-ai-save", report)
+        self.assertNotIn("## Google AI features", report)
+
+    def test_gsc_ai_save_and_report_against_site_totals(self):
+        self.assertEqual(seo.main(["gsc-ai-save", "--start", "2026-11-17", "--end", "2026-12-14", "--clicks", "192",
+                                   "--impressions", "4803", "--page", "https://demo.ca/listening", "31", "350"]), 0)
+        with mock.patch.dict(os.environ, {"SEO_TODAY": "2026-12-14"}):
+            seo.save_gsc_ai(self.config, date(2026, 12, 14), date(2026, 11, 10), date(2026, 12, 7), 150, 4000)
+        latest, previous = seo.read_gsc_ai(self.config, date(2026, 12, 21))
+        self.assertEqual((latest["clicks"], previous["clicks"]), (192, 150))
+        site = {"clicks": 768.0, "impressions": 19212.0, "ctr": 0.04, "position": 9.0}
+        text = seo.scorecard(self.config, date(2026, 12, 21), None, None, (None, None), None, None, [], [], [], [], [], None,
+                             {"read": latest, "previous": previous, "site": site}, None)
+        self.assertIn("| AI features | 192 | 4,803 | 4.00% |", text)
+        self.assertIn("AI features carry 25% of the site's clicks", text)
+        self.assertIn("- https://demo.ca/listening: 31 clicks, 350 impressions", text)
+        self.assertIn("+28.0% clicks", text)
+
+    def test_gsc_ai_save_rejects_bad_input_and_old_reads_are_ignored(self):
+        self.assertEqual(seo.main(["gsc-ai-save", "--start", "2026-12-14", "--end", "2026-11-17", "--clicks", "1", "--impressions", "2"]), 1)
+        self.assertEqual(seo.main(["gsc-ai-save", "--start", "2026-11-17", "--end", "2026-12-14", "--clicks", "5", "--impressions", "2"]), 1)
+        seo.save_gsc_ai(self.config, date(2026, 12, 1), date(2026, 11, 3), date(2026, 11, 30), 10, 100)
+        latest, previous = seo.read_gsc_ai(self.config, date(2026, 12, 21))
+        self.assertIsNone(latest)
+        self.assertEqual(previous["clicks"], 10)

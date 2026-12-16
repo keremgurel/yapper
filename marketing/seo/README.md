@@ -50,6 +50,7 @@ Run from the repository root in the seo-agent cloud session, once a week (Monday
 ```sh
 python3 marketing/seo/scripts/seo.py gsc-fetch     # one Search Console run for all four sites
 python3 marketing/seo/scripts/seo.py posthog-sql   # run the printed query with the PostHog connector, save the result where it says
+python3 marketing/seo/scripts/seo.py posthog-sql --landing   # AI landing pages and conversions, saved the same way
 python3 marketing/seo/scripts/seo.py dfs-plan      # this week's DataForSEO requests, with cost
 python3 marketing/seo/scripts/seo.py dfs-actions   # once, in speaking-practice: run them in GitHub Actions
 python3 marketing/seo/scripts/seo.py dfs-ingest    # parse the saved responses into AI citations

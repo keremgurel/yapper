@@ -6,5 +6,10 @@
   "gsc_app": "yapper",
   "public_repo": true,
   "posthog_project_id": 383795,
-  "repo": "keremgurel/yapper"
+  "repo": "keremgurel/yapper",
+  "posthog_conversion_events": [
+    "signup_verified",
+    "app_download_clicked",
+    "mac_download_clicked"
+  ]
 }
