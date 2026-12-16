@@ -75,8 +75,8 @@ query and the file to save its result rows to.
 1. **Search.** Finalized 7-day and 28-day clicks, impressions, CTR and position against the
    previous period. With `--detail` data also the count of queries in the top 3, 10 and 20, page
    movers and CTR openings.
-2. **AI citations.** Ten prompts a week from `ai-visibility/tracked-prompts.json` (its
-   `weekly_core` ids if set, otherwise buyer-intent prompts first) on ChatGPT, Google AI Overview,
+2. **AI citations.** Every prompt in `ai-visibility/tracked-prompts.json` on ChatGPT
+   (three runs; cited when a majority cite us), Google AI Overview,
    Google AI Mode and Perplexity, called through the DataForSEO connector (`dfs-plan`,
    `dfs-save`, `dfs-ingest`) and compared with the last run. A cited ChatGPT page is one of its
    sources, not every page it fetched. Google results that come back as `google.com/goto` links
@@ -97,7 +97,7 @@ Other commands:
 python3 marketing/seo/scripts/seo.py gsc-fetch --dry-run   # list the workflow runs it would start
 python3 marketing/seo/scripts/seo.py weekly --skip-ai      # no paid calls
 python3 marketing/seo/scripts/seo.py dfs-plan --dry-run     # this week's DataForSEO cost, writes nothing
-python3 marketing/seo/scripts/seo.py dfs-plan --max-prompts 0   # every tracked prompt (about US$0.5 to 0.7 a site)
+python3 marketing/seo/scripts/seo.py dfs-plan --max-prompts 10 --chatgpt-runs 1   # light week: 10 prompts, one ChatGPT run (about US$0.22 a site)
 python3 marketing/seo/scripts/seo.py ai --estimate         # REST fallback only: print its cost
 python3 marketing/seo/scripts/seo.py evaluate              # judge due experiments only
 python3 -m unittest discover -s marketing/seo/scripts -p 'test_seo.py'
@@ -115,7 +115,7 @@ python3 -m unittest discover -s marketing/seo/scripts -p 'test_seo.py'
 Secrets live in the cloud environment or the connectors, never in the repo. Every DataForSEO call
 logs its estimated and actual cost in `/mnt/project-files/seo/dataforseo-spend.jsonl` (this loop's
 calls only), and a plan that would take the month past the cap is refused. The weekly connector run
-costs about US$0.22 per site, US$0.88 for all four.
+costs about US$3.24 for all four sites (112 prompts, 676 requests).
 
 ## Logging a change
 

@@ -1168,7 +1168,8 @@ def labs_from(result):
 # with mcp__DataForSEO__api_request (method POST, the request's path and data,
 # noAiMode true) and hands the raw response to dfs-save; dfs-ingest parses them.
 
-DEFAULT_WEEKLY_PROMPTS = 10
+DEFAULT_WEEKLY_PROMPTS = 0  # 0 = every tracked prompt
+DEFAULT_CHATGPT_RUNS = 3
 MCP_REQUESTS = "requests.json"
 
 
@@ -1232,21 +1233,24 @@ def reserved_elsewhere(config: dict, day: date, saved: dict) -> float:
     return total
 
 
-def plan_requests(config: dict, prompt_set: dict, day: date, engines: list[str], max_prompts: int | None, labs: bool) -> list[dict]:
+def plan_requests(config: dict, prompt_set: dict, day: date, engines: list[str], max_prompts: int | None, labs: bool, chatgpt_runs: int = DEFAULT_CHATGPT_RUNS) -> list[dict]:
     week = week_start(day)
     location = prompt_set.get("location_code", 2840)
     folder = dfs_week_dir(config, day)
     out = []
     for prompt in weekly_prompts(prompt_set, max_prompts):
         for engine in engines:
-            rid = request_id(config["site"], week, engine, prompt["id"])
-            out.append({
-                "id": rid, "engine": engine, "prompt_id": prompt["id"],
-                "method": "POST", "path": f"/v3/{ENGINES[engine][0]}", "noAiMode": True,
-                "data": [task_for(engine, prompt, location)],
-                "estimate_usd": ENGINES[engine][1],
-                "response_path": str(folder / "responses" / f"{rid}.json"),
-            })
+            runs = max(1, chatgpt_runs) if engine == "chatgpt" else 1
+            for run in range(1, runs + 1):
+                # ChatGPT answers vary, so it is sampled several times; each run is its own request.
+                rid = request_id(config["site"], week, engine, prompt["id"] + (f"-r{run}" if runs > 1 else ""))
+                out.append({
+                    "id": rid, "engine": engine, "prompt_id": prompt["id"], "run": run,
+                    "method": "POST", "path": f"/v3/{ENGINES[engine][0]}", "noAiMode": True,
+                    "data": [task_for(engine, prompt, location)],
+                    "estimate_usd": ENGINES[engine][1],
+                    "response_path": str(folder / "responses" / f"{rid}.json"),
+                })
     if labs:
         rid = request_id(config["site"], week, "labs", "domain-rank-overview")
         out.append({
@@ -1259,10 +1263,11 @@ def plan_requests(config: dict, prompt_set: dict, day: date, engines: list[str],
     return out
 
 
-def dfs_plan(config: dict, day: date, engines: list[str], max_prompts: int | None, labs: bool, cap: float, dry_run=False) -> tuple[dict, str | None]:
+def dfs_plan(config: dict, day: date, engines: list[str], max_prompts: int | None, labs: bool, cap: float, dry_run=False,
+             chatgpt_runs: int = DEFAULT_CHATGPT_RUNS) -> tuple[dict, str | None]:
     prompt_set = load_prompts(config)
     saved = saved_requests()
-    requests = plan_requests(config, prompt_set, day, engines, max_prompts, labs)
+    requests = plan_requests(config, prompt_set, day, engines, max_prompts, labs, chatgpt_runs)
     for r in requests:
         r["status"] = request_state(r, saved)
     pending = [r for r in requests if r["status"] == "pending"]
@@ -1272,7 +1277,7 @@ def dfs_plan(config: dict, day: date, engines: list[str], max_prompts: int | Non
     plan = {
         "site": config["site"], "domain": config["domain"], "week": week_start(day).isoformat(), "month": day.isoformat()[:7],
         "generated_at": datetime.now(PACIFIC).isoformat(timespec="seconds"),
-        "tool": "mcp__DataForSEO__api_request", "cap_usd": cap,
+        "tool": "mcp__DataForSEO__api_request", "cap_usd": cap, "chatgpt_runs": max(1, chatgpt_runs) if "chatgpt" in engines else 0,
         "month_spend_usd": spent, "reserved_other_sites_usd": reserved, "estimate_pending_usd": estimate,
         "counts": {"total": len(requests), "pending": len(pending), "done": sum(r["status"] == "done" for r in requests)},
         "requests": requests,
@@ -1356,7 +1361,7 @@ def dfs_ingest(config: dict, day: date) -> tuple[dict | None, str]:
         return None, "No requests.json for this week. Run `seo.py dfs-plan` first."
     prompt_set = load_prompts(config)
     saved = saved_requests()
-    by_prompt: dict[str, dict[str, dict]] = {}
+    by_prompt: dict[str, dict[str, list]] = {}
     labs, cost, missing, done = None, 0.0, [], 0
     for r in plan["requests"]:
         state = request_state(r, saved)
@@ -1365,21 +1370,21 @@ def dfs_ingest(config: dict, day: date) -> tuple[dict | None, str]:
         if state != "done" or not path.exists():
             missing.append(r["id"])
             if r["engine"] != "labs":
-                by_prompt.setdefault(r["prompt_id"], {})[r["engine"]] = {"answered": False, "errors": ["not run" if state == "pending" else "failed"]}
+                by_prompt.setdefault(r["prompt_id"], {}).setdefault(r["engine"], []).append({"error": "not run" if state == "pending" else "failed"})
             continue
         done += 1
         _, _, result, _, _ = unwrap(json.loads(path.read_text()))
         if r["engine"] == "labs":
             labs = labs_from(result)
         else:
-            by_prompt.setdefault(r["prompt_id"], {})[r["engine"]] = combine([attempt_from(r["engine"], result, prompt_set)])
+            by_prompt.setdefault(r["prompt_id"], {}).setdefault(r["engine"], []).append(attempt_from(r["engine"], result, prompt_set))
     engines = [e for e in ENGINES if any(r["engine"] == e for r in plan["requests"])]
     prompts = {p["id"]: p for p in prompt_set["prompts"]}
-    rows = [{"id": pid, "text": prompts.get(pid, {}).get("text", pid), "intent": prompts.get(pid, {}).get("intent"), "engines": by_prompt[pid]}
+    rows = [{"id": pid, "text": prompts.get(pid, {}).get("text", pid), "intent": prompts.get(pid, {}).get("intent"), "engines": {e: combine(a) for e, a in by_prompt[pid].items()}}
             for pid in dict.fromkeys(r["prompt_id"] for r in plan["requests"] if r["engine"] != "labs")]
     ai = {
         "brand": prompt_set["brand"], "location_code": prompt_set.get("location_code", 2840), "engines": engines,
-        "chatgpt_runs": 1, "results": rows, "summary": summarise_ai(rows, engines, prompt_set["brand"]["name"]),
+        "chatgpt_runs": plan.get("chatgpt_runs", 1), "results": rows, "summary": summarise_ai(rows, engines, prompt_set["brand"]["name"]),
         "site": config["site"], "date": day.isoformat(), "week": plan["week"], "source": "mcp",
         "cost_usd": round(cost, 4), "labs": labs,
         "coverage": {"planned": len(plan["requests"]), "saved": done, "missing": missing},
@@ -1709,7 +1714,7 @@ def cmd_dfs_plan(args) -> int:
     config = load_config()
     day = today()
     engines = args.engines or list(ENGINES)
-    plan, refused = dfs_plan(config, day, engines, args.max_prompts or None, labs=not args.no_labs, cap=monthly_cap(), dry_run=args.dry_run)
+    plan, refused = dfs_plan(config, day, engines, args.max_prompts or None, labs=not args.no_labs, cap=monthly_cap(), dry_run=args.dry_run, chatgpt_runs=args.chatgpt_runs)
     c = plan["counts"]
     print(f"{config['name']}, week of {plan['week']}: {c['total']} requests ({c['pending']} to call, {c['done']} already saved). "
           f"Estimate ${plan['estimate_pending_usd']:.2f}. Month to date ${plan['month_spend_usd']:.2f}, other sites planned "
@@ -1882,7 +1887,8 @@ def parser() -> argparse.ArgumentParser:
 
     plan = sub.add_parser("dfs-plan", help="write this week's DataForSEO requests for the connector, with their cost")
     plan.add_argument("--engines", nargs="*", choices=list(ENGINES))
-    plan.add_argument("--max-prompts", type=int, default=DEFAULT_WEEKLY_PROMPTS, help=f"prompts per site this week (default {DEFAULT_WEEKLY_PROMPTS}; 0 = all)")
+    plan.add_argument("--max-prompts", type=int, default=DEFAULT_WEEKLY_PROMPTS, help="prompts per site this week (default 0 = every tracked prompt)")
+    plan.add_argument("--chatgpt-runs", type=int, default=DEFAULT_CHATGPT_RUNS, help=f"ChatGPT samples per prompt (default {DEFAULT_CHATGPT_RUNS}; cited = a majority)")
     plan.add_argument("--no-labs", action="store_true", help="leave out the Labs domain overview")
     plan.add_argument("--dry-run", action="store_true", help="print the cost, write nothing")
     plan.set_defaults(func=cmd_dfs_plan)

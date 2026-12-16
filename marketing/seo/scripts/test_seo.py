@@ -266,6 +266,7 @@ class ConnectorTests(Base):
         kw.setdefault("max_prompts", None)
         kw.setdefault("labs", True)
         kw.setdefault("cap", 30.0)
+        kw.setdefault("chatgpt_runs", 1)
         return seo.dfs_plan(self.config, self.day, **kw)
 
     def save_fixture(self, name, prompt_id="p1"):
@@ -287,6 +288,24 @@ class ConnectorTests(Base):
         self.assertTrue((self.raw / "demo" / "dfs" / "2026-12-21" / "requests.json").exists())
         limited, _ = self.plan(max_prompts=1)
         self.assertEqual(limited["counts"]["total"], 5)
+
+    def test_chatgpt_runs_are_separate_requests_and_need_a_majority(self):
+        plan, _ = self.plan(chatgpt_runs=3)
+        self.assertEqual(plan["counts"]["total"], 2 * (3 + 3) + 1)
+        self.assertEqual(plan["chatgpt_runs"], 3)
+        self.assertAlmostEqual(plan["estimate_pending_usd"], 2 * (0.004 * 3 + 0.006 + 0.004 + 0.0065) + 0.0122)
+        ids = [r["id"] for r in plan["requests"] if r["engine"] == "chatgpt" and r["prompt_id"] == "p1"]
+        self.assertEqual(ids, [f"demo-2026-12-21-chatgpt-p1-r{n}" for n in (1, 2, 3)])
+        for rid in ids[:2]:
+            src = Path(self.tmp.name) / f"{rid}.json"
+            src.write_text(json.dumps(fixture("chatgpt")))
+            self.assertEqual(seo.dfs_save(self.config, self.day, rid, src, 30.0)[0], 0)
+        ai, _ = seo.dfs_ingest(self.config, self.day)
+        chat = ai["results"][0]["engines"]["chatgpt"]
+        self.assertEqual((chat["runs"], chat["cited"]), (2, True))
+        self.assertEqual(ai["chatgpt_runs"], 3)
+        self.assertEqual(seo.parser().parse_args(["dfs-plan"]).chatgpt_runs, 3)
+        self.assertEqual(seo.parser().parse_args(["dfs-plan"]).max_prompts, 0)
 
     def test_plan_refuses_past_the_cap_counting_other_sites(self):
         seo.log_spend(self.day, "other", 29.7, 29.7, "earlier")
