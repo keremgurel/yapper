@@ -4,12 +4,12 @@ Help the creator get back to what they were doing. Answer the request first. If 
 
 ## Start with the customer’s question
 
-| Situation | Read first |
-| --- | --- |
-| Unexpected charge, refund, dispute or refund still missing | [Payments and renewals](scenarios/payments.md) |
-| A plan or credit balance looks wrong, or someone wants to cancel | [Access and cancellations](scenarios/access.md) |
-| An export failed or a scheduled post looks stuck | [Complaints and recovery](scenarios/complaints.md) |
-| Extra help, a short call, a product suggestion or an honest review | [Feedback and follow-up](scenarios/feedback.md) |
+| Situation                                                          | Read first                                         |
+| ------------------------------------------------------------------ | -------------------------------------------------- |
+| Unexpected charge, refund, dispute or refund still missing         | [Payments and renewals](scenarios/payments.md)     |
+| A plan or credit balance looks wrong, or someone wants to cancel   | [Access and cancellations](scenarios/access.md)    |
+| An export failed or a scheduled post looks stuck                   | [Complaints and recovery](scenarios/complaints.md) |
+| Extra help, a short call, a product suggestion or an honest review | [Feedback and follow-up](scenarios/feedback.md)    |
 
 Use the [inbox and verification procedure](../operations/support.md) for sources, account checks and reply routing. The applicable published terms and current provider records govern decisions. Examples show phrasing only. Never copy an unverified outcome. Replace every placeholder, check the language and remove any irrelevant sentence before requesting approval.
 
