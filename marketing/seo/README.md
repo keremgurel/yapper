@@ -115,7 +115,7 @@ python3 -m unittest discover -s marketing/seo/scripts -p 'test_seo.py'
 Secrets live in the cloud environment or the connectors, never in the repo. Every DataForSEO call
 logs its estimated and actual cost in `/mnt/project-files/seo/dataforseo-spend.jsonl` (this loop's
 calls only), and a plan that would take the month past the cap is refused. The weekly connector run
-costs about US$3.24 for all four sites (112 prompts, 676 requests).
+costs about US$3.40 for all four sites (112 prompts, 676 requests).
 
 ## Logging a change
 
