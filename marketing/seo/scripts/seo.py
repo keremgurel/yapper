@@ -12,11 +12,15 @@ Run from the repository root, in the seo-agent cloud session:
     python3 marketing/seo/scripts/seo.py log-change --url URL --type title_meta \\
         --title "..." --hypothesis "..." --queries "q1, q2" --sha abc123
 
-Search Console. No Google key is held here. `gsc-fetch` works out which date
-windows this week needs, dispatches the `search-console-report.yml` workflow in
-keremgurel/speaking-practice with cloud_report=true (credentials stay in GitHub),
-reads the sanitized OCX_GSC lines from the private run log and caches them in
-$SEO_RAW_ROOT/_gsc/. It needs `gh` with Actions access to that repo. If
+Search Console. No Google key is held here. `gsc-fetch` dispatches the
+`search-console-report.yml` workflow in keremgurel/speaking-practice ONCE, with
+app=all, cloud_report=true and dimensions=date over the last 56 finalized days
+(credentials stay in GitHub). That one run holds daily totals for all four sites,
+which give the 7- and 28-day windows and their prior periods. It reads the
+sanitized OCX_GSC lines from the private run log and caches them in
+$SEO_RAW_ROOT/_gsc/, so the other three sites reuse the same run that week.
+Page and query detail need more runs (`gsc-fetch --detail`), which is off by
+default. It needs `gh` with Actions access to that repo. If
 GSC_SERVICE_ACCOUNT_JSON (or GSC_SERVICE_ACCOUNT_JSON_<SITE>) is set, the API is
 called directly instead.
 
@@ -424,12 +428,19 @@ class ActionsDispatcher:
         return data
 
 
-def gsc_fetch(config: dict, rows: list[dict], day: date, dispatcher, max_pages=4, dry_run=False) -> list[str]:
-    """Fetch every planned request not already cached. Returns log lines."""
+def weekly_totals_request(day: date) -> tuple:
+    """The one run a week: daily rows for every site over both 28-day windows."""
+    windows = gsc_windows(day)
+    return (windows["prior_28d"][0], windows["last_28d"][1], ("date",))
+
+
+def gsc_fetch(config: dict, rows: list[dict], day: date, dispatcher, max_pages=4, dry_run=False, detail=False) -> list[str]:
+    """Fetch the weekly totals run, plus page/query runs when detail is set. Returns log lines."""
     cache = gsc_cache_dir()
     cache.mkdir(parents=True, exist_ok=True)
     lines = []
-    queue = [(a, b, d, 0) for a, b, d in plan_gsc_requests(config, rows, day)]
+    plan = plan_gsc_requests(config, rows, day) if detail else [weekly_totals_request(day)]
+    queue = [(a, b, d, 0) for a, b, d in plan]
     while queue:
         todo = [q for q in queue if not (cache / gsc_cache_name(*q)).exists()]
         done_now = [q for q in queue if q not in todo]
@@ -481,9 +492,17 @@ def pull_gsc(gsc: SearchConsole, day: date) -> dict:
     windows = gsc_windows(day)
     data = {"property": gsc.property_url, "windows": {k: [a.isoformat(), b.isoformat()] for k, (a, b) in windows.items()}}
     data["totals"] = {name: gsc.totals(*span) for name, span in windows.items()}
-    for dim in ("page", "query"):
-        for name in ("last_28d", "prior_28d"):
-            data[f"{dim}_{name}"] = gsc.query(*windows[name], dimensions=[dim])
+    data["detail"] = True
+    try:
+        for dim in ("page", "query"):
+            for name in ("last_28d", "prior_28d"):
+                data[f"{dim}_{name}"] = gsc.query(*windows[name], dimensions=[dim])
+    except GSCNotFetched:  # totals only this week; page and query detail need `gsc-fetch --detail`
+        data["detail"] = False
+        for dim in ("page", "query"):
+            for name in ("last_28d", "prior_28d"):
+                data.pop(f"{dim}_{name}", None)
+        return data
     data["visibility"] = visibility(data["query_last_28d"])
     data["visibility_prior"] = visibility(data["query_prior_28d"])
     return data
@@ -667,7 +686,7 @@ def evaluate(gsc, rows: list[dict], day: date) -> tuple[list[dict], list[dict]]:
                 site_post = gsc.totals(start, end)
                 queries = query_metrics(gsc, start, end, row["target_queries"][:10]) if row.get("target_queries") else None
             except GSCNotFetched:
-                manual.append({"id": row["id"], "stage": stage, "change_type": row.get("change_type"), "success_metric": "Search Console data not fetched yet (run gsc-fetch)"})
+                manual.append({"id": row["id"], "stage": stage, "change_type": row.get("change_type"), "success_metric": "needs page-level Search Console data, which the weekly totals run does not include (`gsc-fetch --detail`)"})
                 continue
             pre_days = (baseline.get("window") or {}).get("days") or 28
             review.update(judge(row, stage, baseline["page"], post, pre_days, post_days, baseline.get("site"), site_post))
@@ -1039,23 +1058,26 @@ def scorecard(config: dict, day: date, gsc_data, ai, ai_prev, labs, posthog, res
                 f"{pct(change(a['impressions'], b['impressions']))} | {pct(a['ctr'], False)} (was {pct(b['ctr'], False)}) | "
                 f"{num(a['position'], 1)} (was {num(b['position'], 1)}) |"
             )
-        v, vp = gsc_data["visibility"], gsc_data["visibility_prior"]
-        lines += [
-            "", "### Overall visibility (queries by average position, 28 days)", "",
-            "| | Queries | Top 3 | Top 10 | Top 20 |", "|---|---:|---:|---:|---:|",
-            f"| Now | {v['queries']} | {v['top3']} | {v['top10']} | {v['top20']} |",
-            f"| Prior 28 days | {vp['queries']} | {vp['top3']} | {vp['top10']} | {vp['top20']} |",
-        ]
-        gainers, losers = page_movers(gsc_data)
-        if gainers or losers:
-            lines += ["", "### Pages that moved (clicks, 28 days against the prior 28)", ""]
-            lines += [f"- Up: {p} {num(b)} → {num(a)}" for _, p, b, a in gainers]
-            lines += [f"- Down: {p} {num(b)} → {num(a)}" for _, p, b, a in losers]
-        opps = ctr_opportunities(gsc_data)
-        if opps:
-            lines += ["", "### Click-through opportunities (position 4 to 12, CTR under 2%)", "",
-                      "| Query | Impressions | Clicks | CTR | Position |", "|---|---:|---:|---:|---:|"]
-            lines += [f"| {r['query']} | {num(r['impressions'])} | {num(r['clicks'])} | {pct(r['ctr'], False)} | {num(r['position'], 1)} |" for r in opps]
+        if not gsc_data.get("detail", True):
+            lines += ["", "Page and query detail was not fetched this week (totals only), so visibility, page movers and click-through opportunities are left out."]
+        else:
+            v, vp = gsc_data["visibility"], gsc_data["visibility_prior"]
+            lines += [
+                "", "### Overall visibility (queries by average position, 28 days)", "",
+                "| | Queries | Top 3 | Top 10 | Top 20 |", "|---|---:|---:|---:|---:|",
+                f"| Now | {v['queries']} | {v['top3']} | {v['top10']} | {v['top20']} |",
+                f"| Prior 28 days | {vp['queries']} | {vp['top3']} | {vp['top10']} | {vp['top20']} |",
+            ]
+            gainers, losers = page_movers(gsc_data)
+            if gainers or losers:
+                lines += ["", "### Pages that moved (clicks, 28 days against the prior 28)", ""]
+                lines += [f"- Up: {p} {num(b)} → {num(a)}" for _, p, b, a in gainers]
+                lines += [f"- Down: {p} {num(b)} → {num(a)}" for _, p, b, a in losers]
+            opps = ctr_opportunities(gsc_data)
+            if opps:
+                lines += ["", "### Click-through opportunities (position 4 to 12, CTR under 2%)", "",
+                          "| Query | Impressions | Clicks | CTR | Position |", "|---|---:|---:|---:|---:|"]
+                lines += [f"| {r['query']} | {num(r['impressions'])} | {num(r['clicks'])} | {pct(r['ctr'], False)} | {num(r['position'], 1)} |" for r in opps]
         lines.append("")
 
     if ai:
@@ -1295,7 +1317,7 @@ def cmd_gsc_fetch(args) -> int:
     config = load_config()
     day = today()
     rows = read_ledger(ledger_path(config))
-    lines = gsc_fetch(config, rows, day, ActionsDispatcher(), max_pages=args.max_pages, dry_run=args.dry_run)
+    lines = gsc_fetch(config, rows, day, ActionsDispatcher(), max_pages=args.max_pages, dry_run=args.dry_run, detail=args.detail)
     for line in lines:
         print(line)
     return 1 if any(line.startswith("failed") for line in lines) else 0
@@ -1337,6 +1359,7 @@ def parser() -> argparse.ArgumentParser:
     fetch = sub.add_parser("gsc-fetch", help="pull this week's Search Console data through GitHub Actions")
     fetch.add_argument("--max-pages", type=int, default=4, help=f"pages of {GSC_PAGE_ROWS} rows per page/query request")
     fetch.add_argument("--dry-run", action="store_true", help="print the plan, dispatch nothing")
+    fetch.add_argument("--detail", action="store_true", help="also fetch page and query rows (several more workflow runs)")
     fetch.set_defaults(func=cmd_gsc_fetch)
 
     phq = sub.add_parser("posthog-sql", help="print the visitors-by-source query for the PostHog connector")

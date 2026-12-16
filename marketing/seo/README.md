@@ -42,20 +42,25 @@ Keep new SEO material inside these folders. Do not start another SEO folder else
 
 ## The weekly loop
 
+The step-by-step runbook for all four sites is in keremgurel/speaking-practice,
+`marketing/seo/README.md`, under "Weekly runbook".
+
 Run from the repository root in the seo-agent cloud session, once a week (Monday, Pacific):
 
 ```sh
-python3 marketing/seo/scripts/seo.py gsc-fetch     # Search Console through GitHub Actions
+python3 marketing/seo/scripts/seo.py gsc-fetch     # one Search Console run for all four sites
 python3 marketing/seo/scripts/seo.py posthog-sql   # run the printed query with the PostHog connector, save the result where it says
 python3 marketing/seo/scripts/seo.py weekly        # experiments, AI citations, scorecard
 ```
 
-**Search Console** needs no Google key here. `gsc-fetch` works out the date windows this week
-needs (7 and 28 days against the previous period, plus every experiment's window), dispatches
-`search-console-report.yml` in keremgurel/speaking-practice with `cloud_report=true`, and reads the
-sanitized `OCX_GSC` lines from that run's private log (see that repo's
-`marketing/search-console/README.md`). The credentials stay in GitHub. Results are cached in
-`/mnt/project-files/seo/_gsc/` and shared by all four sites, so later sites reuse earlier runs.
+**Search Console** needs no Google key here. `gsc-fetch` dispatches `search-console-report.yml` in
+keremgurel/speaking-practice once a week with `app=all`, `cloud_report=true` and `dimensions=date` over
+the last 56 finalized days, then reads the sanitized `OCX_GSC` lines from that run's private log (see
+that repo's `marketing/search-console/README.md`). That one run holds daily totals for all four sites,
+which give the 7- and 28-day windows and their previous periods. It is cached in
+`/mnt/project-files/seo/_gsc/`, so the other sites reuse it the same day and start no run. The
+credentials stay in GitHub. Page and query rows (page movers, visibility counts and page-level
+experiment verdicts) need more runs with `gsc-fetch --detail`, which is off by default.
 It needs `gh` with Actions access to keremgurel/speaking-practice.
 
 **PostHog** is read with the PostHog connector (project 383795): `posthog-sql` prints the
@@ -64,12 +69,14 @@ query and the file to save its result rows to.
 `weekly` then does the rest and skips any step whose data is missing, saying so in the scorecard:
 
 1. **Search.** Finalized 7-day and 28-day clicks, impressions, CTR and position against the
-   previous period, the count of queries in the top 3, 10 and 20, page movers and CTR openings.
+   previous period. With `--detail` data also the count of queries in the top 3, 10 and 20, page
+   movers and CTR openings.
 2. **AI citations.** Every prompt in `ai-visibility/tracked-prompts.json` on ChatGPT (3 runs),
    Google AI Overview, Google AI Mode and Perplexity through DataForSEO, against the last run.
 3. **Experiments.** Every ledger row past a review date gets a verdict (winning, losing, neutral,
    inconclusive or an early read) with the numbers, written back into the ledger. Rows logged
-   without a baseline get one.
+   without a baseline get one. Page-level verdicts need `--detail` data; without it the due rows
+   are listed in the scorecard as waiting for page data.
 4. **Scorecard.** One Markdown report with the above, visitors by source (Google, Bing, ChatGPT,
    Perplexity and others) and the number of new posts this week (target: one).
 
