@@ -5,6 +5,8 @@ Run from the repository root, in the seo-agent cloud session:
 
     python3 marketing/seo/scripts/seo.py gsc-fetch          # Search Console through GitHub Actions
     python3 marketing/seo/scripts/seo.py posthog-sql        # query to run with the PostHog connector
+    python3 marketing/seo/scripts/seo.py posthog-sql --landing   # AI landing pages and conversions (28 days)
+    python3 marketing/seo/scripts/seo.py gsc-ai-save --start D --end D --clicks N --impressions N   # Search Console AI report, read by hand
     python3 marketing/seo/scripts/seo.py weekly             # experiments, AI check, scorecard
     python3 marketing/seo/scripts/seo.py weekly --skip-ai   # no paid DataForSEO calls
     python3 marketing/seo/scripts/seo.py dfs-plan           # DataForSEO requests for the connector, with cost
@@ -30,7 +32,16 @@ called directly instead.
 
 PostHog. `posthog-sql` prints a HogQL query and the file to save its result to;
 run it with the PostHog connector. POSTHOG_PERSONAL_API_KEY, if set, is used
-directly instead.
+directly instead. `posthog-sql --landing` prints a second query: where people
+whose first referrer was an AI assistant (or Google, for comparison) first
+landed over the last 28 days, and how many of them then fired the site's
+conversion events (site.json `posthog_conversion_events`).
+
+Google AI features. The Search Console API has no breakdown for Google's
+AI answers (a searchAppearance run on Dec 16 2026 returned only rich-result
+types), but the Search Console page Performance > Generative AI does. A live
+session reads its 28-day totals and saves them with `gsc-ai-save`; `weekly`
+reports the latest saved read next to the site's own totals for that window.
 
 DataForSEO. The loop calls DataForSEO through the DataForSEO MCP connector
 (mcp__DataForSEO__api_request), which holds the credentials. `dfs-plan` writes
@@ -1617,6 +1628,53 @@ ORDER BY period, visitors DESC
 """
 AI_SOURCES = {"ChatGPT", "Perplexity", "Gemini", "Copilot", "Claude", "Meta AI"}
 
+# First-touch landing pages over 28 days. Some sites send no $referring_domain on
+# pageviews (TEF), so the first-touch $initial_* properties come first and the
+# pageview's own referrer is the fallback. Google is kept for comparison, with its
+# pages other than the homepage folded into one row to keep the result small.
+POSTHOG_LANDING_SQL = """
+WITH landings AS (
+  SELECT person_id, min(timestamp) AS first_t, argMin(pth, timestamp) AS landing_path,
+         argMin(lbl, timestamp) AS landing_source
+  FROM (
+    SELECT person_id, timestamp,
+      coalesce(nullIf(toString(properties.$initial_pathname), ''), toString(properties.$pathname), '') AS pth,
+      multiIf(
+        match(src, 'chatgpt|openai'), 'ChatGPT',
+        match(src, 'perplexity'), 'Perplexity',
+        match(src, 'gemini|bard\\\\.google'), 'Gemini',
+        match(src, 'copilot'), 'Copilot',
+        match(src, 'claude\\\\.ai'), 'Claude',
+        match(src, 'meta\\\\.ai'), 'Meta AI',
+        match(src, 'google'), 'Google',
+        '') AS lbl
+    FROM (
+      SELECT person_id, timestamp, properties,
+        lower(coalesce(nullIf(toString(properties.$initial_referring_domain), ''), toString(properties.$referring_domain), '')) AS src
+      FROM events
+      WHERE event = '$pageview' AND timestamp >= now() - INTERVAL 28 DAY
+        AND endsWith(coalesce(toString(properties.$host), ''), '{domain}')
+    )
+  )
+  GROUP BY person_id
+  HAVING landing_source != ''
+),
+conv AS (
+  SELECT person_id, min(timestamp) AS conv_t
+  FROM events
+  WHERE event IN ({events}) AND timestamp >= now() - INTERVAL 28 DAY
+  GROUP BY person_id
+)
+SELECT l.landing_source AS source,
+  if(l.landing_source = 'Google' AND l.landing_path != '/', '(other pages)', l.landing_path) AS path,
+  count() AS visitors,
+  countIf(c.conv_t >= l.first_t) AS converted
+FROM landings AS l LEFT JOIN conv AS c ON l.person_id = c.person_id
+GROUP BY source, path
+ORDER BY source, visitors DESC
+"""
+MIN_LANDING_VISITORS = 30  # below this a conversion rate is noise
+
 
 def posthog_sql(config: dict) -> str:
     return POSTHOG_SQL.replace("{domain}", config["domain"])
@@ -1624,6 +1682,89 @@ def posthog_sql(config: dict) -> str:
 
 def posthog_result_path(config: dict, day: date) -> Path:
     return raw_dir(config) / "posthog" / f"{day.isoformat()}-connector.json"
+
+
+def posthog_landing_sql(config: dict) -> str | None:
+    events = config.get("posthog_conversion_events") or []
+    if not events:
+        return None
+    quoted = ", ".join("'" + re.sub(r"[^A-Za-z0-9_$]", "", e) + "'" for e in events)
+    return POSTHOG_LANDING_SQL.replace("{domain}", config["domain"]).replace("{events}", quoted)
+
+
+def posthog_landing_path(config: dict, day: date) -> Path:
+    return raw_dir(config) / "posthog" / f"{day.isoformat()}-landing.json"
+
+
+def summarise_landing(results) -> dict:
+    """Per source: visitors, conversions and homepage landings; top AI landing pages."""
+    sources: dict = {}
+    pages = []
+    for source, path, visitors, converted in results:
+        s = sources.setdefault(source, {"visitors": 0, "converted": 0, "home": 0, "home_converted": 0})
+        s["visitors"] += visitors
+        s["converted"] += converted
+        if path == "/":
+            s["home"] += visitors
+            s["home_converted"] += converted
+        if source in AI_SOURCES:
+            pages.append((visitors, converted, source, path))
+    ai = {"visitors": 0, "converted": 0, "home": 0, "home_converted": 0}
+    for source, s in sources.items():
+        if source in AI_SOURCES:
+            for k in ai:
+                ai[k] += s[k]
+    pages.sort(key=lambda r: (-r[0], -r[1], r[3]))
+    return {"sources": sources, "ai": ai, "top_ai_pages": pages[:8]}
+
+
+def read_landing(config: dict, day: date):
+    """A landing result saved from the PostHog connector in the last three days."""
+    folder = raw_dir(config) / "posthog"
+    for back in range(0, 4):
+        path = folder / f"{(day - timedelta(days=back)).isoformat()}-landing.json"
+        if path.exists():
+            data = json.loads(path.read_text())
+            results = data.get("results", data) if isinstance(data, dict) else data
+            return summarise_landing(results)
+    return None
+
+
+# ---------------------------------------------------------------- Search Console AI features (read by hand)
+
+
+def gsc_ai_dir(config: dict) -> Path:
+    return raw_dir(config) / "gsc-ai"
+
+
+def save_gsc_ai(config: dict, day: date, start: date, end: date, clicks: int, impressions: int, pages: list | None = None) -> Path:
+    if end < start or clicks < 0 or impressions < clicks:
+        raise ValueError("Check the dates, and that clicks are at most impressions.")
+    data = {"source": "Search Console > Performance > Generative AI (Beta), read in a live session",
+            "read_on": day.isoformat(), "start": start.isoformat(), "end": end.isoformat(),
+            "clicks": clicks, "impressions": impressions, "pages": pages or []}
+    return write_json(gsc_ai_dir(config) / f"{day.isoformat()}.json", data)
+
+
+def read_gsc_ai(config: dict, day: date, max_age_days: int = 7) -> tuple:
+    """(latest read within max_age_days, the read before it) from gsc-ai/."""
+    folder = gsc_ai_dir(config)
+    files = sorted(p for p in folder.glob("20*.json") if p.stem <= day.isoformat()) if folder.exists() else []
+    if not files:
+        return None, None
+    latest = json.loads(files[-1].read_text())
+    if (day - date.fromisoformat(files[-1].stem)).days > max_age_days:
+        return None, latest
+    previous = json.loads(files[-2].read_text()) if len(files) > 1 else None
+    return latest, previous
+
+
+def site_totals_for(gsc, start: date, end: date):
+    """Site totals for a window from the cached date rows, or None if not covered."""
+    try:
+        return gsc.totals(start, end) if gsc else None
+    except (GSCNotFetched, RuntimeError):
+        return None
 
 
 def bucket_posthog(results) -> dict:
@@ -1675,7 +1816,7 @@ def pull_posthog(config: dict, opener=urllib.request.urlopen, day: date | None =
 # ---------------------------------------------------------------- scorecard
 
 
-def scorecard(config: dict, day: date, gsc_data, ai, ai_prev, labs, posthog, results, manual, coming, rows, notes, spend) -> str:
+def scorecard(config: dict, day: date, gsc_data, ai, ai_prev, labs, posthog, results, manual, coming, rows, notes, spend, gsc_ai=None, landing=None) -> str:
     lines = [f"# {config['name']} SEO scorecard, {day.isoformat()}", ""]
     lines.append(f"Generated {datetime.now(PACIFIC):%Y-%m-%d %H:%M} Pacific by `marketing/seo/scripts/seo.py weekly`. Search Console uses finalized data, which lags about three days.")
     lines.append("")
@@ -1720,6 +1861,25 @@ def scorecard(config: dict, day: date, gsc_data, ai, ai_prev, labs, posthog, res
                 lines += [f"| {r['query']} | {num(r['impressions'])} | {num(r['clicks'])} | {pct(r['ctr'], False)} | {num(r['position'], 1)} |" for r in opps]
         lines.append("")
 
+    if gsc_ai:
+        read, previous, site = gsc_ai.get("read"), gsc_ai.get("previous"), gsc_ai.get("site")
+        ctr = read["clicks"] / read["impressions"] if read["impressions"] else 0
+        lines += ["## Google AI features (Search Console page, read by hand)", "",
+                  f"{read['start']} to {read['end']}, read on {read['read_on']}. The Search Console API has no AI breakdown, "
+                  "so this comes from the Performance > Generative AI page (Beta). Google does not say exactly how it counts these.", "",
+                  "| | Clicks | Impressions | CTR |", "|---|---:|---:|---:|",
+                  f"| AI features | {num(read['clicks'])} | {num(read['impressions'])} | {pct(ctr, False)} |"]
+        if site:
+            lines.append(f"| Whole site, same days | {num(site['clicks'])} | {num(site['impressions'])} | {pct(site['ctr'], False)} |")
+        if previous:
+            lines += ["", f"Previous read ({previous['start']} to {previous['end']}): {num(previous['clicks'])} clicks, {num(previous['impressions'])} impressions "
+                      f"({pct(change(read['clicks'], previous['clicks']))} clicks)."]
+        if site and site["clicks"]:
+            lines += ["", f"AI features carry {read['clicks'] / site['clicks']:.0%} of the site's clicks for these days."]
+        if read.get("pages"):
+            lines += ["", "Top pages in AI features:"] + [f"- {p['page']}: {num(p['clicks'])} clicks, {num(p['impressions'])} impressions" for p in read["pages"][:5]]
+        lines.append("")
+
     if ai:
         s = ai["summary"]
         prev_date, prev = ai_prev
@@ -1753,6 +1913,23 @@ def scorecard(config: dict, day: date, gsc_data, ai, ai_prev, labs, posthog, res
         ai_now = sum(v["last_7d"] for s_, v in posthog.items() if s_ in AI_SOURCES)
         ai_before = sum(v["prior_7d"] for s_, v in posthog.items() if s_ in AI_SOURCES)
         lines += ["", f"AI assistants together: {ai_now} (was {ai_before}).", ""]
+
+    if landing:
+        events = ", ".join(f"`{e}`" for e in config.get("posthog_conversion_events") or [])
+        lines += ["## Where AI visitors land (PostHog, last 28 days)", "",
+                  f"People by first referrer, the first page they landed on, and how many then fired {events}. "
+                  f"A rate on fewer than {MIN_LANDING_VISITORS} people is noise.", "",
+                  "| Source | People | Converted | Rate | Landed on homepage |", "|---|---:|---:|---:|---:|"]
+        rows_ = [("AI assistants together", landing["ai"])] + sorted(landing["sources"].items(), key=lambda kv: -kv[1]["visitors"])
+        for source, v in rows_:
+            if not v["visitors"]:
+                continue
+            rate = v["converted"] / v["visitors"]
+            flag = "" if v["visitors"] >= MIN_LANDING_VISITORS else " (few)"
+            lines.append(f"| {source} | {v['visitors']} | {v['converted']} | {rate:.0%}{flag} | {v['home'] / v['visitors']:.0%} |")
+        if landing["top_ai_pages"]:
+            lines += ["", "Top AI landing pages:"] + [f"- {path} ({source}): {n} people, {c} converted" for n, c, source, path in landing["top_ai_pages"]]
+        lines.append("")
 
     lines += ["## Experiments", ""]
     if results:
@@ -1796,6 +1973,7 @@ def cmd_weekly(args) -> int:
     rows = read_ledger(rows_path)
 
     gsc, missing = get_gsc(config)
+    missing_gsc = bool(missing)
     if missing:
         notes.append(missing)
     else:
@@ -1842,8 +2020,24 @@ def cmd_weekly(args) -> int:
     elif posthog:
         write_json(out / "posthog" / f"{day}.json", posthog)
 
+    landing = None
+    if not config.get("posthog_conversion_events"):
+        notes.append("site.json has no posthog_conversion_events, so AI landing pages were skipped.")
+    else:
+        landing = read_landing(config, day)
+        if landing is None:
+            notes.append("No PostHog landing result was saved this week, so AI landing pages were skipped. Run `seo.py posthog-sql --landing` with the PostHog connector.")
+
+    gsc_ai = None
+    read, previous = read_gsc_ai(config, day)
+    if read:
+        site = site_totals_for(gsc, date.fromisoformat(read["start"]), date.fromisoformat(read["end"])) if not missing_gsc else None
+        gsc_ai = {"read": read, "previous": previous, "site": site}
+    else:
+        notes.append("No Search Console AI-features read in the last 7 days (Performance > Generative AI has no API; a live session saves it with `seo.py gsc-ai-save`).")
+
     ai_prev = previous_ai_summary(config, day) if ai else (None, None)
-    text = scorecard(config, day, gsc_data, ai, ai_prev, labs, posthog, results, manual, upcoming(rows, day), rows, notes, spend_line)
+    text = scorecard(config, day, gsc_data, ai, ai_prev, labs, posthog, results, manual, upcoming(rows, day), rows, notes, spend_line, gsc_ai, landing)
     if args.dry_run:
         print(text)
         return 0
@@ -2035,10 +2229,36 @@ def cmd_gsc_fetch(args) -> int:
 
 def cmd_posthog_sql(args) -> int:
     config = load_config()
+    if args.landing:
+        sql = posthog_landing_sql(config)
+        if not sql:
+            print("site.json has no posthog_conversion_events, so there is no landing query.", file=sys.stderr)
+            return 1
+        print(f"-- Run in PostHog project {config.get('posthog_project_id')} with the connector (execute-sql).")
+        print("-- Save the rows as {\"results\": [[source, path, visitors, converted], ...]} to:")
+        print(f"-- {posthog_landing_path(config, today())}")
+        print(sql)
+        return 0
     print(f"-- Run in PostHog project {config.get('posthog_project_id')} with the connector (execute-sql).")
     print(f"-- Save the result rows ([source, period, visitors], or the connector's JSON with 'results') to:")
     print(f"-- {posthog_result_path(config, today())}")
     print(posthog_sql(config))
+    return 0
+
+
+def cmd_gsc_ai_save(args) -> int:
+    config = load_config()
+    pages = []
+    for item in args.page or []:
+        url, clicks, impressions = item
+        pages.append({"page": url, "clicks": int(clicks), "impressions": int(impressions)})
+    try:
+        path = save_gsc_ai(config, today(), date.fromisoformat(args.start), date.fromisoformat(args.end),
+                           args.clicks, args.impressions, pages)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 1
+    print(f"Saved {path}")
     return 0
 
 
@@ -2094,7 +2314,16 @@ def parser() -> argparse.ArgumentParser:
     ingest.set_defaults(func=cmd_dfs_ingest)
 
     phq = sub.add_parser("posthog-sql", help="print the visitors-by-source query for the PostHog connector")
+    phq.add_argument("--landing", action="store_true", help="print the AI landing-pages and conversions query instead")
     phq.set_defaults(func=cmd_posthog_sql)
+
+    gai = sub.add_parser("gsc-ai-save", help="save a read of Search Console's Generative AI report (no API, read by hand)")
+    gai.add_argument("--start", required=True, help="first day shown (YYYY-MM-DD)")
+    gai.add_argument("--end", required=True, help="last day shown (YYYY-MM-DD)")
+    gai.add_argument("--clicks", type=int, required=True)
+    gai.add_argument("--impressions", type=int, required=True)
+    gai.add_argument("--page", nargs=3, action="append", metavar=("URL", "CLICKS", "IMPRESSIONS"), help="a top page; repeat")
+    gai.set_defaults(func=cmd_gsc_ai_save)
 
     log = sub.add_parser("log-change", help="add a shipped change to the experiment ledger")
     log.add_argument("--url", action="append", required=True)
