@@ -185,7 +185,7 @@ class AiTests(Base):
 
     def test_estimate_and_cap(self):
         est = seo.estimate_cost(self.PROMPTS, list(seo.ENGINES), 3, labs=True)
-        self.assertAlmostEqual(est, 2 * (0.012 + 0.0055 + 0.004 + 0.006) + 0.0101)
+        self.assertAlmostEqual(est, 2 * (0.004 * 3 + 0.006 + 0.004 + 0.0065) + 0.0122)
         (self.seo_dir / "ai-visibility" / "tracked-prompts.json").write_text(json.dumps(self.PROMPTS))
         seo.log_spend(date(2026, 12, 2), "other", 29.99, 29.99, "earlier")
         seo.log_spend(date(2026, 11, 30), "other", 50, 50, "last month")
@@ -212,6 +212,172 @@ class AiTests(Base):
         self.assertTrue((raw / "demo" / "ai-visibility" / "2026-12-21.json").exists())
         spend = [json.loads(l) for l in (raw / "dataforseo-spend.jsonl").read_text().splitlines()]
         self.assertEqual(spend[-1]["site"], "demo")
+
+
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "dataforseo"
+
+
+def fixture(name):
+    return json.loads((FIXTURES / f"{name}.json").read_text())
+
+
+class GoogleRedirectTests(unittest.TestCase):
+    BRAND = {"name": "Demo Practice", "domain": "demo.ca", "patterns": ["demo practice"]}
+
+    def test_goto_result_takes_the_breadcrumb_domain(self):
+        result = fixture("google")["tasks"][0]["result"][0]
+        extracted = seo.extract("google", result, "demo.ca", self.BRAND)
+        self.assertEqual(extracted["organic_rank"], 2)
+        self.assertTrue(extracted["ai_overview"])
+        self.assertIn("https://rival.com/guide", extracted["urls"])
+
+    def test_redirect_parameter_and_site_name_fallback(self):
+        self.assertEqual(seo.resolve_result_url({"url": "https://www.google.com/url?q=https://demo.ca/a&sa=U"}), "https://demo.ca/a")
+        self.assertEqual(seo.resolve_result_url({"url": "https://www.google.com/goto?url=CAES", "domain": "google.com"}), None)
+        self.assertEqual(seo.resolve_result_url({"url": "https://support.google.com/x"}), "https://support.google.com/x")
+        item = {"type": "organic", "url": "https://www.google.com/goto?url=CAES", "domain": "google.com", "website_name": "Demo Practice", "rank_group": 7}
+        self.assertTrue(seo.organic_is_ours(item, self.BRAND))
+        self.assertFalse(seo.organic_is_ours(dict(item, website_name="Rival"), self.BRAND))
+        self.assertEqual(seo.extract("google", {"items": [item]}, "demo.ca", self.BRAND)["organic_rank"], 7)
+
+    def test_chatgpt_counts_sources_not_fetched_pages(self):
+        result = fixture("chatgpt")["tasks"][0]["result"][0]
+        extracted = seo.extract("chatgpt", result, "demo.ca", self.BRAND)
+        self.assertFalse(any("unused.example" in u for u in extracted["urls"]))
+        self.assertTrue(any(u.startswith("https://demo.ca/") for u in extracted["urls"]))
+
+
+class ConnectorTests(Base):
+    PROMPTS = {
+        "brand": {"name": "Demo Practice", "domain": "demo.ca", "patterns": ["demo practice"]},
+        "competitors": [{"name": "Rival", "domain": "rival.com", "patterns": ["rival"]}],
+        "location_code": 2124,
+        "prompts": [{"id": "p2", "text": "demo cost", "lang": "en"}, {"id": "p1", "text": "best demo app", "lang": "en", "intent": "buyer"}],
+    }
+
+    def setUp(self):
+        super().setUp()
+        (self.seo_dir / "ai-visibility" / "tracked-prompts.json").write_text(json.dumps(self.PROMPTS))
+        self.raw = Path(os.environ["SEO_RAW_ROOT"])
+        self.day = date(2026, 12, 21)
+
+    def plan(self, **kw):
+        kw.setdefault("engines", list(seo.ENGINES))
+        kw.setdefault("max_prompts", None)
+        kw.setdefault("labs", True)
+        kw.setdefault("cap", 30.0)
+        return seo.dfs_plan(self.config, self.day, **kw)
+
+    def save_fixture(self, name, prompt_id="p1"):
+        rid = seo.request_id("demo", self.day, name, prompt_id if name != "labs" else "domain-rank-overview")
+        src = Path(self.tmp.name) / f"{rid}.txt"
+        src.write_text(json.dumps(fixture(name)))
+        return seo.dfs_save(self.config, self.day, rid, src, 30.0)
+
+    def test_plan_writes_exact_requests_with_cost(self):
+        plan, refused = self.plan()
+        self.assertIsNone(refused)
+        self.assertEqual(plan["counts"], {"total": 9, "pending": 9, "done": 0})
+        self.assertEqual(plan["requests"][0]["prompt_id"], "p1")  # buyer intent first
+        first = plan["requests"][0]
+        self.assertEqual(first["path"], "/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced")
+        self.assertTrue(first["noAiMode"])
+        self.assertEqual(first["data"], [{"keyword": "best demo app", "location_code": 2124, "language_code": "en", "force_web_search": True}])
+        self.assertAlmostEqual(plan["estimate_pending_usd"], 2 * (0.004 + 0.006 + 0.004 + 0.0065) + 0.0122)
+        self.assertTrue((self.raw / "demo" / "dfs" / "2026-12-21" / "requests.json").exists())
+        limited, _ = self.plan(max_prompts=1)
+        self.assertEqual(limited["counts"]["total"], 5)
+
+    def test_plan_refuses_past_the_cap_counting_other_sites(self):
+        seo.log_spend(self.day, "other", 29.7, 29.7, "earlier")
+        other = self.raw / "tef" / "dfs" / "2026-12-21"
+        other.mkdir(parents=True)
+        (other / "requests.json").write_text(json.dumps({"site": "tef", "month": "2026-12", "requests": [{"id": "tef-x", "estimate_usd": 0.4}]}))
+        plan, refused = self.plan(max_prompts=1, engines=["chatgpt"], labs=False)
+        self.assertIn("Refused", refused)
+        self.assertAlmostEqual(plan["reserved_other_sites_usd"], 0.4)
+        self.assertFalse((self.raw / "demo" / "dfs" / "2026-12-21" / "requests.json").exists())
+        plan, refused = self.plan(max_prompts=1, engines=["chatgpt"], labs=False, dry_run=True, cap=31.0)
+        self.assertIsNone(refused)
+
+    def test_save_checks_logs_once_and_never_replans(self):
+        self.plan()
+        code, line = self.save_fixture("chatgpt")
+        self.assertEqual(code, 0, line)
+        code, line = self.save_fixture("chatgpt")
+        self.assertIn("already saved", line)
+        spend = [json.loads(l) for l in (self.raw / "dataforseo-spend.jsonl").read_text().splitlines()]
+        self.assertEqual(len(spend), 1)
+        self.assertEqual(spend[0]["actual_usd"], 0.004)
+        plan, _ = self.plan()
+        self.assertEqual(plan["counts"]["done"], 1)
+        self.assertAlmostEqual(plan["estimate_pending_usd"], 2 * (0.004 + 0.006 + 0.004 + 0.0065) + 0.0122 - 0.004)
+        # A response for another prompt is refused, not filed under this id.
+        rid = seo.request_id("demo", self.day, "google", "p2")
+        wrong = Path(self.tmp.name) / "wrong.json"
+        wrong.write_text(json.dumps(fixture("google")))
+        code, line = seo.dfs_save(self.config, self.day, rid, wrong, 30.0)
+        self.assertEqual(code, 1)
+        self.assertIn("not 'demo cost'", line)
+
+    def test_paid_error_is_not_asked_again_and_cap_stops(self):
+        self.plan()
+        failed = fixture("perplexity")
+        failed["tasks"][0].update({"status_code": 40501, "status_message": "Invalid Field", "cost": 0.0006})
+        rid = seo.request_id("demo", self.day, "perplexity", "p1")
+        src = Path(self.tmp.name) / "failed.json"
+        src.write_text(json.dumps(failed))
+        code, line = seo.dfs_save(self.config, self.day, rid, src, 30.0)
+        self.assertIn("error", line)
+        plan, _ = self.plan()
+        self.assertEqual([r["status"] for r in plan["requests"] if r["id"] == rid], ["error_paid"])
+        seo.log_spend(self.day, "other", 29.999, 29.999, "earlier")
+        code, line = self.save_fixture("google")
+        self.assertEqual(code, 3)
+        self.assertIn("STOP", line)
+
+    def test_compact_response_is_kept_at_its_estimate(self):
+        self.plan()
+        rid = seo.request_id("demo", self.day, "ai_mode", "p1")
+        compact = {"id": "x", "status_code": 20000, "status_message": "Ok.", "items": fixture("ai_mode")["tasks"][0]["result"][0]["items"]}
+        target = self.raw / "demo" / "dfs" / "2026-12-21" / "responses" / f"{rid}.json"
+        target.parent.mkdir(parents=True)
+        target.write_text(json.dumps(compact))
+        code, line = seo.dfs_save(self.config, self.day, rid, None, 30.0)
+        self.assertEqual(code, 0)
+        self.assertIn("estimated", line)
+
+    def test_ingest_then_weekly_reports_without_rest(self):
+        self.plan()
+        for name in ("chatgpt", "google", "ai_mode", "perplexity", "labs"):
+            self.assertEqual(self.save_fixture(name)[0], 0)
+        ai, line = seo.dfs_ingest(self.config, self.day)
+        e = ai["summary"]["engines"]
+        self.assertEqual((e["chatgpt"]["cited"], e["chatgpt"]["answered"]), (1, 1))
+        self.assertEqual((e["ai_mode"]["cited"], e["perplexity"]["cited"], e["google"]["cited"]), (1, 0, 0))
+        self.assertEqual(e["google"]["organic_top10"], 1)
+        self.assertEqual(ai["results"][0]["engines"]["google"]["organic_rank"], 2)
+        self.assertEqual(ai["labs"]["count"], 120)
+        self.assertEqual(ai["coverage"]["saved"], 5)
+        self.assertEqual(len(ai["coverage"]["missing"]), 4)
+        self.assertAlmostEqual(ai["cost_usd"], 0.004 + 0.006 + 0.004 + 0.0059 + 0.01212, places=4)
+        with mock.patch.object(seo.DataForSEO, "live", side_effect=AssertionError("REST must not run")):
+            os.environ.update({"DATAFORSEO_LOGIN": "u", "DATAFORSEO_PASSWORD": "p"})
+            self.addCleanup(lambda: [os.environ.pop(k, None) for k in ("DATAFORSEO_LOGIN", "DATAFORSEO_PASSWORD")])
+            self.assertEqual(seo.main(["weekly"]), 0)
+        report = (self.seo_dir / "reports" / "2026-12-21.md").read_text()
+        self.assertIn("## AI citations", report)
+        self.assertIn("120 ranking keywords", report)
+        self.assertIn("Connector run this week", report)
+        self.assertIn("4 of this week's 9 DataForSEO requests were not run", report)
+
+    def test_plan_without_ingest_blocks_rest(self):
+        self.plan()
+        os.environ.update({"DATAFORSEO_LOGIN": "u", "DATAFORSEO_PASSWORD": "p"})
+        self.addCleanup(lambda: [os.environ.pop(k, None) for k in ("DATAFORSEO_LOGIN", "DATAFORSEO_PASSWORD")])
+        with mock.patch.object(seo.DataForSEO, "live", side_effect=AssertionError("REST must not run")):
+            seo.main(["weekly"])
+        self.assertIn("dfs-ingest` has not run", (self.seo_dir / "reports" / "2026-12-21.md").read_text())
 
 
 class WeeklyTests(Base):

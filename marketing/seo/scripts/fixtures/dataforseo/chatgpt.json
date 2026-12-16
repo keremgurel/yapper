@@ -1,0 +1,94 @@
+{
+  "version": "0.1.20261210",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "9.1 sec.",
+  "cost": 0.004,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "12210000-0000-0000-0000-000000000001",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "9.0 sec.",
+      "cost": 0.004,
+      "result_count": 1,
+      "path": [
+        "v3",
+        "ai_optimization",
+        "chat_gpt",
+        "llm_scraper",
+        "live",
+        "advanced"
+      ],
+      "data": {
+        "api": "ai_optimization",
+        "function": "llm_scraper",
+        "se": "chat_gpt",
+        "keyword": "best demo app",
+        "location_code": 2124,
+        "language_code": "en",
+        "force_web_search": true
+      },
+      "result": [
+        {
+          "keyword": "best demo app",
+          "location_code": 2124,
+          "language_code": "en",
+          "model": "gpt-6",
+          "markdown": "Top picks: **Demo Practice** and Rival.",
+          "search_results": [
+            {
+              "type": "chatgpt_search_result",
+              "url": "https://unused.example/page",
+              "domain": "unused.example",
+              "title": "Unused page",
+              "description": "Retrieved, not cited",
+              "breadcrumb": "unused.example"
+            }
+          ],
+          "sources": [
+            {
+              "type": "chat_gpt_source",
+              "title": "Demo Practice",
+              "domain": "demo.ca",
+              "url": "https://demo.ca/practice-test?utm_source=chatgpt.com",
+              "source_name": "Demo"
+            }
+          ],
+          "fan_out_queries": ["demo app reviews"],
+          "brand_entities": [
+            {
+              "type": "chat_gpt_brand_entity",
+              "title": "Demo Practice",
+              "category": "Software",
+              "urls": [
+                {
+                  "url": "https://demo.ca/",
+                  "domain": "demo.ca"
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "type": "chat_gpt_text",
+              "rank_group": 1,
+              "rank_absolute": 1,
+              "markdown": "Top picks: **Demo Practice** and Rival.",
+              "sources": [
+                {
+                  "type": "chat_gpt_source",
+                  "title": "Demo Practice",
+                  "domain": "demo.ca",
+                  "url": "https://demo.ca/practice-test?utm_source=chatgpt.com"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

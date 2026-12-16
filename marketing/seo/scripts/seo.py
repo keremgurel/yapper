@@ -7,7 +7,10 @@ Run from the repository root, in the seo-agent cloud session:
     python3 marketing/seo/scripts/seo.py posthog-sql        # query to run with the PostHog connector
     python3 marketing/seo/scripts/seo.py weekly             # experiments, AI check, scorecard
     python3 marketing/seo/scripts/seo.py weekly --skip-ai   # no paid DataForSEO calls
-    python3 marketing/seo/scripts/seo.py ai --estimate      # print the DataForSEO cost, spend nothing
+    python3 marketing/seo/scripts/seo.py dfs-plan           # DataForSEO requests for the connector, with cost
+    python3 marketing/seo/scripts/seo.py dfs-save --id ID [--from FILE]   # after each connector call
+    python3 marketing/seo/scripts/seo.py dfs-ingest         # parse saved responses into the AI-citation results
+    python3 marketing/seo/scripts/seo.py ai --estimate      # REST fallback: print the cost, spend nothing
     python3 marketing/seo/scripts/seo.py evaluate           # score due experiments only
     python3 marketing/seo/scripts/seo.py log-change --url URL --type title_meta \\
         --title "..." --hypothesis "..." --queries "q1, q2" --sha abc123
@@ -29,7 +32,16 @@ PostHog. `posthog-sql` prints a HogQL query and the file to save its result to;
 run it with the PostHog connector. POSTHOG_PERSONAL_API_KEY, if set, is used
 directly instead.
 
-DataForSEO. DATAFORSEO_LOGIN and DATAFORSEO_PASSWORD. Spend is logged in
+DataForSEO. The loop calls DataForSEO through the DataForSEO MCP connector
+(mcp__DataForSEO__api_request), which holds the credentials. `dfs-plan` writes
+this week's exact request bodies and their cost to
+$SEO_RAW_ROOT/<site>/dfs/<week Monday>/requests.json and refuses to plan past the
+monthly cap. The session makes each call through the connector with noAiMode true
+and saves the raw response with `dfs-save`, which logs the actual cost once.
+`dfs-ingest` parses the saved responses into the AI-citation results that
+`weekly` reports. A request that was already paid for this week is never
+planned again. DATAFORSEO_LOGIN and DATAFORSEO_PASSWORD, if set, are an optional
+REST fallback (`weekly` without a connector run, or `ai`). Spend is logged in
 $SEO_RAW_ROOT/dataforseo-spend.jsonl and capped per calendar month across all
 sites (SEO_DATAFORSEO_MONTHLY_CAP_USD, default 30).
 
@@ -54,7 +66,7 @@ import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from urllib.parse import quote, urlparse
+from urllib.parse import parse_qs, quote, urlparse
 from zoneinfo import ZoneInfo
 
 SEO_DIR = Path(__file__).resolve().parents[1]
@@ -63,14 +75,18 @@ PACIFIC = ZoneInfo("America/Vancouver")
 GSC_SCOPE = "https://www.googleapis.com/auth/webmasters.readonly"
 DATAFORSEO_API = "https://api.dataforseo.com/v3"
 
-# DataForSEO endpoints and list prices per call (USD, December 2026).
+# DataForSEO endpoints and list prices per call (USD, dataforseo.com/pricing, December 2026).
+# chatgpt: LLM Scraper live $0.004. google: organic live advanced $0.002 per 10 results
+# at depth 20, plus $0.002 for load_async_ai_overview. ai_mode: live $0.004.
+# perplexity: LLM Responses live $0.0006 plus Perplexity's own charge (sonar was about
+# $0.0053 a call in Grok's Dec 15 run). labs: $0.012 a task plus $0.00012 an item.
 ENGINES = {
     "chatgpt": ("ai_optimization/chat_gpt/llm_scraper/live/advanced", 0.004),
-    "google": ("serp/google/organic/live/advanced", 0.0055),
+    "google": ("serp/google/organic/live/advanced", 0.006),
     "ai_mode": ("serp/google/ai_mode/live/advanced", 0.004),
-    "perplexity": ("ai_optimization/perplexity/llm_responses/live", 0.006),
+    "perplexity": ("ai_optimization/perplexity/llm_responses/live", 0.0065),
 }
-LABS_ENDPOINT = ("dataforseo_labs/google/domain_rank_overview/live", 0.0101)
+LABS_ENDPOINT = ("dataforseo_labs/google/domain_rank_overview/live", 0.0122)
 ENGINE_LABELS = {
     "chatgpt": "ChatGPT",
     "google": "Google AI Overview",
@@ -842,7 +858,8 @@ class DataForSEO:
     def from_env(cls):
         login, password = os.environ.get("DATAFORSEO_LOGIN"), os.environ.get("DATAFORSEO_PASSWORD")
         if not login or not password:
-            return None, "DATAFORSEO_LOGIN or DATAFORSEO_PASSWORD is not set, so the AI citation check was skipped."
+            return None, ("No AI citation results this week. Run `seo.py dfs-plan`, make its calls through the DataForSEO connector, "
+                          "then `seo.py dfs-ingest`. (DATAFORSEO_LOGIN and DATAFORSEO_PASSWORD are only an optional REST fallback.)")
         return cls(login, password), None
 
     def live(self, path: str, task: dict):
@@ -883,9 +900,18 @@ def month_spend(day: date) -> float:
     return total
 
 
-def log_spend(day: date, site: str, estimated: float, actual: float, note: str) -> None:
+def log_spend(day: date, site: str, estimated: float, actual: float, note: str, **extra) -> None:
+    entry = {"date": day.isoformat(), "site": site, "estimated_usd": round(estimated, 4), "actual_usd": round(actual, 4), "note": note}
+    entry.update(extra)
     with spend_log_path().open("a") as handle:
-        handle.write(json.dumps({"date": day.isoformat(), "site": site, "estimated_usd": round(estimated, 4), "actual_usd": round(actual, 4), "note": note}) + "\n")
+        handle.write(json.dumps(entry) + "\n")
+
+
+def spend_entries() -> list[dict]:
+    path = spend_log_path()
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
 def load_prompts(config: dict) -> dict:
@@ -900,34 +926,91 @@ def estimate_cost(prompt_set: dict, engines: list[str], chatgpt_runs: int, labs:
     return len(prompt_set["prompts"]) * per_prompt + (LABS_ENDPOINT[1] if labs else 0)
 
 
+GOOGLE_HOST = re.compile(r"(^|\.)google\.[a-z]{2,3}(\.[a-z]{2})?$")
+REDIRECT_PATHS = ("/goto", "/url", "/aclk")
+DOMAIN_IN_TEXT = re.compile(r"^\s*(?:https?://)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,})", re.IGNORECASE)
+# Keys that hold pages the engine fetched but did not cite (ChatGPT's search_results).
+NOT_CITED_KEYS = {"search_results", "fan_out_queries"}
+
+
+def is_google_redirect(url: str) -> bool:
+    parsed = urlparse(url)
+    return bool(GOOGLE_HOST.search((parsed.hostname or "").lower())) and parsed.path in REDIRECT_PATHS
+
+
+def breadcrumb_domain(text) -> str | None:
+    match = DOMAIN_IN_TEXT.match(text) if isinstance(text, str) else None
+    if not match:
+        return None
+    domain = match.group(1).lower()
+    return None if GOOGLE_HOST.search(domain) else domain
+
+
+def resolve_result_url(item: dict, key: str = "url") -> str | None:
+    """The real URL of a result. DataForSEO now returns many Google results as
+    google.com/goto?... redirects with domain google.com; the real site is then in
+    the redirect's own url/q parameter, the breadcrumb, or the domain field."""
+    url = item.get(key)
+    if not isinstance(url, str) or not url.startswith("http"):
+        return None
+    if not is_google_redirect(url):
+        return url
+    query = parse_qs(urlparse(url).query)
+    for name in ("url", "q", "adurl"):
+        target = (query.get(name) or [None])[0]
+        if target and target.startswith("http") and not is_google_redirect(target) and not GOOGLE_HOST.search((urlparse(target).hostname or "").lower()):
+            return target
+    for field in ("breadcrumb", "domain"):
+        domain = breadcrumb_domain(item.get(field))
+        if domain:
+            return f"https://{domain}/"
+    return None
+
+
 def walk(node, urls: list, texts: list) -> None:
     if isinstance(node, dict):
         for key, value in node.items():
             if isinstance(value, str):
                 if value.startswith("http") and key in ("url", "source_url", "link", "href", "cited_url"):
-                    urls.append(value)
+                    resolved = resolve_result_url(node, key)
+                    if resolved:
+                        urls.append(resolved)
                 elif key in ("text", "markdown", "answer", "content", "title", "description", "snippet", "source", "domain"):
                     texts.append(value)
-            else:
+            elif key not in NOT_CITED_KEYS:
                 walk(value, urls, texts)
     elif isinstance(node, list):
         for item in node:
             walk(item, urls, texts)
 
 
+def organic_is_ours(item: dict, brand: dict) -> bool:
+    url = resolve_result_url(item)
+    if url and host_matches(url, brand["domain"]):
+        return True
+    if url:
+        return False
+    # Unresolved redirect: fall back to the site name Google shows.
+    name = (item.get("website_name") or "").strip().lower()
+    if not name:
+        return False
+    return name in (brand.get("name", "").lower(), brand["domain"].lower()) or any(re.fullmatch(p, name, re.IGNORECASE) for p in brand.get("patterns", []))
+
+
 URL_IN_TEXT = re.compile(r"https?://[^\s)\]\"'>]+")
 
 
-def extract(engine: str, result, domain: str) -> dict:
+def extract(engine: str, result, domain: str, brand: dict | None = None) -> dict:
     if result is None:
         return {"answered": False, "urls": [], "text": "", "organic_rank": None}
+    brand = brand or {"name": "", "domain": domain}
     organic_rank = None
     if engine == "google":
         items = result.get("items") or []
         overview = [i for i in items if i.get("type") == "ai_overview"]
         for item in items:
-            if item.get("type") == "organic" and item.get("url") and host_matches(item["url"], domain):
-                organic_rank = item.get("rank_group") if organic_rank is None else organic_rank
+            if item.get("type") == "organic" and organic_rank is None and organic_is_ours(item, brand):
+                organic_rank = item.get("rank_group")
         urls, texts = [], []
         walk(overview, urls, texts)
         text = "\n".join(texts)
@@ -947,9 +1030,8 @@ def brand_hits(brand: dict, extracted: dict) -> dict:
     return {"cited": bool(cited_urls), "named": named, "urls": cited_urls}
 
 
-def ask(client: DataForSEO, engine: str, prompt: dict, location: int):
+def task_for(engine: str, prompt: dict, location: int) -> dict:
     lang = prompt.get("lang", "en")
-    path = ENGINES[engine][0]
     if engine == "chatgpt":
         task = {"keyword": prompt["text"], "location_code": location, "language_code": lang, "force_web_search": True}
     elif engine == "google":
@@ -958,12 +1040,53 @@ def ask(client: DataForSEO, engine: str, prompt: dict, location: int):
         task = {"keyword": prompt["text"], "location_code": location, "language_code": lang}
     else:
         task = {"user_prompt": prompt["text"], "model_name": "sonar"}
-    return client.live(path, task)
+    return task
+
+
+def ask(client: DataForSEO, engine: str, prompt: dict, location: int):
+    return client.live(ENGINES[engine][0], task_for(engine, prompt, location))
+
+
+def attempt_from(engine: str, result, prompt_set: dict) -> dict:
+    brand = prompt_set["brand"]
+    extracted = extract(engine, result, brand["domain"], brand)
+    ours = brand_hits(brand, extracted)
+    others = {c["name"]: brand_hits(c, extracted) for c in prompt_set.get("competitors", [])}
+    return {
+        "answered": extracted["answered"],
+        "cited": ours["cited"],
+        "named": ours["named"],
+        "our_urls": ours["urls"],
+        "organic_rank": extracted["organic_rank"],
+        "ai_overview": extracted.get("ai_overview"),
+        "competitors_visible": sorted(n for n, h in others.items() if h["cited"] or h["named"]),
+        "cited_domains": sorted({(urlparse(u).hostname or "").removeprefix("www.") for u in extracted["urls"]} - {""}),
+    }
+
+
+def combine(attempts: list[dict]) -> dict:
+    good = [a for a in attempts if "error" not in a]
+    if not good:
+        return {"answered": False, "errors": [a["error"] for a in attempts]}
+    majority = len(good) // 2 + 1
+    cited_runs = sum(a["cited"] for a in good)
+    named_runs = sum(a["named"] for a in good)
+    return {
+        "answered": any(a["answered"] for a in good),
+        "cited": cited_runs >= majority,
+        "named": named_runs >= majority,
+        "cited_any_run": cited_runs > 0,
+        "runs": len(good),
+        "our_urls": sorted({u for a in good for u in a["our_urls"]}),
+        "organic_rank": good[0]["organic_rank"],
+        "ai_overview": good[0]["ai_overview"],
+        "competitors_visible": sorted({n for a in good for n in a["competitors_visible"]}),
+        "cited_domains": sorted({d for a in good for d in a["cited_domains"]}),
+    }
 
 
 def run_ai(client: DataForSEO, prompt_set: dict, engines: list[str], chatgpt_runs: int) -> dict:
     brand = prompt_set["brand"]
-    competitors = prompt_set.get("competitors", [])
     location = prompt_set.get("location_code", 2840)
     rows = []
     for prompt in prompt_set["prompts"]:
@@ -973,41 +1096,10 @@ def run_ai(client: DataForSEO, prompt_set: dict, engines: list[str], chatgpt_run
             attempts = []
             for _ in range(runs):
                 try:
-                    extracted = extract(engine, ask(client, engine, prompt, location), brand["domain"])
+                    attempts.append(attempt_from(engine, ask(client, engine, prompt, location), prompt_set))
                 except RuntimeError as error:
                     attempts.append({"error": str(error)})
-                    continue
-                ours = brand_hits(brand, extracted)
-                others = {c["name"]: brand_hits(c, extracted) for c in competitors}
-                attempts.append({
-                    "answered": extracted["answered"],
-                    "cited": ours["cited"],
-                    "named": ours["named"],
-                    "our_urls": ours["urls"],
-                    "organic_rank": extracted["organic_rank"],
-                    "ai_overview": extracted.get("ai_overview"),
-                    "competitors_visible": sorted(n for n, h in others.items() if h["cited"] or h["named"]),
-                    "cited_domains": sorted({(urlparse(u).hostname or "").removeprefix("www.") for u in extracted["urls"]} - {""}),
-                })
-            good = [a for a in attempts if "error" not in a]
-            if not good:
-                row["engines"][engine] = {"answered": False, "errors": [a["error"] for a in attempts]}
-                continue
-            majority = len(good) // 2 + 1
-            cited_runs = sum(a["cited"] for a in good)
-            named_runs = sum(a["named"] for a in good)
-            row["engines"][engine] = {
-                "answered": any(a["answered"] for a in good),
-                "cited": cited_runs >= majority,
-                "named": named_runs >= majority,
-                "cited_any_run": cited_runs > 0,
-                "runs": len(good),
-                "our_urls": sorted({u for a in good for u in a["our_urls"]}),
-                "organic_rank": good[0]["organic_rank"],
-                "ai_overview": good[0]["ai_overview"],
-                "competitors_visible": sorted({n for a in good for n in a["competitors_visible"]}),
-                "cited_domains": sorted({d for a in good for d in a["cited_domains"]}),
-            }
+            row["engines"][engine] = combine(attempts)
         rows.append(row)
     return {"brand": brand, "location_code": location, "engines": engines, "chatgpt_runs": chatgpt_runs, "results": rows, "summary": summarise_ai(rows, engines, brand["name"])}
 
@@ -1057,13 +1149,257 @@ def previous_ai_summary(config: dict, day: date):
 
 
 def labs_overview(client: DataForSEO, domain: str, location: int):
-    result = client.live(LABS_ENDPOINT[0], {"target": domain, "location_code": location, "language_code": "en"})
+    return labs_from(client.live(LABS_ENDPOINT[0], {"target": domain, "location_code": location, "language_code": "en"}))
+
+
+def labs_from(result):
     items = (result or {}).get("items") or []
     organic = (items[0].get("metrics") or {}).get("organic") if items else None
     if not organic:
         return None
     keys = ("count", "etv", "pos_1", "pos_2_3", "pos_4_10", "pos_11_20")
     return {k: organic.get(k) for k in keys}
+
+
+# ---------------------------------------------------------------- DataForSEO through the connector
+#
+# The session that runs the loop holds the DataForSEO MCP connector, not REST
+# credentials. dfs-plan writes the week's requests; the session sends each one
+# with mcp__DataForSEO__api_request (method POST, the request's path and data,
+# noAiMode true) and hands the raw response to dfs-save; dfs-ingest parses them.
+
+DEFAULT_WEEKLY_PROMPTS = 10
+MCP_REQUESTS = "requests.json"
+
+
+def week_start(day: date) -> date:
+    return day - timedelta(days=day.weekday())
+
+
+def dfs_week_dir(config: dict, day: date) -> Path:
+    return raw_dir(config) / "dfs" / week_start(day).isoformat()
+
+
+def weekly_prompts(prompt_set: dict, limit: int | None) -> list[dict]:
+    """The prompts asked every week: `weekly_core` ids if the prompt file names
+    them, otherwise buyer-intent prompts first, then file order."""
+    prompts = prompt_set["prompts"]
+    core = prompt_set.get("weekly_core")
+    if core:
+        by_id = {p["id"]: p for p in prompts}
+        chosen = [by_id[i] for i in core if i in by_id]
+    else:
+        chosen = [p for p in prompts if p.get("intent") == "buyer"] + [p for p in prompts if p.get("intent") != "buyer"]
+    return chosen if not limit else chosen[:limit]
+
+
+def request_id(site: str, week: date, engine: str, key: str) -> str:
+    return re.sub(r"[^a-z0-9-]+", "-", f"{site}-{week.isoformat()}-{engine}-{key}".lower()).strip("-")
+
+
+def saved_requests() -> dict[str, list[dict]]:
+    """Spend-log entries written by dfs-save, by request id."""
+    out: dict[str, list[dict]] = {}
+    for entry in spend_entries():
+        if entry.get("request_id"):
+            out.setdefault(entry["request_id"], []).append(entry)
+    return out
+
+
+def request_state(entry: dict, saved: dict) -> str:
+    logged = saved.get(entry["id"], [])
+    if any(e.get("status") == "ok" for e in logged):
+        return "done"
+    if any(float(e.get("actual_usd") or 0) > 0 for e in logged):
+        return "error_paid"  # charged and failed: not asked again this week
+    return "pending"
+
+
+def read_plan(folder: Path):
+    path = folder / MCP_REQUESTS
+    return json.loads(path.read_text()) if path.exists() else None
+
+
+def reserved_elsewhere(config: dict, day: date, saved: dict) -> float:
+    """Cost of requests other sites planned this month and have not run yet."""
+    root = Path(os.environ.get("SEO_RAW_ROOT", "/mnt/project-files/seo"))
+    total = 0.0
+    for path in root.glob(f"*/dfs/*/{MCP_REQUESTS}"):
+        plan = json.loads(path.read_text())
+        if plan.get("site") == config["site"] or plan.get("month") != day.isoformat()[:7]:
+            continue
+        total += sum(r["estimate_usd"] for r in plan["requests"] if request_state(r, saved) == "pending")
+    return total
+
+
+def plan_requests(config: dict, prompt_set: dict, day: date, engines: list[str], max_prompts: int | None, labs: bool) -> list[dict]:
+    week = week_start(day)
+    location = prompt_set.get("location_code", 2840)
+    folder = dfs_week_dir(config, day)
+    out = []
+    for prompt in weekly_prompts(prompt_set, max_prompts):
+        for engine in engines:
+            rid = request_id(config["site"], week, engine, prompt["id"])
+            out.append({
+                "id": rid, "engine": engine, "prompt_id": prompt["id"],
+                "method": "POST", "path": f"/v3/{ENGINES[engine][0]}", "noAiMode": True,
+                "data": [task_for(engine, prompt, location)],
+                "estimate_usd": ENGINES[engine][1],
+                "response_path": str(folder / "responses" / f"{rid}.json"),
+            })
+    if labs:
+        rid = request_id(config["site"], week, "labs", "domain-rank-overview")
+        out.append({
+            "id": rid, "engine": "labs", "prompt_id": None,
+            "method": "POST", "path": f"/v3/{LABS_ENDPOINT[0]}", "noAiMode": True,
+            "data": [{"target": config["domain"], "location_code": location, "language_code": "en"}],
+            "estimate_usd": LABS_ENDPOINT[1],
+            "response_path": str(folder / "responses" / f"{rid}.json"),
+        })
+    return out
+
+
+def dfs_plan(config: dict, day: date, engines: list[str], max_prompts: int | None, labs: bool, cap: float, dry_run=False) -> tuple[dict, str | None]:
+    prompt_set = load_prompts(config)
+    saved = saved_requests()
+    requests = plan_requests(config, prompt_set, day, engines, max_prompts, labs)
+    for r in requests:
+        r["status"] = request_state(r, saved)
+    pending = [r for r in requests if r["status"] == "pending"]
+    estimate = round(sum(r["estimate_usd"] for r in pending), 4)
+    spent = round(month_spend(day), 4)
+    reserved = round(reserved_elsewhere(config, day, saved), 4)
+    plan = {
+        "site": config["site"], "domain": config["domain"], "week": week_start(day).isoformat(), "month": day.isoformat()[:7],
+        "generated_at": datetime.now(PACIFIC).isoformat(timespec="seconds"),
+        "tool": "mcp__DataForSEO__api_request", "cap_usd": cap,
+        "month_spend_usd": spent, "reserved_other_sites_usd": reserved, "estimate_pending_usd": estimate,
+        "counts": {"total": len(requests), "pending": len(pending), "done": sum(r["status"] == "done" for r in requests)},
+        "requests": requests,
+    }
+    if spent + reserved + estimate > cap + 1e-9:
+        return plan, (f"Refused: this plan would cost about ${estimate:.2f}, ${spent:.2f} is spent this month and ${reserved:.2f} "
+                      f"is planned by other sites, which passes the ${cap:.0f} monthly cap. Nothing was written; plan fewer prompts (--max-prompts).")
+    if not dry_run:
+        write_json(dfs_week_dir(config, day) / MCP_REQUESTS, plan)
+    return plan, None
+
+
+def find_request(config: dict, day: date, rid: str):
+    plan = read_plan(dfs_week_dir(config, day))
+    if not plan:
+        raise SystemExit("No requests.json for this week. Run `seo.py dfs-plan` first.")
+    for r in plan["requests"]:
+        if r["id"] == rid:
+            return plan, r
+    raise SystemExit(f"{rid} is not in this week's plan.")
+
+
+def identity(engine: str, task: dict):
+    if engine == "labs":
+        return task.get("target")
+    return task.get("keyword") or task.get("user_prompt")
+
+
+def unwrap(envelope: dict):
+    """(status, cost, result, task data) from a saved response. Accepts the full
+    API response (noAiMode true) and, as a fallback, the connector's compact form."""
+    if "tasks" in envelope:
+        task = (envelope.get("tasks") or [{}])[0]
+        cost = float(task.get("cost") if task.get("cost") is not None else envelope.get("cost") or 0)
+        status = "ok" if task.get("status_code") == 20000 else "error"
+        return status, cost, (task.get("result") or [None])[0], task.get("data") or {}, task.get("status_message")
+    if "items" in envelope or "result" in envelope:
+        ok = envelope.get("status_code") in (None, 20000)
+        result = (envelope.get("result") or [None])[0] if "result" in envelope else {"items": envelope.get("items") or []}
+        return ("ok" if ok else "error"), None, result, {}, envelope.get("status_message")
+    return "error", 0.0, None, {}, "not a DataForSEO response"
+
+
+def dfs_save(config: dict, day: date, rid: str, source: Path | None, cap: float) -> tuple[int, str]:
+    plan, request = find_request(config, day, rid)
+    saved = saved_requests()
+    if request_state(request, saved) == "done":
+        return 0, f"{rid} was already saved and paid for; nothing logged again."
+    target = Path(request["response_path"])
+    path = source or target
+    if not path.exists():
+        return 1, f"No response at {path}. Save the connector's output there, or pass --from with the file the tool saved."
+    try:
+        envelope = json.loads(path.read_text())
+    except json.JSONDecodeError:
+        return 1, f"{path} is not JSON. Save the connector's raw output."
+    status, cost, result, data, message = unwrap(envelope)
+    expected = identity(request["engine"], request["data"][0])
+    got = identity(request["engine"], data) if data else None
+    if got is not None and got != expected:
+        return 1, f"{path} answers '{got}', not '{expected}'. Not saved."
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if path != target:
+        target.write_text(json.dumps(envelope, ensure_ascii=False))
+    cost_known = cost is not None
+    actual = cost if cost_known else request["estimate_usd"]
+    log_spend(day, config["site"], request["estimate_usd"], actual, f"mcp {request['engine']} {request.get('prompt_id') or ''}".strip(),
+              request_id=rid, status=status, cost_known=cost_known, via="mcp")
+    total = month_spend(day)
+    line = f"{rid}: {status}, ${actual:.4f}" + ("" if cost_known else " (estimated; the response had no cost, so call with noAiMode true)") + f". Month to date ${total:.2f} of ${cap:.0f}."
+    if status != "ok":
+        line += f" DataForSEO said: {message}."
+    if total >= cap:
+        return 3, line + " STOP: the monthly cap is reached; make no more DataForSEO calls this month."
+    return 0, line
+
+
+def dfs_ingest(config: dict, day: date) -> tuple[dict | None, str]:
+    plan = read_plan(dfs_week_dir(config, day))
+    if not plan:
+        return None, "No requests.json for this week. Run `seo.py dfs-plan` first."
+    prompt_set = load_prompts(config)
+    saved = saved_requests()
+    by_prompt: dict[str, dict[str, dict]] = {}
+    labs, cost, missing, done = None, 0.0, [], 0
+    for r in plan["requests"]:
+        state = request_state(r, saved)
+        path = Path(r["response_path"])
+        cost += sum(float(e.get("actual_usd") or 0) for e in saved.get(r["id"], []))
+        if state != "done" or not path.exists():
+            missing.append(r["id"])
+            if r["engine"] != "labs":
+                by_prompt.setdefault(r["prompt_id"], {})[r["engine"]] = {"answered": False, "errors": ["not run" if state == "pending" else "failed"]}
+            continue
+        done += 1
+        _, _, result, _, _ = unwrap(json.loads(path.read_text()))
+        if r["engine"] == "labs":
+            labs = labs_from(result)
+        else:
+            by_prompt.setdefault(r["prompt_id"], {})[r["engine"]] = combine([attempt_from(r["engine"], result, prompt_set)])
+    engines = [e for e in ENGINES if any(r["engine"] == e for r in plan["requests"])]
+    prompts = {p["id"]: p for p in prompt_set["prompts"]}
+    rows = [{"id": pid, "text": prompts.get(pid, {}).get("text", pid), "intent": prompts.get(pid, {}).get("intent"), "engines": by_prompt[pid]}
+            for pid in dict.fromkeys(r["prompt_id"] for r in plan["requests"] if r["engine"] != "labs")]
+    ai = {
+        "brand": prompt_set["brand"], "location_code": prompt_set.get("location_code", 2840), "engines": engines,
+        "chatgpt_runs": 1, "results": rows, "summary": summarise_ai(rows, engines, prompt_set["brand"]["name"]),
+        "site": config["site"], "date": day.isoformat(), "week": plan["week"], "source": "mcp",
+        "cost_usd": round(cost, 4), "labs": labs,
+        "coverage": {"planned": len(plan["requests"]), "saved": done, "missing": missing},
+    }
+    write_json(raw_dir(config) / "ai-visibility" / f"{day}.json", ai)
+    s = ai["summary"]
+    parts = [f"{ENGINE_LABELS[e]} {v['cited']}/{v['answered']} cited" for e, v in s["engines"].items()]
+    return ai, (f"{len(rows)} prompts; " + "; ".join(parts) + f". Saved {done}/{len(plan['requests'])} responses, cost ${cost:.2f}."
+                + (f" Missing: {len(missing)}." if missing else ""))
+
+
+def week_ai(config: dict, day: date):
+    """This week's connector results, if dfs-ingest has run."""
+    folder = raw_dir(config) / "ai-visibility"
+    week = week_start(day).isoformat()
+    for path in sorted(folder.glob("20*.json"), reverse=True) if folder.exists() else []:
+        data = json.loads(path.read_text())
+        if data.get("source") == "mcp" and data.get("week") == week and path.stem <= day.isoformat():
+            return data
+    return None
 
 
 # ---------------------------------------------------------------- PostHog
@@ -1299,6 +1635,16 @@ def cmd_weekly(args) -> int:
 
     if args.skip_ai:
         notes.append("The AI citation check was skipped on request (--skip-ai).")
+    elif week_ai(config, day):
+        ai = week_ai(config, day)
+        labs = ai.get("labs")
+        coverage = ai.get("coverage") or {}
+        if coverage.get("missing"):
+            notes.append(f"{len(coverage['missing'])} of this week's {coverage.get('planned')} DataForSEO requests were not run, so those answers count as unanswered.")
+        spend_line = (f"Connector run this week: ${ai.get('cost_usd', 0):.2f} for {coverage.get('saved')}/{coverage.get('planned')} requests. "
+                      f"Month to date ${month_spend(day):.2f} of the ${monthly_cap():.0f} cap, across all sites.")
+    elif read_plan(dfs_week_dir(config, day)):
+        notes.append("This week's DataForSEO plan exists but `seo.py dfs-ingest` has not run, so the AI citation section was skipped (no REST run, so nothing is asked twice).")
     else:
         client, missing = DataForSEO.from_env()
         if missing:
@@ -1331,8 +1677,11 @@ def run_ai_with_cap(client, config, day, args, notes):
     engines = args.engines or list(ENGINES)
     runs = args.chatgpt_runs
     estimate = estimate_cost(prompt_set, engines, runs, labs=not args.no_labs)
-    cap = float(os.environ.get("SEO_DATAFORSEO_MONTHLY_CAP_USD", "30"))
+    cap = monthly_cap()
     spent = month_spend(day)
+    if read_plan(dfs_week_dir(config, day)):
+        notes.append("The REST AI check was skipped: this week already has a connector plan, so the same prompts are not asked twice.")
+        return None, None, None
     if spent + estimate > cap:
         notes.append(f"The AI citation check was skipped: it would cost about ${estimate:.2f} and ${spent:.2f} of the ${cap:.0f} monthly cap is already spent.")
         return None, None, f"Skipped. Month to date ${spent:.2f} of ${cap:.0f}; this run would cost about ${estimate:.2f}."
@@ -1352,6 +1701,46 @@ def run_ai_with_cap(client, config, day, args, notes):
     return ai, labs, f"This run cost ${client.cost:.2f} (estimate ${estimate:.2f}). Month to date ${total:.2f} of the ${cap:.0f} cap, across all sites."
 
 
+def monthly_cap() -> float:
+    return float(os.environ.get("SEO_DATAFORSEO_MONTHLY_CAP_USD", "30"))
+
+
+def cmd_dfs_plan(args) -> int:
+    config = load_config()
+    day = today()
+    engines = args.engines or list(ENGINES)
+    plan, refused = dfs_plan(config, day, engines, args.max_prompts or None, labs=not args.no_labs, cap=monthly_cap(), dry_run=args.dry_run)
+    c = plan["counts"]
+    print(f"{config['name']}, week of {plan['week']}: {c['total']} requests ({c['pending']} to call, {c['done']} already saved). "
+          f"Estimate ${plan['estimate_pending_usd']:.2f}. Month to date ${plan['month_spend_usd']:.2f}, other sites planned "
+          f"${plan['reserved_other_sites_usd']:.2f}, cap ${plan['cap_usd']:.0f}.")
+    if refused:
+        print(refused)
+        return 2
+    if args.dry_run:
+        print("Dry run: nothing written.")
+        return 0
+    path = dfs_week_dir(config, day) / MCP_REQUESTS
+    print(f"Plan: {path}")
+    print("For each request with status pending: call mcp__DataForSEO__api_request with its method, path, data and noAiMode true,")
+    print("then `seo.py dfs-save --id ID` (add --from FILE when the tool saved its output to a file). Stop if dfs-save says STOP.")
+    return 0
+
+
+def cmd_dfs_save(args) -> int:
+    config = load_config()
+    code, line = dfs_save(config, today(), args.id, Path(args.from_file) if args.from_file else None, monthly_cap())
+    print(line)
+    return code
+
+
+def cmd_dfs_ingest(args) -> int:
+    config = load_config()
+    ai, line = dfs_ingest(config, today())
+    print(line)
+    return 0 if ai else 1
+
+
 def cmd_ai(args) -> int:
     config = load_config()
     prompt_set = load_prompts(config)
@@ -1367,7 +1756,8 @@ def cmd_ai(args) -> int:
         return 1
     notes: list[str] = []
     ai, _, line = run_ai_with_cap(client, config, day, args, notes)
-    print(line)
+    if line:
+        print(line)
     for note in notes:
         print(note)
     return 0 if ai else 1
@@ -1489,6 +1879,21 @@ def parser() -> argparse.ArgumentParser:
     fetch.add_argument("--dry-run", action="store_true", help="print the plan, dispatch nothing")
     fetch.add_argument("--detail", action="store_true", help="also fetch page and query rows (several more workflow runs)")
     fetch.set_defaults(func=cmd_gsc_fetch)
+
+    plan = sub.add_parser("dfs-plan", help="write this week's DataForSEO requests for the connector, with their cost")
+    plan.add_argument("--engines", nargs="*", choices=list(ENGINES))
+    plan.add_argument("--max-prompts", type=int, default=DEFAULT_WEEKLY_PROMPTS, help=f"prompts per site this week (default {DEFAULT_WEEKLY_PROMPTS}; 0 = all)")
+    plan.add_argument("--no-labs", action="store_true", help="leave out the Labs domain overview")
+    plan.add_argument("--dry-run", action="store_true", help="print the cost, write nothing")
+    plan.set_defaults(func=cmd_dfs_plan)
+
+    save = sub.add_parser("dfs-save", help="check and save one connector response, and log its cost")
+    save.add_argument("--id", required=True)
+    save.add_argument("--from", dest="from_file", help="file holding the raw response (for example the one the tool saved)")
+    save.set_defaults(func=cmd_dfs_save)
+
+    ingest = sub.add_parser("dfs-ingest", help="parse this week's saved responses into the AI-citation results")
+    ingest.set_defaults(func=cmd_dfs_ingest)
 
     phq = sub.add_parser("posthog-sql", help="print the visitors-by-source query for the PostHog connector")
     phq.set_defaults(func=cmd_posthog_sql)

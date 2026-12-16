@@ -50,6 +50,9 @@ Run from the repository root in the seo-agent cloud session, once a week (Monday
 ```sh
 python3 marketing/seo/scripts/seo.py gsc-fetch     # one Search Console run for all four sites
 python3 marketing/seo/scripts/seo.py posthog-sql   # run the printed query with the PostHog connector, save the result where it says
+python3 marketing/seo/scripts/seo.py dfs-plan      # DataForSEO requests for the connector, with cost
+#   call each one with mcp__DataForSEO__api_request (noAiMode true), then: seo.py dfs-save --id ID [--from FILE]
+python3 marketing/seo/scripts/seo.py dfs-ingest    # parse the saved responses into AI citations
 python3 marketing/seo/scripts/seo.py weekly        # experiments, AI citations, scorecard
 ```
 
@@ -72,8 +75,12 @@ query and the file to save its result rows to.
 1. **Search.** Finalized 7-day and 28-day clicks, impressions, CTR and position against the
    previous period. With `--detail` data also the count of queries in the top 3, 10 and 20, page
    movers and CTR openings.
-2. **AI citations.** Every prompt in `ai-visibility/tracked-prompts.json` on ChatGPT (3 runs),
-   Google AI Overview, Google AI Mode and Perplexity through DataForSEO, against the last run.
+2. **AI citations.** Ten prompts a week from `ai-visibility/tracked-prompts.json` (its
+   `weekly_core` ids if set, otherwise buyer-intent prompts first) on ChatGPT, Google AI Overview,
+   Google AI Mode and Perplexity, called through the DataForSEO connector (`dfs-plan`,
+   `dfs-save`, `dfs-ingest`) and compared with the last run. A cited ChatGPT page is one of its
+   sources, not every page it fetched. Google results that come back as `google.com/goto` links
+   are matched on their breadcrumb or site name.
 3. **Experiments.** Every ledger row past a review date gets a verdict (winning, losing, neutral,
    inconclusive or an early read) with the numbers, written back into the ledger. Rows logged
    without a baseline get one. Verdicts use the weekly page run: a new post is scored from its
@@ -89,7 +96,9 @@ Other commands:
 ```sh
 python3 marketing/seo/scripts/seo.py gsc-fetch --dry-run   # list the workflow runs it would start
 python3 marketing/seo/scripts/seo.py weekly --skip-ai      # no paid calls
-python3 marketing/seo/scripts/seo.py ai --estimate         # print the DataForSEO cost only
+python3 marketing/seo/scripts/seo.py dfs-plan --dry-run     # this week's DataForSEO cost, writes nothing
+python3 marketing/seo/scripts/seo.py dfs-plan --max-prompts 0   # every tracked prompt (about US$0.5 to 0.7 a site)
+python3 marketing/seo/scripts/seo.py ai --estimate         # REST fallback only: print its cost
 python3 marketing/seo/scripts/seo.py evaluate              # judge due experiments only
 python3 -m unittest discover -s marketing/seo/scripts -p 'test_seo.py'
 ```
@@ -98,14 +107,15 @@ python3 -m unittest discover -s marketing/seo/scripts -p 'test_seo.py'
 
 | Variable                                               | Used for                                                                                   |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`              | AI citation check and Labs visibility estimate                                             |
+| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`              | Optional REST fallback; the loop uses the DataForSEO connector                             |
 | `SEO_RAW_ROOT`                                         | Raw output root, default `/mnt/project-files/seo`                                          |
 | `SEO_DATAFORSEO_MONTHLY_CAP_USD`                       | Monthly DataForSEO cap across all four sites, default 30                                   |
 | `GSC_SERVICE_ACCOUNT_JSON`, `POSTHOG_PERSONAL_API_KEY` | Optional. If set, the API is called directly instead of the Actions route or the connector |
 
-Secrets live in the cloud environment, never in the repo. Every DataForSEO run logs its
-estimated and actual cost in `/mnt/project-files/seo/dataforseo-spend.jsonl`, and a run that would
-take the month past the cap is refused. A full run costs roughly US$0.70 per site.
+Secrets live in the cloud environment or the connectors, never in the repo. Every DataForSEO call
+logs its estimated and actual cost in `/mnt/project-files/seo/dataforseo-spend.jsonl` (this loop's
+calls only), and a plan that would take the month past the cap is refused. The weekly connector run
+costs about US$0.22 per site, US$0.88 for all four.
 
 ## Logging a change
 

@@ -1,0 +1,103 @@
+{
+  "version": "0.1.20261210",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "9.1 sec.",
+  "cost": 0.006,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "12210000-0000-0000-0000-000000000001",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "9.0 sec.",
+      "cost": 0.006,
+      "result_count": 1,
+      "path": ["v3", "serp", "google", "organic", "live", "advanced"],
+      "data": {
+        "api": "serp",
+        "function": "live",
+        "se": "google",
+        "se_type": "organic",
+        "keyword": "best demo app",
+        "location_code": 2124,
+        "language_code": "en",
+        "depth": 20,
+        "load_async_ai_overview": true
+      },
+      "result": [
+        {
+          "keyword": "best demo app",
+          "type": "organic",
+          "se_domain": "google.ca",
+          "location_code": 2124,
+          "language_code": "en",
+          "item_types": ["ai_overview", "organic"],
+          "items": [
+            {
+              "type": "ai_overview",
+              "rank_group": 1,
+              "rank_absolute": 1,
+              "items": [
+                {
+                  "type": "ai_overview_element",
+                  "title": null,
+                  "text": "Rival is a popular choice.",
+                  "references": [
+                    {
+                      "type": "ai_overview_reference",
+                      "source": "Rival",
+                      "domain": "rival.com",
+                      "url": "https://rival.com/guide",
+                      "title": "Rival guide",
+                      "text": "guide"
+                    }
+                  ]
+                }
+              ],
+              "references": [
+                {
+                  "type": "ai_overview_reference",
+                  "source": "Rival",
+                  "domain": "rival.com",
+                  "url": "https://rival.com/guide"
+                }
+              ]
+            },
+            {
+              "type": "organic",
+              "rank_group": 1,
+              "rank_absolute": 2,
+              "domain": "google.com",
+              "url": "https://www.google.com/goto?url=CAESABC123&ved=2ahUKE",
+              "breadcrumb": "https://rival.com \u203a guide",
+              "website_name": "Rival",
+              "title": "Rival guide"
+            },
+            {
+              "type": "organic",
+              "rank_group": 2,
+              "rank_absolute": 3,
+              "domain": "google.com",
+              "url": "https://www.google.com/goto?url=CAESDEF456",
+              "breadcrumb": "https://www.demo.ca \u203a practice-test",
+              "website_name": "Demo Practice",
+              "title": "Free demo practice test"
+            },
+            {
+              "type": "organic",
+              "rank_group": 3,
+              "rank_absolute": 4,
+              "domain": "google.com",
+              "url": "https://www.google.com/goto?url=CAESGHI789",
+              "breadcrumb": null,
+              "website_name": "Other",
+              "title": "Other"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
