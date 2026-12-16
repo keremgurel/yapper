@@ -50,8 +50,8 @@ Run from the repository root in the seo-agent cloud session, once a week (Monday
 ```sh
 python3 marketing/seo/scripts/seo.py gsc-fetch     # one Search Console run for all four sites
 python3 marketing/seo/scripts/seo.py posthog-sql   # run the printed query with the PostHog connector, save the result where it says
-python3 marketing/seo/scripts/seo.py dfs-plan      # DataForSEO requests for the connector, with cost
-#   call each one with mcp__DataForSEO__api_request (noAiMode true), then: seo.py dfs-save --id ID [--from FILE]
+python3 marketing/seo/scripts/seo.py dfs-plan      # this week's DataForSEO requests, with cost
+python3 marketing/seo/scripts/seo.py dfs-actions   # once, in speaking-practice: run them in GitHub Actions
 python3 marketing/seo/scripts/seo.py dfs-ingest    # parse the saved responses into AI citations
 python3 marketing/seo/scripts/seo.py weekly        # experiments, AI citations, scorecard
 ```
@@ -77,8 +77,8 @@ query and the file to save its result rows to.
    movers and CTR openings.
 2. **AI citations.** Every prompt in `ai-visibility/tracked-prompts.json` on ChatGPT
    (three runs; cited when a majority cite us), Google AI Overview,
-   Google AI Mode and Perplexity, called through the DataForSEO connector (`dfs-plan`,
-   `dfs-save`, `dfs-ingest`) and compared with the last run. A cited ChatGPT page is one of its
+   Google AI Mode and Perplexity, run in GitHub Actions with the DataForSEO
+   secret in coglyde/ocx-software (`dfs-plan`, `dfs-actions`, `dfs-ingest`) and compared with the last run. A cited ChatGPT page is one of its
    sources, not every page it fetched. Google results that come back as `google.com/goto` links
    are matched on their breadcrumb or site name.
 3. **Experiments.** Every ledger row past a review date gets a verdict (winning, losing, neutral,

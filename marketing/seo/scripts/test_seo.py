@@ -462,6 +462,43 @@ class ConnectorTests(Base):
         self.assertIn("Connector run this week", report)
         self.assertIn("4 of this week's 9 DataForSEO requests were not run", report)
 
+    def test_actions_route_runs_the_plan_and_saves_responses(self):
+        import base64, gzip
+        self.plan(max_prompts=1, engines=["chatgpt", "google"], labs=False)
+
+        class FakeDFS:
+            def __init__(self):
+                self.payload = None
+
+            def start(self, payload, spent, cap):
+                self.payload = json.loads(gzip.decompress(base64.b64decode(payload)))
+                self.spent = spent
+                return "777"
+
+            def finish(self, run_id):
+                lines = ['2026-12-21T18:00:00Z OCX_DFS ' + json.dumps({"plan": 2, "estimate": 0.0115}),
+                         '2026-12-21T18:00:05Z OCX_DFS ' + json.dumps({"id": self.payload[0]["id"], "response": fixture("chatgpt")}),
+                         '2026-12-21T18:00:06Z OCX_DFS ' + json.dumps({"id": self.payload[1]["id"], "skipped": "cap"}),
+                         '2026-12-21T18:00:07Z OCX_DFS ' + json.dumps({"complete": False, "records": 1, "cost": 0.004})]
+                return "\n".join(lines), "failure"
+
+        fake = FakeDFS()
+        code, lines = seo.dfs_actions(self.day, fake, 30.0, dry_run=True)
+        self.assertEqual(code, 0)
+        self.assertIsNone(fake.payload)
+        code, lines = seo.dfs_actions(self.day, fake, 30.0)
+        self.assertEqual([r["path"] for r in fake.payload], ["/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced", "/v3/serp/google/organic/live/advanced"])
+        self.assertIn("saved 1, rejected 0, skipped at the cap 1", lines[0])
+        self.assertEqual(code, 1)
+        spend = [json.loads(l) for l in (self.raw / "dataforseo-spend.jsonl").read_text().splitlines()]
+        self.assertEqual((spend[-1]["via"], spend[-1]["run_id"], spend[-1]["actual_usd"]), ("actions", "777", 0.004))
+        # Only the skipped request is left to call.
+        self.assertEqual([r["id"] for _, r in seo.pending_plans(self.day)], [fake.payload[1]["id"]])
+        seo.log_spend(self.day, "other", 29.999, 29.999, "earlier")
+        code, lines = seo.dfs_actions(self.day, fake, 30.0)
+        self.assertEqual(code, 2)
+        self.assertIn("Refused", lines[-1])
+
     def test_plan_without_ingest_blocks_rest(self):
         self.plan()
         os.environ.update({"DATAFORSEO_LOGIN": "u", "DATAFORSEO_PASSWORD": "p"})

@@ -379,16 +379,17 @@ def gh_json(args: list[str]):
     return json.loads(out) if out.strip() else None
 
 
-def run_log(run_id: str) -> str:
+def run_log(run_id: str, repo: str | None = None) -> str:
     """The private run log, through `gh run view` or the jobs API."""
+    repo = repo or GSC_WORKFLOW_REPO
     try:
-        return subprocess.run(["gh", "run", "view", str(run_id), "--repo", GSC_WORKFLOW_REPO, "--log"],
+        return subprocess.run(["gh", "run", "view", str(run_id), "--repo", repo, "--log"],
                               check=True, capture_output=True, text=True).stdout
     except (subprocess.CalledProcessError, FileNotFoundError):
-        jobs = gh_json([f"repos/{GSC_WORKFLOW_REPO}/actions/runs/{run_id}/jobs"]) or {}
+        jobs = gh_json([f"repos/{repo}/actions/runs/{run_id}/jobs"]) or {}
         text = ""
         for job in jobs.get("jobs", []):
-            text += subprocess.run(["gh", "api", f"repos/{GSC_WORKFLOW_REPO}/actions/jobs/{job['id']}/logs"],
+            text += subprocess.run(["gh", "api", f"repos/{repo}/actions/jobs/{job['id']}/logs"],
                                    check=True, capture_output=True, text=True).stdout
         return text
 
@@ -1355,7 +1356,7 @@ def read_response(path: Path) -> dict:
     return data
 
 
-def dfs_save(config: dict, day: date, rid: str, source: Path | None, cap: float) -> tuple[int, str]:
+def dfs_save(config: dict, day: date, rid: str, source: Path | None, cap: float, extra: dict | None = None) -> tuple[int, str]:
     plan, request = find_request(config, day, rid)
     saved = saved_requests()
     if request_state(request, saved) == "done":
@@ -1380,7 +1381,7 @@ def dfs_save(config: dict, day: date, rid: str, source: Path | None, cap: float)
     if problems:
         # Paid for but not what was planned: log the cost, keep it out of the results.
         log_spend(day, config["site"], request["estimate_usd"], actual, note, request_id=rid, status="mismatch",
-                  cost_known=cost_known, via="mcp", task_id=task_id, problems=problems)
+                  cost_known=cost_known, task_id=task_id, problems=problems, **{"via": "mcp", **(extra or {})})
         rejected = target.parent.parent / "rejected" / f"{rid}.json"
         rejected.parent.mkdir(parents=True, exist_ok=True)
         rejected.write_text(json.dumps(envelope, ensure_ascii=False))
@@ -1391,7 +1392,7 @@ def dfs_save(config: dict, day: date, rid: str, source: Path | None, cap: float)
     if path != target:
         target.write_text(json.dumps(envelope, ensure_ascii=False))
     log_spend(day, config["site"], request["estimate_usd"], actual, note,
-              request_id=rid, status=status, cost_known=cost_known, via="mcp", task_id=task_id)
+              request_id=rid, status=status, cost_known=cost_known, task_id=task_id, **{"via": "mcp", **(extra or {})})
     total = month_spend(day)
     line = f"{rid}: {status}, ${actual:.4f}" + ("" if cost_known else " (estimated; the response had no cost, so call with noAiMode true)") + f". Month to date ${total:.2f} of ${cap:.0f}."
     if status == "unverified":
@@ -1448,6 +1449,130 @@ def dfs_ingest(config: dict, day: date) -> tuple[dict | None, str]:
     parts = [f"{ENGINE_LABELS[e]} {v['cited']}/{v['answered']} cited" for e, v in s["engines"].items()]
     return ai, (f"{len(rows)} prompts; " + "; ".join(parts) + f". Saved {done}/{len(plan['requests'])} responses, cost ${cost:.2f}."
                 + (f" Missing: {len(missing)}." if missing else ""))
+
+
+DFS_WORKFLOW_REPO = "coglyde/ocx-software"
+DFS_WORKFLOW = "dataforseo-ai-citations.yml"
+
+
+def pending_plans(day: date, sites: list[str] | None = None) -> list[tuple[str, dict]]:
+    """(site, request) for every request still to call this week, across all sites."""
+    root = Path(os.environ.get("SEO_RAW_ROOT", "/mnt/project-files/seo"))
+    saved = saved_requests()
+    out = []
+    for path in sorted(root.glob(f"*/dfs/{week_start(day).isoformat()}/{MCP_REQUESTS}")):
+        plan = json.loads(path.read_text())
+        if sites and plan["site"] not in sites:
+            continue
+        out += [(plan["site"], r) for r in plan["requests"] if request_state(r, saved) == "pending"]
+    return out
+
+
+def actions_payload(requests: list[dict]) -> str:
+    import gzip
+    compact = [{"id": r["id"], "path": r["path"], "data": r["data"]} for r in requests]
+    return base64.b64encode(gzip.compress(json.dumps(compact, separators=(",", ":")).encode(), 9)).decode()
+
+
+def parse_ocx_dfs(log: str) -> tuple[dict, list[dict], dict]:
+    header, records, summary = {}, [], {}
+    for line in log.splitlines():
+        if "OCX_DFS " not in line:
+            continue
+        rec = json.loads(line.split("OCX_DFS ", 1)[1])
+        if "plan" in rec:
+            header = rec
+        elif "complete" in rec:
+            summary = rec
+        elif "id" in rec:
+            records.append(rec)
+    return header, records, summary
+
+
+class DFSActions:
+    """Runs dataforseo-ai-citations.yml in coglyde/ocx-software and reads its log."""
+
+    def __init__(self, poll_seconds=30, timeout_seconds=95 * 60):
+        self.poll_seconds, self.timeout_seconds = poll_seconds, timeout_seconds
+
+    def start(self, payload: str, month_spend: float, cap: float) -> str:
+        run = gh_json(["--method", "POST", "-H", "X-GitHub-Api-Version: 2026-03-10",
+                       f"repos/{DFS_WORKFLOW_REPO}/actions/workflows/{DFS_WORKFLOW}/dispatches",
+                       "-f", "ref=main", "-f", f"inputs[plan]={payload}",
+                       "-f", f"inputs[month_spend_usd]={month_spend:.4f}", "-f", f"inputs[cap_usd]={cap:g}"]) or {}
+        if not run.get("workflow_run_id"):
+            raise RuntimeError("the dispatch returned no run id")
+        return str(run["workflow_run_id"])
+
+    def finish(self, run_id: str) -> tuple[str, str]:
+        waited = 0
+        while True:
+            run = gh_json([f"repos/{DFS_WORKFLOW_REPO}/actions/runs/{run_id}"]) or {}
+            if run.get("status") == "completed":
+                break
+            if waited >= self.timeout_seconds:
+                raise RuntimeError(f"run {run_id} did not finish in {self.timeout_seconds // 60} minutes")
+            time.sleep(self.poll_seconds)
+            waited += self.poll_seconds
+        # A run stopped at the cap still holds paid responses, so its log is read either way.
+        return run_log(run_id, DFS_WORKFLOW_REPO), run.get("conclusion") or "unknown"
+
+
+def dfs_actions(day: date, dispatcher, cap: float, sites: list[str] | None = None, dry_run: bool = False) -> tuple[int, list[str]]:
+    pending = pending_plans(day, sites)
+    if not pending:
+        return 0, ["Nothing to call: no site has pending requests this week. Run `seo.py dfs-plan` in each repo first."]
+    estimate = round(sum(r["estimate_usd"] for _, r in pending), 4)
+    spent = round(month_spend(day), 4)
+    by_site: dict[str, int] = {}
+    for site, _ in pending:
+        by_site[site] = by_site.get(site, 0) + 1
+    lines = [f"{len(pending)} requests ({', '.join(f'{s} {n}' for s, n in sorted(by_site.items()))}), estimate ${estimate:.2f}; "
+             f"month to date ${spent:.2f} of ${cap:.0f}."]
+    if spent + estimate > cap + 1e-9:
+        return 2, lines + ["Refused: that would pass the monthly cap. Plan fewer prompts."]
+    payload = actions_payload([r for _, r in pending])
+    if len(payload) > 60000:
+        return 2, lines + [f"Refused: the plan is {len(payload)} characters, too long for one dispatch. Run it per site (--sites)."]
+    if dry_run:
+        return 0, lines + [f"Dry run: dispatch payload {len(payload)} characters; nothing started."]
+    run_id = dispatcher.start(payload, spent, cap)
+    log, conclusion = dispatcher.finish(run_id)
+    header, records, summary = parse_ocx_dfs(log)
+    site_of = {r["id"]: site for site, r in pending}
+    saved = rejected = skipped = 0
+    stop = False
+    with tempfile_dir() as tmp:
+        for rec in records:
+            rid = rec["id"]
+            if rec.get("skipped"):
+                skipped += 1
+                continue
+            if rid not in site_of:
+                lines.append(f"{rid}: not in this week's plan, ignored.")
+                continue
+            path = Path(tmp) / f"{rid}.json"
+            path.write_text(json.dumps(rec.get("response") or {}))
+            code, line = dfs_save({"site": site_of[rid]}, day, rid, path, cap, extra={"via": "actions", "run_id": run_id})
+            if code == 1:
+                rejected += 1
+                lines.append(line)
+            else:
+                saved += 1
+                stop = stop or code == 3
+    missing = len(pending) - saved - rejected - skipped
+    lines.insert(0, f"Run {run_id} ({conclusion}): saved {saved}, rejected {rejected}, skipped at the cap {skipped}, missing {missing}; "
+                    f"run cost ${float(summary.get('cost') or 0):.4f}. Month to date now ${month_spend(day):.2f} of ${cap:.0f}.")
+    if header.get("error") or summary.get("error"):
+        lines.append(f"The workflow said: {header.get('error') or summary.get('error')}")
+    if stop:
+        lines.append("STOP: the monthly cap is reached.")
+    return (0 if saved == len(pending) else 1), lines
+
+
+def tempfile_dir():
+    import tempfile
+    return tempfile.TemporaryDirectory()
 
 
 def week_ai(config: dict, day: date):
@@ -1793,6 +1918,14 @@ def cmd_dfs_save(args) -> int:
     return code
 
 
+def cmd_dfs_actions(args) -> int:
+    sites = [s.strip() for s in (args.sites or "").split(",") if s.strip()] or None
+    code, lines = dfs_actions(today(), DFSActions(), monthly_cap(), sites, args.dry_run)
+    for line in lines:
+        print(line)
+    return code
+
+
 def cmd_dfs_ingest(args) -> int:
     config = load_config()
     ai, line = dfs_ingest(config, today())
@@ -1951,6 +2084,11 @@ def parser() -> argparse.ArgumentParser:
     save.add_argument("--id", required=True)
     save.add_argument("--from", dest="from_file", help="file holding the raw response (for example the one the tool saved)")
     save.set_defaults(func=cmd_dfs_save)
+
+    act = sub.add_parser("dfs-actions", help="run every site's pending DataForSEO requests in GitHub Actions and save the responses")
+    act.add_argument("--sites", help="comma-separated site keys (default: all with a plan this week)")
+    act.add_argument("--dry-run", action="store_true", help="print the count, cost and payload size, start nothing")
+    act.set_defaults(func=cmd_dfs_actions)
 
     ingest = sub.add_parser("dfs-ingest", help="parse this week's saved responses into the AI-citation results")
     ingest.set_defaults(func=cmd_dfs_ingest)
