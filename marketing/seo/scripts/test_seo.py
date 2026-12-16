@@ -1,0 +1,336 @@
+"""Offline tests for seo.py. Run: python3 -m unittest discover -s marketing/seo/scripts -p 'test_seo.py'"""
+
+import io
+import json
+import os
+import sys
+import tempfile
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import seo  # noqa: E402
+
+
+class FakeResponse:
+    def __init__(self, payload, ok=True):
+        self.payload, self.ok, self.status_code = payload, ok, 200 if ok else 500
+
+    def json(self):
+        return json.loads(json.dumps(self.payload))
+
+
+class FakeSession:
+    """Answers Search Console queries from a table keyed by dimensions."""
+
+    def __init__(self, pages, queries, total):
+        self.pages, self.queries, self.total = pages, queries, total
+        self.calls = []
+
+    def post(self, endpoint, json=None, timeout=None):
+        self.calls.append(json)
+        dims = json["dimensions"]
+        if dims == ["page"]:
+            rows = [{"keys": [p], **m} for p, m in self.pages.items()]
+        elif dims == ["query"]:
+            rows = [{"keys": [q], **m} for q, m in self.queries.items()]
+        else:
+            rows = [dict(self.total)]
+        return FakeResponse({"rows": rows[json["startRow"]:json["startRow"] + json["rowLimit"]]})
+
+
+class FakeHTTP:
+    def __init__(self, payload):
+        self.payload = payload
+        self.requests = []
+
+    def __call__(self, request, timeout=None):
+        self.requests.append(json.loads(request.data))
+        return io.BytesIO(json.dumps(self.payload(request) if callable(self.payload) else self.payload).encode())
+
+
+def m(clicks, impressions, position):
+    return {"clicks": clicks, "impressions": impressions, "ctr": clicks / impressions if impressions else 0, "position": position}
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.seo_dir = root / "repo" / "marketing" / "seo"
+        (self.seo_dir / "experiments").mkdir(parents=True)
+        (self.seo_dir / "ai-visibility").mkdir()
+        self.config = {"site": "demo", "name": "Demo", "domain": "demo.ca", "gsc_property": "sc-domain:demo.ca", "posthog_project_id": 1}
+        (self.seo_dir / "site.json").write_text(json.dumps(self.config))
+        patches = [
+            mock.patch.object(seo, "SEO_DIR", self.seo_dir),
+            mock.patch.object(seo, "CONFIG_PATH", self.seo_dir / "site.json"),
+            mock.patch.dict(os.environ, {"SEO_RAW_ROOT": str(root / "raw"), "SEO_TODAY": "2026-12-21"}, clear=False),
+        ]
+        for p in patches:
+            p.start()
+            self.addCleanup(p.stop)
+        for key in ("GSC_SERVICE_ACCOUNT_JSON", "DATAFORSEO_LOGIN", "DATAFORSEO_PASSWORD", "POSTHOG_PERSONAL_API_KEY"):
+            os.environ.pop(key, None)
+        self.addCleanup(self.tmp.cleanup)
+
+
+class EvaluateTests(Base):
+    def row(self, **extra):
+        row = {
+            "id": "demo-title", "shipped_date": "2026-11-15", "change_type": "title_meta", "urls": ["https://demo.ca/a"],
+            "review_dates": {"first_review": "2026-12-13", "judge": "2027-01-10"},
+            "baseline": {"window": {"days": 28}, "page": m(28, 2800, 8.0), "site": m(280, 28000, 10.0)},
+        }
+        row.update(extra)
+        return row
+
+    def gsc(self, page, total):
+        return seo.SearchConsole("sc-domain:demo.ca", FakeSession({"https://demo.ca/a/": page}, {}, total))
+
+    def test_winning_against_the_site(self):
+        # Page clicks per day double while the site is flat.
+        rows = [self.row()]
+        results, manual = seo.evaluate(self.gsc(m(56, 2800, 7.0), m(280, 28000, 10.0)), rows, date(2026, 12, 21))
+        self.assertEqual(results[0]["verdict"], "winning")
+        self.assertEqual(results[0]["stage"], "first_review")
+        self.assertIn("Preliminary", results[0]["why"])
+        self.assertIn("first_review", rows[0]["reviews"])
+        self.assertEqual(manual, [])
+
+    def test_site_growth_is_controlled_for(self):
+        # Page +20% while the site +50% reads as losing ground.
+        results, _ = seo.evaluate(self.gsc(m(33.6, 3360, 8.0), m(420, 42000, 10.0)), [self.row()], date(2026, 12, 21))
+        self.assertEqual(results[0]["verdict"], "losing")
+
+    def test_mixed_signals_are_neutral(self):
+        # CTR up 20% at the same position, but the page lost ground on a growing site.
+        results, _ = seo.evaluate(self.gsc(m(33.6, 2800, 8.0), m(420, 42000, 10.0)), [self.row()], date(2026, 12, 21))
+        self.assertEqual(results[0]["verdict"], "neutral")
+
+    def test_low_impressions_are_inconclusive(self):
+        row = self.row(baseline={"window": {"days": 28}, "page": m(1, 50, 20.0), "site": m(280, 28000, 10.0)})
+        results, _ = seo.evaluate(self.gsc(m(2, 60, 18.0), m(280, 28000, 10.0)), [row], date(2026, 12, 21))
+        self.assertEqual(results[0]["verdict"], "inconclusive")
+
+    def test_new_post_is_an_early_read_until_judged(self):
+        row = self.row(change_type="new_post", baseline={"window": {"days": 28}, "page": m(0, 0, None), "site": m(280, 28000, 10.0)})
+        results, _ = seo.evaluate(self.gsc(m(30, 900, 9.0), m(280, 28000, 10.0)), [row], date(2026, 12, 21))
+        self.assertEqual(results[0]["verdict"], "early_read")
+
+    def test_done_reviews_and_non_gsc_types(self):
+        done = self.row(reviews={"first_review": {"verdict": "neutral"}})
+        conversion = self.row(id="demo-conv", change_type="conversion_experiment")
+        results, manual = seo.evaluate(self.gsc(m(1, 1, 1), m(1, 1, 1)), [done, conversion], date(2026, 12, 21))
+        self.assertEqual(results, [])
+        self.assertEqual([x["id"] for x in manual], ["demo-conv"])
+
+    def test_upcoming(self):
+        self.assertEqual(seo.upcoming([self.row()], date(2027, 1, 1)), [("2027-01-10", "judge", "demo-title")])
+
+
+class GscTests(Base):
+    def test_pull_and_visibility(self):
+        session = FakeSession({"https://demo.ca/a": m(10, 500, 5.0)}, {"q1": m(1, 300, 6.0), "q2": m(5, 50, 2.0)}, m(10, 500, 5.0))
+        data = seo.pull_gsc(seo.SearchConsole("sc-domain:demo.ca", session), date(2026, 12, 21))
+        self.assertEqual(data["windows"]["last_28d"], ["2026-11-21", "2026-12-18"])
+        self.assertEqual(data["visibility"], {"queries": 2, "top3": 1, "top10": 2, "top20": 2, "impressions_top10": 350})
+        self.assertEqual([r["query"] for r in seo.ctr_opportunities(data)], ["q1"])
+        self.assertTrue(all(call["dataState"] == "final" for call in session.calls))
+
+    def test_missing_credentials_skip_cleanly(self):
+        gsc, note = seo.SearchConsole.from_env("sc-domain:demo.ca")
+        self.assertIsNone(gsc)
+        self.assertIn("GSC_SERVICE_ACCOUNT_JSON", note)
+
+
+class AiTests(Base):
+    PROMPTS = {
+        "brand": {"name": "Demo", "domain": "demo.ca", "patterns": ["demo practice"]},
+        "competitors": [{"name": "Rival", "domain": "rival.com", "patterns": ["rival"]}],
+        "location_code": 2124,
+        "prompts": [{"id": "p1", "text": "best demo app", "lang": "en"}, {"id": "p2", "text": "demo cost", "lang": "en"}],
+    }
+
+    def fake_api(self, request):
+        task = json.loads(request.data)[0]
+        prompt = task.get("keyword") or task.get("user_prompt")
+        path = request.full_url
+        if "organic" in path:
+            items = [{"type": "organic", "url": "https://www.demo.ca/x", "rank_group": 4}]
+            if prompt == "best demo app":
+                items.append({"type": "ai_overview", "items": [{"text": "Try Rival", "references": [{"url": "https://rival.com/"}]}]})
+            result = {"items": items}
+        elif "domain_rank_overview" in path:
+            result = {"items": [{"metrics": {"organic": {"count": 120, "etv": 300.5, "pos_1": 2, "pos_2_3": 3, "pos_4_10": 10}}}]}
+        else:
+            result = {"items": [{"markdown": "Demo Practice is good." if prompt == "best demo app" else "Rival wins", "sources": [{"url": "https://demo.ca/page"}] if prompt == "best demo app" else []}]}
+        return {"cost": 0.01, "tasks": [{"status_code": 20000, "result": [result]}]}
+
+    def test_run_summarises_engines(self):
+        client = seo.DataForSEO("u", "p", opener=FakeHTTP(self.fake_api))
+        ai = seo.run_ai(client, self.PROMPTS, list(seo.ENGINES), chatgpt_runs=3)
+        s = ai["summary"]["engines"]
+        self.assertEqual(s["chatgpt"]["cited"], 1)
+        self.assertEqual(s["perplexity"]["named"], 1)
+        self.assertEqual(s["google"]["cited"], 0)
+        self.assertEqual(s["google"]["answered"], 2)
+        self.assertEqual(s["google"]["ai_overview_present"], 1)
+        self.assertEqual(s["google"]["organic_top10"], 2)
+        self.assertEqual(ai["summary"]["any_engine_cited"], 1)
+        self.assertEqual(ai["results"][0]["engines"]["chatgpt"]["runs"], 3)
+        self.assertAlmostEqual(client.cost, 0.01 * (2 * 3 + 2 * 3))
+
+    def test_estimate_and_cap(self):
+        est = seo.estimate_cost(self.PROMPTS, list(seo.ENGINES), 3, labs=True)
+        self.assertAlmostEqual(est, 2 * (0.012 + 0.0055 + 0.004 + 0.006) + 0.0101)
+        (self.seo_dir / "ai-visibility" / "tracked-prompts.json").write_text(json.dumps(self.PROMPTS))
+        seo.log_spend(date(2026, 12, 2), "other", 29.99, 29.99, "earlier")
+        seo.log_spend(date(2026, 11, 30), "other", 50, 50, "last month")
+        args = seo.parser().parse_args(["weekly"])
+        notes = []
+        client = seo.DataForSEO("u", "p", opener=FakeHTTP(self.fake_api))
+        ai, _, line = seo.run_ai_with_cap(client, self.config, date(2026, 12, 21), args, notes)
+        self.assertIsNone(ai)
+        self.assertIn("monthly cap", notes[0])
+        self.assertEqual(client.cost, 0)
+
+    def test_weekly_with_ai_writes_snapshot_and_scorecard(self):
+        (self.seo_dir / "ai-visibility" / "tracked-prompts.json").write_text(json.dumps(self.PROMPTS))
+        os.environ.update({"DATAFORSEO_LOGIN": "u", "DATAFORSEO_PASSWORD": "p"})
+        self.addCleanup(lambda: [os.environ.pop(k, None) for k in ("DATAFORSEO_LOGIN", "DATAFORSEO_PASSWORD")])
+        fake = FakeHTTP(self.fake_api)
+        with mock.patch.object(seo.urllib.request, "urlopen", fake):
+            with mock.patch.object(seo.DataForSEO, "from_env", classmethod(lambda cls: (cls("u", "p", opener=fake), None))):
+                seo.main(["weekly"])
+        report = (self.seo_dir / "reports" / "2026-12-21.md").read_text()
+        self.assertIn("## AI citations", report)
+        self.assertIn("120 ranking keywords", report)
+        raw = Path(os.environ["SEO_RAW_ROOT"])
+        self.assertTrue((raw / "demo" / "ai-visibility" / "2026-12-21.json").exists())
+        spend = [json.loads(l) for l in (raw / "dataforseo-spend.jsonl").read_text().splitlines()]
+        self.assertEqual(spend[-1]["site"], "demo")
+
+
+class WeeklyTests(Base):
+    def test_weekly_without_credentials(self):
+        (self.seo_dir / "experiments" / "ledger.jsonl").write_text(json.dumps({"id": "x", "shipped_date": "2026-12-18", "change_type": "new_post", "title": "Post", "review_dates": {"first_review": "2027-01-15"}}) + "\n")
+        self.assertEqual(seo.main(["weekly"]), 0)
+        report = (self.seo_dir / "reports" / "2026-12-21.md").read_text()
+        for needle in ("no gsc_app", "DATAFORSEO_LOGIN", "posthog-sql", "New posts logged in the last 7 days: 1"):
+            self.assertIn(needle, report)
+
+    def test_public_repo_keeps_numbers_out_of_the_repo(self):
+        config = dict(self.config, public_repo=True)
+        (self.seo_dir / "site.json").write_text(json.dumps(config))
+        seo.main(["weekly", "--skip-ai"])
+        self.assertFalse((self.seo_dir / "reports").exists())
+        self.assertTrue((Path(os.environ["SEO_RAW_ROOT"]) / "demo" / "reports" / "2026-12-21.md").exists())
+
+    def test_posthog_parsing(self):
+        os.environ["POSTHOG_PERSONAL_API_KEY"] = "k"
+        self.addCleanup(lambda: os.environ.pop("POSTHOG_PERSONAL_API_KEY", None))
+        fake = FakeHTTP({"results": [["ChatGPT", "last_7d", 46], ["ChatGPT", "prior_7d", 26], ["Google (organic and ads)", "last_7d", 377]]})
+        data, note = seo.pull_posthog(self.config, opener=fake)
+        self.assertIsNone(note)
+        self.assertEqual(data["ChatGPT"], {"last_7d": 46, "prior_7d": 26})
+        self.assertIn("demo.ca", fake.requests[0]["query"]["query"])
+
+
+class LogChangeTests(Base):
+    def test_log_without_gsc_sets_review_dates(self):
+        seo.main(["log-change", "--url", "https://demo.ca/new", "--type", "new_post", "--title", "New", "--hypothesis", "h", "--shipped-date", "2026-12-20", "--queries", "a, b"])
+        row = json.loads((self.seo_dir / "experiments" / "ledger.jsonl").read_text())
+        self.assertEqual(row["id"], "demo-2026-12-20-new")
+        self.assertEqual(row["review_dates"], {"first_review": "2027-01-17", "judge": "2027-03-14"})
+        self.assertEqual(row["target_queries"], ["a", "b"])
+        self.assertIsNone(row["baseline"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+def ocx_log(request, rows):
+    lines = ["2026-12-21T00:00:00Z OCX_GSC " + json.dumps({"request": request, "apps": ["demo-app"]})]
+    for keys, clicks, impressions, position in rows:
+        lines.append("2026-12-21T00:00:01Z OCX_GSC " + json.dumps({"app": "demo-app", "keys": keys, "clicks": clicks, "impressions": impressions, "ctr": clicks / impressions, "position": position}))
+    lines.append("2026-12-21T00:00:02Z OCX_GSC " + json.dumps({"complete": True, "rows": len(rows)}))
+    return "\n".join(lines)
+
+
+class FakeDispatcher:
+    """Answers any request: one row per day for date, two rows otherwise."""
+
+    def __init__(self):
+        self.started = []
+
+    def start(self, start, end, dimensions, start_row):
+        self.started.append((start, end, tuple(dimensions), start_row))
+        return str(len(self.started))
+
+    def finish(self, run_id):
+        start, end, dims, start_row = self.started[int(run_id) - 1]
+        if dims == ("date",):
+            days = (end - start).days + 1
+            rows = [([(start + timedelta(days=i)).isoformat()], 10, 1000, 8.0) for i in range(days)]
+        elif dims == ("page",):
+            rows = [(["https://demo.ca/a"], 4, 200, 6.0), (["https://demo.ca/b"], 1, 100, 9.0)]
+        else:
+            rows = [(["demo query"], 3, 300, 7.0)]
+        data = seo.parse_ocx_gsc(ocx_log({"dimensions": list(dims)}, rows))
+        data["run_id"] = run_id
+        return data
+
+
+class ActionsRouteTests(Base):
+    def setUp(self):
+        super().setUp()
+        self.config = dict(self.config, gsc_app="demo-app")
+        (self.seo_dir / "site.json").write_text(json.dumps(self.config))
+
+    def test_parse_rejects_incomplete_logs(self):
+        log = ocx_log({}, [(["q"], 1, 10, 3.0)])
+        self.assertEqual(seo.parse_ocx_gsc(log)["rows"]["demo-app"][0]["keys"], ["q"])
+        with self.assertRaises(RuntimeError):
+            seo.parse_ocx_gsc(log.rsplit("\n", 1)[0])
+
+    def test_fetch_then_weekly_uses_the_cache(self):
+        rows = [{"id": "demo-title", "shipped_date": "2026-11-15", "change_type": "title_meta", "urls": ["https://demo.ca/a"],
+                 "review_dates": {"first_review": "2026-12-13"}, "baseline": None, "target_queries": ["demo query"]}]
+        (self.seo_dir / "experiments" / "ledger.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        fake = FakeDispatcher()
+        lines = seo.gsc_fetch(self.config, rows, date(2026, 12, 21), fake)
+        self.assertFalse([l for l in lines if l.startswith("failed")])
+        dims = {d for _, _, d, _ in fake.started}
+        self.assertEqual(dims, {("date",), ("page",), ("query",)})
+        # A second fetch finds everything cached.
+        again = FakeDispatcher()
+        seo.gsc_fetch(self.config, rows, date(2026, 12, 21), again)
+        self.assertEqual(again.started, [])
+        self.assertEqual(seo.main(["weekly", "--skip-ai"]), 0)
+        report = (self.seo_dir / "reports" / "2026-12-21.md").read_text()
+        self.assertIn("## Search", report)
+        ledger = seo.read_ledger(self.seo_dir / "experiments" / "ledger.jsonl")
+        self.assertEqual(ledger[0]["baseline"]["page"]["clicks"], 4.0)
+        self.assertIn("first_review", ledger[0]["reviews"])
+
+    def test_weekly_before_fetch_says_so(self):
+        seo.main(["weekly", "--skip-ai"])
+        report = (self.seo_dir / "reports" / "2026-12-21.md").read_text()
+        self.assertIn("gsc-fetch", report)
+
+    def test_totals_come_from_date_rows(self):
+        fake = FakeDispatcher()
+        seo.gsc_fetch(self.config, [], date(2026, 12, 21), fake)
+        gsc = seo.CachedSearchConsole("sc-domain:demo.ca", "demo-app")
+        self.assertEqual(gsc.totals(date(2026, 12, 12), date(2026, 12, 18))["clicks"], 70.0)
+
+    def test_posthog_connector_file(self):
+        path = seo.posthog_result_path(self.config, date(2026, 12, 20))
+        seo.write_json(path, {"results": [["ChatGPT", "last_7d", 46], ["ChatGPT", "prior_7d", 26]]})
+        data, note = seo.pull_posthog(self.config, day=date(2026, 12, 21))
+        self.assertIsNone(note)
+        self.assertEqual(data["ChatGPT"], {"last_7d": 46, "prior_7d": 26})

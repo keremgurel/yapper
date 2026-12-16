@@ -1,14 +1,114 @@
-# SEO docs have moved
+# SEO and AI visibility: Yapper
 
-The SEO workspace for Yapper is now
-[`../organic/seo-geo/`](../organic/seo-geo/README.md),
-matching CELPIP Practice and TEF Practice.
+This folder is the single source of truth for SEO and AI-search (AEO) work on
+ypr.app. The same layout is used in all four OCX product repos
+(CELPIP Practice, TEF Practice, Yapper, Speaking Practice).
 
-| What you want                          | New path                                                                                    |
-| -------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Blog post log                          | [`blog-post-log.md`](../organic/seo-geo/blog-post-log.md)                                   |
-| Keyword research (October 2026)        | [`keyword-research-2026-10.md`](../organic/seo-geo/keyword-research-2026-10.md)             |
-| Experiment ledger and scorecards       | [`experiments/`](../organic/seo-geo/experiments/README.md)                                  |
-| Topical authority plan (November 2026) | [`topical-authority-plan-2026-11.md`](../organic/seo-geo/topical-authority-plan-2026-11.md) |
+This repository is public, so no performance numbers are committed here. The ledger, scorecards, AI snapshots and keyword data live in the private project folder `/mnt/project-files/seo/yapper/`. This folder keeps learnings, prompts and code.
 
-This folder is kept so older links to `marketing/seo/` still resolve. Historical research from October 2026 remains in [`docs/seo/`](../../docs/seo/).
+## Yapper's position
+
+Yapper is everything you need to talk to the camera and post: capture an idea,
+shape a script, record, edit without over-editing, and cross-post. It runs on
+the web and the Mac app today; a mobile app with the same workflow is coming.
+Do not position the product as Mac-only. Speech-practice topics belong to
+[speakingpractice.ai](https://speakingpractice.ai).
+
+Start with the [topical authority plan](research/topical-authority-plan-2026-11.md)
+before choosing a new post or changing a legacy page, then the
+[keyword notes](keywords/README.md), the [blog post log](content/blog-post-log.md)
+(add a row when a post goes live) and the creator research in [`research/`](research/).
+
+Do not redirect, delete or noindex a live page without an explicit go-ahead.
+The plan's legacy-page recommendations are advice only until then.
+
+## Layout
+
+| Folder                 | What it holds                                                                                                     |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `site.json`            | Site name, domain, Search Console property, PostHog project                                                       |
+| [`scripts/`](scripts/) | The weekly loop (`seo.py`), its tests and the other SEO tools                                                     |
+| `experiments/`         | The rules for logging and judging changes; the ledger is `/mnt/project-files/seo/yapper/experiments/ledger.jsonl` |
+| `reports/`             | Weekly scorecards (`/mnt/project-files/seo/yapper/reports/`)                                                      |
+| `ai-visibility/`       | `tracked-prompts.json` (the prompts we check every week) and its history                                          |
+| `keywords/`            | Keyword research, rank tracking and gaps                                                                          |
+| `links/`               | Backlinks and outreach                                                                                            |
+| `technical/`           | Crawl, indexing and site audits                                                                                   |
+| `content/`             | Blog post log, blog conventions and content reviews                                                               |
+| `research/`            | Dated one-off investigations and competitor work                                                                  |
+| `archive/`             | Stale material kept for history. Do not act on it without checking current data                                   |
+
+Keep new SEO material inside these folders. Do not start another SEO folder elsewhere in the repo.
+
+## The weekly loop
+
+Run from the repository root in the seo-agent cloud session, once a week (Monday, Pacific):
+
+```sh
+python3 marketing/seo/scripts/seo.py gsc-fetch     # Search Console through GitHub Actions
+python3 marketing/seo/scripts/seo.py posthog-sql   # run the printed query with the PostHog connector, save the result where it says
+python3 marketing/seo/scripts/seo.py weekly        # experiments, AI citations, scorecard
+```
+
+**Search Console** needs no Google key here. `gsc-fetch` works out the date windows this week
+needs (7 and 28 days against the previous period, plus every experiment's window), dispatches
+`search-console-report.yml` in keremgurel/speaking-practice with `cloud_report=true`, and reads the
+sanitized `OCX_GSC` lines from that run's private log (see that repo's
+`marketing/search-console/README.md`). The credentials stay in GitHub. Results are cached in
+`/mnt/project-files/seo/_gsc/` and shared by all four sites, so later sites reuse earlier runs.
+It needs `gh` with Actions access to keremgurel/speaking-practice.
+
+**PostHog** is read with the PostHog connector (project 383795): `posthog-sql` prints the
+query and the file to save its result rows to.
+
+`weekly` then does the rest and skips any step whose data is missing, saying so in the scorecard:
+
+1. **Search.** Finalized 7-day and 28-day clicks, impressions, CTR and position against the
+   previous period, the count of queries in the top 3, 10 and 20, page movers and CTR openings.
+2. **AI citations.** Every prompt in `ai-visibility/tracked-prompts.json` on ChatGPT (3 runs),
+   Google AI Overview, Google AI Mode and Perplexity through DataForSEO, against the last run.
+3. **Experiments.** Every ledger row past a review date gets a verdict (winning, losing, neutral,
+   inconclusive or an early read) with the numbers, written back into the ledger. Rows logged
+   without a baseline get one.
+4. **Scorecard.** One Markdown report with the above, visitors by source (Google, Bing, ChatGPT,
+   Perplexity and others) and the number of new posts this week (target: one).
+
+Other commands:
+
+```sh
+python3 marketing/seo/scripts/seo.py gsc-fetch --dry-run   # list the workflow runs it would start
+python3 marketing/seo/scripts/seo.py weekly --skip-ai      # no paid calls
+python3 marketing/seo/scripts/seo.py ai --estimate         # print the DataForSEO cost only
+python3 marketing/seo/scripts/seo.py evaluate              # judge due experiments only
+python3 -m unittest discover -s marketing/seo/scripts -p 'test_seo.py'
+```
+
+### Environment
+
+| Variable                                               | Used for                                                                                   |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`              | AI citation check and Labs visibility estimate                                             |
+| `SEO_RAW_ROOT`                                         | Raw output root, default `/mnt/project-files/seo`                                          |
+| `SEO_DATAFORSEO_MONTHLY_CAP_USD`                       | Monthly DataForSEO cap across all four sites, default 30                                   |
+| `GSC_SERVICE_ACCOUNT_JSON`, `POSTHOG_PERSONAL_API_KEY` | Optional. If set, the API is called directly instead of the Actions route or the connector |
+
+Secrets live in the cloud environment, never in the repo. Every DataForSEO run logs its
+estimated and actual cost in `/mnt/project-files/seo/dataforseo-spend.jsonl`, and a run that would
+take the month past the cap is refused. A full run costs roughly US$0.70 per site.
+
+## Logging a change
+
+Log every SEO change on the day it goes live (not the commit date), so it gets judged later:
+
+```sh
+python3 marketing/seo/scripts/seo.py log-change --url https://ypr.app/some-page \
+  --type title_meta --title "Short name" --hypothesis "What should move, for which queries" \
+  --queries "query one, query two" --sha <commit>
+```
+
+Types and review dates (days after shipping, first look / verdict): `title_meta`,
+`content_refresh`, `data_refresh`, `internal_links`, `canonical`, `technical_fix` 28/56;
+`new_post`, `tool_page` 28/84; `redirect` 14/28. `conversion_experiment`, `infra` and
+`disavow` rows are listed for a manual check. A window under about 100 impressions is
+inconclusive. A verdict is advice: act on it (keep, iterate, revert, expand the pattern) through
+a normal PR, and log the follow-up change.
