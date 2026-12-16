@@ -185,7 +185,7 @@ class AiTests(Base):
 
     def test_estimate_and_cap(self):
         est = seo.estimate_cost(self.PROMPTS, list(seo.ENGINES), 3, labs=True)
-        self.assertAlmostEqual(est, 2 * (0.004 * 3 + 0.006 + 0.004 + 0.0065) + 0.0122)
+        self.assertAlmostEqual(est, 2 * (0.004 * 3 + 0.0075 + 0.004 + 0.0065) + 0.0122)
         (self.seo_dir / "ai-visibility" / "tracked-prompts.json").write_text(json.dumps(self.PROMPTS))
         seo.log_spend(date(2026, 12, 2), "other", 29.99, 29.99, "earlier")
         seo.log_spend(date(2026, 11, 30), "other", 50, 50, "last month")
@@ -247,6 +247,46 @@ class GoogleRedirectTests(unittest.TestCase):
         self.assertTrue(any(u.startswith("https://demo.ca/") for u in extracted["urls"]))
 
 
+@unittest.skipUnless((FIXTURES / "real-2026-12-15").exists(), "real responses are kept out of the public Yapper repo")
+class RealResponseTests(unittest.TestCase):
+    """Responses from the first paid connector run (TEF, Dec 15 2026)."""
+    PROMPTS = {
+        "brand": {"name": "TEF Practice", "domain": "tefpractice.ca", "patterns": ["tefpractice", "(?-i:\\bTEF Practice\\b)(?!\\s+(test|tests|exam|exams|questions|online|with|for|materials)\\b)"]},
+        "competitors": [
+            {"name": "Le français des affaires (CCI)", "domain": "lefrancaisdesaffaires.fr", "patterns": ["français des affaires"]},
+            {"name": "PrepForMyTest", "domain": "", "patterns": ["prepformytest", "prep for my test"]},
+            {"name": "Alliance Française", "domain": "", "patterns": ["alliance française", "alliance francaise"]},
+        ],
+    }
+    REAL = FIXTURES / "real-2026-12-15"
+
+    def attempt(self, engine):
+        envelope = seo.read_response(self.REAL / f"{engine}.json")
+        return seo.attempt_from(engine, envelope["tasks"][0]["result"][0], self.PROMPTS)
+
+    def test_each_engine(self):
+        chat, google, ai_mode, ppx = (self.attempt(e) for e in ("chatgpt", "google", "ai_mode", "perplexity"))
+        self.assertTrue(chat["cited"] and chat["named"])
+        self.assertIn("https://tefpractice.ca/", chat["our_urls"])
+        self.assertTrue(ppx["cited"])
+        self.assertFalse(google["cited"] or ai_mode["cited"])
+        self.assertTrue(google["ai_overview"])
+        self.assertIsNone(google["organic_rank"])
+        self.assertIn("af.ca", google["cited_domains"])  # AI Overview sources, not organic results
+
+    def test_brand_without_a_domain_is_not_named_everywhere(self):
+        chat = self.attempt("chatgpt")
+        self.assertNotIn("PrepForMyTest", chat["competitors_visible"])
+        self.assertIn("Alliance Française", chat["competitors_visible"])
+        self.assertNotIn("PrepForMyTest", self.attempt("ai_mode")["competitors_visible"])
+
+    def test_large_tool_output_file_is_unwrapped(self):
+        envelope = json.loads((self.REAL / "google.json").read_text())
+        wrapped = Path(tempfile.mkdtemp()) / "tool.json"
+        wrapped.write_text(json.dumps([{"type": "text", "text": json.dumps(envelope)}]))
+        self.assertEqual(seo.read_response(wrapped)["tasks"][0]["cost"], 0.0075)
+
+
 class ConnectorTests(Base):
     PROMPTS = {
         "brand": {"name": "Demo Practice", "domain": "demo.ca", "patterns": ["demo practice"]},
@@ -284,7 +324,7 @@ class ConnectorTests(Base):
         self.assertEqual(first["path"], "/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced")
         self.assertTrue(first["noAiMode"])
         self.assertEqual(first["data"], [{"keyword": "best demo app", "location_code": 2124, "language_code": "en", "force_web_search": True}])
-        self.assertAlmostEqual(plan["estimate_pending_usd"], 2 * (0.004 + 0.006 + 0.004 + 0.0065) + 0.0122)
+        self.assertAlmostEqual(plan["estimate_pending_usd"], 2 * (0.004 + 0.0075 + 0.004 + 0.0065) + 0.0122)
         self.assertTrue((self.raw / "demo" / "dfs" / "2026-12-21" / "requests.json").exists())
         limited, _ = self.plan(max_prompts=1)
         self.assertEqual(limited["counts"]["total"], 5)
@@ -293,7 +333,7 @@ class ConnectorTests(Base):
         plan, _ = self.plan(chatgpt_runs=3)
         self.assertEqual(plan["counts"]["total"], 2 * (3 + 3) + 1)
         self.assertEqual(plan["chatgpt_runs"], 3)
-        self.assertAlmostEqual(plan["estimate_pending_usd"], 2 * (0.004 * 3 + 0.006 + 0.004 + 0.0065) + 0.0122)
+        self.assertAlmostEqual(plan["estimate_pending_usd"], 2 * (0.004 * 3 + 0.0075 + 0.004 + 0.0065) + 0.0122)
         ids = [r["id"] for r in plan["requests"] if r["engine"] == "chatgpt" and r["prompt_id"] == "p1"]
         self.assertEqual(ids, [f"demo-2026-12-21-chatgpt-p1-r{n}" for n in (1, 2, 3)])
         for rid in ids[:2]:
@@ -330,7 +370,7 @@ class ConnectorTests(Base):
         self.assertEqual(spend[0]["actual_usd"], 0.004)
         plan, _ = self.plan()
         self.assertEqual(plan["counts"]["done"], 1)
-        self.assertAlmostEqual(plan["estimate_pending_usd"], 2 * (0.004 + 0.006 + 0.004 + 0.0065) + 0.0122 - 0.004)
+        self.assertAlmostEqual(plan["estimate_pending_usd"], 2 * (0.004 + 0.0075 + 0.004 + 0.0065) + 0.0122 - 0.004)
         # A response for another prompt is refused, not filed under this id.
         rid = seo.request_id("demo", self.day, "google", "p2")
         wrong = Path(self.tmp.name) / "wrong.json"

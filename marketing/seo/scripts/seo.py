@@ -77,12 +77,12 @@ DATAFORSEO_API = "https://api.dataforseo.com/v3"
 
 # DataForSEO endpoints and list prices per call (USD, dataforseo.com/pricing, December 2026).
 # chatgpt: LLM Scraper live $0.004. google: organic live advanced $0.002 per 10 results
-# at depth 20, plus $0.002 for load_async_ai_overview. ai_mode: live $0.004.
+# at depth 20, plus $0.002 for load_async_ai_overview (billed $0.0075 in the Dec 15 smoke test). ai_mode: live $0.004.
 # perplexity: LLM Responses live $0.0006 plus Perplexity's own charge (sonar was about
 # $0.0053 a call in Grok's Dec 15 run). labs: $0.012 a task plus $0.00012 an item.
 ENGINES = {
     "chatgpt": ("ai_optimization/chat_gpt/llm_scraper/live/advanced", 0.004),
-    "google": ("serp/google/organic/live/advanced", 0.006),
+    "google": ("serp/google/organic/live/advanced", 0.0075),
     "ai_mode": ("serp/google/ai_mode/live/advanced", 0.004),
     "perplexity": ("ai_optimization/perplexity/llm_responses/live", 0.0065),
 }
@@ -1025,8 +1025,10 @@ def extract(engine: str, result, domain: str, brand: dict | None = None) -> dict
 
 
 def brand_hits(brand: dict, extracted: dict) -> dict:
-    cited_urls = [u for u in extracted["urls"] if host_matches(u, brand["domain"])]
-    named = any(re.search(p, extracted["text"], re.IGNORECASE) for p in brand.get("patterns", [])) or brand["domain"].lower() in extracted["text"].lower()
+    domain = (brand.get("domain") or "").strip().lower()
+    # A brand with no domain is matched on its name patterns only ("" is in every text).
+    cited_urls = [u for u in extracted["urls"] if domain and host_matches(u, domain)]
+    named = any(re.search(p, extracted["text"], re.IGNORECASE) for p in brand.get("patterns", [])) or bool(domain and domain in extracted["text"].lower())
     return {"cited": bool(cited_urls), "named": named, "urls": cited_urls}
 
 
@@ -1341,6 +1343,18 @@ def verify_response(request: dict, envelope: dict) -> list[str] | None:
     return problems
 
 
+def read_response(path: Path) -> dict:
+    """A saved connector response. When the session saves a large tool result to
+    a file, the file holds the MCP content list ([{"type": "text", "text": "..."}]),
+    not the API JSON itself, so unwrap that first."""
+    data = json.loads(path.read_text())
+    if isinstance(data, list) and data and all(isinstance(x, dict) and x.get("type") == "text" for x in data):
+        data = json.loads("".join(x.get("text", "") for x in data))
+    if not isinstance(data, dict):
+        raise ValueError("not a DataForSEO response")
+    return data
+
+
 def dfs_save(config: dict, day: date, rid: str, source: Path | None, cap: float) -> tuple[int, str]:
     plan, request = find_request(config, day, rid)
     saved = saved_requests()
@@ -1351,9 +1365,9 @@ def dfs_save(config: dict, day: date, rid: str, source: Path | None, cap: float)
     if not path.exists():
         return 1, f"No response at {path}. Save the connector's output there, or pass --from with the file the tool saved."
     try:
-        envelope = json.loads(path.read_text())
-    except json.JSONDecodeError:
-        return 1, f"{path} is not JSON. Save the connector's raw output."
+        envelope = read_response(path)
+    except (json.JSONDecodeError, ValueError):
+        return 1, f"{path} is not a DataForSEO response. Save the connector's raw output."
     status, cost, result, data, message = unwrap(envelope)
     problems = verify_response(request, envelope)
     task_id = ((envelope.get("tasks") or [{}])[0].get("id")) if "tasks" in envelope else envelope.get("id")
