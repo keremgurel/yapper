@@ -38,8 +38,7 @@ CLAUDE.md
 .analytics-private
 
 # Generated keyword datasets (one row per line for diffable updates)
-marketing/seo/keywords-*.json
-marketing/organic/seo-geo/keywords-*.json
+marketing/seo/keywords/*.json
 
 # Cloudflare Worker generated runtime types and local state
 workers/*/worker-configuration.d.ts

@@ -61,8 +61,8 @@ next-env.d.ts
 /.openclaw/
 /memory/
 
-# Raw Search Console query data is local research, not public source.
-/docs/seo/research-*/private/
+# SEO performance data stays out of this public repo (it lives in the private SEO project folder).
+/marketing/seo/**/private/
 
 # Private analytics backups
 /.analytics-private/
@@ -78,3 +78,6 @@ scripts/chirpy-eval/results/
 
 # clerk configuration (can include secrets)
 /.clerk/
+
+# Python caches from the SEO scripts
+marketing/seo/**/__pycache__/

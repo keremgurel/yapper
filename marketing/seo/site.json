@@ -1,0 +1,10 @@
+{
+  "site": "yapper",
+  "name": "Yapper",
+  "domain": "ypr.app",
+  "gsc_property": "sc-domain:ypr.app",
+  "gsc_app": "yapper",
+  "public_repo": true,
+  "posthog_project_id": 383795,
+  "repo": "keremgurel/yapper"
+}
