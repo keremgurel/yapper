@@ -8,7 +8,7 @@ let package = Package(
         .executable(name: "YapperNative", targets: ["YapperNative"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/PostHog/posthog-ios.git", exact: "3.92.0"),
+        .package(url: "https://github.com/PostHog/posthog-ios.git", exact: "4.5.7"),
         .package(url: "https://github.com/sparkle-project/Sparkle.git", exact: "2.11.0"),
     ],
     targets: [

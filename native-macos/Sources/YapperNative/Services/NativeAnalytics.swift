@@ -39,7 +39,6 @@ final class NativeAnalytics {
         config.captureScreenViews = false
         config.enableSwizzling = false
         config.preloadFeatureFlags = false
-        config.remoteConfig = false
         config.flushAt = 10
         config.maxQueueSize = 1000
         config.flushIntervalSeconds = 20
