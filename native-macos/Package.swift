@@ -9,7 +9,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/PostHog/posthog-ios.git", exact: "3.92.0"),
-        .package(url: "https://github.com/sparkle-project/Sparkle.git", exact: "2.10.1"),
+        .package(url: "https://github.com/sparkle-project/Sparkle.git", exact: "2.11.0"),
     ],
     targets: [
         .executableTarget(
