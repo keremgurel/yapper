@@ -1,0 +1,62 @@
+# Run every day, including weekends, ahead of the morning PR review.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: cron
+      cronjob: "43 4 * * *"
+      timezone: America/Vancouver
+    open-pull-requests-limit: 3
+    groups:
+      actions-nonmajor:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: swift
+    directory: "/native-macos"
+    schedule:
+      interval: cron
+      cronjob: "43 4 * * *"
+      timezone: America/Vancouver
+    open-pull-requests-limit: 3
+    groups:
+      native-macos-swift-nonmajor:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: cron
+      cronjob: "43 4 * * *"
+      timezone: America/Vancouver
+    open-pull-requests-limit: 3
+    groups:
+      web-npm-nonmajor:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: npm
+    directory: "/style-runner"
+    schedule:
+      interval: cron
+      cronjob: "43 4 * * *"
+      timezone: America/Vancouver
+    open-pull-requests-limit: 3
+    groups:
+      style-runner-npm-nonmajor:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: npm
+    directory: "/workers/publish-clock"
+    schedule:
+      interval: cron
+      cronjob: "43 4 * * *"
+      timezone: America/Vancouver
+    open-pull-requests-limit: 3
+    groups:
+      publish-clock-npm-nonmajor:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
