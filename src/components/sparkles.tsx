@@ -1,10 +1,10 @@
 "use client";
 
 import type { Container, SingleOrMultiple } from "@tsparticles/engine";
-import Particles, { initParticlesEngine } from "@tsparticles/react";
+import Particles, { ParticlesProvider } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import { motion, useAnimation } from "framer-motion";
-import { useEffect, useId, useState } from "react";
+import { useId } from "react";
 
 interface SparklesCoreProps {
   id?: string;
@@ -27,15 +27,8 @@ export function SparklesCore({
   particleColor = "#95D2E6",
   particleDensity = 600,
 }: SparklesCoreProps) {
-  const [init, setInit] = useState(false);
   const controls = useAnimation();
   const generatedId = useId();
-
-  useEffect(() => {
-    initParticlesEngine(async (engine) => {
-      await loadSlim(engine);
-    }).then(() => setInit(true));
-  }, []);
 
   const particlesLoaded = async (container?: Container) => {
     if (container) {
@@ -45,7 +38,7 @@ export function SparklesCore({
 
   return (
     <motion.div animate={controls} className={`opacity-0 ${className || ""}`}>
-      {init && (
+      <ParticlesProvider init={loadSlim}>
         <Particles
           id={id || generatedId}
           className="h-full w-full"
@@ -95,7 +88,7 @@ export function SparklesCore({
             detectRetina: true,
           }}
         />
-      )}
+      </ParticlesProvider>
     </motion.div>
   );
 }

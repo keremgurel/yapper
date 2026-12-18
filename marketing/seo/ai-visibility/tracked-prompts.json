@@ -66,6 +66,16 @@
       "patterns": ["opus ?clip", "opus\\.pro"]
     },
     {
+      "name": "Jupitrr",
+      "domain": "jupitrr.com",
+      "patterns": ["jupitrr"]
+    },
+    {
+      "name": "Sycamore",
+      "domain": "sycamore.to",
+      "patterns": ["sycamore\\.to", "(?-i:\\bSycamore\\b)"]
+    },
+    {
       "name": "Riverside",
       "domain": "riverside.fm",
       "patterns": ["riverside"]

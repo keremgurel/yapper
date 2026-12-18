@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ImageIcon, Captions, Mic } from "lucide-react";
 import MarketingLayout from "@/components/marketing/marketing-layout";
 import CreditTopUp from "@/components/billing/top-up/credit-top-up";
@@ -85,13 +86,106 @@ export default function StudioPricingPage() {
           <div className={styles.studioIntro}>
             <h1 className="type-h1">One membership. Every Studio tool.</h1>
             <p>
-              Choose monthly or yearly. Recording, manual edits and exporting
-              don’t use credits. Use your included credits when you ask for AI.
+              Choose monthly or yearly. There is no weekly plan. Recording,
+              manual edits and exporting don’t use credits. Use your included
+              credits when you ask for AI.
             </p>
           </div>
           <div className={styles.membershipStack}>
             <CurrentPlanBanner product="studio" />
             <StudioPlanCards pending={pending} onStart={startPlan} />
+          </div>
+          <div className={styles.compare}>
+            <h2 className="type-h2">How Studio compares</h2>
+            <p>
+              Yapper Studio is for videos you record yourself, on the web and on
+              desktop. Prices for the other apps were read on their public
+              pricing pages on December 18, 2026. The full write-up is{" "}
+              <Link href="/blog/best-talking-head-video-apps">
+                best talking-head video apps
+              </Link>
+              .
+            </p>
+            <div className={styles.compareWrap}>
+              <table>
+                <caption>
+                  Talking-head workflow compared with Descript, BIGVU and
+                  Captions
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Compared on</th>
+                    <th scope="col">Yapper Studio</th>
+                    <th scope="col">Descript</th>
+                    <th scope="col">BIGVU</th>
+                    <th scope="col">Captions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Real camera</th>
+                    <td>
+                      You record yourself. Yapper does not generate an AI avatar
+                      to replace you.
+                    </td>
+                    <td>
+                      You record or upload your own footage. The Business plan
+                      can also generate custom avatars.
+                    </td>
+                    <td>
+                      Teleprompter recording of you on camera. Higher plans add
+                      talking photos and an AI Twin.
+                    </td>
+                    <td>
+                      You can edit footage of yourself. The product also sells
+                      AI avatars and digital twins.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Record, edit by hand, export</th>
+                    <td>
+                      Recording, manual edits and exporting do not use credits.
+                    </td>
+                    <td>
+                      Media hours count recordings and uploads. AI tools spend
+                      AI credits.
+                    </td>
+                    <td>
+                      Free exports are 720p with a watermark. Paid plans remove
+                      the watermark. AI edits spend credits.
+                    </td>
+                    <td>A subscription is required to export.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Where it runs</th>
+                    <td>Web and desktop. Mobile is coming soon.</td>
+                    <td>Desktop app for macOS and Windows.</td>
+                    <td>Web and an iPhone app.</td>
+                    <td>Browser, App Store and Google Play.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Price</th>
+                    <td>
+                      {monthly.priceLabel}/month with{" "}
+                      {credits(monthly.includedCredits)}, or {yearly.priceLabel}
+                      /year with {credits(yearly.includedCredits)}. {TRIAL_DAYS}
+                      -day trial with {TRIAL_CREDITS} credits. No weekly plan.
+                    </td>
+                    <td>
+                      Free plan. Hobbyist $24/month, or $16/month billed yearly.
+                    </td>
+                    <td>
+                      Free plan. Starter $12/month billed yearly ($149/year). AI
+                      Pro $19/month billed yearly ($229/year).
+                    </td>
+                    <td>
+                      Free start, up to 200 credits that do not renew. Max
+                      $29.99/month.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
           <p className={styles.terms}>
             {TRIAL_DAYS}-day trial with {TRIAL_CREDITS} credits for eligible new

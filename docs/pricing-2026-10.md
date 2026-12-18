@@ -6,7 +6,7 @@ Updated October 2, 2026. This replaces the version written earlier the same day,
 
 Train shipped as described here: free practice, one free feedback session, and Train Plus for unlimited feedback with a fair-use ceiling, with its own wallet and subscription.
 
-Studio did not change price. It is still the one Creator membership already live in `src/lib/billing/plans.ts`: $7.99 a week with 100 credits, $24.99 a month with 500, or $199.99 a year with 6,000, each with the 5 GB temporary workspace, a 7-day trial with 30 credits, and the existing credit packs. Its cost controls are described in `launch-cost-controls.md`. The membership now belongs to Studio only.
+Studio's live offer is the Creator membership in `src/lib/billing/plans.ts`: $24.99 a month with 1,000 credits, or $199.99 a year with 12,000 credits, each with the 5 GB temporary workspace and a 7-day trial with 100 credits. A weekly plan is not sold. On October 2, 2026 this note still described a weekly plan and smaller credit allotments. That older catalog is not the current offer. Cost controls are described in `launch-cost-controls.md`. The membership belongs to Studio only.
 
 The Starter, Creator and Pro tiers in the tables below are a proposal that was not shipped. They were built on an uncommitted draft that main had already replaced, so they were left out of the merge. Read every Studio tier table, margin and Stripe variable below as proposal only.
 
