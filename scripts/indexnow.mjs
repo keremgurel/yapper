@@ -24,9 +24,14 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const { origin, key, endpoint } = JSON.parse(
-  readFileSync(resolve(here, "indexnow-config.json"), "utf8"),
-);
+const {
+  origin,
+  key,
+  endpoint,
+  // Pages whose body is different on every load (e.g. a random topic): only
+  // their title, description, canonical and robots count as a change.
+  headOnlyPaths = [],
+} = JSON.parse(readFileSync(resolve(here, "indexnow-config.json"), "utf8"));
 const host = new URL(origin).host;
 const keyLocation = `${origin}/${key}.txt`;
 const UA = "ocx-indexnow-release/1.0 (+https://www.indexnow.org)";
@@ -110,7 +115,7 @@ function attr(html, pattern) {
 }
 
 // What a search engine indexes, minus scripts, styles and build noise.
-export function fingerprint(html) {
+export function fingerprint(html, { headOnly = false } = {}) {
   const head = html.split(/<body\b/i)[0];
   const title = decode(
     head.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "",
@@ -118,10 +123,11 @@ export function fingerprint(html) {
   const description = attr(head, /<meta[^>]+name="description"[^>]*>/i);
   const robots = attr(head, /<meta[^>]+name="robots"[^>]*>/i);
   const canonical = attr(head, /<link[^>]+rel="canonical"[^>]*>/i);
-  const main =
-    html.match(/<main\b[\s\S]*<\/main>/i)?.[0] ??
-    html.match(/<body\b[\s\S]*<\/body>/i)?.[0] ??
-    "";
+  const main = headOnly
+    ? ""
+    : (html.match(/<main\b[\s\S]*<\/main>/i)?.[0] ??
+      html.match(/<body\b[\s\S]*<\/body>/i)?.[0] ??
+      "");
   const text = decode(
     main
       .replace(/<(script|style|noscript|template|svg)\b[\s\S]*?<\/\1>/gi, " ")
@@ -145,7 +151,14 @@ async function snapshot(urls) {
       try {
         const { status, body } = await get(url);
         pages[url] =
-          status === 200 ? { status, hash: fingerprint(body) } : { status };
+          status === 200
+            ? {
+                status,
+                hash: fingerprint(body, {
+                  headOnly: headOnlyPaths.includes(new URL(url).pathname),
+                }),
+              }
+            : { status };
       } catch (err) {
         pages[url] = { status: 0, error: err.message };
       }
