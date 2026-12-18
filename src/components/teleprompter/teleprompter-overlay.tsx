@@ -30,7 +30,7 @@ export default function TeleprompterOverlay({
       />
       <div
         ref={scrollRef}
-        className="relative h-full overflow-hidden px-6 py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="relative h-full [scrollbar-width:none] overflow-hidden px-6 py-6 [&::-webkit-scrollbar]:hidden"
       >
         <p
           className="mx-auto max-w-2xl text-center leading-snug font-black whitespace-pre-line text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
