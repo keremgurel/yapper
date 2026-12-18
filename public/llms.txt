@@ -3,10 +3,10 @@
 > Yapper Studio is an all-in-one content creation studio for talking-to-camera video, made by OCX Software Inc. It takes one video from idea capture to an AI-assisted script, a teleprompter recording, one-click and transcript-based editing, automatic captions, a content calendar and cross-posting to YouTube, TikTok and Instagram.
 
 Key facts:
-- Platforms: web (ideas, scripts, scheduling and publishing) and the desktop Studio app on Mac (recording and editing). Mobile is coming soon. Windows is not available yet. Yapper is not Mac-only.
-- Price: one Studio membership, $24.99 a month or $199.99 a year, with AI credits. 7-day free trial with 100 credits. Writing, recording and editing by hand use no credits.
-- You record the video yourself. Yapper does not replace you with an AI avatar.
-- Made by OCX Software Inc.; founder Can Gurel. Not affiliated with other apps, sites or tokens named Yapper.
+- Yapper Studio (ypr.app, by OCX Software Inc.) is a real-camera talking-head video creation studio. You record yourself. It is not an AI-avatar generator.
+- Platforms: web and desktop. Ideas, scripts, scheduling and publishing run on the web. Recording and editing run in the desktop Studio app, on Mac today. Mobile is coming soon. Windows is not available yet. Yapper is not Mac-only.
+- Price: one Studio membership, monthly or yearly. There is no weekly plan. $24.99 a month with 1,000 credits, or $199.99 a year with 12,000 credits. 7-day free trial with 100 credits. Writing, recording, manual editing and exporting use no credits.
+- Made by OCX Software Inc.; founder Can Gurel. Not affiliated with yapper.so, AppSumo Yapper AI, or yapperstudio.com.
 - Speaking practice moved from ypr.app to its own product, Speaking Practice (speakingpractice.ai), in October 2026.
 
 ## Product
@@ -23,6 +23,7 @@ Key facts:
 - [Content library](https://ypr.app/features/content-library)
 
 ## Guides
+- [Best talking-head video apps (2026)](https://ypr.app/blog/best-talking-head-video-apps)
 - [Best teleprompter apps (2026)](https://ypr.app/blog/best-teleprompter-apps)
 - [Captions app alternatives (2026)](https://ypr.app/blog/captions-app-alternatives): seven AI video editors compared on price and platform.
 - [How to write a video script](https://ypr.app/blog/how-to-write-a-video-script)

@@ -1,0 +1,95 @@
+# Tells IndexNow (Bing, Yandex, Seznam, Naver...) which public pages changed
+# after each production deploy. Google does not use IndexNow.
+#
+# ypr.app deploys through Vercel's Git integration, which reports a GitHub
+# deployment status when a Production build is live. On that event this reads
+# the live sitemap, fingerprints every page and submits only URLs that were
+# added, removed or changed since the last run (see scripts/indexnow.mjs,
+# "release"). The key file is public/<key>.txt, named in
+# scripts/indexnow-config.json. State is page URLs and content hashes only.
+#
+# Manual run: "dry_run" reports without submitting or saving state; "url"
+# also submits one URL, to check the key and endpoint end to end.
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report changes without submitting or saving state
+        type: boolean
+        default: false
+      url:
+        description: Also submit this one URL (optional)
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      # The previous release's page fingerprints live in the newest
+      # `indexnow-state` artifact (kept 90 days). None means a baseline run.
+      - name: Fetch previous release state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/prev"
+          id="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=indexnow-state&per_page=100" \
+            --jq '[.artifacts[] | select(.expired | not)] | sort_by(.created_at) | last | .id // empty')"
+          if [ -n "$id" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/prev.zip"
+            unzip -o -q "$RUNNER_TEMP/prev.zip" -d "$RUNNER_TEMP/prev"
+            echo "Using state artifact $id"
+          else
+            echo "No previous state: this run records a baseline."
+          fi
+
+      # Vercel reports success as the build finishes; give the ypr.app alias
+      # a moment to move to it before reading the live pages.
+      - name: Wait for the production alias
+        if: github.event_name == 'deployment_status'
+        run: sleep 60
+
+      - name: Notify IndexNow of changed pages
+        env:
+          INDEXNOW_REVISION: ${{ github.event.deployment.sha || github.sha }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          EXTRA_URL: ${{ inputs.url }}
+        run: |
+          args=(release --prev "$RUNNER_TEMP/prev/state.json" --out "$RUNNER_TEMP/next/state.json" --receipt "$RUNNER_TEMP/next/receipt.json")
+          [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+          [ -n "$EXTRA_URL" ] && args+=(--url "$EXTRA_URL")
+          node scripts/indexnow.mjs "${args[@]}"
+          jq -r '"### IndexNow\n- Status: \(.status) \(.httpStatus // "")\n- Pages checked: \(.pages)\n- Submitted: \(.count) (added \(.added|length), changed \(.changed|length), removed \(.removed|length))\n- \(.note)"' "$RUNNER_TEMP/next/receipt.json" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save release state
+        if: inputs.dry_run != true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: indexnow-state
+          path: ${{ runner.temp }}/next/
+          retention-days: 90
+          if-no-files-found: error

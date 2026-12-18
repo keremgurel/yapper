@@ -288,8 +288,8 @@ export default async function StoragePage() {
         </h2>
         <div className="text-muted-foreground mt-3 space-y-3 text-sm leading-6">
           <p>
-            Every membership has the same 5 GB limit at any one time. Weekly,
-            monthly and yearly describe billing only. Storage never resets or
+            Every membership has the same 5 GB limit at any one time. The
+            billing period does not change it. Storage never resets or
             accumulates.
           </p>
           <p>

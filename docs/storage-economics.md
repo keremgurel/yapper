@@ -2,6 +2,8 @@
 
 Historical snapshot. See [Storage decisions for public usage](storage-public-scale-review.md), reviewed 2026-09-12, for the current source audit, GiB-corrected cost scenarios, retention gaps, and public-launch design. The earlier conclusion below about sufficient storage headroom does not account for cleanup backlogs or retained lapsed accounts.
 
+Every current Studio membership has the same 5 GB temporary workspace. A weekly plan is not sold. The allowance table below is the August 2026 snapshot, not the live quota.
+
 Last verified: 2026-08-27.
 
 ## What actually costs money
@@ -37,12 +39,12 @@ Neon Launch:
 
 ## Marginal storage cost per fully used allowance
 
-| Allowance          | R2 storage cost/month | Monthly-equivalent membership revenue |         Storage share |
-| ------------------ | --------------------: | ------------------------------------: | --------------------: |
-| 2 GB free fallback |                 $0.03 |                                   n/a |                   n/a |
-| 25 GB Weekly       |                $0.375 |                          about $34.62 | 1.1% before free tier |
-| 50 GB Monthly      |                 $0.75 |                                $24.99 | 3.0% before free tier |
-| 100 GB Yearly      |                 $1.50 |                          about $16.67 | 9.0% before free tier |
+| Allowance                      | R2 storage cost/month | Monthly-equivalent membership revenue |         Storage share |
+| ------------------------------ | --------------------: | ------------------------------------: | --------------------: |
+| 2 GB free fallback             |                 $0.03 |                                   n/a |                   n/a |
+| 25 GB retired weekly allowance |                $0.375 |                          about $34.62 | 1.1% before free tier |
+| 50 GB Monthly                  |                 $0.75 |                                $24.99 | 3.0% before free tier |
+| 100 GB Yearly                  |                 $1.50 |                          about $16.67 | 9.0% before free tier |
 
 R2 bills by GB-month, so margins must compare against monthly-equivalent plan
 revenue rather than the price printed for a different cadence. Storage remains

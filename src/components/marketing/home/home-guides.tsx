@@ -3,6 +3,7 @@ import GuidesRail from "./guides-rail";
 
 // Start with a creator workflow, then preserve the established speaking guides.
 const SLUGS = [
+  "best-talking-head-video-apps",
   "how-to-generate-content-ideas",
   "1-minute-speech-topics",
   "how-to-practice-public-speaking-alone",
