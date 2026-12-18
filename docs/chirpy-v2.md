@@ -69,6 +69,6 @@ node --env-file=.env.local scripts/chirpy-eval/turn/self-test.mjs
 node scripts/chirpy-eval/run.mjs --planner turn --models claude-sonnet-5.5 --escalate claude-opus-5.5 --runs 3
 ```
 
-## Not done yet
+## Status
 
-The switch stays off. On Haiku alone v2 passes 93.3% (lower bound 0.898, short of 0.90) at $0.0018 billed and $0.0047 list a turn, well inside the 2 credits charged, but one run of repeated-phrase-clarify edited instead of asking. The misses left are listed in `docs/chirpy-eval.md`. A real multi-step turn in the installed app has not been checked either.
+The switch is on by default since 2026-12-14 (View menu, Chirpy checks its work). On Haiku with the repeated-phrase routing v2 passed 95.5% (lower bound 0.924) with every safety case, at $0.0021 billed and $0.0047 list a turn, well inside the 2 credits charged. The misses left are listed in `docs/chirpy-eval.md`.

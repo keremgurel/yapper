@@ -5,8 +5,9 @@ import Foundation
 /// it). One preference for the whole app, in the View menu.
 enum ChirpyAgentLoop {
     static let storageKey = "chirpyAgentLoop"
-    /// Off until v2 beats v1 on the eval (docs/chirpy-eval.md).
-    static let defaultOn = false
+    /// On since v2 cleared the eval bar on 2026-12-14 (docs/chirpy-eval.md).
+    /// The View menu still turns it off.
+    static let defaultOn = true
 
     static var isOn: Bool {
         UserDefaults.standard.object(forKey: storageKey) as? Bool ?? defaultOn
