@@ -289,7 +289,7 @@ export default function IdeaCapture({
                 placeholder="Capture a thought, paste a reference, or ask Chirpy for ideas…"
                 rows={1}
                 aria-label="Capture an idea"
-                className={`${composerTextClasses(expanded)} caret-foreground placeholder:text-muted-foreground/75 relative resize-none bg-transparent text-transparent outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
+                className={`${composerTextClasses(expanded)} caret-foreground placeholder:text-muted-foreground/75 relative resize-none [scrollbar-width:none] bg-transparent text-transparent outline-none [&::-webkit-scrollbar]:hidden`}
               />
             </div>
 
