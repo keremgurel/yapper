@@ -22,7 +22,7 @@ jobs:
       native: ${{ steps.scopes.outputs.native }}
       postgres: ${{ steps.scopes.outputs.postgres }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -56,7 +56,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v4
         with:
@@ -92,7 +92,7 @@ jobs:
       run:
         working-directory: native-macos
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Report Swift toolchain
         run: swift --version
@@ -133,7 +133,7 @@ jobs:
       DATABASE_URL: postgres://yapper:yapper@localhost:5432/yapper_test
       DATABASE_URL_UNPOOLED: postgres://yapper:yapper@localhost:5432/yapper_test
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v4
         with:
