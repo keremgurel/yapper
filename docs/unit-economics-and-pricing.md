@@ -1,7 +1,10 @@
 # Unit economics and pricing
 
 > Historical audit/proposal. Current implementation and operational limits are in
-> [Launch cost controls](launch-cost-controls.md).
+> [Launch cost controls](launch-cost-controls.md). Live Studio pricing is monthly
+> ($24.99, 1,000 credits) or yearly ($199.99, 12,000 credits), with a 7-day trial
+> and 100 credits. A weekly plan is not sold. Tables below that list a weekly
+> price are this September 2026 audit, not the current catalog.
 
 Last verified: 2026-09-03. Supersedes the money map in `product-vision.md` §4,
 which predates the Brain, the native editor, Poster, and the current plan
@@ -118,14 +121,14 @@ about 90 seconds and costs under a tenth of a cent.
 
 ### 2d. Payment fees by plan
 
-| Plan    | Charge  | Stripe fee per charge | Fee per month        | Fee share |
-| ------- | ------- | --------------------- | -------------------- | --------- |
-| Weekly  | $7.99   | $0.59                 | $2.55 (4.33 charges) | 7.4%      |
-| Monthly | $24.99  | $1.20                 | $1.20                | 4.8%      |
-| Yearly  | $199.99 | $7.50                 | $0.63                | 3.8%      |
+| Plan             | Charge  | Stripe fee per charge | Fee per month        | Fee share |
+| ---------------- | ------- | --------------------- | -------------------- | --------- |
+| Weekly, not sold | $7.99   | $0.59                 | $2.55 (4.33 charges) | 7.4%      |
+| Monthly          | $24.99  | $1.20                 | $1.20                | 4.8%      |
+| Yearly           | $199.99 | $7.50                 | $0.63                | 3.8%      |
 
-The weekly plan's 30 cent fixed fee is the reason it should stay the most
-expensive per credit.
+In this September 2026 audit, that weekly price's fixed fee made it the most
+expensive per credit. A weekly plan is not sold.
 
 ## 3. What each action costs us at list
 
@@ -238,7 +241,7 @@ the fixed floor:
 
 | Plan (monthly equivalent revenue) | Light | Regular | Heavy |
 | --------------------------------- | ----- | ------- | ----- |
-| Weekly ($34.62)                   | 92%   | 83%     | 55%   |
+| Weekly, not sold ($34.62)         | 92%   | 83%     | 55%   |
 | Monthly ($24.99)                  | 93%   | 82%     | 43%   |
 | Yearly ($16.67)                   | 92%   | 77%     | 15%   |
 
@@ -337,14 +340,15 @@ creator is unchanged.
 
 ## 8. Recommended plans and rules
 
-Keep the single Creator membership and the three prices. Change how credits are
-delivered.
+This September 2026 recommendation included a weekly price. That weekly plan is
+not sold. Live Studio plans are monthly and yearly only. The table is the old
+recommendation, not the current catalog.
 
-| Plan    | Price            | Credits                          | Storage | Change                                                                                                                                                                |
-| ------- | ---------------- | -------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Weekly  | $7.99 per week   | 100 per week                     | 25 GB   | None. The fee drag makes this the right most expensive per credit tier.                                                                                               |
-| Monthly | $24.99 per month | 500 per month                    | 50 GB   | None.                                                                                                                                                                 |
-| Yearly  | $199.99 per year | 500 per month, delivered monthly | 100 GB  | Stop granting 6,000 up front. A daily cron grants 500 on each monthly anniversary of the period start. Optionally 1,000 on the first payment as the commitment bonus. |
+| Plan             | Price            | Credits                          | Storage | Change                                                                                                                                                                |
+| ---------------- | ---------------- | -------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Weekly, not sold | $7.99 per week   | 100 per week                     | 25 GB   | Shown only as the September 2026 recommendation.                                                                                                                      |
+| Monthly          | $24.99 per month | 500 per month                    | 50 GB   | None.                                                                                                                                                                 |
+| Yearly           | $199.99 per year | 500 per month, delivered monthly | 100 GB  | Stop granting 6,000 up front. A daily cron grants 500 on each monthly anniversary of the period start. Optionally 1,000 on the first payment as the commitment bonus. |
 
 Trial: grant 100 credits at trial start, not the plan allotment. The existing
 `subscription_cycle` grant delivers the full allotment on the first payment.

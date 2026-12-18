@@ -1,4 +1,8 @@
 import { SITE_URL as SITE, safeJsonLdStringify } from "@/lib/json-ld";
+import {
+  yapperOrganization,
+  yapperStudioSoftware,
+} from "@/lib/seo/brand-entity";
 
 const siteGraph = [
   {
@@ -6,28 +10,16 @@ const siteGraph = [
     "@id": `${SITE}/#website`,
     url: SITE,
     name: "Yapper",
+    alternateName: ["Yapper Studio", "ypr.app"],
     description:
-      "Yapper Studio for ideas, scripts, recording, video editing and publishing.",
+      "Yapper Studio (ypr.app) is a real-camera talking-head video studio for ideas, scripts, recording, editing and publishing, on the web and on desktop.",
     publisher: { "@id": `${SITE}/#organization` },
     inLanguage: "en",
   },
-  {
-    "@type": "Organization",
-    "@id": `${SITE}/#organization`,
-    name: "Yapper",
-    url: SITE,
-  },
+  yapperOrganization(),
 ];
 const products = {
-  studio: {
-    "@type": "SoftwareApplication",
-    "@id": `${SITE}/#software`,
-    name: "Yapper Studio",
-    url: SITE,
-    applicationCategory: "MultimediaApplication",
-    description:
-      "A content creation workflow for ideas, scripts, recording, transcript editing, captions, and publishing preparation.",
-  },
+  studio: yapperStudioSoftware(),
   train: {
     "@type": "SoftwareApplication",
     "@id": `${SITE}/products/train#software`,
