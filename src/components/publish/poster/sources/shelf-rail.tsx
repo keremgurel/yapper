@@ -47,7 +47,7 @@ export default function ShelfRail({
       <ul
         ref={ref}
         aria-label={label}
-        className="flex snap-x snap-proximity gap-3 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] pointer-coarse:[scrollbar-width:auto] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-proximity [scrollbar-width:none] gap-3 overflow-x-auto overscroll-x-contain pb-2 pointer-coarse:[scrollbar-width:auto] [&::-webkit-scrollbar]:hidden"
       >
         {videos.slice(0, SHELF_LIMIT).map((video) => (
           <ShelfTile

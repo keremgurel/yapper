@@ -5,9 +5,10 @@ prices in `unit-economics-and-pricing.md` and `public-billing-design.md`.
 
 ## What the customer buys
 
-Membership prices stay $7.99/week, $24.99/month, or $199.99/year. They buy the
-same features with different payment schedules. Paid invoices add 100, 1,000 or
-12,000 credits respectively (the weekly plan is legacy and no longer sold).
+New members buy Studio monthly or yearly. Monthly is $24.99 with 1,000
+credits. Yearly is $199.99 with 12,000 credits, delivered after payment. A
+weekly plan is not sold. Older weekly subscriptions, if any remain, are legacy
+billing only and are not offered at checkout.
 Annual credits arrive after annual payment, not in a free trial. The first
 card-backed trial adds 100 credits once per account;
 opening another checkout cannot earn another grant. The separate welcome grant

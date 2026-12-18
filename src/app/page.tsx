@@ -9,6 +9,7 @@ import { StudioStart } from "@/components/marketing/product-sections";
 import StudioCtaButton from "@/components/marketing/studio-cta-button";
 import MacDownloadButton from "@/components/marketing/mac-download-button";
 import { marketingMetadata } from "@/lib/marketing-metadata";
+import { YAPPER_DISAMBIGUATION } from "@/lib/seo/brand-entity";
 import HomeJsonLd, { ProductJsonLd } from "@/app/home-json-ld";
 
 export const metadata = marketingMetadata(
@@ -186,6 +187,9 @@ export default function HomePage() {
               <dd>Not available yet.</dd>
             </div>
           </dl>
+          <p className="type-description mt-8 max-w-3xl">
+            {YAPPER_DISAMBIGUATION}
+          </p>
         </div>
       </section>
       <ProjectStack />

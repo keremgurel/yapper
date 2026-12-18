@@ -4,9 +4,14 @@ import Breadcrumbs from "@/components/marketing/breadcrumbs";
 import { marketingMetadata } from "@/lib/marketing-metadata";
 import { SITE_URL, safeJsonLdStringify } from "@/lib/json-ld";
 import { TRIAL_CREDITS, TRIAL_DAYS } from "@/lib/billing/plans";
+import {
+  YAPPER_DISAMBIGUATION,
+  yapperOrganization,
+  yapperStudioSoftware,
+} from "@/lib/seo/brand-entity";
 
 const PATH = "/about";
-const UPDATED = "2026-11-25";
+const UPDATED = "2026-12-18";
 
 export const metadata = marketingMetadata(
   "About Yapper: the content creation studio at ypr.app",
@@ -19,7 +24,7 @@ const facts: { term: string; detail: string }[] = [
   {
     term: "What it is",
     detail:
-      "Yapper Studio, an all-in-one content creation studio for people who make talking-to-camera videos.",
+      "Yapper Studio (ypr.app), a real-camera talking-head video studio. You record yourself. It is not an AI-avatar generator.",
   },
   {
     term: "Made by",
@@ -32,7 +37,11 @@ const facts: { term: string; detail: string }[] = [
   {
     term: "Where it runs",
     detail:
-      "On the web for ideas, scripts and publishing, and in the desktop Studio app on Mac for recording and editing. Mobile is coming soon. Windows is not available yet.",
+      "On the web and on desktop. Ideas, scripts and publishing run on the web. Recording and editing run in the desktop Studio app, on Mac today. Mobile is coming soon. Windows is not available yet.",
+  },
+  {
+    term: "Not affiliated with",
+    detail: "yapper.so, AppSumo Yapper AI, or yapperstudio.com.",
   },
   {
     term: "Price",
@@ -88,7 +97,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Is Yapper only for Mac?",
-    a: "No. You plan ideas, write scripts and schedule or publish posts on the web. Recording and editing happen in the desktop Studio app, which is on Mac today. A mobile app is coming soon. Windows is not available yet.",
+    a: "No. Yapper Studio is on the web and on desktop. You plan ideas, write scripts and schedule or publish posts on the web. Recording and editing happen in the desktop Studio app, which is on Mac today. A mobile app is coming soon. Windows is not available yet.",
   },
   {
     q: "Does Yapper generate videos from a text prompt?",
@@ -107,8 +116,8 @@ const faqs: { q: string; a: string }[] = [
     a: "Your account is handled by Clerk and payments by Stripe; Yapper does not store your full card number. You keep ownership of everything you create, and Yapper does not use your recordings or connected-platform data to train its own general-purpose models. The privacy policy lists every service provider.",
   },
   {
-    q: "Is ypr.app related to other apps called Yapper?",
-    a: "Yapper at ypr.app is made by OCX Software Inc. It is not affiliated with other apps, websites or tokens that use the name Yapper.",
+    q: "Is ypr.app related to yapper.so, AppSumo Yapper AI, or yapperstudio.com?",
+    a: "No. Yapper Studio at ypr.app is made by OCX Software Inc. It is a real-camera talking-head video studio on the web and on desktop, with mobile coming soon. It is not an AI-avatar generator, and it is not affiliated with yapper.so, AppSumo Yapper AI, or yapperstudio.com.",
   },
   {
     q: "What happened to Yapper's speaking practice tool?",
@@ -130,36 +139,10 @@ const jsonLd = {
       mainEntity: { "@id": `${SITE_URL}/#software` },
     },
     {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "Yapper",
-      legalName: "OCX Software Inc.",
-      url: SITE_URL,
+      ...yapperOrganization(),
       founder: { "@type": "Person", name: "Can Gurel" },
     },
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${SITE_URL}/#software`,
-      name: "Yapper Studio",
-      url: SITE_URL,
-      applicationCategory: "MultimediaApplication",
-      operatingSystem: "Web, macOS",
-      publisher: { "@id": `${SITE_URL}/#organization` },
-      offers: [
-        {
-          "@type": "Offer",
-          price: "24.99",
-          priceCurrency: "USD",
-          name: "Studio monthly",
-        },
-        {
-          "@type": "Offer",
-          price: "199.99",
-          priceCurrency: "USD",
-          name: "Studio yearly",
-        },
-      ],
-    },
+    yapperStudioSoftware(),
     {
       "@type": "FAQPage",
       "@id": `${SITE_URL}${PATH}#faq`,
@@ -189,14 +172,13 @@ export default function AboutPage() {
           />
           <h1 className="type-h1 max-w-2xl">About Yapper</h1>
           <p className="marketing-lede">
-            Yapper is a content creation studio for talking-to-camera video.
-            Yapper Studio takes one video from a half-formed idea to a script, a
-            teleprompter recording, a transcript edit, captions and a scheduled
-            post, without moving files between apps. It is made by OCX Software
-            Inc. and runs on the web and on desktop, with mobile coming soon.
+            {YAPPER_DISAMBIGUATION} Yapper Studio takes one video from a
+            half-formed idea to a script, a teleprompter recording, a transcript
+            edit, captions and a scheduled post, without moving files between
+            apps.
           </p>
           <p className="marketing-note">
-            Updated November 25, 2026.{" "}
+            Updated December 18, 2026.{" "}
             <Link href="/pricing" className="underline underline-offset-4">
               See plans
             </Link>

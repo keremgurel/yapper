@@ -1,7 +1,10 @@
 # Public billing and cost controls
 
 > Historical audit/proposal. Current implementation and operational limits are in
-> [Launch cost controls](launch-cost-controls.md).
+> [Launch cost controls](launch-cost-controls.md). Live Studio pricing is monthly
+> ($24.99, 1,000 credits) or yearly ($199.99, 12,000 credits), with a 7-day trial
+> and 100 credits. A weekly plan is not sold. Figures below that mention a weekly
+> price are this September 2026 proposal, not the current catalog.
 
 Evaluated 2026-09-12. Design proposal, not implemented pricing. Public usage is the target. Invited testers use the same product and metering, with manual grants. No prices, balances, subscriptions, or deployments were changed for this evaluation.
 
@@ -104,7 +107,7 @@ These are single-pass dictation estimates, excluding infrastructure. Editor over
 
 The detailed [storage public-scale review](storage-public-scale-review.md) now defines when binaries are saved, temporary-file expiry, publishing dependencies, cancellation retention, cleanup capacity, and costs at 1,000–10,000 users. Recurring storage is funded by membership; processing-credit packs do not buy indefinite additional storage.
 
-Starting proposal: retain $24.99/month for 500 credits. Retain the $199.99 annual price only with **500 credits issued monthly** and a measured margin gate. Use the same 50 GiB storage quota for both; the current yearly 100 GiB bonus compounds the annual discount. Weekly can retain $7.99/100 credits with its own weekly issuance and 25 GiB quota. Existing customer promises need an explicit migration policy before any change.
+Starting proposal from September 2026, not the live catalog: retain $24.99/month for 500 credits. Retain the $199.99 annual price only with **500 credits issued monthly** and a measured margin gate. Use the same 50 GiB storage quota for both; the then-current yearly 100 GiB bonus compounds the annual discount. Do not sell a weekly plan. The live offer is monthly ($24.99, 1,000 credits) or yearly ($199.99, 12,000 credits) with a 5 GB temporary workspace. Existing customer promises need an explicit migration policy before any change.
 
 Keep purchased credits separate and non-expiring. Cap unused plan credits at two allotments. Promotional credits have explicit expiry. Spend expiring credits first and purchased credits last. Refunds return to the original grant bucket with a documented expiry grace so a failed job does not destroy the refunded allowance. Paid packs require premium access; clearly disclose that retained credits do not extend an expired membership.
 

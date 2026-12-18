@@ -85,7 +85,7 @@ export default function PostsRail({
           Your posts and their views show up here after your first publish.
         </p>
       ) : (
-        <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0">
+        <ul className="-mx-4 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0">
           {posts.map((video) => {
             const times = versusUsual(video.viewCount || 0, typical);
             return (
