@@ -32,10 +32,20 @@ export const featureDetails: Record<string, FeatureDetail> = {
     preview: "Script",
     heading: "Structure for your point. Room for your voice.",
     explanation:
-      "Use the AI video script generator for a short tutorial, a product explanation or a story you want to share. Start with your idea and references, compare hooks, then edit the draft into words you would actually say. Your script stays connected to its source and ready for the teleprompter.",
+      "Yapper Studio’s AI video script generator turns an idea you already have into a spoken-word script for a short talking-head video: one strong hook, your points in order, and lines written to be read off a teleprompter. It is built for YouTube Shorts, TikTok and Instagram Reels, and it drafts from your own idea, notes and references instead of a blank prompt. Use it for a short tutorial, a product explanation or a story you want to share: compare hooks, edit the draft into words you would actually say, then send it to the teleprompter recorder.",
     availability:
       "Script generation uses Studio credits. Each membership payment includes credits, and the pricing page lists what each action costs.",
     questions: [
+      {
+        question: "Can the AI script writer write scripts for YouTube videos?",
+        answer:
+          "Yes, for YouTube Shorts. The generator writes short scripts, usually under a minute to say out loud and a little longer for a story or a multi-step explainer. For a longer YouTube video, write or paste your own script in Studio, which uses no credits, and record it with the teleprompter. Yapper’s guide to writing a YouTube script covers 8 to 15 minute videos.",
+      },
+      {
+        question: "What does the AI video script generator start from?",
+        answer:
+          "Your idea. It reads the idea’s title, its hooks, its notes and your own words, plus the voice, point of view and references you keep in Brain. When your words and a summary disagree, your angle wins.",
+      },
       {
         question: "Can I edit the generated script?",
         answer:
@@ -113,10 +123,21 @@ export const featureDetails: Record<string, FeatureDetail> = {
     preview: "Publish",
     heading: "Give each destination the right version.",
     explanation:
-      "Start with the finished video, then review the cover, caption, and account for each destination. Keep preparation and delivery status together so a draft, a scheduled delivery, and a published post stay distinct.",
+      "To cross-post one video to TikTok, Instagram Reels and YouTube with Yapper Studio, connect each account once, pick the finished video, then review the caption, cover and account for each destination and publish now or schedule it. Yapper publishes to YouTube, TikTok and Instagram today. Preparation and delivery status stay together, so a draft, a scheduled delivery and a published post stay distinct.",
     availability:
       "Available destinations depend on connected accounts and platform approvals. Scheduled delivery requires an enabled publishing service; a planning date alone does not publish a post.",
     questions: [
+      {
+        question:
+          "Can I post one video to TikTok, Instagram and YouTube at the same time?",
+        answer:
+          "Yes. Choose your connected YouTube, TikTok and Instagram accounts as destinations for the same video, review each post, then send them together or schedule them. Facebook is not available as a destination right now.",
+      },
+      {
+        question: "Do I need an Instagram Professional account to cross-post?",
+        answer:
+          "Yes. Instagram publishing works with a Professional account, either Creator or Business. If your account is personal, Studio shows the steps to switch before you post.",
+      },
       {
         question: "Does putting a video on the calendar publish it?",
         answer:
