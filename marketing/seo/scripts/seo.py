@@ -961,7 +961,8 @@ def breadcrumb_domain(text) -> str | None:
 def resolve_result_url(item: dict, key: str = "url") -> str | None:
     """The real URL of a result. DataForSEO now returns many Google results as
     google.com/goto?... redirects with domain google.com; the real site is then in
-    the redirect's own url/q parameter, the breadcrumb, or the domain field."""
+    the redirect's own url/q parameter, the breadcrumb, the domain field, or (for AI
+    Overview references, from Dec 18 2026) the `source` field when it is a domain."""
     url = item.get(key)
     if not isinstance(url, str) or not url.startswith("http"):
         return None
@@ -972,7 +973,7 @@ def resolve_result_url(item: dict, key: str = "url") -> str | None:
         target = (query.get(name) or [None])[0]
         if target and target.startswith("http") and not is_google_redirect(target) and not GOOGLE_HOST.search((urlparse(target).hostname or "").lower()):
             return target
-    for field in ("breadcrumb", "domain"):
+    for field in ("breadcrumb", "domain", "source"):
         domain = breadcrumb_domain(item.get(field))
         if domain:
             return f"https://{domain}/"
