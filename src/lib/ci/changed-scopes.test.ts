@@ -24,6 +24,24 @@ describe("changedScopes", () => {
     });
   });
 
+  it("checks shared Mac catalogs on the web and separates site content", () => {
+    for (const path of [
+      "StyleHost/blocks.json",
+      "StyleTemplates/recipes.json",
+      "StyleTemplates/templates.json",
+      "StyleTemplates/techniques.json",
+    ]) {
+      expect(
+        changedScopes([`native-macos/Sources/YapperNative/Resources/${path}`]),
+      ).toEqual({ web: true, native: true, postgres: false });
+    }
+    expect(changedScopes(["content/blog/example.mdx"])).toEqual({
+      web: true,
+      native: false,
+      postgres: false,
+    });
+  });
+
   it("runs only native checks for native app changes", () => {
     expect(
       changedScopes(["native-macos/Sources/YapperNative/EditorSession.swift"]),
