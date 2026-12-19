@@ -240,6 +240,16 @@ class GoogleRedirectTests(unittest.TestCase):
         self.assertFalse(seo.organic_is_ours(dict(item, website_name="Rival"), self.BRAND))
         self.assertEqual(seo.extract("google", {"items": [item]}, "demo.ca", self.BRAND)["organic_rank"], 7)
 
+    def test_ai_overview_reference_takes_a_domain_source(self):
+        ref = {"type": "ai_overview_reference", "source": "demo.ca", "domain": "google.com",
+               "url": "https://google.com/goto?url=CAESVQ", "title": "Demo"}
+        self.assertEqual(seo.resolve_result_url(ref), "https://demo.ca/")
+        self.assertIsNone(seo.resolve_result_url(dict(ref, source="CELPIP")))
+        overview = {"type": "ai_overview", "references": [ref, dict(ref, source="Rival.com")]}
+        extracted = seo.extract("google", {"items": [overview]}, "demo.ca", self.BRAND)
+        self.assertIn("https://demo.ca/", extracted["urls"])
+        self.assertIn("https://rival.com/", extracted["urls"])
+
     def test_chatgpt_counts_sources_not_fetched_pages(self):
         result = fixture("chatgpt")["tasks"][0]["result"][0]
         extracted = seo.extract("chatgpt", result, "demo.ca", self.BRAND)
