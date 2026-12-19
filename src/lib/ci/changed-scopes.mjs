@@ -23,6 +23,12 @@ export function changedScopes(files) {
     normalized.some(
       (file) =>
         file.startsWith("src/") ||
+        file.startsWith("content/") ||
+        file.startsWith(
+          "native-macos/Sources/YapperNative/Resources/StyleTemplates/",
+        ) ||
+        file ===
+          "native-macos/Sources/YapperNative/Resources/StyleHost/blocks.json" ||
         file.startsWith("public/") ||
         file.startsWith("drizzle/") ||
         file.startsWith("scripts/") ||

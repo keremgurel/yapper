@@ -12,6 +12,10 @@ updates:
       actions-nonmajor:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: swift
     directory: "/native-macos"
@@ -22,6 +26,10 @@ updates:
     open-pull-requests-limit: 3
     groups:
       native-macos-swift-nonmajor:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      native-macos-swift-security:
+        applies-to: security-updates
         patterns: ["*"]
         update-types: ["minor", "patch"]
 
@@ -36,6 +44,10 @@ updates:
       web-npm-nonmajor:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+      web-npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: npm
     directory: "/style-runner"
@@ -48,6 +60,10 @@ updates:
       style-runner-npm-nonmajor:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+      style-runner-npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: npm
     directory: "/workers/publish-clock"
@@ -58,5 +74,9 @@ updates:
     open-pull-requests-limit: 3
     groups:
       publish-clock-npm-nonmajor:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      publish-clock-npm-security:
+        applies-to: security-updates
         patterns: ["*"]
         update-types: ["minor", "patch"]
